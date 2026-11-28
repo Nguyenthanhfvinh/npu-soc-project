@@ -1,0 +1,43 @@
+{
+  "backend": "host",
+  "mode": "vgu",
+  "started_utc": "2026-11-28T17:18:42.302630+00:00",
+  "warmup_images": 0,
+  "timer_hz": 333333333,
+  "completion": "poll",
+  "gemm_options": {
+    "a_broadcast": false,
+    "trim_k": false,
+    "dma_pipe": false
+  },
+  "executable_sha256": "e0b934e054244163d2ad54b379c863dd6120a8add1c03deae7092bdecc926f71",
+  "firmware_sha256": "66a3adc5ac9045fbbf8bc865540a2509083ca748496383ece8c84cd700115b77",
+  "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2",
+  "inputs": {
+    "board.input.bin": "cb144edb11c7382f9c2213b284a4c244c505c18bba0cb2d5602397c2083a78d1",
+    "diagnostic.input.bin": "b70c6fddd53b38e39d0229b681873c21fb3830d7228f92941ce1455a9b13ab78"
+  },
+  "passes": {
+    "diagnostic": {
+      "started_utc": "2026-11-28T17:18:42.325418+00:00",
+      "command": [
+        "C:\\Users\\vinh\\AppData\\Local\\Temp\\vgu8-eval\\run-jobfail\\cifar10-host.exe",
+        "diagnostic",
+        "vgu",
+        "C:\\Users\\vinh\\AppData\\Local\\Temp\\vgu8-ref\\diagnostic.input.bin",
+        "C:\\Users\\vinh\\AppData\\Local\\Temp\\vgu8-eval\\run-jobfail\\diagnostic.bin"
+      ],
+      "finished_utc": "2026-11-28T17:18:42.392295+00:00",
+      "status": {
+        "code": 6,
+        "name": "JOB_ERROR",
+        "returncode": 6,
+        "detail": 4294967287,
+        "detail_signed": -9,
+        "image": 2
+      }
+    }
+  },
+  "bitstream_sha256": null,
+  "result": "FAILED"
+}

@@ -1,5 +1,7 @@
 # One reset and binary capture per pass. Input and result regions use cached DDR.
-proc capture {bit init elf done input is_diagnostic expected output} {
+# Control block at 0x10fe0000: [0] magic, [1] diagnostic, [2] result bytes, [3] mode (0 raw,
+# 1 vgu), [4] status, [5] detail, [6] image index (see baseline.c).
+proc capture {bit init elf done input is_diagnostic mode expected output} {
     targets -set -nocase -filter {name =~ "APU*"}
     rst -system
     after 500
@@ -20,9 +22,11 @@ proc capture {bit init elf done input is_diagnostic expected output} {
     after 100
     dow $elf
     dow -data $input 0x04000000
-    mwr 0x10fe0000 0x52415731
+    mwr 0x10fe0000 0x43494632
     mwr 0x10fe0004 $is_diagnostic
     mwr 0x10fe0008 0
+    mwr 0x10fe000c $mode
+    mwr 0x10fe0010 0xffffffff
     set bp [bpadd -addr $done -type hw]
     con
     set deadline [expr {[clock seconds] + 300}]
@@ -36,16 +40,20 @@ proc capture {bit init elf done input is_diagnostic expected output} {
     }
     set regs [rrd -no-bits pc]
     set bytes [mrd -value 0x10fe0008]
+    set status [mrd -value 0x10fe0010]
+    set detail [mrd -value 0x10fe0014]
+    set image [mrd -value 0x10fe0018]
+    puts [format "status=%d detail=0x%08x image=%d" $status $detail $image]
     puts "CPU $regs, result bytes=$bytes, mailbox=[mrd -value 0x10ffff00 14]"
     if {![regexp -nocase {pc:\s*([[:xdigit:]]+)} $regs -> value]
-        || [scan $value %x] != $done || $bytes != $expected} {
+        || [scan $value %x] != $done || $status != 0 || $bytes != $expected} {
         error "CPU stopped without a complete output"
     }
     bpremove $bp
     mrd -bin -file $output 0x05000000 [expr {($bytes+3)/4}]
 }
 if {[catch {
-    if {[llength $argv] != 8} {error "expected BIT INIT ELF DONE INPUT DIAGNOSTIC BYTES OUTPUT"}
+    if {[llength $argv] != 9} {error "expected BIT INIT ELF DONE INPUT DIAGNOSTIC MODE BYTES OUTPUT"}
     connect
     capture {*}$argv
 } reason]} {

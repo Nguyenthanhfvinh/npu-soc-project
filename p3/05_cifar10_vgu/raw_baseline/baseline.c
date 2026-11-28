@@ -1,4 +1,9 @@
-/* Sequential raw INT32 GEMMs. The only runtime inputs are signed NHWC pixels. */
+/* Sequential CIFAR-10 CNN dispatch, one NPU GEMM job per layer, in one of two modes:
+ *   raw (G): every job returns tile-major INT32; ARM applies bias, requantization and ReLU.
+ *   vgu (V): layers marked for the VGU return tile-packed INT8 (VGU-L-07) from the inline VGU;
+ *            the remaining layers (fc10) stay raw INT32. ARM pools and re-packs in both modes.
+ * Both modes use the same build, model, input order, buffers and GEMM options. The only
+ * runtime inputs are signed NHWC pixels, the pass type and the mode. */
 #include "zedboard_npu_driver.h"
 #include <string.h>
 #ifdef ZEDBOARD_HOST_EMULATION
@@ -6,7 +11,7 @@
 #endif
 
 struct layer {
-    unsigned hw, cin, n, k, m, pool;
+    unsigned hw, cin, n, k, m, pool, vgu, relu;
     const int8_t *weight;
     const int32_t *bias;
     const uint32_t *m0;
@@ -15,21 +20,47 @@ struct layer {
 };
 #include "model.h"
 
-struct stages { uint64_t prep, gemm, post, pool; };
+enum { MODE_RAW = 0, MODE_VGU = 1 };
+/* Run status, reported in the control block (board) or the exit code (host). */
+enum {
+    ST_OK = 0,
+    ST_BAD_CONTROL = 2,    /* unknown pass/mode request */
+    ST_NPU_INIT = 4,       /* NPU/ABI/ZED1 identity mismatch */
+    ST_EXT_STATE = 5,      /* EXT_CTRL not idle after init, or PL clock not 100 MHz */
+    ST_JOB = 6,            /* the NPU rejected or failed a job; detail = driver code */
+    ST_SIZE = 7,           /* result size differs from the declared record layout */
+    ST_NO_VGU = 9,         /* vgu mode requested on a bitstream without the VGU capability */
+    ST_BAD_PARAMS = 10,    /* model coefficients outside the VGU contract (VGU-Q-07/13) */
+    ST_PARAM_LOAD = 11,    /* coefficient table write failed; detail = driver code */
+    ST_MODE_READBACK = 12, /* EXT_CTRL readback differs from the selected job mode */
+    ST_PARAM_READBACK = 13,/* coefficient table readback differs (diagnostic pass) */
+    ST_DMA_GUARD = 14,     /* a DMA write landed outside the declared C span (diagnostic pass) */
+};
+
+struct stages { uint64_t cfg, prep, gemm, post, pool; };
 struct sample {
     int32_t logits[CLASS_COUNT];
     uint32_t prediction, reserved;
     struct stages layer[JOB_COUNT];
     uint64_t e2e;
 };
+/* Run record header: model, mode, firmware and bitstream identity (VGU-M-06/07). */
 struct header {
-    uint32_t magic, count, pl_hz, options;
+    uint32_t magic, count, pl_hz, options;  /* options = idle EXT_CTRL readback (must be 0) */
     uint64_t load_ticks;
+    uint32_t mode, caps;                    /* caps: bit0 VGU, bit1 CNN_INT8, [3:2] DMA opts */
+    uint32_t npu_id, abi, ext_id, jobs;
+    uint32_t job_ext[MAX_JOBS];             /* EXT_CTRL readback of each job's mode (image 0) */
+    uint8_t model_sha256[32];
+    uint8_t firmware_sha256[32];
 };
 
 static int8_t activation[2][MAX_ACT];
 static int32_t logical_acc[MAX_ACT];
 static uint8_t *cursor;
+static struct header h;
+static unsigned g_mode;
+static uint32_t g_detail;
 
 static void emit(const void *data, size_t size) {
     memcpy(cursor, data, size);
@@ -38,6 +69,13 @@ static void emit(const void *data, size_t size) {
 
 static unsigned groups8(unsigned n) { return (n + 7) / 8; }
 static unsigned padded_k(unsigned k) { return (k + 63) & ~63u; }
+static int use_vgu(const struct layer *l) { return g_mode == MODE_VGU && l->vgu; }
+static uint32_t job_mode_bits(const struct layer *l) {
+    return use_vgu(l) ? ZB_EXT_VGU_EN | (l->relu ? ZB_EXT_VGU_RELU : 0u) : 0u;
+}
+static uint32_t c_span(const struct layer *l) {
+    return groups8(l->m) * groups8(l->n) * (use_vgu(l) ? 64u : 256u);
+}
 
 /* One resident tile stream per layer, including repeats across spatial row tiles. */
 static void pack_weights(const struct layer *l) {
@@ -53,6 +91,18 @@ static void pack_weights(const struct layer *l) {
     }
     for (unsigned mt = 1; mt < groups8(l->m); ++mt)
         memcpy(b + mt*row_size, b, row_size);
+}
+
+/* VGU-Q-07/13: reject out-of-contract coefficients at model load, never clamp them. */
+static int check_vgu_params(const struct layer *l) {
+    if (!l->m0 || l->n > ZB_VGU_MAX_CHANNELS) return -1;
+    for (unsigned c = 0; c < l->n; ++c) {
+        int32_t b = l->bias[c];
+        if (l->m0[c] < ZB_VGU_M0_MIN || l->m0[c] > ZB_VGU_M0_MAX ||
+            l->shift[c] < ZB_VGU_SHIFT_MIN || l->shift[c] > ZB_VGU_SHIFT_MAX ||
+            b > (1 << 30) || b < -(1 << 30)) return -1;
+    }
+    return 0;
 }
 
 /* Form one spatial tile in cached memory. Replicate it to each output-channel tile. */
@@ -93,6 +143,25 @@ static int8_t requant_relu(int32_t acc, const struct layer *l, unsigned n) {
     return rounded > 127 ? 127 : (int8_t)rounded;
 }
 
+/* VGU-L-07 -> NHWC: packed_C8[t*64 + 8*i + j] = Y[8*mt+i][8*nt+j]. One 64-bit read per tile row
+ * from the uncached C buffer; padded rows and columns are never consumed (VGU-T-03). */
+static void unpack_c8(const struct layer *l, int8_t *out) {
+    const uint64_t *c = zb_phys_ptr(ZB_DMA_C_BUF);
+    unsigned nt = groups8(l->n);
+    for (unsigned mt = 0; mt < groups8(l->m); ++mt) {
+        unsigned rows = l->m - mt*8 < 8 ? l->m - mt*8 : 8;
+        for (unsigned t = 0; t < nt; ++t, c += 8) {
+            unsigned cols = l->n - t*8 < 8 ? l->n - t*8 : 8;
+            int8_t *dst = out + mt*8*l->n + t*8;
+            for (unsigned i = 0; i < rows; ++i, dst += l->n) {
+                uint64_t word = ((const volatile uint64_t *)c)[i];
+                if (cols == 8) memcpy(dst, &word, 8);
+                else for (unsigned j = 0; j < cols; ++j) dst[j] = (int8_t)(word >> 8*j);
+            }
+        }
+    }
+}
+
 static void pool2(const struct layer *l, const int8_t *x, int8_t *out) {
     for (unsigned y = 0; y < l->hw; y += 2)
         for (unsigned col = 0; col < l->hw; col += 2)
@@ -106,7 +175,49 @@ static void pool2(const struct layer *l, const int8_t *x, int8_t *out) {
             }
 }
 
-static int infer(const int8_t *input, int diagnostic) {
+/* Per-job mode selection: coefficient tables for VGU jobs, then EXT_CTRL with readback.
+ * Raw jobs write the same register, so both modes cross the same CSR boundary. */
+static int configure(const struct layer *l, int diagnostic) {
+    if (use_vgu(l)) {
+        int rc = zb_npu_load_vgu_params(l->bias, l->m0, l->shift, l->n);
+        if (rc) { g_detail = (uint32_t)rc; return ST_PARAM_LOAD; }
+        if (diagnostic) {
+            int32_t bias[ZB_VGU_MAX_CHANNELS];
+            uint32_t m0[ZB_VGU_MAX_CHANNELS];
+            uint8_t shift[ZB_VGU_MAX_CHANNELS];
+            rc = zb_npu_read_vgu_params(bias, m0, shift, l->n);
+            if (rc) { g_detail = (uint32_t)rc; return ST_PARAM_LOAD; }
+            for (unsigned c = 0; c < l->n; ++c)
+                if (bias[c] != l->bias[c] || m0[c] != l->m0[c] || shift[c] != l->shift[c]) {
+                    g_detail = c;
+                    return ST_PARAM_READBACK;
+                }
+        }
+    }
+    uint32_t want = job_mode_bits(l);
+    uint32_t got = zb_npu_set_ext(false, want, false);
+    if (got != want) { g_detail = got; return ST_MODE_READBACK; }
+    return ST_OK;
+}
+
+/* Diagnostic pass only: poison the C span and a guard band behind it before the job and check
+ * the guard afterwards (VGU-P-03). Poisoned span bytes the NPU fails to write show up in the
+ * exported span, which the host compares byte for byte. */
+#define C_POISON 0x5Au
+#define C_GUARD  0xA5u
+static void poison_c(const struct layer *l) {
+    uint8_t *c = zb_phys_ptr(ZB_DMA_C_BUF);
+    memset(c, C_POISON, c_span(l));
+    memset(c + c_span(l), C_GUARD, C_GUARD_BYTES);
+}
+static int guard_ok(const struct layer *l) {
+    const uint8_t *g = (const uint8_t *)zb_phys_ptr(ZB_DMA_C_BUF) + c_span(l);
+    for (unsigned i = 0; i < C_GUARD_BYTES; ++i)
+        if (g[i] != C_GUARD) { g_detail = c_span(l) + i; return 0; }
+    return 1;
+}
+
+static int infer(const int8_t *input, int diagnostic, int first) {
     struct sample s = {0};
     if (diagnostic) emit(input, INPUT_BYTES);
     unsigned bank = 0;
@@ -118,23 +229,34 @@ static int infer(const int8_t *input, int diagnostic) {
         struct stages *t = &s.layer[j];
         if (diagnostic && !l->m0) emit(x, l->k);  /* NHWC flatten is a view. */
         uint64_t mark = zb_timer_ticks();
+        int rc = configure(l, diagnostic);
+        if (rc) return rc;
+        if (first) h.job_ext[j] = job_mode_bits(l);
+        t->cfg = zb_timer_ticks() - mark;
+        mark = zb_timer_ticks();
         pack_input(l, x);
         t->prep = zb_timer_ticks() - mark;
-        int rc = zb_npu_profile_gemm(ZB_DMA_A_BUF, l->b_addr, ZB_DMA_C_BUF,
-                                     l->m, l->n, l->k, &t->gemm);
-        if (rc) return rc;
+        if (diagnostic) poison_c(l);
+        rc = zb_npu_profile_gemm(ZB_DMA_A_BUF, l->b_addr, ZB_DMA_C_BUF,
+                                 l->m, l->n, l->k, &t->gemm);
+        if (rc) { g_detail = (uint32_t)rc; return ST_JOB; }
+        if (diagnostic && !guard_ok(l)) return ST_DMA_GUARD;
         mark = zb_timer_ticks();
         int8_t *out = activation[bank];
-        for (unsigned row = 0; row < l->m; ++row) {
-            for (unsigned n = 0; n < l->n; ++n) {
-                unsigned tile = row/8 * groups8(l->n) + n/8;
-                int32_t acc = c[tile*64 + row%8*8 + n%8];
-                unsigned pos = row*l->n + n;
-                if (diagnostic) logical_acc[pos] = acc;
-                if (l->m0) out[pos] = requant_relu(acc, l, n);
-                else {
-                    s.logits[n] = (int32_t)((int64_t)acc + l->bias[n]);
-                    if (s.logits[n] > s.logits[s.prediction]) s.prediction = n;
+        if (use_vgu(l)) {
+            unpack_c8(l, out);
+        } else {
+            for (unsigned row = 0; row < l->m; ++row) {
+                for (unsigned n = 0; n < l->n; ++n) {
+                    unsigned tile = row/8 * groups8(l->n) + n/8;
+                    int32_t acc = c[tile*64 + row%8*8 + n%8];
+                    unsigned pos = row*l->n + n;
+                    if (diagnostic) logical_acc[pos] = acc;
+                    if (l->m0) out[pos] = requant_relu(acc, l, n);
+                    else {
+                        s.logits[n] = (int32_t)((int64_t)acc + l->bias[n]);
+                        if (s.logits[n] > s.logits[s.prediction]) s.prediction = n;
+                    }
                 }
             }
         }
@@ -142,7 +264,9 @@ static int infer(const int8_t *input, int diagnostic) {
         t->post = end - mark;
         if (!l->m0) s.e2e = end - begin;
         if (diagnostic) {
-            emit(logical_acc, l->m*l->n*sizeof(int32_t));
+            /* Raw jobs export the logical INT32 accumulator, VGU jobs the whole packed C span. */
+            if (use_vgu(l)) emit(c, c_span(l));
+            else emit(logical_acc, l->m*l->n*sizeof(int32_t));
             if (l->m0) emit(out, l->m*l->n);
             else {
                 emit(s.logits, sizeof(s.logits));
@@ -162,72 +286,126 @@ static int infer(const int8_t *input, int diagnostic) {
         }
     }
     if (!diagnostic) emit(&s, sizeof(s));
-    return 0;
+    return ST_OK;
 }
 
-/* Cached input and output ranges are disjoint from the ELF and DMA window. */
-#define INPUT_BASE  UINT32_C(0x04000000)
-#define OUTPUT_BASE UINT32_C(0x05000000)
-#define CONTROL     UINT32_C(0x10fe0000)
-#define MAGIC       UINT32_C(0x52415731)
-#ifdef ZEDBOARD_HOST_EMULATION
-static int8_t input_data[1000 * INPUT_BYTES];
-static uint8_t result[sizeof(struct header) + 100 * DIAG_BYTES + 1000 * sizeof(struct sample)];
-int main(int argc, char **argv) {
-    if (argc != 4 || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board"))) return 2;
-    int diagnostic = !strcmp(argv[1], "diagnostic");
-    unsigned count = diagnostic ? 100 : 1000;
-    FILE *file = fopen(argv[2], "rb");
-    if (!file || fread(input_data, INPUT_BYTES, count, file) != count || fgetc(file) != EOF)
-        return 3;
-    fclose(file);
-    const int8_t *inputs = input_data;
-    uint8_t *output = result;
-#else
-int main(void) {
-    volatile uint32_t *ctl = (volatile uint32_t *)CONTROL;
-    if (ctl[0] != MAGIC || ctl[1] > 1) return 2;
-    int diagnostic = ctl[1];
-    unsigned count = diagnostic ? 100 : 1000;
-    const int8_t *inputs = (const int8_t *)INPUT_BASE;
-    uint8_t *output = (uint8_t *)OUTPUT_BASE;
-    ctl[2] = 0;
-#endif
+/* Prepare the identity header, validate the requested mode and load the model once. */
+static int setup(unsigned count, unsigned mode, uint8_t *output) {
+    g_mode = mode;
     zb_platform_early_init();
-    if (zb_npu_init(false)) return 4;
-    zb_npu_set_ext(false, 0, true);
+    if (zb_npu_init(false)) return ST_NPU_INIT;
     struct zb_npu_perf perf;
+    memset(&h, 0, sizeof(h));
+    h.magic = RUN_MAGIC;
+    h.count = count;
+    h.mode = mode;
+    h.jobs = JOB_COUNT;
+    h.options = zb_npu_set_ext(false, 0, true);
     zb_npu_read_perf(&perf);
-    struct header h = {MAGIC, count, perf.pl_clk_hz, 0, 0};
-#ifndef ZEDBOARD_HOST_EMULATION
-    h.options = *(volatile uint32_t *)(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
-    if (h.options != 0 || h.pl_hz != 100000000) return 5;
-#endif
+    h.pl_hz = perf.pl_clk_hz;
+    h.caps = (zb_npu_has_vgu() ? 1u : 0u) | (zb_npu_has_cnn_int8() ? 2u : 0u) |
+             zb_npu_dma_opts_supported();
+    zb_npu_read_ident(&h.npu_id, &h.abi, &h.ext_id);
+    memcpy(h.model_sha256, model_sha256, sizeof(h.model_sha256));
+    memcpy(h.firmware_sha256, firmware_sha256, sizeof(h.firmware_sha256));
+    if (h.options != 0 || h.pl_hz != 100000000) { g_detail = h.options; return ST_EXT_STATE; }
+    if (mode == MODE_VGU) {
+        if (!zb_npu_has_vgu()) { g_detail = h.caps; return ST_NO_VGU; }
+        for (unsigned j = 0; j < JOB_COUNT; ++j)
+            if (layers[j].vgu && check_vgu_params(&layers[j])) { g_detail = j; return ST_BAD_PARAMS; }
+    }
     uint64_t start = zb_timer_ticks();
     for (unsigned j = 0; j < JOB_COUNT; ++j) pack_weights(&layers[j]);
     h.load_ticks = zb_timer_ticks() - start;
     cursor = output;
     emit(&h, sizeof(h));
+    return ST_OK;
+}
+
+static int run_all(const int8_t *inputs, unsigned count, int diagnostic, uint8_t *output,
+                   uint32_t *image) {
     for (unsigned i = 0; i < count; ++i) {
-        int rc = infer(inputs + i*INPUT_BYTES, diagnostic);
+        *image = i;
+        int rc = infer(inputs + i*INPUT_BYTES, diagnostic, i == 0);
         if (rc) {
-            zb_mailbox()->mismatches = (uint32_t)rc;
-            return 6;
+            zb_mailbox()->mismatches = g_detail;
+            return rc;
         }
         zb_mailbox()->progress = i + 1;
     }
+    /* job_ext is known only after image 0; rewrite the header in place. */
+    memcpy(output, &h, sizeof(h));
     size_t size = cursor - output;
-    if (size != sizeof(h) + count*(diagnostic ? DIAG_BYTES : sizeof(struct sample))) return 7;
+    if (size != sizeof(h) + count*(diagnostic ? (g_mode ? DIAG_BYTES_VGU : DIAG_BYTES_RAW)
+                                              : sizeof(struct sample))) return ST_SIZE;
+    return ST_OK;
+}
+
+/* Cached input and output ranges are disjoint from the ELF and DMA window. */
+#define INPUT_BASE  UINT32_C(0x04000000)
+#define OUTPUT_BASE UINT32_C(0x05000000)
 #ifdef ZEDBOARD_HOST_EMULATION
-    file = fopen(argv[3], "wb");
-    if (!file || fwrite(output, 1, size, file) != size || fclose(file)) return 8;
+static int8_t input_data[BOARD_COUNT * INPUT_BYTES];
+static uint8_t result[sizeof(struct header) + DIAG_COUNT * DIAG_BYTES_RAW +
+                      BOARD_COUNT * sizeof(struct sample)];
+int main(int argc, char **argv) {
+    if (argc != 5 || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
+        (strcmp(argv[2], "raw") && strcmp(argv[2], "vgu"))) {
+        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT\n", argv[0]);
+        return ST_BAD_CONTROL;
+    }
+    int diagnostic = !strcmp(argv[1], "diagnostic");
+    unsigned mode = strcmp(argv[2], "vgu") ? MODE_RAW : MODE_VGU;
+    unsigned count = diagnostic ? DIAG_COUNT : BOARD_COUNT;
+    FILE *file = fopen(argv[3], "rb");
+    if (!file || fread(input_data, INPUT_BYTES, count, file) != count || fgetc(file) != EOF)
+        return 3;
+    fclose(file);
+    uint32_t image = 0;
+    int rc = setup(count, mode, result);
+    if (!rc) rc = run_all(input_data, count, diagnostic, result, &image);
+    if (rc) {
+        fprintf(stderr, "status=%d detail=0x%08x image=%u\n", rc, (unsigned)g_detail, (unsigned)image);
+        return rc;
+    }
+    size_t size = cursor - result;
+    file = fopen(argv[4], "wb");
+    if (!file || fwrite(result, 1, size, file) != size || fclose(file)) return 8;
+    fprintf(stderr, "status=0 bytes=%u\n", (unsigned)size);
+    return 0;
+}
 #else
+/* Control block written by the debugger before launch:
+ *   [0] magic in, [1] diagnostic flag in, [2] result bytes out, [3] mode in,
+ *   [4] status out, [5] detail out, [6] image index out. */
+int main(void) {
+    volatile uint32_t *ctl = (volatile uint32_t *)CONTROL_BASE;
+    ctl[2] = 0;
+    ctl[4] = ST_BAD_CONTROL;
+    ctl[5] = 0;
+    ctl[6] = 0;
+    if (ctl[0] != RUN_MAGIC || ctl[1] > 1 || ctl[3] > MODE_VGU) return ST_BAD_CONTROL;
+    int diagnostic = (int)ctl[1];
+    unsigned count = diagnostic ? DIAG_COUNT : BOARD_COUNT;
+    uint8_t *output = (uint8_t *)OUTPUT_BASE;
+    uint32_t image = 0;
+    int rc = setup(count, ctl[3], output);
+    if (!rc) rc = run_all((const int8_t *)INPUT_BASE, count, diagnostic, output, &image);
+    ctl[5] = g_detail;
+    ctl[6] = image;
+    if (rc) {
+        ctl[4] = (uint32_t)rc;
+        __asm__ volatile("dsb sy" ::: "memory");
+        return rc;
+    }
+    size_t size = cursor - output;
     /* Export cached results to the debugger after the last measurement (L2 disabled). */
     for (uintptr_t addr = OUTPUT_BASE; addr < OUTPUT_BASE + size; addr += 32)
         __asm__ volatile("mcr p15, 0, %0, c7, c10, 1" :: "r"(addr) : "memory");
     __asm__ volatile("dsb sy" ::: "memory");
+    ctl[4] = ST_OK;
     ctl[2] = size;
     __asm__ volatile("dsb sy" ::: "memory");
-#endif
     return 0;
 }
+#endif
