@@ -88,6 +88,12 @@ The raw-tile emulator and four CPU reference tests ran successfully.
 [Host evidence](evidence/host-profile.json) · [Cortex-A9 build record](evidence/build.json)
 · [Cortex-A9 executable](evidence/raw.elf)
 
+| Issue #4 criterion | Evidence on 28 November 2026 | Open item |
+|---|---|---|
+| Intermediate tensors, logits, predictions and job fit | CPU reference and host firmware parity passed on both fixed sets. The allocation check passed for all five jobs. | Physical ZedBoard parity is `NOT_RUN`. |
+| Per-layer and end-to-end profile | Host timings and build options are archived. The Cortex-A9 ELF is ready. | The two JTAG loads were deferred pending explicit board authorization. Physical timings and runtime readback are `NOT_RUN`. |
+| Architecture targets and resource budget | Relative latency, CPU and post-route resource targets are proposed below. | Absolute ARM targets require the physical profile. Architecture approval remains open for issue #5. |
+
 ## Architecture review proposal
 
 For a same-bitstream G/V comparison, let P be the measured mean sum of the four
