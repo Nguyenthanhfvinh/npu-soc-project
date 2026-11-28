@@ -17,16 +17,21 @@ Run from this directory.
 
 ```sh
 python -B build.py host /tmp/raw-host
-python -B run.py /tmp/raw-host "$REF" /tmp/raw-host-run
+python -B run.py /tmp/raw-host "$REF" /tmp/raw-host-run --mode raw
 python -B build.py board /tmp/raw-arm --cc arm-none-eabi-gcc
 ```
+
+Since issue #8 the same firmware also runs the VGU path (`--mode vgu`); the raw path
+keeps the numerics and stage boundaries below and adds a `cfg` stage for the per-job
+EXT_CTRL write. See [FIRMWARE.md](FIRMWARE.md). The archived issue #4 evidence was
+produced by the earlier raw-only build.
 
 After board authorization, connect the ZedBoard JTAG cable and run the following with
 XSDB and its hardware server available. This resets the board and loads the 100 MHz BIT
 and raw firmware once for each pass. On Windows, pass the path to Vitis `xsdb.bat`.
 
 ```sh
-python -B run.py /tmp/raw-arm "$REF" /tmp/raw-board-run --xsdb xsdb
+python -B run.py /tmp/raw-arm "$REF" /tmp/raw-board-run --mode raw --xsdb xsdb
 ```
 
 The runner checks the two input files and frozen comparison tensors before launch.

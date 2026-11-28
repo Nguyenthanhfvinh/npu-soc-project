@@ -28,7 +28,8 @@ def compare(g_dir, v_dir, out):
     if bad:
         raise ValueError(f"runs are not a same-build G/V pair: {', '.join(bad)}")
     us = 1e6 / TIMER_HZ
-    convs = sorted({k.split(".")[0] for k in gs if k.endswith(".post")} - {"fc10"})
+    # P: mean raw post time of the layers the VGU takes over (A-05).
+    convs = [a["layer"] for a in read(g_dir/"build.json")["allocation"] if a["post"] != "raw_int32"]
     p = float(sum(gs[c+".post"].mean() for c in convs) * us)
     cpu_g, cpu_v = float(gs["cpu"].mean()*us), float(vs["cpu"].mean()*us)
     e2e_g, e2e_v = float(gs["e2e"].mean()*us), float(vs["e2e"].mean()*us)
