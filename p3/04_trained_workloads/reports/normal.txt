@@ -1,4 +1,4 @@
-['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py', '--worker', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/reports/normal.json']
+['/usr/bin/python3', '/mnt/c/Users/vinh/orca/workspaces/NPU_SoC_P0_Starter_Kit/vgu-i9-qual/p3/04_trained_workloads/verify_trained.py', '--worker', '--out', '/mnt/c/Users/vinh/orca/workspaces/NPU_SoC_P0_Starter_Kit/vgu-i9-qual/p3/04_trained_workloads/reports/normal.json']
 mlp 10 /100, exact; correct 10
 mlp 20 /100, exact; correct 20
 mlp 30 /100, exact; correct 30

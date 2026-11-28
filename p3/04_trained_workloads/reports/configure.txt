@@ -1,4 +1,4 @@
-['cmake', '-S', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp', '-B', '/tmp/npu_trained_vp_gzi00fik/build', '-DCMAKE_BUILD_TYPE=Release']
+['cmake', '-S', '/mnt/c/Users/vinh/orca/workspaces/NPU_SoC_P0_Starter_Kit/vgu-i9-qual/p3/03_systemc_tlm_vp', '-B', '/tmp/npu_trained_vp_c1budn74/build', '-DCMAKE_BUILD_TYPE=Release']
 -- The CXX compiler identification is GNU 15.2.0
 -- Detecting CXX compiler ABI info
 -- Detecting CXX compiler ABI info - done
@@ -8,8 +8,8 @@
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
 -- Found Threads: TRUE
--- Configuring done (3.4s)
+-- Configuring done (4.2s)
 -- Generating done (0.0s)
--- Build files have been written to: /tmp/npu_trained_vp_gzi00fik/build
+-- Build files have been written to: /tmp/npu_trained_vp_c1budn74/build
 
 STDERR:
