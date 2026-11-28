@@ -153,6 +153,14 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
 }
 
 void zb_npu_read_perf(struct zb_npu_perf *out) { *out = g_perf; }
+int zb_npu_profile_gemm(uint32_t a, uint32_t b, uint32_t c,
+                        uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
+    if (!ticks || g_use_irq_sim) return -22;
+    uint64_t start = zb_timer_ticks();
+    int rc = zb_npu_run_gemm(a, b, c, m, n, k);
+    *ticks = zb_timer_ticks() - start;
+    return rc;
+}
 bool zb_npu_drain_hp0(void) { return true; }
 void zb_npu_set_aux_irq_handler(void (*handler)(void)) { (void)handler; } /* no IRQs in host emulation */
 
@@ -506,8 +514,8 @@ void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
     zb_npu_set_ext(enable, enable ? g_turbo_dma_opts : 0u, clear_perf);
 }
 
-int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
-                    uint32_t m, uint32_t n, uint32_t k) {
+static int submit_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                       uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_LO, a_phys);
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_HI, 0u);
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_B_LO, b_phys);
@@ -571,6 +579,7 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
     } else {
         /* Drain Cortex-A9 store buffer to Non-Cacheable DDR3 before firing NPU DMA */
         arm_dsb();
+        uint64_t start = ticks ? zb_timer_ticks() : 0;
         mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_CONTROL, NPU_CTRL_START);
         arm_dsb();
 
@@ -578,6 +587,7 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
         for (;;) {
             uint32_t st = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_STATUS);
             if (st & NPU_STATUS_DONE) {
+                if (ticks) *ticks = zb_timer_ticks() - start;
                 mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 1u);
                 if (!drain_hp0_wbufs()) return -111;
                 return 0;
@@ -601,6 +611,17 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
             }
         }
     }
+}
+
+int zb_npu_run_gemm(uint32_t a, uint32_t b, uint32_t c,
+                    uint32_t m, uint32_t n, uint32_t k) {
+    return submit_gemm(a, b, c, m, n, k, NULL);
+}
+
+int zb_npu_profile_gemm(uint32_t a, uint32_t b, uint32_t c,
+                        uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
+    if (!ticks || g_use_irq) return -22;
+    return submit_gemm(a, b, c, m, n, k, ticks);
 }
 
 void zb_npu_read_perf(struct zb_npu_perf *out) {

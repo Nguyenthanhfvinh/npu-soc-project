@@ -122,6 +122,9 @@ void     zb_npu_set_turbo_dma_opts(uint32_t opts); /* default: all supported */
 uint32_t zb_npu_turbo_dma_opts(void);
 int      zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
                          uint32_t m, uint32_t n, uint32_t k);
+/* Polling submission with elapsed START-to-DONE timer ticks on success. */
+int      zb_npu_profile_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                             uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks);
 void     zb_npu_read_perf(struct zb_npu_perf *out);
 /* Wait until every PL write accepted by S_AXI_HP0 has left the AFI FIFOs (UG585 B.3), then DSB+ISB.
    Used after any PL DMA writer (GEMM C store, Tensor Move Engine). false = timeout / PL in reset. */
