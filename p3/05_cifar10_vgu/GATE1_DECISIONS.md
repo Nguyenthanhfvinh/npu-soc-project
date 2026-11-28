@@ -11,12 +11,11 @@ artifact-producing checks and board runs need their own approvals afterwards.
 |---|---|
 | Gate | 1 — specification |
 | Requested | 2026-11-28 |
-| Decision | **PENDING — no human approval recorded** |
-| Approved by / date | — |
-| Scope of approval | — |
+| Decision | **APPROVED as written (option 1)** |
+| Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-28 |
+| Scope of approval | SPEC.md v0.1 as written; every *Proposed* entry D-01..D-10 accepted. Frozen as v1.0. |
 
-Until this table shows an explicit human decision, SPEC.md stays PROPOSED and no
-requirement ID may be cited as frozen.
+SPEC.md is frozen as v1.0; its requirement IDs may be cited as frozen.
 
 ## Open decisions
 
@@ -48,4 +47,4 @@ The decision requested is one of:
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-28 | Approve SPEC.md v0.1 as written (D-01..D-10 as proposed) | Vinh Thanh Nguyen, project lead | Frozen as v1.0. D-06 physical layout remains for the architecture gate (#5). |

@@ -1,8 +1,8 @@
 # VGU v1 — Sequential CIFAR-10 CNN and VGU numerical contract
 
-Version 0.1, 2026-11-28. Status: **PROPOSED, awaiting Gate 1**. Nothing in this
-document is frozen until the Gate 1 record in [GATE1_DECISIONS.md](GATE1_DECISIONS.md)
-shows an explicit human approval. Tracker: issue #1; this specification: issue #2.
+Version 1.0, 2026-11-28. Status: **FROZEN — Gate 1 approved** (v0.1 approved as
+written; record in [GATE1_DECISIONS.md](GATE1_DECISIONS.md)). Changes after this
+point need a new gate decision. Tracker: issue #1; this specification: issue #2.
 
 The workload is a generic sequential INT8 CNN executed one layer per NPU job. The
 CIFAR-10 graph below is the first instance of that contract. The MNIST profile
@@ -113,7 +113,7 @@ is mainly ARM post-processing time, which VGU-M measures directly.
 | VGU-P-05 | Directed VGU vectors independent of the model cover all channel slots, INT32 extrema of acc, exact rounding ties at ±0.5 ulp for several S, both saturation edges, the ReLU edge, padded lanes, M0 = 2^30 and 2^31−1, S = 31 and 62, and consecutive raw/VGU/raw jobs. |
 | VGU-P-06 | Float-model outputs are diagnostics only; they never decide an integer PASS. |
 
-## 7. Accuracy criteria (VGU-A) — proposed thresholds
+## 7. Accuracy criteria (VGU-A) — approved thresholds
 
 | ID | Requirement |
 |---|---|
