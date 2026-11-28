@@ -1,0 +1,21 @@
+{
+  "name": "cifar10_cnn4_v1",
+  "status": "PROPOSED_FOR_GATE1",
+  "dataset": "CIFAR-10",
+  "input": {"layout": "NHWC", "shape": [1, 32, 32, 3], "dtype": "i8", "channel_order": ["R", "G", "B"]},
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"],
+  "layers": [
+    {"id": "conv1", "op": "conv2d", "cin": 3,  "cout": 16, "kernel": 3, "stride": 1, "pad": 1, "in_hw": 32, "post": "vgu_relu"},
+    {"id": "conv2", "op": "conv2d", "cin": 16, "cout": 16, "kernel": 3, "stride": 1, "pad": 1, "in_hw": 32, "post": "vgu_relu"},
+    {"id": "pool1", "op": "maxpool2d", "c": 16, "kernel": 2, "stride": 2, "in_hw": 32, "exec": "arm"},
+    {"id": "conv3", "op": "conv2d", "cin": 16, "cout": 32, "kernel": 3, "stride": 1, "pad": 1, "in_hw": 16, "post": "vgu_relu"},
+    {"id": "conv4", "op": "conv2d", "cin": 32, "cout": 32, "kernel": 3, "stride": 1, "pad": 1, "in_hw": 16, "post": "vgu_relu"},
+    {"id": "pool2", "op": "maxpool2d", "c": 32, "kernel": 2, "stride": 2, "in_hw": 16, "exec": "arm"},
+    {"id": "fc10",  "op": "fc", "in_features": 2048, "out_features": 10, "post": "raw_int32"}
+  ],
+  "hardware": {
+    "array": 8, "k_tile": 64, "max_m": 1024, "max_n": 256, "max_k": 4096, "max_actions": 65536,
+    "dma_window": ["0x10000000", "0x10FFFFFF"],
+    "jtag_mailbox": "0x10FFFF00"
+  }
+}
