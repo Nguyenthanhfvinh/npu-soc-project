@@ -50,11 +50,10 @@ def copy_core_assets():
     shutil.copy2(ROOT / "p3/02_quantized_mlp_cnn/cpu_ops.c", sw_src / "cpu_ops.c")
     shutil.copy2(ROOT / "p2/01_register_abi_interfaces/spec/npu_csr_abi.json", sw_spec / "npu_csr_abi.json")
 
-    # 4. Copy Constraints (XDC for FPGA OOC, SDC for ASIC)
+    # 4. Copy Constraints (XDC for FPGA OOC)
     con_dir = HERE / "constraints"
     con_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "reports/csr_width_20261021/vivado/constraints.xdc", con_dir / "npu_ooc_100mhz.xdc")
-    shutil.copy2(ROOT / "asic/constraints/npu_asic.sdc", con_dir / "npu_asic_100mhz.sdc")
 
     # 5. Copy Documentation deliverables
     doc_dir = HERE / "doc"
