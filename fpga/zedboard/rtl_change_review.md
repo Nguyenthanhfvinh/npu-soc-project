@@ -1,6 +1,6 @@
 # VGU v1 Architecture, CSR Workbook Proposal, and RTL/Firmware Change Plan
 
-Plan version 1. Status: **PROPOSED, awaiting Gate 2** (tracker: issue #1; specification: issue #2 / [SPEC.md](../../p3/05_cifar10_vgu/SPEC.md) v1.0; baseline: issue #4 / [BASELINE.md](../../p3/05_cifar10_vgu/raw_baseline/BASELINE.md); this design: issue #5; decision record: [GATE2_DECISIONS.md](../../p3/05_cifar10_vgu/GATE2_DECISIONS.md)).
+Plan version 1. Status: **FROZEN — Gate 2 approved as written (A-01..A-05)** (tracker: issue #1; specification: issue #2 / [SPEC.md](../../p3/05_cifar10_vgu/SPEC.md) v1.0; baseline: issue #4 / [BASELINE.md](../../p3/05_cifar10_vgu/raw_baseline/BASELINE.md); this design: issue #5; decision record: [GATE2_DECISIONS.md](../../p3/05_cifar10_vgu/GATE2_DECISIONS.md)).
 
 ---
 

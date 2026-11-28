@@ -14,8 +14,8 @@ targets, and verification plan for issues #6..#10.
 |---|---|
 | Gate | 2 — architecture, CSR workbook, affected files, performance criteria and planned checks |
 | Requested | 2026-11-28 |
-| Decision | **PENDING — awaiting human Gate 2 review** |
-| Approved by / date | TBD |
+| Decision | **APPROVED as written (option 1)** |
+| Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-29 |
 | Scope of review | `fpga/zedboard/rtl_change_review.md` (plan v1) and `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (sheet `ZED_CTRL`) |
 
 ## Key architecture proposals for Gate 2
@@ -41,4 +41,4 @@ The decision requested is one of:
 | Date | Decision | By | Notes |
 |---|---|---|---|
 | 2026-11-28 | Gate 2 requested | Architecture review (#5) | Submitted `fpga/zedboard/rtl_change_review.md` v1 and `fpga/zedboard/spec/zedboard_postproc_csr.xlsx`. |
-| 2026-11-28 | Approve Gate 2 as written (option 1: A-01..A-05 accepted) | Vinh Thanh Nguyen, project lead (delegated decision) | Frozen for issues #6–#10. D-06 fixed as tile-packed 64 B/tile (`VGU-L-07`). All verification in #6–#9 runs in RTL simulation, host models, offline Vitis/XSCT builds, and batch Vivado reports; hardware bring-up deferred to #10. |
+| 2026-11-29 | Approve Gate 2 as written (A-01..A-05; D-06 = tile-packed 64 B/tile) | Vinh Thanh Nguyen, project lead | Architecture frozen; #6, #7, #8 may start. Board bring-up only in #10. |
