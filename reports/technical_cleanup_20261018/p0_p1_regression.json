@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "skip_count": 0,
+  "packages": {
+    "p0/reference": [
+      {
+        "suite": "P0",
+        "mode": "normal",
+        "result": "p0/reference/reports/P0_normal.json",
+        "result_sha256": "d1f58c5dda147af5484ff2b9830d470fb937d7e21ab2a15328618fdfd2e10f3a"
+      },
+      {
+        "suite": "P0",
+        "mode": "optimized",
+        "result": "p0/reference/reports/P0_optimized.json",
+        "result_sha256": "82a86e63bae25a2177dc97c9ba9203663a17fc12137d75370d07b9727798ce25"
+      }
+    ],
+    "p1/02_pe_array_dataflow": [
+      {
+        "suite": "P102",
+        "mode": "normal",
+        "result": "p1/02_pe_array_dataflow/reports/P102_normal.json",
+        "result_sha256": "535bb9af8c5549dc730dbd6a6e2697755a1db906c04f1abb432efc40b2a9eb0a"
+      },
+      {
+        "suite": "P102",
+        "mode": "optimized",
+        "result": "p1/02_pe_array_dataflow/reports/P102_optimized.json",
+        "result_sha256": "89f7693c68a62993d70f42d34415a66b648a9345df20edb381deed6901e4c891"
+      }
+    ],
+    "p1/03_scratchpad_dma": [
+      {
+        "suite": "P103",
+        "mode": "normal",
+        "result": "p1/03_scratchpad_dma/reports/P103_normal.json",
+        "result_sha256": "161480b17352f63b6f371784b34f725d3de8109109aefa5049588e6004b43f91"
+      },
+      {
+        "suite": "P103",
+        "mode": "optimized",
+        "result": "p1/03_scratchpad_dma/reports/P103_optimized.json",
+        "result_sha256": "e23bc45d5c9f1f2ddcf62dfc36ac27b9a5c7478eb3e6f8987e1a402d70d54538"
+      },
+      {
+        "suite": "P103X",
+        "mode": "normal",
+        "result": "p1/03_scratchpad_dma/reports/P103X_normal.json",
+        "result_sha256": "5034b1598267a472b119aeb886ca62d586361d7ed8738ed6255ac8effcc0dbd1"
+      },
+      {
+        "suite": "P103X",
+        "mode": "optimized",
+        "result": "p1/03_scratchpad_dma/reports/P103X_optimized.json",
+        "result_sha256": "99e48e6c77b028139af9d193ae3af71960cef8bb1e60bca92f6a35e49b7683ef"
+      }
+    ],
+    "p1/04_control_csr_integration": [
+      {
+        "suite": "P104",
+        "mode": "normal",
+        "result": "p1/04_control_csr_integration/reports/P104_normal.json",
+        "result_sha256": "23c8a95e559e48750e94c2a4aba7cfd18ed3dad377047692facc69255f0f0e22"
+      },
+      {
+        "suite": "P104",
+        "mode": "optimized",
+        "result": "p1/04_control_csr_integration/reports/P104_optimized.json",
+        "result_sha256": "cd43ae7c77b2fc08de7bf89ce2b52c6710d45b1af7e81d176b9fa236e22f600d"
+      },
+      {
+        "suite": "P104X",
+        "mode": "normal",
+        "result": "p1/04_control_csr_integration/reports/P104X_normal.json",
+        "result_sha256": "16ebd645e64e534d8cf65cd3ff1c12c63aefd849d9bc51d3eba5b8d9d5a43447"
+      },
+      {
+        "suite": "P104X",
+        "mode": "optimized",
+        "result": "p1/04_control_csr_integration/reports/P104X_optimized.json",
+        "result_sha256": "35df8efb01009b7912d164f47c45717d9f4797f4c796738584c7429982423665"
+      }
+    ]
+  },
+  "inputs": {
+    "p0/reference/model/npu_reference.py": "d8cd08b2af1500586e60ea56498185af5339afbd89e43a0e264bb9619fd4bfa0",
+    "p0/reference/model/v0_reference.py": "17fa21616759a2e675c40467ebdb5bd331f8a34434cd7bc95bf027e078819d2e",
+    "p0/reference/tests/test_npu_reference.py": "57c55bb0d68ae22cb06ab31fbb841f34adf2756258627988cbd04cb611cb60ca",
+    "p1/02_pe_array_dataflow/systolic_reference.py": "ddd392cc65dd81f64ee186f4e78385fe1baa33cac50ea7a54194605426d8664b",
+    "p1/03_scratchpad_dma/scratchpad_dma_reference.py": "b9bf2b1c288255bdc9aa93d2469dca6323e86435ed4bf4fc47eaa64b38d9a308",
+    "p1/03_scratchpad_dma/sync_parent_readmes.py": "347158b3808c6014dff5e8234515aa7ea8eccf88c345103472ea9602693fbdc2",
+    "p1/03_scratchpad_dma/test_against_p102.py": "0ec2fa6aba1ed3c2b1360f7aec62fbf3dc18e7da8b1ffbbbbcfc92f9dc8a1286",
+    "p1/03_scratchpad_dma/test_sync_parent_readmes.py": "f3a5c7f99ce1e9d074501ece68018a34943869ae19792b7eb090d518b93d472e",
+    "p1/04_control_csr_integration/controller_ddr_integration.py": "cfa6c159159a1530037f8fff0b6a927a79eb4f7218a2f172d0fc8f1ade158c2a",
+    "p1/04_control_csr_integration/controller_reference.py": "526b6b4c84e2e87bcb91facd1165ddfd5a30b86f55492a9ced4bff4527bad164",
+    "p1/04_control_csr_integration/test_against_p103.py": "413c2a4d13fdcc5d8cb0e4b22b75abf199126ecd4d4b67c19d02c6c5b8f503d3",
+    "p1/05_performance_has_review/performance_reference.py": "a6c61cf8e93d7ca3ca4d71f9298c17e08d53cce7ac082740685e890ec82c5823",
+    "p1/05_performance_has_review/tests/test_cross_stage.py": "47e74ebbe3d23f272a47bce00bd5162f2d46f3aa17e13d8f147062f21f3809fa",
+    "p1/05_performance_has_review/tests/test_performance.py": "22182a68e28fc7d40975b6c41f577ab869692c46173947d5616a3cc6b739de08",
+    "tools/cleanup/run_p1.py": "547b192aef7895afd61cc618d5f35724f60e21ca7a1b651c297dc780f8665224"
+  },
+  "active_manifests": {
+    "p1/01_system_architecture": {
+      "entries": 3,
+      "sha256": "c14c6d8814d51792654bb8eac160db26c4dfc05818150ad1e9f268d0130844ef"
+    },
+    "p1/02_pe_array_dataflow": {
+      "entries": 17,
+      "sha256": "1dbfeb7778bb2b4f86882a4b987e76f56cff59d67ee68bfb5b5b50e786a60b59"
+    },
+    "p1/03_scratchpad_dma": {
+      "entries": 33,
+      "sha256": "761f2034791588d775436937ec9d4e7d927f073b96fbb0de704e85f882116e9d"
+    },
+    "p1/04_control_csr_integration": {
+      "entries": 35,
+      "sha256": "3e2cad2e87e91579777835331c339c2e217000db099ce8398a44b2b8d80290b0"
+    },
+    "p1/05_performance_has_review": {
+      "entries": 28,
+      "sha256": "411a1f6d27941c4d6324136896924072b02fd1d332badeb8a9d3623daeeb229e"
+    },
+    "p2/01_register_abi_interfaces": {
+      "entries": 16,
+      "sha256": "f8a1a16a9f22787a321098c4473054c394cc11f8524a05eee3740e0f692b40f5"
+    },
+    "p2/02_compute_timing_feeder": {
+      "entries": 32,
+      "sha256": "a8e565b333a0f5cf888d67c9c45e517321b33d12778d33f8958a05f3fe7cf7ed"
+    },
+    "p2/03_axi_dma": {
+      "entries": 31,
+      "sha256": "6d9a4b012ea7258a3cd79f2ffc3c6cc5045a51c2810532e3b03fa558c328259e"
+    },
+    "p2/04_controller_fsm_reset": {
+      "entries": 63,
+      "sha256": "1180d45db6bdebd8c24f44be1ccf22359b56a8c6aa031bcb1fdcc2e9e0f5699e"
+    }
+  },
+  "manifest_refreshed_utc": "2026-10-18T11:06:33.761124+00:00",
+  "manifest_refresh_note": "Inventory only; original suite start/finish/results unchanged."
+}

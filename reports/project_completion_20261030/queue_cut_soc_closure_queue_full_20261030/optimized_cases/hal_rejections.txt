@@ -1,0 +1,2 @@
+['/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/queue_cut_soc/obj/npu_cheshire_cut', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/queue_cut_soc/firmware.bin', '/tmp/npu_rv64_ho7ins5a/maps.txt', '/tmp/npu_rv64_ho7ins5a/result.json', '0']
+progress cycles=10000 pc=80000a08 read=80000168 data=930102051713bfe5 status=10 instructions=953 writes=384

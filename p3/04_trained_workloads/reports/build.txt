@@ -1,0 +1,7 @@
+['cmake', '--build', '/tmp/npu_trained_vp_gzi00fik/build', '--parallel', '2']
+[ 33%] Building CXX object CMakeFiles/npu_vp.dir/src/platform.cpp.o
+[ 66%] Building CXX object CMakeFiles/npu_vp.dir/src/script_host.cpp.o
+[100%] Linking CXX executable npu_vp
+[100%] Built target npu_vp
+
+STDERR:

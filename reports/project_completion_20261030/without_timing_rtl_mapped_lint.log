@@ -1,0 +1,673 @@
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:77:3: Cell pin connected by name with empty reference: 'arsize_o'
+   77 |  .arsize_o(),
+      |   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.032
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:78:3: Cell pin connected by name with empty reference: 'awsize_o'
+   78 |  .awsize_o(),
+      |   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:79:3: Cell pin connected by name with empty reference: 'arburst_o'
+   79 |  .arburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:80:3: Cell pin connected by name with empty reference: 'awburst_o'
+   80 |  .awburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:81:3: Cell pin connected by name with empty reference: 'arid_o'
+   81 |  .arid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:82:3: Cell pin connected by name with empty reference: 'awid_o'
+   82 |  .awid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:83:3: Cell pin connected by name with empty reference: 'mon_stage_valid_o'
+   83 |  .mon_stage_valid_o(),
+      |   ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:84:3: Cell pin connected by name with empty reference: 'mon_stage_accept_o'
+   84 |  .mon_stage_accept_o(),
+      |   ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:85:3: Cell pin connected by name with empty reference: 'mon_kind_o'
+   85 |  .mon_kind_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:86:3: Cell pin connected by name with empty reference: 'mon_tile_o'
+   86 |  .mon_tile_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:87:3: Cell pin connected by name with empty reference: 'mon_chunk_o'
+   87 |  .mon_chunk_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:88:3: Cell pin connected by name with empty reference: 'mon_index_o'
+   88 |  .mon_index_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:89:3: Cell pin connected by name with empty reference: 'mon_job_id_o'
+   89 |  .mon_job_id_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:90:3: Cell pin connected by name with empty reference: 'mon_addr_o'
+   90 |  .mon_addr_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:91:3: Cell pin connected by name with empty reference: 'mon_bytes_o'
+   91 |  .mon_bytes_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:92:3: Cell pin connected by name with empty reference: 'mon_rows_o'
+   92 |  .mon_rows_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:93:3: Cell pin connected by name with empty reference: 'mon_cols_o'
+   93 |  .mon_cols_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:94:3: Cell pin connected by name with empty reference: 'mon_valid_k_o'
+   94 |  .mon_valid_k_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:95:3: Cell pin connected by name with empty reference: 'mon_clear_o'
+   95 |  .mon_clear_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:96:3: Cell pin connected by name with empty reference: 'mon_last_k_o'
+   96 |  .mon_last_k_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:97:3: Cell pin connected by name with empty reference: 'mon_last_tile_o'
+   97 |  .mon_last_tile_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:98:3: Cell pin connected by name with empty reference: 'mon_protocol_fault_o'
+   98 |  .mon_protocol_fault_o(),
+      |   ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:99:3: Cell pin connected by name with empty reference: 'mon_job_done_o'
+   99 |  .mon_job_done_o(),
+      |   ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:100:3: Cell pin connected by name with empty reference: 'mon_irqstatus_o'
+  100 |  .mon_irqstatus_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:101:3: Cell pin connected by name with empty reference: 'mon_irqmask_o'
+  101 |  .mon_irqmask_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:102:3: Cell pin connected by name with empty reference: 'mon_reject_o'
+  102 |  .mon_reject_o());
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:6: Cell pin connected by name with empty reference: 'CASDOUTA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:18: Cell pin connected by name with empty reference: 'CASDOUTB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                  ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:30: Cell pin connected by name with empty reference: 'CASDOUTPA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                              ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:43: Cell pin connected by name with empty reference: 'CASDOUTPB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                           ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:56: Cell pin connected by name with empty reference: 'CASOUTDBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                        ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:73: Cell pin connected by name with empty reference: 'CASOUTSBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                                         ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:6: Cell pin connected by name with empty reference: 'DBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |      ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:17: Cell pin connected by name with empty reference: 'SBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                 ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:28: Cell pin connected by name with empty reference: 'DOUTPADOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                            ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:43: Cell pin connected by name with empty reference: 'DOUTPBDOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                           ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:58: Cell pin connected by name with empty reference: 'ECCPARITY'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                          ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:71: Cell pin connected by name with empty reference: 'RDADDRECC'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                                       ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:42:48: Cell pin connected by name with empty reference: 'ready_o'
+   42 |   .wdata_i(csr_wdata_i),.wstrb_i(csr_wstrb_i),.ready_o(),.error_o(npu_error),.rdata_o(npu_rdata),
+      |                                                ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:57:26: Cell pin connected by name with empty reference: 'hold_o'
+   57 |   .owner_o(mon_owner_o),.hold_o(),.stage_advance_o(stage_advance),.job_done_o(job_done),.job_error_o(job_error),
+      |                          ^~~~~~
+%Warning-DECLFILENAME: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: Filename 'RAMB36E2_verilator' does not match MODULE name: 'RAMB36E2'
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-DECLFILENAME: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/lint_mapped_fixture.sv:5:8: Filename 'lint_mapped_fixture' does not match MODULE name: 'lint_mapped_top'
+    5 | module lint_mapped_top (
+      |        ^~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_array (
+      |        ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_axi_dma (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_axi_isolation (
+      |        ^~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_collector (
+      |        ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_compute (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_controller (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_csr #(parameter logic [63:0] BASE=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_ddr_commit_fence (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_isolation_guard #(parameter logic [63:0] BASE=64'h1000) (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_pe (
+      |        ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_platform_wrapper #(parameter integer SRAM_TECH=1) (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_scratchpad #(parameter integer WORDS=64,parameter integer AW=$clog2(WORDS),parameter integer TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_skew (
+      |        ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BASE=64'h1000,parameter integer SRAM_TECH=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:10:13: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   10 |    if(c==0) begin assign ax=a_i[r*8+:8];assign avx=av_i[r];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:11:9: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   11 |    else begin assign ax=ap[(r*8+c-1)*8+:8];assign avx=av[r*8+c-1];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:12:13: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   12 |    if(r==0) begin assign bx=b_i[c*8+:8];assign bvx=bv_i[c];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:13:9: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   13 |    else begin assign bx=bp[((r-1)*8+c)*8+:8];assign bvx=bv[(r-1)*8+c];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:7:15: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                          : ... Suggest assign a label with 'begin : gen_<label_name>'
+    7 |   if(lane==0) begin assign data_o[7:0]=data_i[7:0];assign valid_o[0]=valid_i && lanes_i>0;end
+      |               ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:8:8: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                         : ... Suggest assign a label with 'begin : gen_<label_name>'
+    8 |   else begin
+      |        ^~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1142:10: Declaration of signal hides declaration in upper scope: 'encode'
+ 1142 |    input encode,
+      |          ^~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:960:14: ... Location of original declaration
+  960 |   localparam encode = 1'b1;
+      |              ^~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1227:16: Declaration of signal hides declaration in upper scope: 'error_bit'
+ 1227 |    input [6:0] error_bit,
+      |                ^~~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1011:13: ... Location of original declaration
+ 1011 |   reg [6:0] error_bit = 7'b0;
+      |             ^~~~~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1266:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1266 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1312:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1312 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:370:21: Operator VAR 'CASCADE_ORDER_A_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_A' generates 32 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  370 |   localparam [48:1] CASCADE_ORDER_A_REG = CASCADE_ORDER_A;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:371:21: Operator VAR 'CASCADE_ORDER_B_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_B' generates 32 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  371 |   localparam [48:1] CASCADE_ORDER_B_REG = CASCADE_ORDER_B;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:372:21: Operator VAR 'CLOCK_DOMAINS_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'CLOCK_DOMAINS' generates 48 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  372 |   localparam [88:1] CLOCK_DOMAINS_REG = CLOCK_DOMAINS;
+      |                     ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:373:20: Operator VAR 'DOA_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOA_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  373 |   localparam [0:0] DOA_REG_REG = DOA_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:374:20: Operator VAR 'DOB_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOB_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  374 |   localparam [0:0] DOB_REG_REG = DOB_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:537:20: Operator VAR 'READ_WIDTH_A_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  537 |   localparam [6:0] READ_WIDTH_A_REG = READ_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:538:20: Operator VAR 'READ_WIDTH_B_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  538 |   localparam [5:0] READ_WIDTH_B_REG = READ_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:541:22: Operator VAR 'SIM_COLLISION_CHECK_REG' expects 120 bits on the Initial value, but Initial value's VARREF 'SIM_COLLISION_CHECK' generates 24 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  541 |   localparam [120:1] SIM_COLLISION_CHECK_REG = SIM_COLLISION_CHECK;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:545:21: Operator VAR 'WRITE_MODE_A_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_A' generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  545 |   localparam [88:1] WRITE_MODE_A_REG = WRITE_MODE_A;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:546:21: Operator VAR 'WRITE_MODE_B_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_B' generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  546 |   localparam [88:1] WRITE_MODE_B_REG = WRITE_MODE_B;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:547:20: Operator VAR 'WRITE_WIDTH_A_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  547 |   localparam [5:0] WRITE_WIDTH_A_REG = WRITE_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:548:20: Operator VAR 'WRITE_WIDTH_B_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  548 |   localparam [6:0] WRITE_WIDTH_B_REG = WRITE_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1369:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1369 |        mem_wr_a = {32'h0, CASDINA_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1371:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1371 |        mem_wr_a = {32'h0, DINADIN_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1417:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1417 |          memp_wr_b = {32'h0, CASDINPB_in};
+      |                    ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1419:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1419 |          memp_wr_b = {32'b0, DINPBDINP_in};
+      |                    ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1979:5: Use --timing or --no-timing to specify how delays should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1979 |     #1;
+      |     ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1981:5: Use --timing or --no-timing to specify how delays should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1981 |     #100;
+      |     ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1986:18: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1986 |     INIT_MEM  <= #100 1'b1;
+      |                  ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1987:18: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1987 |     INIT_MEM  <= #200 1'b0;
+      |                  ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2185:27: Use --timing or --no-timing to specify how delays should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2185 |     if (attr_err == 1'b1) #100 $finish;
+      |                           ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2189:18: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2189 |     INIT_MEM  <= #100 1'b1;
+      |                  ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2190:18: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2190 |     INIT_MEM  <= #200 1'b0;
+      |                  ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2212:23: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'READ_WIDTH_B_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2212 |     (READ_WIDTH_B_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                       ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2223:24: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'WRITE_WIDTH_A_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2223 |     (WRITE_WIDTH_A_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                        ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2237:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2237 |   always @(READ_WIDTH_A_BIN) rd_loops_a <= READ_WIDTH_A_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2238:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2238 |   always @(READ_WIDTH_B_BIN) rd_loops_b <= READ_WIDTH_B_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2240:57: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2240 |     if (READ_WIDTH_A_BIN > READ_WIDTH_B_BIN) rd_loops_f <= READ_WIDTH_A_BIN;
+      |                                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2241:21: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2241 |     else rd_loops_f <= READ_WIDTH_B_BIN;
+      |                     ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2243:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2243 |   always @(WRITE_WIDTH_A_BIN) wr_loops_a <= WRITE_WIDTH_A_BIN;
+      |                                          ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2244:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2244 |   always @(WRITE_WIDTH_B_BIN) wr_loops_b <= WRITE_WIDTH_B_BIN;
+      |                                          ^~
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2251:16: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2251 |   if (glblGSR) @(negedge glblGSR);
+      |                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2252:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2252 |   @(posedge CLKARDCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2253:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2253 |   @(posedge CLKARDCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2254:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2254 |   @(posedge CLKARDCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2255:19: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2255 |   clka_timeout <= #6000 1;
+      |                   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2256:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2256 |   @(posedge CLKARDCLK_in or posedge clka_timeout);
+      |   ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2258:20: Implicit conversion of real to integer
+ 2258 |     t_max_a = $time/1.0;
+      |                    ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2259:5: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2259 |     @ (negedge CLKARDCLK_in) t_max_a = $time/1.0 - t_max_a;
+      |     ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2259:50: Implicit conversion of real to integer
+ 2259 |     @ (negedge CLKARDCLK_in) t_max_a = $time/1.0 - t_max_a;
+      |                                                  ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2267:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2267 |   @(posedge CLKARDCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2268:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2268 |   @(posedge CLKARDCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2269:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2269 |   @(posedge CLKARDCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2270:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2270 |   @(posedge CLKARDCLK_in)
+      |   ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2271:23: Implicit conversion of real to integer
+ 2271 |   clk_period_a = $time/1.0;
+      |                       ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2272:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2272 |   @(posedge CLKARDCLK_in)
+      |   ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2273:28: Implicit conversion of real to integer
+ 2273 |   clk_period_a = $time/1.0 - clk_period_a;
+      |                            ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2278:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2278 |   @(posedge CLKBWRCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2279:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2279 |   @(posedge CLKBWRCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2280:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2280 |   @(posedge CLKBWRCLK_in)
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2281:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2281 |   @(posedge CLKBWRCLK_in)
+      |   ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2282:23: Implicit conversion of real to integer
+ 2282 |   clk_period_b = $time/1.0;
+      |                       ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2283:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2283 |   @(posedge CLKBWRCLK_in)
+      |   ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2284:28: Implicit conversion of real to integer
+ 2284 |   clk_period_b = $time/1.0 - clk_period_b;
+      |                            ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2299:16: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2299 |   if (glblGSR) @(negedge glblGSR);
+      |                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2300:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2300 |   @(posedge CLKBWRCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2301:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2301 |   @(posedge CLKBWRCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2302:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2302 |   @(posedge CLKBWRCLK_in);
+      |   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2303:19: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2303 |   clkb_timeout <= #6000 1;
+      |                   ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2304:3: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2304 |   @(posedge CLKBWRCLK_in or posedge clkb_timeout);
+      |   ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2306:13: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's TIME generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2306 |     t_max_b = $time;
+      |             ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:5: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |     ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:46: Operator SUB expects 64 bits on the RHS, but RHS's VARREF 't_max_b' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                              ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:38: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                      ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2315:2: Use --timing or --no-timing to specify how event controls should be handled
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2315 |  @(posedge clks_done);
+      |  ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2385:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2385 |        DOUTADOUT_out = mem_a_reg ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2386:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2386 |        DOUTPADOUTP_out = memp_a_reg ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2389:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2389 |        DOUTADOUT_out = mem_rd_a_wf ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2390:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2390 |        DOUTPADOUTP_out = memp_rd_a_wf ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2393:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2393 |        DOUTADOUT_out = mem_a_pipe ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2394:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2394 |        DOUTPADOUTP_out = memp_a_pipe ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2397:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2397 |        DOUTADOUT_out = mem_a_lat ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2398:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2398 |        DOUTPADOUTP_out = memp_a_lat ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:38: Operator XOR expects 64 bits on the RHS, but RHS's VARREF 'mem_rm_doutb' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:24: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:41: Operator XOR expects 8 bits on the RHS, but RHS's VARREF 'memp_rm_doutb' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                                         ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:26: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2478:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTADOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2478 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2477:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2477 |    assign CASDOUTA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2481:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPADOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2481 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2480:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2480 |    assign CASDOUTPA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                         ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2484:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTBDOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2484 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2483:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2483 |    assign CASDOUTB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2487:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPBDOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2487 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2486:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2486 |    assign CASDOUTPB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2567:32: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2567 |       coll_win_wr_clk_a_min <= #1 1'b1;
+      |                                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2568:32: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2568 |       coll_win_wr_clk_a_max <= #99 1'b1;
+      |                                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2569:32: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2569 |       coll_win_wr_clk_a_min <= #(t_coll_min) 1'b0;
+      |                                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2570:32: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2570 |       coll_win_wr_clk_a_max <= #(t_coll_max) 1'b0;
+      |                                ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2579:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2579 |       wr_a_wr_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2580:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2580 |       wr_a_wr_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2585:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2585 |       wr_a_wr_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2586:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2586 |       wr_a_wr_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2595:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2595 |       wr_a_wr_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2596:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2596 |       wr_a_wr_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2601:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2601 |       wr_a_wr_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2602:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2602 |       wr_a_wr_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2611:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2611 |       wr_a_rd_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2612:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2612 |       wr_a_rd_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2617:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2617 |       wr_a_rd_b_coll <= #10  1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2618:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2618 |       wr_a_rd_b_coll <= #100 1'b0;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2627:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2627 |       wr_a_rd_b_coll <= #10 1'b1;
+      |                         ^
+%Error-NEEDTIMINGOPT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2628:25: Use --timing or --no-timing to specify how timing controls should be handled
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2628 |       wr_a_rd_b_coll <= #100 1'b0;
+      |                         ^
+%Error: Exiting due to too many errors encountered; --error-limit=50

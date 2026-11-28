@@ -1,0 +1,9 @@
+# [*] gold-nomatch q0
+# [*] gold-nomatch q1
+# [*] gate-nomatch q0
+# [*] gate-nomatch q1
+# [*] gold-match *
+tiny clk clk
+tiny d d
+tiny o o
+tiny rst_n rst_n

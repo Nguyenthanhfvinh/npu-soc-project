@@ -1,0 +1,112 @@
+{
+  "status": "PASS_ARITHMETIC_IDENTITIES_AND_NEGATIVE_CONTROL",
+  "started_utc": "2026-11-01T04:42:46.689682+00:00",
+  "physical_signoff": false,
+  "scope": "64-bit address arithmetic identities only; not full CSR equivalence or timing acceptance",
+  "inputs": {
+    "reports/project_completion_20261030/check_parallel_csr_math_r1_20261101.py": "7525871d74ed456d78420a55fbe496821d8469e0812d5839e88a0146dbc95455",
+    "asic/build/parallel_csr_20261101/PREPARATION.json": "fdf8d9f1603d03c0e7105c12525d52a1b064a143405082cf988ee3956699db0e",
+    "asic/build/parallel_csr_20261101/strict_lemmas.sv": "934b7e97a99f3eaede54cbdbbacf465af14a3877d091ff4117c24c322070a17a",
+    "/usr/bin/yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "reports/project_completion_20261030/prepare_parallel_csr_20261101.py": "907e6ecc89ae5d0aa6fd98862fb1827e4b29cd1a8135c5884274e6cd1cd3d43f",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61"
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/overflow_eq_r1.ys"
+      ],
+      "started_utc": "2026-11-01T04:42:46.774125+00:00",
+      "log": "asic/build/parallel_csr_20261101/overflow_eq_r1.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:42:46.893373+00:00",
+      "log_sha256": "d4ee13e8d06dfc0a4c282eb7cbe1f1b9d099f184c754f39e9255cda63e94bb60"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/fit_eq_r1.ys"
+      ],
+      "started_utc": "2026-11-01T04:42:46.904709+00:00",
+      "log": "asic/build/parallel_csr_20261101/fit_eq_r1.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:42:47.475391+00:00",
+      "log_sha256": "b0097817832810db7785f0e2427e5571a1e18a83fce34f81c0c4294a632f6980"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/overlap_eq_r1.ys"
+      ],
+      "started_utc": "2026-11-01T04:42:47.486049+00:00",
+      "log": "asic/build/parallel_csr_20261101/overlap_eq_r1.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:42:48.961201+00:00",
+      "log_sha256": "4232a0690441ccc845d37060aef2d8f0af2e96377145c15eb5d53db15f6011c5"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/bad_overlap_eq_r1.ys"
+      ],
+      "started_utc": "2026-11-01T04:42:48.970593+00:00",
+      "log": "asic/build/parallel_csr_20261101/bad_overlap_eq_r1.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:42:49.139298+00:00",
+      "log_sha256": "ec81a67d2cf3b6aff478071135eea9dbaa32e8c53c9226326940342359faab84"
+    }
+  ],
+  "artifacts": {
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.log": "83c9b06398f5dd52552129b895d7d1d1a8e44c86635a454d19197e4a5711766f",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.vcd": "3b72fb2c38c763c7a0971db8363b4cab09c2dcc690581b54e5400a3ed435e00d",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.ys": "cd690793bb782d6e87db97b8132b3b31db8a3401a4a3054b86142176eca73b38",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq_r1.log": "ec81a67d2cf3b6aff478071135eea9dbaa32e8c53c9226326940342359faab84",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq_r1.vcd": "c243589a2fa4628afccaf5eb3a1e556711bf5ff178d2f5424271b87518f462ee",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq_r1.ys": "41cb74bacdd4b4ff539c23cb56b0dcef5bc7bbb261dcad6de9e073a41308f147",
+    "asic/build/parallel_csr_20261101/fit_eq.log": "e7fdb0d748d009c322e255e7a4a018765075f5467aac4f016a6f835df3b54cea",
+    "asic/build/parallel_csr_20261101/fit_eq.ys": "aed6799161ef334a1be0d44410321159c9f6b54e73b4a09ef5f8ceaeff8b2b87",
+    "asic/build/parallel_csr_20261101/fit_eq_r1.log": "b0097817832810db7785f0e2427e5571a1e18a83fce34f81c0c4294a632f6980",
+    "asic/build/parallel_csr_20261101/fit_eq_r1.ys": "0b3286196e155ce8e077354497f18b24992c3e0c664e78fd2e26c06798154896",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/overflow_eq.log": "9fef09133fde06b220739f1aad34eea169f4b40a7608aac1cfe0ffd3908356c8",
+    "asic/build/parallel_csr_20261101/overflow_eq.ys": "762e92f5c4f8dc666e56c3fe1a0471d002be4d60a5065b93304ff7ec89c6c79f",
+    "asic/build/parallel_csr_20261101/overflow_eq_r1.log": "d4ee13e8d06dfc0a4c282eb7cbe1f1b9d099f184c754f39e9255cda63e94bb60",
+    "asic/build/parallel_csr_20261101/overflow_eq_r1.ys": "e8941e0ec6b4053ed13143ecb7e09ed5de3387cd05d120660872cbb4fc6b28b8",
+    "asic/build/parallel_csr_20261101/overlap_eq.log": "23c3b1ee940305aad6119222b29c86e1679bfeb51d6bd8d5df28930c7fcbb3ee",
+    "asic/build/parallel_csr_20261101/overlap_eq.ys": "d6616cfff625e2be0a1752c649d87c8b1ff74b4ce52cc9b47d89030386a2ba4d",
+    "asic/build/parallel_csr_20261101/overlap_eq_r1.log": "4232a0690441ccc845d37060aef2d8f0af2e96377145c15eb5d53db15f6011c5",
+    "asic/build/parallel_csr_20261101/overlap_eq_r1.ys": "af5a665307009d8024f26f8d9f332e1f910d23bd8e41b58627be19c65450ce36",
+    "asic/build/parallel_csr_20261101/PREPARATION.json": "fdf8d9f1603d03c0e7105c12525d52a1b064a143405082cf988ee3956699db0e",
+    "asic/build/parallel_csr_20261101/strict_lemmas.sv": "934b7e97a99f3eaede54cbdbbacf465af14a3877d091ff4117c24c322070a17a"
+  },
+  "negative_counterexample": {
+    "a": 14410535294521071041,
+    "alen": 21015102,
+    "b": 14410535294374294354,
+    "bad_overlap_eq": 0,
+    "blen": 146776687,
+    "fit_eq": 1,
+    "last": 4036208710841860097,
+    "overflow_eq": 1,
+    "overlap_eq": 1,
+    "original_overlap": false,
+    "mutated_overlap": true
+  },
+  "finished_utc": "2026-11-01T04:42:49.184746+00:00"
+}

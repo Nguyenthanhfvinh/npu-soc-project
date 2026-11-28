@@ -1,0 +1,8 @@
+flowchart LR
+  CPU["CPU / BSP: packing, cache, postprocess"] --> RB["32-bit Regbus CSR target"]
+  RB --> CTRL["Job snapshot / serialized controller"]
+  CTRL -->|"level IRQ"| CPU
+  CTRL -->|"command valid/ready"| STAGE["DMA / compute / collector stages"]
+  STAGE -->|"whole-stage completion"| CTRL
+  STAGE --> DDR["AXI DMA / platform RAM"]
+  CTRL --- POLICY["Integration parameters: CSR base, RAM regions, address widths"]

@@ -1,0 +1,41 @@
+{
+  "partition": {
+    "index": 1,
+    "name": "tiny.q0",
+    "inbits": {
+      "clk": [
+        0
+      ],
+      "d": [
+        0
+      ],
+      "rst_n": [
+        0
+      ]
+    },
+    "outbits": {
+      "q0": [
+        0
+      ]
+    },
+    "crossbits": {}
+  },
+  "gold_module": {
+    "name": "gold.tiny.q0",
+    "internal": {},
+    "unused": {},
+    "cellcount": 1,
+    "bitcount": 4
+  },
+  "gate_module": {
+    "name": "gold.tiny.q0",
+    "internal": {
+      "n0": [
+        0
+      ]
+    },
+    "unused": {},
+    "cellcount": 3,
+    "bitcount": 6
+  }
+}

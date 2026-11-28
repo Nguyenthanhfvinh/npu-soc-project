@@ -1,0 +1,4 @@
+['/home/vinh/npu-tests/cheshire-boot-build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/benchmark_20261111/bench_firmware.bin', '/tmp/npu_bench_53elexdl/maps.txt', '/tmp/npu_bench_53elexdl/result.json', '0']
+progress cycles=10000 pc=80001d7c read=8000a1f8 data=cdcdcdcdcdcdcdcd status=10 instructions=3633 writes=360
+progress cycles=100000 pc=80001d7a read=8000b5e8 data=cdcdcdcdcdcdcdcd status=10 instructions=81509 writes=360
+progress cycles=1000000 pc=80001b64 read=8002b040 data=0 status=10 instructions=340081 writes=93934

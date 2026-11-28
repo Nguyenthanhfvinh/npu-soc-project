@@ -1,0 +1,26 @@
+{
+  "generator_command": [
+    "/home/vinh/npu-tests/platform-venv/bin/python",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/util/ipgen.py",
+    "generate",
+    "-C",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/rv_plic/tpl/rv_plic",
+    "-c",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/rv_plic.cfg.hjson",
+    "-o",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic",
+    "--force"
+  ],
+  "upstream_revision": "cd3153de2783abd3d03d0595e6c4b32413c62f14",
+  "NumSrc": 64,
+  "NumTarget": 2,
+  "files": {
+    "generated/rv_plic/data/rv_plic.hjson": "b9158c635209d0bbff2703dd7ff3237080d0df69e60ae7d1ca408a784dad66c0",
+    "generated/rv_plic/data/rv_plic.ipconfig.hjson": "b5db40140c459173b9c10289e8bdbd2f719065c2a1f767dbe28e28d4c449275c",
+    "generated/rv_plic/rtl/rv_plic.sv": "01b843c314d47836f3d1224fceb9c77491470d69068f6d547fe823ed684febfa",
+    "generated/rv_plic/rtl/rv_plic_gateway.sv": "c9d86f32bd218d3641cdac73656e6ac776b01e72041b98b5f509d3c4956078ff",
+    "generated/rv_plic/rtl/rv_plic_reg_pkg.sv": "bee13636030334d83786c2a5bc63fcdac2128f18af74d2b0d9fb7debc73b0e65",
+    "generated/rv_plic/rtl/rv_plic_reg_top.sv": "55417d6a1bcdb24ace0b3f7d8034c4fb87909606cee370c4a81c6e280c506086",
+    "generated/rv_plic/rtl/rv_plic_target.sv": "b108ec9304c49e966e7de30e6fada6035cf6e498860157f2428b77b0a1c69153"
+  }
+}

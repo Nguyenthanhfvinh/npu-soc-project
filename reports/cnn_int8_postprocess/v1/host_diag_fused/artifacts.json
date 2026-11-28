@@ -1,0 +1,6 @@
+{
+  "zedboard_demo_host": {
+    "path": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1/firmware/zedboard_demo_host",
+    "sha256": "0146878846be08b706de64ad003ec9dc14c1935d9a97146305040a93cf0c7cdf"
+  }
+}

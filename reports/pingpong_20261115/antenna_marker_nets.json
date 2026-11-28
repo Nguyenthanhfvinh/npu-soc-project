@@ -1,0 +1,242 @@
+[
+ {
+  "category": "METAL4_ANTENNA",
+  "box_dbu": [
+   854610,
+   3920,
+   854890,
+   157640
+  ],
+  "nets": [
+   [
+    "rlast_i",
+    153440
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   953120,
+   96090,
+   953400
+  ],
+  "nets": [
+   [
+    "csr_addr_i[44]",
+    95760
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   959840,
+   97210,
+   960120
+  ],
+  "nets": [
+   [
+    "csr_addr_i[39]",
+    96880
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   81810,
+   961520,
+   87130,
+   961800
+  ],
+  "nets": [
+   [
+    "csr_addr_i[34]",
+    5040
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   86850,
+   962640,
+   102810,
+   962920
+  ],
+  "nets": [
+   [
+    "csr_addr_i[34]",
+    15680
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   10690,
+   962640,
+   82090,
+   963480
+  ],
+  "nets": [
+   [
+    "csr_addr_i[34]",
+    71680
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   965440,
+   10970,
+   965720
+  ],
+  "nets": [
+   [
+    "csr_addr_i[34]",
+    10640
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   65010,
+   962640,
+   101130,
+   963480
+  ],
+  "nets": [
+   [
+    "csr_addr_i[36]",
+    36400
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   963200,
+   65290,
+   964040
+  ],
+  "nets": [
+   [
+    "csr_addr_i[36]",
+    65520
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   971040,
+   24970,
+   971320
+  ],
+  "nets": [
+   [
+    "csr_addr_i[2]",
+    24640
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   24690,
+   976080,
+   326250,
+   976360
+  ],
+  "nets": [
+   [
+    "csr_addr_i[2]",
+    301280
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   325970,
+   999600,
+   326810,
+   999880
+  ],
+  "nets": [
+   [
+    "csr_addr_i[2]",
+    560
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   981120,
+   97210,
+   981400
+  ],
+  "nets": [
+   [
+    "csr_addr_i[21]",
+    96880
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   982240,
+   106170,
+   982520
+  ],
+  "nets": [
+   [
+    "csr_addr_i[20]",
+    105840
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   984480,
+   105610,
+   984760
+  ],
+  "nets": [
+   [
+    "csr_addr_i[19]",
+    105280
+   ]
+  ]
+ },
+ {
+  "category": "METAL5_ANTENNA",
+  "box_dbu": [
+   0,
+   975520,
+   97770,
+   975800
+  ],
+  "nets": [
+   [
+    "csr_addr_i[26]",
+    97440
+   ]
+  ]
+ }
+]

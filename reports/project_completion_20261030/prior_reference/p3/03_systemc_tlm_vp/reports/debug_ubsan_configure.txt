@@ -1,0 +1,17 @@
+Command: ['cmake', '-S', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp', '-B', '/tmp/npu_p303_build_3pgm_ewq/debug_ubsan', '-DCMAKE_BUILD_TYPE=Debug', '-DNPU_VP_UBSAN=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON']
+Return code: 0
+Started UTC: 2026-10-18T11:14:24.046713+00:00
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/npu_p303_build_3pgm_ewq/debug_ubsan
+
+STDERR:

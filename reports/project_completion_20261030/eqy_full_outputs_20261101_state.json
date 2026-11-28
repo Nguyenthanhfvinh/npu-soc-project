@@ -1,0 +1,28 @@
+{
+  "status": "FINISHED",
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit",
+    "--",
+    "python3",
+    "-B",
+    "asic/prove_eqy.py",
+    "--name",
+    "eqy_full_outputs_20261101",
+    "--memory-limit-mb",
+    "8192",
+    "--timeout",
+    "10800",
+    "--partition-timeout",
+    "300"
+  ],
+  "started_utc": "2026-11-01T02:43:32.704297+00:00",
+  "driver_sha256": "48c83b2d18590c0eca520b648c1a286c8744c50867c4cf54fa577ee39b0da4d2",
+  "physical_signoff": false,
+  "returncode": 1,
+  "finished_utc": "2026-11-01T03:07:13.584856+00:00",
+  "log_sha256": "d0a051c385f86a11f6d426a18934242fd8e37c8bf4cfd2f8a08bc94009e55249"
+}

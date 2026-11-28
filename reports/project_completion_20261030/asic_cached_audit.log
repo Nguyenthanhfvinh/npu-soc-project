@@ -1,0 +1,112 @@
+rtl source/artifact integrity PASS
+synthesis source/artifact integrity PASS
+gate source/artifact integrity PASS
+physical source/artifact integrity PASS
+physical source/artifact integrity PASS
+GDS stream/readback integrity PASS; physical sign-off OPEN
+physical source/artifact integrity PASS
+Extracted postroute timing evidence PASS; multi-corner/reset sign-off OPEN
+physical source/artifact integrity PASS
+GDS stream/readback integrity PASS; physical sign-off OPEN
+DRC evidence integrity verified: PASS
+{
+  "checked_utc": "2026-10-30T02:29:36.964597+00:00",
+  "scope": "NPU IP educational Nangate45 standard-cell memory baseline",
+  "stages": {
+    "rtl": {
+      "status": "PASS",
+      "record_sha256": "e99161fb49714bdb4087870cfcd46ef5811b2676b380c3e82f16689d0a596c32",
+      "started_utc": "2026-10-29T02:52:54.520369+00:00",
+      "finished_utc": "2026-10-29T02:56:59.151534+00:00"
+    },
+    "synthesis": {
+      "status": "PASS",
+      "record_sha256": "7c76ac03f4b17dd9762950a75e55c640b5d3dbca2cb6f59daa6d3787633ba4dc",
+      "started_utc": "2026-10-29T02:52:54.518245+00:00",
+      "finished_utc": "2026-10-29T02:54:02.466719+00:00",
+      "metrics": {
+        "cell_count": 103413,
+        "cell_area_um2": 186518.934,
+        "memory_implementation": "standard-cell flip-flops and muxes; 1280 bytes logical scratchpad",
+        "corner": "Nangate45 typical",
+        "clock_target_ns": 10.0,
+        "timing_status": "NOT_MEASURED_BY_SYNTHESIS"
+      }
+    },
+    "gate": {
+      "status": "PASS",
+      "record_sha256": "3911698922f2c1a364da83bda7374f786c5b6f4e9c2290f4a1cc25b14999e18f",
+      "started_utc": "2026-10-29T02:54:10.525701+00:00",
+      "finished_utc": "2026-10-29T03:00:49.473131+00:00"
+    },
+    "physical": {
+      "status": "PASS",
+      "record_sha256": "88d603a71a16f1f56d917f6e27c613b543ade6ab0f53aa0f1fbdfd5ac0ad8e25",
+      "started_utc": "2026-10-30T01:37:30.836367+00:00",
+      "finished_utc": "2026-10-30T01:41:26.544062+00:00",
+      "router_violation_count": 0,
+      "reported_cell_area_um2": 231174.0
+    },
+    "streamout": {
+      "status": "PASS",
+      "record_sha256": "f6b5b91955a1d6460ccbf8c1d341e611c056dcc8b325f53a1c8cfd807275068f",
+      "started_utc": "2026-10-30T01:45:21.017230+00:00",
+      "finished_utc": "2026-10-30T01:45:34.975378+00:00",
+      "metrics": {
+        "top": "npu_asic_top",
+        "cells": 111,
+        "bbox_um": [
+          0.0,
+          0.0,
+          754.01,
+          754.14
+        ],
+        "empty_cells": [],
+        "orphan_cells": [],
+        "scope": "Routed DEF plus real Nangate45 cell GDS; stream/readback integrity only, no DRC/LVS"
+      }
+    },
+    "postroute_timing": {
+      "status": "PASS",
+      "record_sha256": "dc969531d7ffb4df3c8959137e6326b6e75de61e4b1084183d55e389867fc0bc",
+      "started_utc": "2026-10-30T01:42:56.550609+00:00",
+      "finished_utc": "2026-10-30T01:44:05.256653+00:00",
+      "metrics": {
+        "setup_wns_ns": 5.609300294,
+        "hold_wns_ns": 0.002397693,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": true
+    },
+    "drc": {
+      "status": "PASS",
+      "record_sha256": "7c9632f1d0be75e5f46029b04d9aa607becdf0fd49d40c5e1a81ac80dca6fccd",
+      "started_utc": "2026-10-30T01:46:52.941442+00:00",
+      "finished_utc": "2026-10-30T01:58:45.174229+00:00",
+      "marker_count": 0,
+      "markers_by_category": {}
+    },
+    "constant_endpoints": {
+      "status": "PASS",
+      "record_sha256": "a76a38a85a8fcd021ca447df3626477cf714ac5bca0189ef0233f488a928cb78",
+      "reported_endpoints": 89,
+      "unresolved": []
+    }
+  },
+  "physical_signoff": false,
+  "tapeout_ready": false,
+  "open_gates": [
+    "Foundry PDK and real SRAM decision",
+    "RTL-netlist equivalence proof",
+    "DFT/ATPG and memory test",
+    "Reset/CDC/RDC and constraints review",
+    "Extracted multi-corner STA",
+    "Sign-off DRC/LVS/antenna/IR/EM",
+    "Activity-based workload power"
+  ],
+  "rtl_to_gds_execution_complete": true,
+  "typical_extracted_timing_met": true,
+  "educational_drc_clean": true,
+  "router_drc_clean": true,
+  "baseline_status": "PASS_EDUCATIONAL_BASELINE"
+}

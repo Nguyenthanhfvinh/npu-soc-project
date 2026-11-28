@@ -1,0 +1,4 @@
+SOC AUDIT PASS: 20 freshness checks, 9/9 original manifests, zero mismatches/skips; CPU RTL gates PASS, VCU118 wrapper OOC timing PASS_OOC_TIMING; full build=SYNTHESIS_PASS_CLOSURE_TIMING_FAILED
+CSR lockstep PASS normal/-O: all 262144 legal tile/chunk triples, independent boundary/error oracle, same-edge START/snapshot, 1M arbitrary cycles per mode; no skips
+VALIDATION FOLLOWUP PASS normal/-O: directed buffer/address/allowlist boundaries, 4 seeds x 10000 jobs; actual post-change RTL/HAL/CPU regressions match current RTL, zero skips
+CURRENT REPORT CHECK PASS: 20 legacy + 2 FPGA freshness checks, zero mismatches/skips; actual CPU/RTL evidence retained; FPGA build=SYNTHESIS_PASS_CLOSURE_TIMING_FAILED; board sign-off OPEN

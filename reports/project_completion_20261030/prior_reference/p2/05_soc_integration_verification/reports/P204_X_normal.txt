@@ -1,0 +1,15 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/05_soc_integration_verification/verify_handoff.py --worker P204_X
+Return code: 0
+STDOUT:
+test_32_deterministic_shapes (test_against_p103.CrossCheckP103.test_32_deterministic_shapes) ... ok
+test_conv (test_against_p103.CrossCheckP103.test_conv) ... ok
+test_fc (test_against_p103.CrossCheckP103.test_fc) ... ok
+test_k_max (test_against_p103.CrossCheckP103.test_k_max) ... ok
+test_tails (test_against_p103.CrossCheckP103.test_tails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK
+
+STDERR:

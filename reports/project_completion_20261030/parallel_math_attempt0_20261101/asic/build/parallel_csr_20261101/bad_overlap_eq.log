@@ -1,0 +1,275 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/bad_overlap_eq.ys' --
+
+1. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv
+Parsing SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv' to AST representation.
+Generating RTLIL representation for module `\lemma'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \lemma
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \lemma
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 15 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+Creating decoders for process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+Creating decoders for process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$3.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$6.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$6.x' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$6.y' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$6.xbytes' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\spans_overlap$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:26$6.ybytes' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+No latch inferred for signal `\lemma.\span_fits$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:24$2.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+No latch inferred for signal `\lemma.\span_fits$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:24$5.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+No latch inferred for signal `\lemma.\span_fits$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:24$5.base' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+No latch inferred for signal `\lemma.\span_fits$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:24$5.last' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+No latch inferred for signal `\lemma.\span_fits$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:24$5.bytes' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+No latch inferred for signal `\lemma.\span_overflow$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:22$1.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+No latch inferred for signal `\lemma.\span_overflow$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:22$4.$result' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+No latch inferred for signal `\lemma.\span_overflow$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:22$4.base' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+No latch inferred for signal `\lemma.\span_overflow$func$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:22$4.bytes' from process `\lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$62'.
+Removing empty process `lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$51'.
+Removing empty process `lemma.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:0$44'.
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+<suppressed ~3 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module lemma...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lemma..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lemma.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lemma..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lemma.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+2.7.14. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 65) from port A of cell lemma.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:18$7 ($add).
+Removed top 37 bits (of 65) from port B of cell lemma.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:18$7 ($add).
+Removed top 64 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:18$8 ($sub).
+Removed top 1 bits (of 65) from port A of cell lemma.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:19$9 ($add).
+Removed top 37 bits (of 65) from port B of cell lemma.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:19$9 ($add).
+Removed top 64 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:19$10 ($sub).
+Removed top 37 bits (of 65) from port B of cell lemma.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:28$34 ($le).
+Removed top 37 bits (of 65) from port B of cell lemma.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:29$36 ($le).
+Removed top 1 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:6$49 ($sub).
+Removed top 37 bits (of 65) from port A of cell lemma.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:6$50 ($gt).
+Removed top 1 bits (of 65) from port A of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:10$58 ($sub).
+Removed top 1 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:10$58 ($sub).
+Removed top 64 bits (of 65) from port B of cell lemma.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:10$59 ($add).
+Removed top 37 bits (of 65) from port A of cell lemma.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:10$60 ($le).
+Removed top 1 bits (of 65) from port A of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:14$70 ($sub).
+Removed top 1 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:14$70 ($sub).
+Removed top 37 bits (of 65) from port B of cell lemma.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:14$71 ($lt).
+Removed top 1 bits (of 65) from port A of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:15$72 ($sub).
+Removed top 1 bits (of 65) from port B of cell lemma.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:15$72 ($sub).
+Removed top 37 bits (of 65) from port B of cell lemma.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv:15$73 ($lt).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Printing statistics.
+
+=== lemma ===
+
+   Number of wires:                 57
+   Number of wire bits:           1299
+   Number of public wires:          26
+   Number of public wire bits:     820
+   Number of ports:                  9
+   Number of port bits:            252
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 43
+     $add                            3
+     $eq                             4
+     $gt                             1
+     $le                             8
+     $logic_and                      5
+     $logic_not                      5
+     $logic_or                       5
+     $lt                             2
+     $mux                            2
+     $reduce_bool                    2
+     $sub                            6
+
+2.13. Executing CHECK pass (checking for obvious problems).
+Checking module lemma...
+Found and reported 0 problems.
+
+3. Executing FLATTEN pass (flatten design).
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lemma..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lemma.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lemma'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lemma..
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lemma.
+
+4.9. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 43 cells to SAT database.
+Import proof-constraint: \bad_overlap_eq = 1'1
+Final proof equation: \bad_overlap_eq = 1'1
+Import show expression: \a
+Import show expression: \alen
+Import show expression: \b
+Import show expression: \blen
+Import show expression: \last
+Import show expression: \bad_overlap_eq
+Import show expression: \fit_eq
+Import show expression: \overflow_eq
+Import show expression: \overlap_eq
+
+Solving problem with 11353 variables and 32127 clauses..
+ERROR: Called with -verify and proof did fail!

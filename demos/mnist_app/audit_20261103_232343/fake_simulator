@@ -1,0 +1,3 @@
+#!/bin/sh
+touch "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/audit_20261103_232343/FAKE_WAS_RUN"
+exit 0

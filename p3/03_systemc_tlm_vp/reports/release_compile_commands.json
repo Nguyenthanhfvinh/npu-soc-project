@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/tmp/npu_p303_build_lgsvjmr_/release",
+  "command": "/usr/bin/c++  -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/include -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/../../p2/01_register_abi_interfaces/include -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wpedantic -Werror -o CMakeFiles/npu_vp.dir/src/platform.cpp.o -c /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/src/platform.cpp",
+  "file": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/src/platform.cpp",
+  "output": "CMakeFiles/npu_vp.dir/src/platform.cpp.o"
+},
+{
+  "directory": "/tmp/npu_p303_build_lgsvjmr_/release",
+  "command": "/usr/bin/c++  -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/include -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/../../p2/01_register_abi_interfaces/include -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wpedantic -Werror -o CMakeFiles/npu_vp.dir/src/script_host.cpp.o -c /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/src/script_host.cpp",
+  "file": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/src/script_host.cpp",
+  "output": "CMakeFiles/npu_vp.dir/src/script_host.cpp.o"
+}
+]

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "method": "Yosys SAT temporal induction",
+  "payload_abstraction": "zero data/full byte masks, real four-slot/three-stage controls",
+  "scope": "DDR generation/physical-write gating and reset authority; admission cut at isolation request is modeled. Not whole-SoC liveness/Byzantine proof."
+}

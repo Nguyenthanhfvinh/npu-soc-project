@@ -1,0 +1,26 @@
+synthesis source/artifact integrity PASS
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/physical.py", line 382, in <module>
+    execute("physical", lambda record: run(record, args.route))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/common.py", line 81, in execute
+    function(record)
+    ~~~~~~~~^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/physical.py", line 382, in <lambda>
+    execute("physical", lambda record: run(record, args.route))
+                                       ~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/physical.py", line 191, in run
+    require(result.returncode == 0, "OpenROAD failed: " + log.read_text()[-3000:])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/common.py", line 26, in require
+    raise ValueError(message)
+ValueError: OpenROAD failed: OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[ERROR STA-1112] Liberty cell NangateOpenCellLibrary/TAPCELL_X1 for corner fast/min not found.
+Error: physical.tcl, 9 STA-1112
+

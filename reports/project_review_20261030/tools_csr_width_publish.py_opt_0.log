@@ -1,0 +1,18 @@
+
+STDERR:
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py", line 144, in <module>
+    else:check()
+         ~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py", line 135, in check
+    return check_current()
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/current_delivery.py", line 114, in check
+    p.soc.check()
+    ~~~~~~~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py", line 101, in check
+    require(load(fpga['path'])['status']==fpga['status'],'Full FPGA build status differs from its record')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py", line 23, in require
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Full FPGA build status differs from its record

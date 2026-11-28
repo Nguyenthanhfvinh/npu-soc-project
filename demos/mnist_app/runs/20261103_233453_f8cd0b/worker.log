@@ -1,0 +1,22 @@
+PROGRESS|Kiểm model INT8 và tạo kết quả chuẩn
+PROGRESS|Biên dịch firmware RISC-V -O2
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 236, in <module>
+    execute(json.loads(args.request.read_text(encoding='utf-8')),args.out)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 123, in execute
+    build(out,cancel)
+    ~~~~~^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 72, in build
+    command(['riscv64-unknown-elf-gcc','-std=c11','-O2','-g','-march=rv64imac_zicsr_zifencei',
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             '-mabi=lp64','-mcmodel=medany','-ffreestanding','-fno-builtin','-fno-stack-protector',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+             '-T',fw/'cheshire_npu.ld',fw/'crt0.S',HERE/'firmware.c',fw.parent/'npu_hal.c',cpu/'cpu_ops.c',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             '-Wl,--gc-sections','-lgcc','-o',out/'firmware.elf'],out/'compile.log',cancel,120)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 63, in command
+    raise RuntimeError('Đã hủy phép đo.' if cancel.exists() else 'Mô phỏng vượt thời gian chờ; xem '+str(log))
+RuntimeError: Đã hủy phép đo.

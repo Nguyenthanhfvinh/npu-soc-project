@@ -1,0 +1,1184 @@
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:77:3: Cell pin connected by name with empty reference: 'arsize_o'
+   77 |  .arsize_o(),
+      |   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.032
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:78:3: Cell pin connected by name with empty reference: 'awsize_o'
+   78 |  .awsize_o(),
+      |   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:79:3: Cell pin connected by name with empty reference: 'arburst_o'
+   79 |  .arburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:80:3: Cell pin connected by name with empty reference: 'awburst_o'
+   80 |  .awburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:81:3: Cell pin connected by name with empty reference: 'arid_o'
+   81 |  .arid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:82:3: Cell pin connected by name with empty reference: 'awid_o'
+   82 |  .awid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:83:3: Cell pin connected by name with empty reference: 'mon_stage_valid_o'
+   83 |  .mon_stage_valid_o(),
+      |   ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:84:3: Cell pin connected by name with empty reference: 'mon_stage_accept_o'
+   84 |  .mon_stage_accept_o(),
+      |   ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:85:3: Cell pin connected by name with empty reference: 'mon_kind_o'
+   85 |  .mon_kind_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:86:3: Cell pin connected by name with empty reference: 'mon_tile_o'
+   86 |  .mon_tile_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:87:3: Cell pin connected by name with empty reference: 'mon_chunk_o'
+   87 |  .mon_chunk_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:88:3: Cell pin connected by name with empty reference: 'mon_index_o'
+   88 |  .mon_index_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:89:3: Cell pin connected by name with empty reference: 'mon_job_id_o'
+   89 |  .mon_job_id_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:90:3: Cell pin connected by name with empty reference: 'mon_addr_o'
+   90 |  .mon_addr_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:91:3: Cell pin connected by name with empty reference: 'mon_bytes_o'
+   91 |  .mon_bytes_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:92:3: Cell pin connected by name with empty reference: 'mon_rows_o'
+   92 |  .mon_rows_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:93:3: Cell pin connected by name with empty reference: 'mon_cols_o'
+   93 |  .mon_cols_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:94:3: Cell pin connected by name with empty reference: 'mon_valid_k_o'
+   94 |  .mon_valid_k_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:95:3: Cell pin connected by name with empty reference: 'mon_clear_o'
+   95 |  .mon_clear_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:96:3: Cell pin connected by name with empty reference: 'mon_last_k_o'
+   96 |  .mon_last_k_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:97:3: Cell pin connected by name with empty reference: 'mon_last_tile_o'
+   97 |  .mon_last_tile_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:98:3: Cell pin connected by name with empty reference: 'mon_protocol_fault_o'
+   98 |  .mon_protocol_fault_o(),
+      |   ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:99:3: Cell pin connected by name with empty reference: 'mon_job_done_o'
+   99 |  .mon_job_done_o(),
+      |   ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:100:3: Cell pin connected by name with empty reference: 'mon_irqstatus_o'
+  100 |  .mon_irqstatus_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:101:3: Cell pin connected by name with empty reference: 'mon_irqmask_o'
+  101 |  .mon_irqmask_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:102:3: Cell pin connected by name with empty reference: 'mon_reject_o'
+  102 |  .mon_reject_o());
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:6: Cell pin connected by name with empty reference: 'CASDOUTA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:18: Cell pin connected by name with empty reference: 'CASDOUTB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                  ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:30: Cell pin connected by name with empty reference: 'CASDOUTPA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                              ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:43: Cell pin connected by name with empty reference: 'CASDOUTPB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                           ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:56: Cell pin connected by name with empty reference: 'CASOUTDBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                        ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:73: Cell pin connected by name with empty reference: 'CASOUTSBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                                         ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:6: Cell pin connected by name with empty reference: 'DBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |      ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:17: Cell pin connected by name with empty reference: 'SBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                 ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:28: Cell pin connected by name with empty reference: 'DOUTPADOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                            ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:43: Cell pin connected by name with empty reference: 'DOUTPBDOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                           ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:58: Cell pin connected by name with empty reference: 'ECCPARITY'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                          ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:71: Cell pin connected by name with empty reference: 'RDADDRECC'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                                       ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:42:48: Cell pin connected by name with empty reference: 'ready_o'
+   42 |   .wdata_i(csr_wdata_i),.wstrb_i(csr_wstrb_i),.ready_o(),.error_o(npu_error),.rdata_o(npu_rdata),
+      |                                                ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:57:26: Cell pin connected by name with empty reference: 'hold_o'
+   57 |   .owner_o(mon_owner_o),.hold_o(),.stage_advance_o(stage_advance),.job_done_o(job_done),.job_error_o(job_error),
+      |                          ^~~~~~
+%Warning-DECLFILENAME: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: Filename 'RAMB36E2_verilator' does not match MODULE name: 'RAMB36E2'
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-DECLFILENAME: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/lint_mapped_fixture.sv:5:8: Filename 'lint_mapped_fixture' does not match MODULE name: 'lint_mapped_top'
+    5 | module lint_mapped_top (
+      |        ^~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_array (
+      |        ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_axi_dma (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_axi_isolation (
+      |        ^~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_collector (
+      |        ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_compute (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_controller (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_csr #(parameter logic [63:0] BASE=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_ddr_commit_fence (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_isolation_guard #(parameter logic [63:0] BASE=64'h1000) (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_pe (
+      |        ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_platform_wrapper #(parameter integer SRAM_TECH=1) (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_scratchpad #(parameter integer WORDS=64,parameter integer AW=$clog2(WORDS),parameter integer TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_skew (
+      |        ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BASE=64'h1000,parameter integer SRAM_TECH=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:10:13: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   10 |    if(c==0) begin assign ax=a_i[r*8+:8];assign avx=av_i[r];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:11:9: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   11 |    else begin assign ax=ap[(r*8+c-1)*8+:8];assign avx=av[r*8+c-1];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:12:13: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   12 |    if(r==0) begin assign bx=b_i[c*8+:8];assign bvx=bv_i[c];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:13:9: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   13 |    else begin assign bx=bp[((r-1)*8+c)*8+:8];assign bvx=bv[(r-1)*8+c];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:7:15: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                          : ... Suggest assign a label with 'begin : gen_<label_name>'
+    7 |   if(lane==0) begin assign data_o[7:0]=data_i[7:0];assign valid_o[0]=valid_i && lanes_i>0;end
+      |               ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:8:8: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                         : ... Suggest assign a label with 'begin : gen_<label_name>'
+    8 |   else begin
+      |        ^~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1142:10: Declaration of signal hides declaration in upper scope: 'encode'
+ 1142 |    input encode,
+      |          ^~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:960:14: ... Location of original declaration
+  960 |   localparam encode = 1'b1;
+      |              ^~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1227:16: Declaration of signal hides declaration in upper scope: 'error_bit'
+ 1227 |    input [6:0] error_bit,
+      |                ^~~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1011:13: ... Location of original declaration
+ 1011 |   reg [6:0] error_bit = 7'b0;
+      |             ^~~~~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1266:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1266 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1312:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1312 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:370:21: Operator VAR 'CASCADE_ORDER_A_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_A' generates 32 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  370 |   localparam [48:1] CASCADE_ORDER_A_REG = CASCADE_ORDER_A;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:371:21: Operator VAR 'CASCADE_ORDER_B_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_B' generates 32 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  371 |   localparam [48:1] CASCADE_ORDER_B_REG = CASCADE_ORDER_B;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:372:21: Operator VAR 'CLOCK_DOMAINS_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'CLOCK_DOMAINS' generates 48 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  372 |   localparam [88:1] CLOCK_DOMAINS_REG = CLOCK_DOMAINS;
+      |                     ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:373:20: Operator VAR 'DOA_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOA_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  373 |   localparam [0:0] DOA_REG_REG = DOA_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:374:20: Operator VAR 'DOB_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOB_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  374 |   localparam [0:0] DOB_REG_REG = DOB_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:537:20: Operator VAR 'READ_WIDTH_A_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  537 |   localparam [6:0] READ_WIDTH_A_REG = READ_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:538:20: Operator VAR 'READ_WIDTH_B_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  538 |   localparam [5:0] READ_WIDTH_B_REG = READ_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:541:22: Operator VAR 'SIM_COLLISION_CHECK_REG' expects 120 bits on the Initial value, but Initial value's VARREF 'SIM_COLLISION_CHECK' generates 24 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  541 |   localparam [120:1] SIM_COLLISION_CHECK_REG = SIM_COLLISION_CHECK;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:545:21: Operator VAR 'WRITE_MODE_A_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_A' generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  545 |   localparam [88:1] WRITE_MODE_A_REG = WRITE_MODE_A;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:546:21: Operator VAR 'WRITE_MODE_B_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_B' generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  546 |   localparam [88:1] WRITE_MODE_B_REG = WRITE_MODE_B;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:547:20: Operator VAR 'WRITE_WIDTH_A_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  547 |   localparam [5:0] WRITE_WIDTH_A_REG = WRITE_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:548:20: Operator VAR 'WRITE_WIDTH_B_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  548 |   localparam [6:0] WRITE_WIDTH_B_REG = WRITE_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1369:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1369 |        mem_wr_a = {32'h0, CASDINA_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1371:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1371 |        mem_wr_a = {32'h0, DINADIN_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1417:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1417 |          memp_wr_b = {32'h0, CASDINPB_in};
+      |                    ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1419:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1419 |          memp_wr_b = {32'b0, DINPBDINP_in};
+      |                    ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2212:23: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'READ_WIDTH_B_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2212 |     (READ_WIDTH_B_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                       ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2223:24: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'WRITE_WIDTH_A_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2223 |     (WRITE_WIDTH_A_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                        ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2237:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2237 |   always @(READ_WIDTH_A_BIN) rd_loops_a <= READ_WIDTH_A_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2238:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2238 |   always @(READ_WIDTH_B_BIN) rd_loops_b <= READ_WIDTH_B_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2240:57: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2240 |     if (READ_WIDTH_A_BIN > READ_WIDTH_B_BIN) rd_loops_f <= READ_WIDTH_A_BIN;
+      |                                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2241:21: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2241 |     else rd_loops_f <= READ_WIDTH_B_BIN;
+      |                     ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2243:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2243 |   always @(WRITE_WIDTH_A_BIN) wr_loops_a <= WRITE_WIDTH_A_BIN;
+      |                                          ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2244:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2244 |   always @(WRITE_WIDTH_B_BIN) wr_loops_b <= WRITE_WIDTH_B_BIN;
+      |                                          ^~
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2258:20: Implicit conversion of real to integer
+ 2258 |     t_max_a = $time/1.0;
+      |                    ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2259:50: Implicit conversion of real to integer
+ 2259 |     @ (negedge CLKARDCLK_in) t_max_a = $time/1.0 - t_max_a;
+      |                                                  ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2271:23: Implicit conversion of real to integer
+ 2271 |   clk_period_a = $time/1.0;
+      |                       ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2273:28: Implicit conversion of real to integer
+ 2273 |   clk_period_a = $time/1.0 - clk_period_a;
+      |                            ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2282:23: Implicit conversion of real to integer
+ 2282 |   clk_period_b = $time/1.0;
+      |                       ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2284:28: Implicit conversion of real to integer
+ 2284 |   clk_period_b = $time/1.0 - clk_period_b;
+      |                            ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2306:13: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's TIME generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2306 |     t_max_b = $time;
+      |             ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:46: Operator SUB expects 64 bits on the RHS, but RHS's VARREF 't_max_b' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                              ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:38: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2385:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2385 |        DOUTADOUT_out = mem_a_reg ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2386:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2386 |        DOUTPADOUTP_out = memp_a_reg ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2389:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2389 |        DOUTADOUT_out = mem_rd_a_wf ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2390:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2390 |        DOUTPADOUTP_out = memp_rd_a_wf ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2393:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2393 |        DOUTADOUT_out = mem_a_pipe ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2394:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2394 |        DOUTPADOUTP_out = memp_a_pipe ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2397:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2397 |        DOUTADOUT_out = mem_a_lat ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2398:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2398 |        DOUTPADOUTP_out = memp_a_lat ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:38: Operator XOR expects 64 bits on the RHS, but RHS's VARREF 'mem_rm_doutb' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:24: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:41: Operator XOR expects 8 bits on the RHS, but RHS's VARREF 'memp_rm_doutb' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                                         ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:26: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2478:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTADOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2478 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2477:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2477 |    assign CASDOUTA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2481:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPADOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2481 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2480:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2480 |    assign CASDOUTPA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                         ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2484:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTBDOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2484 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2483:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2483 |    assign CASDOUTB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2487:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPBDOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2487 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2486:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2486 |    assign CASDOUTPB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                         ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2817:45: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'mem_rd_b_wf' generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2817 |      else if (mem_wr_en_b_wf) mem_b_reg_mux = mem_rd_b_wf;
+      |                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2824:46: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'memp_rd_b_wf' generates 8 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2824 |      else if (mem_wr_en_b_wf) memp_b_reg_mux = memp_rd_b_wf;
+      |                                              ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2896:47: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2896 |             mem_rd_a_wf[raw] <= mem [rd_addr_a+raw];
+      |                                               ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2900:51: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2900 |              memp_rd_a_wf[raw] <= memp [(rd_addr_a/8)+raw];
+      |                                                   ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2911:42: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2911 |            ram_rd_a[raa] = mem [rd_addr_a+raa];
+      |                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2915:47: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2915 |              ramp_rd_a[raa] = memp [(rd_addr_a/8)+raa];
+      |                                               ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2925:27: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2925 |             mem_a_lat[ra] <= #100 INIT_A_int >> ra;
+      |                           ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2927:31: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2927 |                memp_a_lat[ra] <= #100 INIT_A_int >> (D_WIDTH+ra);
+      |                               ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2946:28: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2946 |              mem_a_lat[ra] <= #100 SRVAL_A_int >> ra;
+      |                            ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2948:32: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 2948 |                memp_a_lat[ra]  <= #100 SRVAL_A_int >> (D_WIDTH+ra);
+      |                                ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3004:45: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3004 |           mem_rd_b_wf[rbw] <= mem [rd_addr_b+rbw];
+      |                                             ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3006:50: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3006 |             memp_rd_b_wf[rbw] <= memp [(rd_addr_b/8)+rbw];
+      |                                                  ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3015:42: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3015 |           mem_rd_b[rbb] <= mem [rd_addr_b+rbb];
+      |                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3017:47: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3017 |             memp_rd_b[rbb] <= memp [(rd_addr_b/8)+rbb];
+      |                                               ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3027:27: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3027 |             mem_b_lat[rb] <= #100 INIT_B_int >> rb;
+      |                           ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3029:31: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3029 |                memp_b_lat[rb] <= #100 INIT_B_int >> (D_WIDTH/2+rb);
+      |                               ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3047:29: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3047 |               mem_b_lat[rb] <= #100 SRVAL_B_int >> rb;
+      |                             ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3049:33: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3049 |                  memp_b_lat[rb] <= #100 SRVAL_B_int >> (D_WIDTH/2+rb);
+      |                                 ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3079:44: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3079 |            if (mem_we_a[wa]) mem [wr_addr_a+wa] <= {mem_width{1'bx}};
+      |                                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3081:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3081 |              if (memp_we_a[wa]) memp [(wr_addr_a/8)+wa] <= {memp_width{1'bx}};
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3093:28: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3093 |              mem [wr_addr_a+wa] <= mem_wr_a[wa];
+      |                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3099:32: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3099 |                memp [(wr_addr_a/8)+wa] <= memp_wr_a[wa];
+      |                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3115:36: Operator NEQ expects 32 bits on the RHS, but RHS's VARREF 'READ_WIDTH_B_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3115 |          end else if (READ_WIDTH_B != READ_WIDTH_B_REG) begin
+      |                                    ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3113:27: Operator NEQ expects 32 bits on the RHS, but RHS's VARREF 'READ_WIDTH_A_REG' generates 7 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3113 |          if (READ_WIDTH_A != READ_WIDTH_A_REG) begin
+      |                           ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3139:44: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3139 |            if (mem_we_b[wb]) mem [wr_addr_b+wb] <= {mem_width{1'bx}};
+      |                                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3141:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3141 |              if (memp_we_b[wb]) memp [(wr_addr_b/8)+wb] <= {memp_width{1'bx}};
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3153:48: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3153 |            mem_rd_b_rf[wb]    <= mem [rd_addr_b+wb];
+      |                                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3156:58: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3156 |                memp_rd_b_rf[wb]        <= memp [rd_addr_b/8+wb];
+      |                                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3161:28: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3161 |              mem [wr_addr_b+wb] <= mem_wr_b[wb];
+      |                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3167:32: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3167 |                memp [(wr_addr_b/8)+wb] <= memp_wr_b[wb];
+      |                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3179:37: Operator COND expects 64 bits on the Conditional True, but Conditional True's REPLICATE generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3179 |   assign mem_rm_doutb = sdp_mode_rd ? {D_WIDTH/2{1'b0}} : {D_WIDTH{1'bx}}<<rd_loops_b;
+      |                                     ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3179:23: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 64 bits.
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3179 |   assign mem_rm_doutb = sdp_mode_rd ? {D_WIDTH/2{1'b0}} : {D_WIDTH{1'bx}}<<rd_loops_b;
+      |                       ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3206:30: Operator DIV expects 64 bits on the RHS, but RHS's VARREF 'clk_period_a' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3206 |          total_clks_a = $time/clk_period_a;
+      |                              ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3256:30: Operator DIV expects 64 bits on the RHS, but RHS's VARREF 'clk_period_b' generates 32 bits.
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 3256 |          total_clks_b = $time/clk_period_b;
+      |                              ^
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:16:20: Signal is not used: 'ddr_commit_addr_i'
+                                                                                                         : ... note: In instance 'lint_mapped_top.implementation'
+   16 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:16:56: Signal is not used: 'ddr_commit_epoch_i'
+                                                                                                         : ... note: In instance 'lint_mapped_top.implementation'
+   16 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                                                        ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:29:22: Signal is not used: 'read_pending'
+                                                                                                         : ... note: In instance 'lint_mapped_top.implementation'
+   29 |  wire boundary_clean,read_pending,write_pending;
+      |                      ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:29:35: Signal is not used: 'write_pending'
+                                                                                                         : ... note: In instance 'lint_mapped_top.implementation'
+   29 |  wire boundary_clean,read_pending,write_pending;
+      |                                   ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/lint_mapped_fixture.sv:28:32: Signal is not used: 'GTS'
+                                                                                                            : ... note: In instance 'lint_mapped_top.glbl'
+   28 | module glbl;wire GSR=1'b0;wire GTS=1'b0;endmodule
+      |                                ^~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:6:20: Bits of signal are not used: 'u_araddr_i'[63:48]
+                                                                                                     : ... note: In instance 'lint_mapped_top.implementation.boundary'
+    6 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:6:31: Bits of signal are not used: 'u_awaddr_i'[63:48]
+                                                                                                     : ... note: In instance 'lint_mapped_top.implementation.boundary'
+    6 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                               ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:7:48: Signal is not used: 'u_wlast_i'
+                                                                                                     : ... note: In instance 'lint_mapped_top.implementation.boundary'
+    7 |  input wire u_arvalid_i,u_awvalid_i,u_wvalid_i,u_wlast_i,u_rready_i,u_bready_i,
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:28: Signal is not used: 'csr_idle'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                            ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:37: Signal is not used: 'csr_busy'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                                     ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:46: Signal is not used: 'csr_quiesce'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                                              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:26:39: Signal is not used: 'comp_active'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   26 |  wire comp_start,comp_ready,comp_done,comp_active,col_start,col_ready,col_done;
+      |                                       ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:30:93: Signal is not used: 'col_words'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   30 |  wire [2047:0] accumulators;wire col_we;wire [4:0] col_addr;wire [63:0] col_data;wire [5:0] col_words;
+      |                                                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:7: Signal is not used: 'ar_owned'
+                                                                                           : ... note: In instance 'lint_mapped_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |       ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:16: Signal is not used: 'aw_owned'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:25: Signal is not used: 'wlast_seen'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:36: Signal is not used: 'final_b'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                    ^~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:44: Signal is not used: 'burst_complete'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                            ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:51: Signal is not used: 'iso_epoch'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                   ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:61: Signal is not used: 'iso_reads'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:71: Signal is not used: 'iso_writes'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                                       ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:8: Signal is not used: 'a_valid_q'
+                                                                                           : ... note: In instance 'lint_mapped_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:18: Signal is not used: 'b_valid_q'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |                  ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:28: Signal is not used: 'c_valid_q'
+                                                                                            : ... note: In instance 'lint_mapped_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |                            ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:24:58: Bits of signal are not used: 'addr'[63:12]
+                                                                                                : ... note: In instance 'lint_mapped_top.implementation.core.dma'
+   24 |  function automatic [4:0] burst_beats(input logic [63:0] addr,input logic [9:0] bytes);
+      |                                                          ^~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:15: Bits of signal are not used: 'ap'[511:504,447:440,383:376,319:312,255:248,191:184,127:120,63:56]
+                                                                                             : ... note: In instance 'lint_mapped_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |               ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:18: Bits of signal are not used: 'bp'[511:448]
+                                                                                             : ... note: In instance 'lint_mapped_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                  ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:33: Bits of signal are not used: 'av'[63,55,47,39,31,23,15,7]
+                                                                                             : ... note: In instance 'lint_mapped_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                 ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:36: Bits of signal are not used: 'bv'[63:56]
+                                                                                             : ... note: In instance 'lint_mapped_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                    ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:553:8: Signal is not used: 'CLOCK_DOMAINS_BIN'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  553 |   wire CLOCK_DOMAINS_BIN;
+      |        ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:580:8: Signal is not used: 'SLEEP_ASYNC_BIN'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  580 |   wire SLEEP_ASYNC_BIN;
+      |        ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:970:27: Signal is not used: 'tmp_mem_tmp'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  970 |   reg [tmp_mem_width-1:0] tmp_mem_tmp = 0;
+      |                           ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:977:11: Signal is not used: 'k'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+  977 |   integer k=0;
+      |           ^
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1011:13: Signal is not used: 'error_bit'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1011 |   reg [6:0] error_bit = 7'b0;
+      |             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1024:22: Signal is not used: 'mem_rm_a'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1024 |   wire [D_WIDTH-1:0] mem_rm_a;
+      |                      ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1025:22: Signal is not used: 'mem_rm_b'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1025 |   wire [D_WIDTH-1:0] mem_rm_b;
+      |                      ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1026:22: Signal is not used: 'mem_wm_a'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1026 |   wire [D_WIDTH-1:0] mem_wm_a;
+      |                      ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1027:22: Signal is not used: 'mem_wm_b'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1027 |   wire [D_WIDTH-1:0] mem_wm_b;
+      |                      ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1054:25: Bits of signal are not used: 'mem_rd_b'[63:32]
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1054 |   reg  [D_WIDTH-1 : 0]  mem_rd_b;
+      |                         ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1069:25: Bits of signal are not used: 'memp_rd_b'[7:4]
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1069 |   reg  [DP_WIDTH-1 : 0] memp_rd_b;
+      |                         ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1075:25: Signal is not driven, nor used: 'memp_a_out'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1075 |   reg [DP_WIDTH-1 : 0]  memp_a_out;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1080:27: Signal is not driven, nor used: 'memp_b_out'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1080 |   reg [DP_WIDTH/2-1 : 0]  memp_b_out;
+      |                           ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1103:7: Signal is not used: 'rd_addr_a_nochange'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1103 |   reg rd_addr_a_nochange = 0;
+      |       ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1111:7: Signal is not used: 'rd_addr_b_nochange'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1111 |   reg rd_addr_b_nochange = 0;
+      |       ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1137:5: Signal is not used: 'en_clk_sync'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1137 | reg en_clk_sync = 1'b0;
+      |     ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1144:16: Bits of signal are not used: 'dp_i'[7]
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1144 |    input [7:0] dp_i
+      |                ^~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1434:5: Signal is not used: 'sleep_is_deasserted'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+ 1434 | reg sleep_is_deasserted;
+      |     ^~~~~~~~~~~~~~~~~~~
+%Warning-SIDEEFFECT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2971:45: Expression side effect may be mishandled
+                                                                                                                       : ... Suggest use a temporary variable in place of this expression
+ 2971 |             {memp_a_lat, mem_a_lat} <= #100 fn_cor_bit(synd_ecc[6:0], mem_rd_b_rf, memp_rd_b_rf);
+      |                                             ^~~~~~~~~~
+%Warning-SIDEEFFECT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2974:45: Expression side effect may be mishandled
+                                                                                                                       : ... Suggest use a temporary variable in place of this expression
+ 2974 |             {memp_a_lat, mem_a_lat} <= #100 fn_cor_bit(synd_ecc[6:0], ram_rd_a, ramp_rd_a);
+      |                                             ^~~~~~~~~~
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1995:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 1995 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2004:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2004 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2011:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2011 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2018:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2018 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2025:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2025 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2032:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2032 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2039:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2039 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2046:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2046 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2053:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2053 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2060:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2060 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2067:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2067 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2074:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2074 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2087:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2087 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2099:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2099 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2106:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2106 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2113:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2113 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2122:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2122 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2129:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2129 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2137:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2137 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2145:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2145 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2157:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2157 |       attr_err = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2170:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2170 |       attr_err = 1'b1;
+      |                ^
+%Warning-INITIALDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2189:15: Non-blocking assignment '<=' in initial/final block
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                       : ... This will be executed as a blocking assignment '='!
+ 2189 |     INIT_MEM  <= #100 1'b1;
+      |               ^~
+%Warning-INITIALDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2190:15: Non-blocking assignment '<=' in initial/final block
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                       : ... This will be executed as a blocking assignment '='!
+ 2190 |     INIT_MEM  <= #200 1'b0;
+      |               ^~
+%Warning-COMBDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2240:57: Non-blocking assignment '<=' in combinational logic process
+                                                                                                                    : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                    : ... This will be executed as a blocking assignment '='!
+ 2240 |     if (READ_WIDTH_A_BIN > READ_WIDTH_B_BIN) rd_loops_f <= READ_WIDTH_A_BIN;
+      |                                                         ^~
+                  *** See https://verilator.org/warn/COMBDLY before disabling this,
+                  else you may end up with different sim results.
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2249:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2249 |   clka_timeout = 0;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2250:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2250 |   clka_done = 0;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2261:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2261 |     t_max_a = 2000;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2258:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2258 |     t_max_a = $time/1.0;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2259:38: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2259 |     @ (negedge CLKARDCLK_in) t_max_a = $time/1.0 - t_max_a;
+      |                                      ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2263:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2263 |   clka_done = 1;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2271:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2271 |   clk_period_a = $time/1.0;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2273:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2273 |   clk_period_a = $time/1.0 - clk_period_a;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2274:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2274 |   clka_toggled = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2282:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2282 |   clk_period_b = $time/1.0;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2284:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2284 |   clk_period_b = $time/1.0 - clk_period_b;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2285:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2285 |   clkb_toggled = 1'b1;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2297:16: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2297 |   clkb_timeout = 0;
+      |                ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2298:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2298 |   clkb_done = 0;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2309:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2309 |     t_max_b = 2000;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2306:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2306 |     t_max_b = $time;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:38: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                      ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2311:13: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2311 |   clkb_done = 1;
+      |             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2317:59: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2317 |      ((t_max_b == 0) || (t_max_a <= t_max_b))) t_coll_max = 2 * t_max_a - 99;
+      |                                                           ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2319:59: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2319 |      ((t_max_a == 0) || (t_max_b <  t_max_a))) t_coll_max = 2 * t_max_b - 99;
+      |                                                           ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2320:59: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2320 |  if ((t_max_a <= 50)  && (t_max_b <= 50))      t_coll_max = 500 -99;
+      |                                                           ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2321:59: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2321 |  if ((t_max_a > 1500) && (t_max_b > 1500))     t_coll_max = 3000 -99;
+      |                                                           ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2642:29: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2642 |       coll_win_wr_clk_b_max = 1'b0;
+      |                             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2643:35: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2643 |       if (clks_done) clkb_changed = 1'b1;
+      |                                   ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2645:20: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2645 |       clkb_changed = 1'b0;
+      |                    ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2706:29: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2706 |       coll_win_rd_clk_a_max = 1'b0;
+      |                             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2707:35: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2707 |       if (clks_done) clka_changed = 1'b1;
+      |                                   ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2709:20: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2709 |       clka_changed = 1'b0;
+      |                    ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2911:26: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2911 |            ram_rd_a[raa] = mem [rd_addr_a+raa];
+      |                          ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2915:29: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 2915 |              ramp_rd_a[raa] = memp [(rd_addr_a/8)+raa];
+      |                             ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3122:21: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 3122 |            INIT_TMP = INIT_BIN[j];
+      |                     ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3129:22: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 3129 |            INITP_TMP = INITP_BIN[j];
+      |                      ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3206:23: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 3206 |          total_clks_a = $time/clk_period_a;
+      |                       ^
+%Warning-BLKSEQ: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3256:23: Blocking assignment '=' in sequential logic process
+                                                                                                                   : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                   : ... Suggest using delayed assignment '<='
+ 3256 |          total_clks_b = $time/clk_period_b;
+      |                       ^
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:281:9: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.SLEEP'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1445:10: ... Location of async usage
+ 1445 |      if (SLEEP_in == 1'b1)
+      |          ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1496:23: ... Location of sync usage
+ 1496 |          SLEEPA_p1 <= SLEEP_in;
+      |                       ^~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1099:24: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.rd_addr_a'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2911:33: ... Location of async usage
+ 2911 |            ram_rd_a[raa] = mem [rd_addr_a+raa];
+      |                                 ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2674:253: ... Location of sync usage
+ 2674 |       $display("Error: [Unisim %s-11] Memory Collision at time %.3f ns.\nA simultaneous WRITE on port B (%h) and READ on port A (%h) occured.\nThe WRITE was successful but the READ may be corrupted. Instance: %m", MODULE_NAME, $time/1000.0, wr_addr_b, rd_addr_a);
+      |                                                                                                                                                                                                                                                             ^~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1106:24: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.rd_addr_b'
+                                                                                                                         : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3015:33: ... Location of async usage
+ 3015 |           mem_rd_b[rbb] <= mem [rd_addr_b+rbb];
+      |                                 ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2610:254: ... Location of sync usage
+ 2610 |       $display("Error: [Unisim %s-5] Memory Collision at time %.3f ns.\nA simultaneous WRITE on port A (%h) and a READ on port B (%h) occured.\nThe WRITE was successful but the READ may be corrupted. Instance: %m", MODULE_NAME, $time/1000.0, wr_addr_a, rd_addr_b);
+      |                                                                                                                                                                                                                                                              ^~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:595:8: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.glblGSR'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2299:7: ... Location of async usage
+ 2299 |   if (glblGSR) @(negedge glblGSR);
+      |       ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1466:11: ... Location of sync usage
+ 1466 |       if (glblGSR)
+      |           ^~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1038:8: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.mem_rst_a'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2909:41: ... Location of async usage
+ 2909 |       if ((mem_rd_en_a || INIT_MEM) && ~mem_rst_a) begin
+      |                                         ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3359:27: ... Location of sync usage
+ 3359 |        if (mem_rd_en_a && mem_rst_a) begin
+      |                           ^~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1037:8: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.mem_rd_en_a'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2909:12: ... Location of async usage
+ 2909 |       if ((mem_rd_en_a || INIT_MEM) && ~mem_rst_a) begin
+      |            ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2704:7: ... Location of sync usage
+ 2704 |   if (mem_rd_en_a === 1'b1 && ~glblGSR && clkb_toggled && (SIM_COLLISION_CHECK_BIN != SIM_COLLISION_CHECK_NONE)) begin
+      |       ^~~~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:629:8: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.ENARDEN_in'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1511:11: ... Location of async usage
+ 1511 |       if (ENARDEN_in && SLEEPA_p2)
+      |           ^~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1454:35: ... Location of sync usage
+ 1454 |          if (sleep_is_asserted && ENARDEN_in)
+      |                                   ^~~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:630:8: Signal flopped as both synchronous and async: 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell.ENBWREN_in'
+                                                                                                                       : ... note: In instance 'lint_mapped_top.implementation.core.a_ram.macro_ram.mapped.macro_cell'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1515:11: ... Location of async usage
+ 1515 |       if (ENBWREN_in && SLEEPB_p2)
+      |           ^~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1460:35: ... Location of sync usage
+ 1460 |          if (sleep_is_asserted && ENBWREN_in)
+      |                                   ^~~~~~~~~~
+%Warning-MULTIDRIVEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1045:27: Signal has multiple driving blocks with different clocking: 'mem'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3079:30: ... Location of first driving block
+ 3079 |            if (mem_we_a[wa]) mem [wr_addr_a+wa] <= {mem_width{1'bx}};
+      |                              ^~~
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3124:14: ... Location of other driving block
+ 3124 |              mem [j*256+i] <= INIT_TMP[i];
+      |              ^~~
+%Warning-MULTIDRIVEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1064:27: Signal has multiple driving blocks with different clocking: 'memp'
+                                                                                                                        : ... note: In instance 'lint_mapped_top.implementation.core.c_ram.macro_ram.mapped.macro_cell'
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3081:33: ... Location of first driving block
+ 3081 |              if (memp_we_a[wa]) memp [(wr_addr_a/8)+wa] <= {memp_width{1'bx}};
+      |                                 ^~~~
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3131:14: ... Location of other driving block
+ 3131 |              memp [j*256+i] <= INITP_TMP[i];
+      |              ^~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.994 MB sources in 19 modules, into 1.596 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 0.518 s (elab=0.104, cvt=0.270, bld=0.000); cpu 0.332 s on 1 threads; alloced 25.980 MB

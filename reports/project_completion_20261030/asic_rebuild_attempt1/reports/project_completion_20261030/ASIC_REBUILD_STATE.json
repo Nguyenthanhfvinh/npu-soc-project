@@ -1,0 +1,24 @@
+{
+  "status": "STOPPED_ON_NONZERO",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/physical.py",
+    "--route"
+  ],
+  "reason": "Fresh flow now legalizes inserted diodes and safely removes only the diagnosed empty ground net; requires actual P&R and dependent stage reruns",
+  "accepted_baseline_archive": "reports/project_completion_20261030/asic_before_rebuild/ARTIFACTS.json",
+  "control_tests": {
+    "normal": "reports/project_completion_20261030/asic_rebuild_controls_0.log",
+    "optimized": "reports/project_completion_20261030/asic_rebuild_controls_1.log",
+    "tests_per_mode": 20
+  },
+  "physical_signoff": false,
+  "hold_optimization_margin_ns": 0.05,
+  "phase": 0,
+  "phase_count": 7,
+  "started_utc": "2026-10-30T04:48:26.074230+00:00",
+  "current_log": "reports/project_completion_20261030/asic_rebuild_0_physical.log",
+  "returncode": 1,
+  "finished_utc": "2026-10-30T05:11:14.141348+00:00"
+}

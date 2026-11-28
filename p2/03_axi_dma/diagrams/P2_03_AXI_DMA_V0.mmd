@@ -1,0 +1,13 @@
+flowchart TB
+    CTL["P2-01 Command Controller / Stage Interface"] --> VAL["Stage Validator + Accepted Job Snapshot"]
+    VAL --> PLAN["Burst Legalizer: 8-byte, <=16 beats, 4KiB split"]
+    PLAN --> SEL{Stage type}
+    SEL -->|READ_A / READ_B| RD["Read Engine: AR then R"]
+    SEL -->|WRITE_C| WR["Write Engine: independent AW and W, then B"]
+    RD --> A["A/B Buffer: commit only after successful stage"]
+    C["P2-02 Packed C Collector Output"] --> WR
+    RD <-->|AR/R| BUS["Behavioral AXI Target / Addressed DDR"]
+    WR <-->|AW/W/B| BUS
+    RD --> D["Fault / Abort / Quarantine"]
+    WR --> D
+    D --> CTL

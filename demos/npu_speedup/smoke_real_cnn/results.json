@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-18T16:54:25.876685+00:00",
+  "scope": "CVA6/Cheshire RTL simulation; 100 MHz modeled clock; not board measurements",
+  "weights": "Static B prepacked offline for NPU; logical B cached for CPU. Dynamic A packing included.",
+  "cpu": "RV64IMAC scalar C GEMM, GCC -O2; private caches enabled; fresh boot each sample",
+  "timing": "rdcycle with memory fences; setup HAL init and golden comparisons excluded in both modes; polling completion",
+  "simulator": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_build/npu_cheshire",
+  "simulator_sha256": "c58c96ca9dbc4e220b661c3754eb76d5d9659aa07ae463cac9c87d147d62642d",
+  "firmware_sha256": "43e3c6d6edc991ebf2fb181bb30f0168d7b775715b93497c9edb8bf4ad618459",
+  "source_sha256": "40b650837de7b0febaed1ce9c3ba36a47e03ff2e43de4eae539b760052947635",
+  "repetitions": 1,
+  "cases": [
+    {
+      "m": 676,
+      "n": 8,
+      "k": 9,
+      "macs": 48672,
+      "speedup": 1.3682410192738756,
+      "cpu_cycles": 985191,
+      "npu_cycles": 720042,
+      "samples": {
+        "cpu": [
+          {
+            "cycles": 985191,
+            "packing_cycles": 0,
+            "submit_dma_compute_poll_cycles": 0,
+            "unpack_cycles": 0,
+            "retired_instructions": 546241,
+            "output_sha256": "8c507b0b4764a216c03dd059db72cd253cb7bfc22ec14e1825598c1e35855a92",
+            "execution": {
+              "status": "PASS",
+              "cycles": 1103843,
+              "retired_instructions": 595037,
+              "fence_instructions": 3,
+              "wfi_instructions": 1,
+              "mret_instructions": 0,
+              "cpu_sleep_cycles": 230,
+              "meip_cycles": 0,
+              "isr_claims": 14829735431805717965,
+              "isr_completes": 14829735431805717965,
+              "tensor_comparisons": 5408,
+              "prediction": 14829735431805717965,
+              "npu_write_beats": 0,
+              "ddr_written_bytes": 43480,
+              "isolation_ack_cycles": 0,
+              "target_resets": 0,
+              "cancelled_beats": 0,
+              "dropped_replays": 0,
+              "actual_cva6": true,
+              "actual_cheshire": true,
+              "assertions_enabled": true,
+              "ddr_read_beats": 9022,
+              "ddr_write_beats": 8142,
+              "npu_read_beats": 0,
+              "clock_hz": 100000000,
+              "aggregate_bus_MB_s": 12.4395,
+              "audit_mac_events": 0,
+              "audit_job_starts": 0,
+              "audit_compute_starts": 0,
+              "retired_rdcycle": 2,
+              "retired_rdinstret": 2
+            }
+          }
+        ],
+        "npu": [
+          {
+            "cycles": 720042,
+            "packing_cycles": 131950,
+            "submit_dma_compute_poll_cycles": 63632,
+            "unpack_cycles": 524460,
+            "retired_instructions": 233129,
+            "output_sha256": "8c507b0b4764a216c03dd059db72cd253cb7bfc22ec14e1825598c1e35855a92",
+            "execution": {
+              "status": "PASS",
+              "cycles": 840264,
+              "retired_instructions": 281989,
+              "fence_instructions": 7,
+              "wfi_instructions": 1,
+              "mret_instructions": 0,
+              "cpu_sleep_cycles": 230,
+              "meip_cycles": 0,
+              "isr_claims": 14829735431805717965,
+              "isr_completes": 14829735431805717965,
+              "tensor_comparisons": 5408,
+              "prediction": 14829735431805717965,
+              "npu_write_beats": 2720,
+              "ddr_written_bytes": 109143,
+              "isolation_ack_cycles": 0,
+              "target_resets": 0,
+              "cancelled_beats": 0,
+              "dropped_replays": 0,
+              "actual_cva6": true,
+              "actual_cheshire": true,
+              "assertions_enabled": true,
+              "ddr_read_beats": 25570,
+              "ddr_write_beats": 16364,
+              "npu_read_beats": 10880,
+              "clock_hz": 100000000,
+              "aggregate_bus_MB_s": 39.9246,
+              "audit_mac_events": 48672,
+              "audit_job_starts": 1,
+              "audit_compute_starts": 85,
+              "retired_rdcycle": 4,
+              "retired_rdinstret": 2
+            }
+          }
+        ]
+      },
+      "dataset": "trained_mnist",
+      "name": "cnn_conv",
+      "statistics": {
+        "cpu": {
+          "median": 985191,
+          "minimum": 985191,
+          "maximum": 985191
+        },
+        "npu": {
+          "median": 720042,
+          "minimum": 720042,
+          "maximum": 720042
+        }
+      }
+    }
+  ],
+  "finished_utc": "2026-11-18T16:58:04.567170+00:00",
+  "artifacts_sha256": {
+    "benchmark.bin": "48e1b83c2d8db644c2d426d70af5191bc610fe0312a021e3a9d05e13afa34cff",
+    "benchmark.dump": "26fce95a111d146124aa9444081d846d6140a8f8b83b1d28e87f1dacf682b8d4",
+    "benchmark.elf": "43e3c6d6edc991ebf2fb181bb30f0168d7b775715b93497c9edb8bf4ad618459",
+    "compile.log": "658703a6570797387d86de24be2a5960c1630c5f86691e926815a33b7530b6e3",
+    "m676_n8_k9/a.bin": "7ff668610f2d345804775d7943c7e11166b1b43423ed8b5ad915a8035b1ccfdd",
+    "m676_n8_k9/b.bin": "88907402a473eda227b664bc4be79aa73130351bc4808415415cee0d81b8fa52",
+    "m676_n8_k9/b_packed.bin": "517c6abfabe84bd1e7b8b605143067fc07167d8681c3f0acf49130cab06de253",
+    "m676_n8_k9/cpu_0.json": "7dd746e1f5505bbfe55bd6d13701aa6b704d31c1d078bbd71db94e5e685bbc3f",
+    "m676_n8_k9/cpu_0.json.C.bin": "75edcad568b7cdb10166128a6489cadb39f918f6c309cb60973c1afe4947f890",
+    "m676_n8_k9/cpu_0.log": "c0c8404f04574ebe7b78c46743f804f38497c2566cc1ab897814a986b57bbc0d",
+    "m676_n8_k9/cpu_0.maps.txt": "4476914deeeda9f7ff3936ce9172157285915cef20646f5c24702de0857d4897",
+    "m676_n8_k9/cpu_0.params.bin": "6b8e15b232cfe1b48814d7282eba1bbb0cb304292ea733db8ddb502dbe50453a",
+    "m676_n8_k9/golden.bin": "8c507b0b4764a216c03dd059db72cd253cb7bfc22ec14e1825598c1e35855a92",
+    "m676_n8_k9/npu_0.json": "18579603a22adc9ef3251cbbb0b4919d4264bacc4824eca05d1a0c8ad88d81a0",
+    "m676_n8_k9/npu_0.json.C.bin": "b2bfa27b6f6d6252bac546f68058510686bb7fd6cc2fe4cab66c4ff2147e5b13",
+    "m676_n8_k9/npu_0.log": "d9c62cfd356463d0f0a5a0bae9318dcd0d6d85d154e6b946bffa1c6ca9d2df8d",
+    "m676_n8_k9/npu_0.maps.txt": "3ab6d1fa341549d54b04da82405ae5a7b58bab36a6c60481779047044fb45f70",
+    "m676_n8_k9/npu_0.params.bin": "17bf3cd52b5aba3eb8524091328aa07a9934fab67ec8097da615624432d6523d",
+    "objcopy.log": "3ec33157cfc4c5103565c658b598fc57b299a58b7f8cf5fb1faed7c89b3385a0"
+  }
+}

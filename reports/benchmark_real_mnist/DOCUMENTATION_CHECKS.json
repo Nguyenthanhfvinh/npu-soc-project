@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-11-18T17:34:25.202411+00:00",
+  "scope": "Updated Markdown links and real-MNIST source record hashes; no new inference, FPGA or ASIC execution",
+  "documents_checked": 9,
+  "local_links_checked": 143,
+  "source_records_checked": 31,
+  "errors": [],
+  "documents_sha256": {
+    "README.md": "624103f38b568cbfb711a4eca7167fa9885e93dcd5fd034b2f932844e8dba018",
+    "PROJECT_STATUS_REPORT.md": "3836661419b80c982f2bd34c7b8f417dae839401ce3807d8f2a71f44b976ea13",
+    "reports/README.md": "245bd9850edf6b86ad02a20a93cb7f13f84cad2f792e0a1b1564377b54bdbcc6",
+    "reports/benchmark_real_mnist/README.md": "26cfbb73d7d656af25551ac588b16dabb4c937c7696417e055965a92b4bb1db0",
+    "reports/benchmark_20261111/README.md": "f5fbffa4aacac4124fdfbb627118adbed54357f6202e62103c5937de20e7d4a3",
+    "reports/do_an_npu/README.md": "0c6eb637c0dfff18b18fa7c826582e30324b3c3f10bde20389a10d120770aaa7",
+    "demos/README.md": "250fec08b7294cf326e444fedc0a453a95323ca9de8adc884f0c927ef0d351af",
+    "demos/mnist_app/README.md": "9c522f9cd6ac41c9e4950fe003f946be40e34fd82195bb6e93f2ada6a026f8cd",
+    "demos/npu_speedup/README.md": "77a7ec7f0a0a080d1bff22c8adc21a07dbf3fc6f4dc4649dd96dd56ab9ab4fc4"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETED_ACTUAL_RUNS",
+  "started_utc": "2026-11-01T02:42:17.637657+00:00",
+  "scope": "Serial native FPGA implementation then full DUT EQY; negative results retained",
+  "fpga_returncode": 1,
+  "proof_started_utc": "2026-11-01T02:43:32.646206+00:00",
+  "proof_returncode": 1,
+  "finished_utc": "2026-11-01T03:07:13.600549+00:00"
+}

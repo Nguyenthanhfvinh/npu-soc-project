@@ -1,0 +1,21 @@
+flowchart LR
+    DDR["System Memory DDR<br/>Packed A / B / C"]
+    DMA["NPU AXI4 DMA<br/>64-bit / <=16 beats / 4 KiB split"]
+    A["A Scratchpad<br/>64 x 64-bit = 512 B"]
+    B["B Scratchpad<br/>64 x 64-bit = 512 B"]
+    FEED["Operand Feeder<br/>8 A bytes + 8 B bytes / cycle<br/>Skew + lane-valid"]
+    PE["8 x 8 INT8 PE Array<br/>64 local INT32 accumulators"]
+    COL["Output Collector<br/>64-bit segments"]
+    C["C Scratchpad<br/>32 x 64-bit = 256 B"]
+    CTRL["Tile & K-Chunk Controller"]
+    DDR <-->|"AXI4"| DMA
+    DMA -->|"LOAD_A 512 B"| A
+    DMA -->|"LOAD_B 512 B"| B
+    A --> FEED
+    B --> FEED
+    FEED --> PE
+    PE --> COL --> C
+    C -->|"WRITE_C 256 B"| DMA
+    CTRL -.-> DMA
+    CTRL -.-> FEED
+    CTRL -.-> COL

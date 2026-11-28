@@ -1,0 +1,73 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/05_soc_integration_verification/verify_handoff.py --worker P203
+Return code: 0
+STDOUT:
+test_action_read_from_ddr (test_axi_dma.TestActionAdapter.test_action_read_from_ddr) ... ok
+test_mutate_all_fields (test_axi_dma.TestActionAdapter.test_mutate_all_fields) ... ok
+test_write_checked_stage (test_axi_dma.TestActionAdapter.test_write_checked_stage) ... ok
+test_abort_read_inflight (test_axi_dma.TestAxiReadWrite.test_abort_read_inflight) ... ok
+test_abort_read_wait_ar (test_axi_dma.TestAxiReadWrite.test_abort_read_wait_ar) ... ok
+test_abort_write_midburst (test_axi_dma.TestAxiReadWrite.test_abort_write_midburst) ... ok
+test_bresp_stalled_payload (test_axi_dma.TestAxiReadWrite.test_bresp_stalled_payload) ... ok
+test_illegal_rlast (test_axi_dma.TestAxiReadWrite.test_illegal_rlast) ... ok
+test_memory_overlap (test_axi_dma.TestAxiReadWrite.test_memory_overlap) ... ok
+test_multi_region_burst_page (test_axi_dma.TestAxiReadWrite.test_multi_region_burst_page) ... ok
+test_mutated_address_fail_scoreboard (test_axi_dma.TestAxiReadWrite.test_mutated_address_fail_scoreboard) ... ok
+test_r_payload_held_valid (test_axi_dma.TestAxiReadWrite.test_r_payload_held_valid) ... ok
+test_read_error_drain_burst (test_axi_dma.TestAxiReadWrite.test_read_error_drain_burst) ... ok
+test_read_no_stall (test_axi_dma.TestAxiReadWrite.test_read_no_stall) ... ok
+test_read_stalls_stable (test_axi_dma.TestAxiReadWrite.test_read_stalls_stable) ... ok
+test_read_unmapped (test_axi_dma.TestAxiReadWrite.test_read_unmapped) ... ok
+test_stage_invalid (test_axi_dma.TestAxiReadWrite.test_stage_invalid) ... ok
+test_tampered_trace_detected (test_axi_dma.TestAxiReadWrite.test_tampered_trace_detected) ... ok
+test_timeout_not_success (test_axi_dma.TestAxiReadWrite.test_timeout_not_success) ... ok
+test_write_await_bresp (test_axi_dma.TestAxiReadWrite.test_write_await_bresp) ... ok
+test_write_error_after_data (test_axi_dma.TestAxiReadWrite.test_write_error_after_data) ... ok
+test_write_no_stall (test_axi_dma.TestAxiReadWrite.test_write_no_stall) ... ok
+test_write_readonly (test_axi_dma.TestAxiReadWrite.test_write_readonly) ... ok
+test_write_stall (test_axi_dma.TestAxiReadWrite.test_write_stall) ... ok
+test_85_output_tiles_packed_addresses (test_axi_dma.TestCNNStageTransfers.test_85_output_tiles_packed_addresses) ... ok
+test_exact_page (test_axi_dma.TestLegalize.test_exact_page) ... ok
+test_invalid_alignment (test_axi_dma.TestLegalize.test_invalid_alignment) ... ok
+test_invalid_types (test_axi_dma.TestLegalize.test_invalid_types) ... ok
+test_page_split (test_axi_dma.TestLegalize.test_page_split) ... ok
+test_regular_a (test_axi_dma.TestLegalize.test_regular_a) ... ok
+test_regular_c (test_axi_dma.TestLegalize.test_regular_c) ... ok
+test_abort_waiting_bresp (test_axi_dma.TestProtocolMutation.test_abort_waiting_bresp) ... ok
+test_early_wlast_detected (test_axi_dma.TestProtocolMutation.test_early_wlast_detected) ... ok
+test_premature_b_detected (test_axi_dma.TestProtocolMutation.test_premature_b_detected) ... ok
+test_8byte_aligned_page_edge_bases_match_golden (test_integration.IntegrationTests.test_8byte_aligned_page_edge_bases_match_golden) ... ok
+test_all_five_mutated_action_fields_fail_before_transport_access (test_integration.IntegrationTests.test_all_five_mutated_action_fields_fail_before_transport_access) ... ok
+test_error_after_first_tile_keeps_partial_c_invalid (test_integration.IntegrationTests.test_error_after_first_tile_keeps_partial_c_invalid) ... ok
+test_final_bresp_stall_cannot_raise_done (test_integration.IntegrationTests.test_final_bresp_stall_cannot_raise_done) ... ok
+test_full_fc_cnn_and_tails_use_actual_axi_data_and_compute (test_integration.IntegrationTests.test_full_fc_cnn_and_tails_use_actual_axi_data_and_compute) ... ok
+test_hard_reset_and_identical_new_job_reject_stale_dma (test_integration.IntegrationTests.test_hard_reset_and_identical_new_job_reject_stale_dma) ... ok
+test_malformed_read_last_is_quarantined_without_controller_ack (test_integration.IntegrationTests.test_malformed_read_last_is_quarantined_without_controller_ack) ... ok
+test_random_and_dependency_stalls_preserve_gemm (test_integration.IntegrationTests.test_random_and_dependency_stalls_preserve_gemm) ... ok
+test_read_and_write_faults_stop_future_stages_and_map_abi_errors (test_integration.IntegrationTests.test_read_and_write_faults_stop_future_stages_and_map_abi_errors) ... ok
+test_read_buffer_commits_only_after_entire_stage (test_integration.IntegrationTests.test_read_buffer_commits_only_after_entire_stage) ... ok
+test_soft_reset_before_dma_engine_start_drains_offered_stage (test_integration.IntegrationTests.test_soft_reset_before_dma_engine_start_drains_offered_stage) ... ok
+test_soft_reset_during_dma_drains_only_offered_burst_no_ghost_done (test_integration.IntegrationTests.test_soft_reset_during_dma_drains_only_offered_burst_no_ghost_done) ... ok
+test_abort_with_w_accepted_before_aw_still_drains_address_and_b (test_regressions.RegressionTests.test_abort_with_w_accepted_before_aw_still_drains_address_and_b) ... ok
+test_aw_before_w_and_simultaneous_acceptance (test_regressions.RegressionTests.test_aw_before_w_and_simultaneous_acceptance) ... ok
+test_cross_page_and_over_16_beats_rejected (test_regressions.RegressionTests.test_cross_page_and_over_16_beats_rejected) ... ok
+test_fixed_stage_adapter_rejects_matching_but_illegal_descriptors (test_regressions.RegressionTests.test_fixed_stage_adapter_rejects_matching_but_illegal_descriptors) ... ok
+test_handshake_and_bool_metadata_must_be_consistent (test_regressions.RegressionTests.test_handshake_and_bool_metadata_must_be_consistent) ... ok
+test_incomplete_read_and_offered_aw_rejected (test_regressions.RegressionTests.test_incomplete_read_and_offered_aw_rejected) ... ok
+test_independent_aw_hold_detects_valid_withdrawal_while_w_advances (test_regressions.RegressionTests.test_independent_aw_hold_detects_valid_withdrawal_while_w_advances) ... ok
+test_invalid_injections_and_abort_cycle_are_rejected (test_regressions.RegressionTests.test_invalid_injections_and_abort_cycle_are_rejected) ... ok
+test_invalid_memory_accesses_raise_instead_of_negative_slices (test_regressions.RegressionTests.test_invalid_memory_accesses_raise_instead_of_negative_slices) ... ok
+test_invalid_signals_do_not_advance_or_write (test_regressions.RegressionTests.test_invalid_signals_do_not_advance_or_write) ... ok
+test_malformed_rlast_never_claims_clean_quiescence (test_regressions.RegressionTests.test_malformed_rlast_never_claims_clean_quiescence) ... ok
+test_missing_bresp_rejected_but_explicit_prefix_allowed (test_regressions.RegressionTests.test_missing_bresp_rejected_but_explicit_prefix_allowed) ... ok
+test_premature_r_or_b_valid_rejected_even_if_not_ready (test_regressions.RegressionTests.test_premature_r_or_b_valid_rejected_even_if_not_ready) ... ok
+test_slave_waiting_for_wvalid_before_awready_does_not_deadlock (test_regressions.RegressionTests.test_slave_waiting_for_wvalid_before_awready_does_not_deadlock) ... ok
+test_w_before_aw_is_buffered_and_committed_once (test_regressions.RegressionTests.test_w_before_aw_is_buffered_and_committed_once) ... ok
+test_committed_report_bytes_and_cli_check (test_reports.ReportTests.test_committed_report_bytes_and_cli_check) ... ok
+test_matrix_workload_report_matches_full_installed_execution (test_reports.ReportTests.test_matrix_workload_report_matches_full_installed_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 1.064s
+
+OK
+
+STDERR:

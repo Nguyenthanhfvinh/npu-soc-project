@@ -1,0 +1,3 @@
+CHECK PASS: 57 files; 3 synthetic network cases
+
+STDERR:

@@ -1,0 +1,50 @@
+{
+  "model": "p3\\04_trained_workloads\\artifacts\\cnn.json",
+  "model_sha256": "9e9dd7d087c1234d3fa675d7148ace7d35f5410a9fb60e7cb3b38ba41e935f77",
+  "conv_bias_multiplier_shift_le_i32": [
+    -1863,
+    2573,
+    -51,
+    -324,
+    1492,
+    -1080,
+    -195,
+    -12,
+    1697394386,
+    39
+  ],
+  "coefficient_sha256": "cc00c9577483831203d89ffbf6dff54282312334ab84e3479ffcd1cb168029fb",
+  "mnist_archive_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "input_tensor_sha256": "102f936c1607d58e4e81044005738a8ebd2d52f0175fcd95f9b1e5a2825a61e4",
+  "input_order": "MNIST x_test[0:10000], quantized in C row-major order",
+  "csr_workbook_sha256": "3e7a83c7e9919bfc022b4309705c008acd4e3e37da91f619c15150c899d80074",
+  "rtl_sha256": {
+    "m_cnn_postproc.sv": "0b623fcf50431a524fdfe3cd67c5bf4f1788fb57d216409c8c9bf5bfdeaf15c9",
+    "m_csr_sync_fifo.sv": "7840c8d1c07ac521206c861edbe087a74f52432cad93a67bfab0a5163ccc8a9d",
+    "m_zed_ctrl_csr.sv": "b226a54f52645b38db3b09ac0765ce86bde8aab6734b6d3daf348cb7041b3fb4",
+    "npu_array.sv": "b7e60bb1fe4077d2446b1c15a67cbe2c2bff331a4b9cf70008ff83a9962cb33b",
+    "npu_axi_dma.sv": "9f9de0130781cc2ba4d8563fea8477cd0b7e7c3695f43df3d705bb2e9af86219",
+    "npu_axi_isolation.sv": "dff42e39b962c257f4490c7dbb09896cc1c7d13f12c678d645163e922d27bd86",
+    "npu_collector.sv": "7f662bbdd8e41d38036647c18539d8b68f3932b3b9b5a2f3217a3411b839a7d3",
+    "npu_compute.sv": "a0928de5a6dc9b5a4c9b133297cc6dbede2b3fb78331e27de3ba947cc82b264a",
+    "npu_controller.sv": "953dc6171240bfb1da92e36e7aee7c12dd8226ed76d855ba4a5597fd896a1de9",
+    "npu_csr.sv": "e40f26e090a152f9b76ef1bfe03aacfb82b5ff3496c4bd1fc9e1bb811ac588f2",
+    "npu_isolation_guard.sv": "aebde8ec12ab2292e7980c83b7f24eb7d1e661507a279993c7bcae3464261a72",
+    "npu_pe.sv": "a445e4c02d865c029f3bf53555767ee5b467d7d10dd17f8cae65a95f4fb9f972",
+    "npu_platform_wrapper.sv": "2898d9385ae2590fbdca1de045a1406644fb6b2eeb61c7c65333eedb78a7a3a0",
+    "npu_scratchpad.sv": "77317362a526a12950577dd7af9532ef22402ff0da935cd3fed9142318ea0de6",
+    "npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "npu_sram_macro.sv": "5c41e1269051ed4c0201991fd0c49541eafb9da8cf98763a96a08cffa6996568",
+    "npu_top.sv": "6843834b0f76aa260946ec6438e9a679046fa0301ddc2f7d131158b8eb7405d9",
+    "zedboard_axil_bridge.sv": "4c769d8667c4c261b98d72fca2736a20b99e1a8ef9a4324c47e49cb989a34527",
+    "zedboard_npu_subsys.sv": "53921d20dc40bf49cf9d4ba3503f07842a3cb202b71238622d042b671ce9522a",
+    "zedboard_npu_subsys_v.v": "d1b0e22945d61f2a8c03c5d4002e52a9c512680886b83c809a7cbecb5b8d1e46"
+  },
+  "artifacts": {
+    "firmware\\zedboard_demo_symbols.tcl": "3c2667f686936a56914a348e6cabf1eeb0f05bbda35a3b30a2349ef53a6921e0",
+    "firmware\\zedboard_npu_demo.elf": "74b999382238e1c0530f0b62a672920bb1d4f841a746b80e6eab8dba2d637db6",
+    "hardware\\zedboard_soc_wrapper.bit": "c76dc5aadfd0482e04d0c5f672028815f8a0ccf3acf2cded4b21f0d93ade8b49",
+    "hardware\\zedboard_soc_wrapper.xsa": "86ea373419dfe2e1afafaa4854bf7e663a7a13864c8627c1db46b521e056d4f7"
+  },
+  "ps_init_sha256": "201e974807d65371f57914804803fbeff5f7cf964d129d42e576945e205bdce5"
+}

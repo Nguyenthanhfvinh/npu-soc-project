@@ -1,0 +1,73 @@
+RESET MACRO EQUIVALENCE PASS: AMD models, 32 variants, directed/random simulation and temporal induction; no netlist ECO applied
+Original CUT=0 baseline; CVA6 X1Y6:X3Y8; UI spill follows all observed MIG RAM regions
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_baseline_locality.py", line 122, in <module>
+    elif args.run:run(args)
+                  ~~~^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_baseline_locality.py", line 79, in run
+    run_vivado(HERE/'baseline_locality.tcl',name,[win(HERE),win(checkpoint),name,win(reference_checkpoint)])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 54, in run_vivado
+    need(result.returncode==0,name+' failed: '+str(stream)+'\n'+stream.read_text(errors='replace')[-5000:])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 20, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: closure_baseline_locality_r1_20261101 failed: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_r1_20261101_invocation.txt
+5.328 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:43 ; elapsed = 00:00:17 . Memory (MB): peak = 10735.328 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/npu_vcu118_closure_baseline_locality_r1_20261101.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:51 ; elapsed = 00:00:25 . Memory (MB): peak = 10735.328 ; gain = 0.000
+## report_timing_summary -report_unconstrained -check_timing_verbose -file "$root/reports/${name}_timing.txt"
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+report_timing_summary: Time (s): cpu = 00:00:22 ; elapsed = 00:00:09 . Memory (MB): peak = 10735.328 ; gain = 0.000
+## report_timing -max_paths 30 -path_type full_clock_expanded -file "$root/reports/${name}_paths.txt"
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 30 -nworst 1 -delay_type max -sort_by slack.
+## report_timing -delay_type min -max_paths 20 -path_type full_clock_expanded -file "$root/reports/${name}_hold_paths.txt"
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type min -sort_by slack.
+## report_bus_skew -max_paths 100 -warn_on_violation -file "$root/reports/${name}_bus_skew.txt"
+## report_utilization -hierarchical -file "$root/reports/${name}_utilization.txt"
+report_utilization: Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 10735.328 ; gain = 0.000
+## report_route_status -file "$root/reports/${name}_status.txt"
+## report_drc -file "$root/reports/${name}_drc.txt"
+Command: report_drc -file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_r1_20261101_drc.txt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_r1_20261101_drc.txt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:01:06 ; elapsed = 00:00:29 . Memory (MB): peak = 10735.328 ; gain = 0.000
+## report_cdc -file "$root/reports/${name}_cdc.txt"
+INFO: [Timing 38-433] Consider using Xilinx recommended XPM_CDC modules to avoid Critical severities
+INFO: [Timing 38-314] The report_cdc command only analyzes and reports clock domain crossing paths where clocks have been defined on both source and destination sides. Ports with no input delay constraint are skipped. Please run check_timing to verify there are no missing clock definitions in your design, nor any unconstrained input port.
+## report_methodology -file "$root/reports/${name}_methodology.txt"
+Command: report_methodology -file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_r1_20261101_methodology.txt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 4 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_r1_20261101_methodology.txt.
+report_methodology completed successfully
+report_methodology: Time (s): cpu = 00:03:00 ; elapsed = 00:00:57 . Memory (MB): peak = 10735.328 ; gain = 0.000
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+get_timing_paths: Time (s): cpu = 00:00:39 ; elapsed = 00:00:16 . Memory (MB): peak = 10735.328 ; gain = 0.000
+## set wns [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+## set whs [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+## set errors [llength [get_drc_violations -quiet -filter {SEVERITY == Error}]]
+## set blackboxes [llength [get_cells -hier -quiet -filter {IS_BLACKBOX == 1 && IS_PRIMITIVE == 0}]]
+## set f [open "$root/reports/${name}_acceptance.json" w]
+## puts $f "{\"setup_wns_ns\":$wns,\"hold_whs_ns\":$whs,\"drc_errors\":$errors,\"unresolved_blackboxes\":$blackboxes,\"directive\":\"$directive\",\"physical_signoff\":false}"
+## close $f
+## if {$wns eq "" || $whs eq "" || $wns < 0 || $whs < 0 || $errors != 0 || $blackboxes != 0} {
+##     error "Candidate did not close timing/DRC; reports and checkpoint retained"
+## }
+Candidate did not close timing/DRC; reports and checkpoint retained
+    while executing
+"error "Candidate did not close timing/DRC; reports and checkpoint retained""
+    invoked from within
+"if {$wns eq "" || $whs eq "" || $wns < 0 || $whs < 0 || $errors != 0 || $blackboxes != 0} {
+    error "Candidate did not close timing/DRC; reports and..."
+    (file "D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/closure_baseline_locality_r1_20261101/generated/implementation_reports.tcl" line 18)
+
+    while executing
+"source "$generated/implementation_reports.tcl""
+    (file "D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/baseline_locality.tcl" line 75)
+INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 12:06:33 2026...
+

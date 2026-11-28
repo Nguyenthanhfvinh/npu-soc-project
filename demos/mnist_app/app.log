@@ -1,0 +1,18 @@
+2026-11-18 23:05:07,864 ERROR RTL measurement
+Traceback (most recent call last):
+  File "D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\demos\mnist_app\app.py", line 429, in work
+    raise RuntimeError('Backend RTL chưa chạy được.\nKiểm tra Ubuntu WSL và compiler RISC-V.\n\n'+detail)
+RuntimeError: Backend RTL chưa chạy được.
+Kiểm tra Ubuntu WSL và compiler RISC-V.
+
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 236, in <module>
+    execute(json.loads(args.request.read_text(encoding='utf-8')),args.out)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 83, in execute
+    bound_simulator,manifest,manifest_sha=verified_simulator()
+                                          ~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/simulator_binding.py", line 22, in verified_simulator
+    raise ValueError('RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.')
+ValueError: RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.
+

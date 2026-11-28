@@ -1,0 +1,151 @@
+{
+  "compiler": "npu_codegen_v1.0",
+  "dma_base": "0x80400000",
+  "weight_region_base": "0x80600000",
+  "models": {
+    "mnist_mlp": {
+      "layers": [
+        {
+          "name": "fc1",
+          "op": "NPU_GEMM_FUSED_POST",
+          "M": 1,
+          "N": 100,
+          "K": 784,
+          "tiles_P_R_Q": [
+            1,
+            13,
+            13
+          ],
+          "action_count": 533,
+          "a_dma_addr": "0x80400000",
+          "b_dma_addr": "0x80600000",
+          "c_dma_addr": "0x807C0000",
+          "requant_mult": 1863945518,
+          "requant_shift": 42,
+          "relu": true,
+          "weights": {
+            "name": "mlp_fc1_weights_packed",
+            "offset": 0,
+            "dma_addr": "0x80600000",
+            "bytes": 86528,
+            "sha256": "2bf0026e52e4151ab78128282de2b95ba7580acf16c03cf1f4a1ab619b3f8b45"
+          },
+          "bias": {
+            "name": "mlp_fc1_bias",
+            "offset": 88576,
+            "dma_addr": "0x80615A00",
+            "bytes": 400,
+            "sha256": "c7987d46389df7d8159461c1d55498d08f381d77dac24196500f35eadd12bd0c"
+          }
+        },
+        {
+          "name": "fc2",
+          "op": "NPU_GEMM_LOGITS",
+          "M": 1,
+          "N": 10,
+          "K": 100,
+          "tiles_P_R_Q": [
+            1,
+            2,
+            2
+          ],
+          "action_count": 16,
+          "a_dma_addr": "0x80400000",
+          "b_dma_addr": "0x80615200",
+          "c_dma_addr": "0x807C0000",
+          "relu": false,
+          "weights": {
+            "name": "mlp_fc2_weights_packed",
+            "offset": 86528,
+            "dma_addr": "0x80615200",
+            "bytes": 2048,
+            "sha256": "165e88fed8cce9879af10e0b61c2e2141dd9a6302e4a13ac8f5b0a9345659b4d"
+          },
+          "bias": {
+            "name": "mlp_fc2_bias",
+            "offset": 88976,
+            "dma_addr": "0x80615B90",
+            "bytes": 40,
+            "sha256": "1c2dba2c3b23fe2e52a246a65581d8476e23095f2a596c7a911981f2ed720238"
+          }
+        }
+      ]
+    },
+    "mnist_cnn": {
+      "layers": [
+        {
+          "name": "conv1_im2col_gemm",
+          "op": "NPU_CONV3X3_IM2COL_GEMM_FUSED_POST_POOL2X2",
+          "M": 676,
+          "N": 8,
+          "K": 9,
+          "tiles_P_R_Q": [
+            85,
+            1,
+            1
+          ],
+          "action_count": 425,
+          "a_dma_addr": "0x80400000",
+          "b_dma_addr": "0x80615BB8",
+          "c_dma_addr": "0x807C0000",
+          "requant_mult": 1697394386,
+          "requant_shift": 39,
+          "relu": true,
+          "weights": {
+            "name": "cnn_conv1_weights_packed",
+            "offset": 89016,
+            "dma_addr": "0x80615BB8",
+            "bytes": 43520,
+            "sha256": "517c6abfabe84bd1e7b8b605143067fc07167d8681c3f0acf49130cab06de253"
+          },
+          "bias": {
+            "name": "cnn_conv1_bias",
+            "offset": 155064,
+            "dma_addr": "0x80625DB8",
+            "bytes": 32,
+            "sha256": "58c04c7269778845fd64399b398893c0c999420f270652f2b0799e4cddc79ca9"
+          }
+        },
+        {
+          "name": "fc_logits",
+          "op": "NPU_GEMM_LOGITS",
+          "M": 1,
+          "N": 10,
+          "K": 1352,
+          "tiles_P_R_Q": [
+            1,
+            2,
+            22
+          ],
+          "action_count": 136,
+          "a_dma_addr": "0x80400000",
+          "b_dma_addr": "0x806205B8",
+          "c_dma_addr": "0x807C0000",
+          "relu": false,
+          "weights": {
+            "name": "cnn_fc_weights_packed",
+            "offset": 132536,
+            "dma_addr": "0x806205B8",
+            "bytes": 22528,
+            "sha256": "32f7d52f70b965284d793fa77a661ed32720db5a34ae73ac0a0b49047b6d8670"
+          },
+          "bias": {
+            "name": "cnn_fc_bias",
+            "offset": 155096,
+            "dma_addr": "0x80625DD8",
+            "bytes": 40,
+            "sha256": "3055a95aaa057e2c912bbaf1d2a5b6a10938c6089db194e3b9f8f1f517a73e3a"
+          }
+        }
+      ]
+    }
+  },
+  "verification": {
+    "samples_verified": 20,
+    "bit_exact_gemm_parity": true,
+    "mlp_sample_accuracy": 1.0,
+    "cnn_sample_accuracy": 1.0
+  },
+  "weight_blob_bytes": 155136,
+  "weight_blob_sha256": "80dd160947378d2c54ea22d92068d886cd9e071b1692d580ffc8f5cd09e26158"
+}

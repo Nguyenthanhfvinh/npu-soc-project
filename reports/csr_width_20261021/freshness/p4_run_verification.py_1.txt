@@ -1,0 +1,4 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/run_verification.py', '--check']
+P4 PASS: actual RTL + 12 SVA obligation groups, 20 golden vectors/21 CSR cases, nine directed groups normal/-O, generic Yosys synthesis; physical sign-off OPEN
+
+STDERR:

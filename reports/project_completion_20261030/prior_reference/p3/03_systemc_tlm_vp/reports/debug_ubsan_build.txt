@@ -1,0 +1,9 @@
+Command: ['cmake', '--build', '/tmp/npu_p303_build_3pgm_ewq/debug_ubsan', '--parallel', '2']
+Return code: 0
+Started UTC: 2026-10-18T11:14:25.912198+00:00
+[ 33%] Building CXX object CMakeFiles/npu_vp.dir/src/platform.cpp.o
+[ 66%] Building CXX object CMakeFiles/npu_vp.dir/src/script_host.cpp.o
+[100%] Linking CXX executable npu_vp
+[100%] Built target npu_vp
+
+STDERR:

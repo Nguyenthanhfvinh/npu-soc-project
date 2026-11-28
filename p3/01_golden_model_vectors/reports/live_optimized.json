@@ -1,0 +1,491 @@
+{
+  "status": "PASS",
+  "scope": "actual installed Python models; functional vectors, not VP/RTL",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "optimization": 1,
+  "installed_sources": {
+    "controller_fsm_reference": "p2/04_controller_fsm_reset/controller_fsm_reference.py",
+    "csr_reference": "p2/01_register_abi_interfaces/csr_reference.py",
+    "compute_timing_reference": "p2/02_compute_timing_feeder/compute_timing_reference.py",
+    "axi_dma_reference": "p2/03_axi_dma/axi_dma_reference.py",
+    "controller_dma_integration": "p2/03_axi_dma/controller_dma_integration.py",
+    "scratchpad_dma_reference": "p1/03_scratchpad_dma/scratchpad_dma_reference.py",
+    "stage_interface": "p2/01_register_abi_interfaces/stage_interface.py",
+    "controller_fsm_live_integration": "p2/04_controller_fsm_reset/controller_fsm_live_integration.py",
+    "controller_reference": "p1/04_control_csr_integration/controller_reference.py",
+    "p301_installed_p102": "p1/02_pe_array_dataflow/systolic_reference.py"
+  },
+  "live_cases": [
+    {
+      "id": "scalar_positive",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "4c918a90dc7c54b0998d46a543bb3495c9fe4979f750946d39c12945fb66deaf",
+      "control_edges": 193,
+      "internal_modeled_cycles": 49,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "scalar_negative",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "5fad16f4533f319e7f7e1be8ee001f34e6423dae5371188412ee2e97addf1d06",
+      "control_edges": 193,
+      "internal_modeled_cycles": 49,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "mixed_signed",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "bce158c4d83321d7914025f7aab6d42dab9f87095093a8d4d4ad3fbb2683ea20",
+      "control_edges": 195,
+      "internal_modeled_cycles": 51,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "zero_output",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+      "control_edges": 821,
+      "internal_modeled_cycles": 256,
+      "dma_modeled_cycles": 612,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "chunk_cancellation",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 8,
+      "dma_sessions": 5,
+      "read_beats": 256,
+      "write_beats": 32,
+      "actual_c_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "control_edges": 411,
+      "internal_modeled_cycles": 128,
+      "dma_modeled_cycles": 306,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "k63",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "57afc2a82e0a2e9873f5ef99a09fa6d839c65e0e5bd02d7882945ba2f50dd702",
+      "control_edges": 255,
+      "internal_modeled_cycles": 111,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "k64",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "961c479e7814b2658d346af72413ee9fe8f9d735a309c2a26907ec1ea9cd50a7",
+      "control_edges": 256,
+      "internal_modeled_cycles": 112,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "k65_m_tail",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "5116f25eb4d93a59973cc213937f1ed05facdaceed2425364d4b23b9b5c64dce",
+      "control_edges": 821,
+      "internal_modeled_cycles": 256,
+      "dma_modeled_cycles": 612,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "mn7",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "7d89d7c185d099083d0aff7dc1fa9621298e06b7156f5d5bf06723e768a8ee59",
+      "control_edges": 201,
+      "internal_modeled_cycles": 57,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "mn9",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 20,
+      "dma_sessions": 12,
+      "read_beats": 512,
+      "write_beats": 128,
+      "actual_c_sha256": "6653a21609f1b458461b13fd20697ea6f3c97b3f8ff51b220f33bc7b22401a1b",
+      "control_edges": 769,
+      "internal_modeled_cycles": 196,
+      "dma_modeled_cycles": 680,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "tail_17x19x65",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 72,
+      "dma_sessions": 45,
+      "read_beats": 2304,
+      "write_beats": 288,
+      "actual_c_sha256": "86a1bef36dc4f6c6a856a1081d6ee4d8ceff81177be94ce4a9491b8dd381f99a",
+      "control_edges": 3691,
+      "internal_modeled_cycles": 1152,
+      "dma_modeled_cycles": 2754,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "dirty_1x10x65",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "86b28ef288eb87d059e73c81b463ec465d373fbb8373aa1599023f491a426170",
+      "control_edges": 821,
+      "internal_modeled_cycles": 256,
+      "dma_modeled_cycles": 612,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "dirty_17x19x65",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 72,
+      "dma_sessions": 45,
+      "read_beats": 2304,
+      "write_beats": 288,
+      "actual_c_sha256": "86a1bef36dc4f6c6a856a1081d6ee4d8ceff81177be94ce4a9491b8dd381f99a",
+      "control_edges": 3691,
+      "internal_modeled_cycles": 1152,
+      "dma_modeled_cycles": 2754,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "fc_1x10x1352",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 136,
+      "dma_sessions": 90,
+      "read_beats": 5632,
+      "write_beats": 64,
+      "actual_c_sha256": "2016af39ba06e622e6ceb1818d54f1638cfb5550489da094c2c869661afb65a8",
+      "control_edges": 9555,
+      "internal_modeled_cycles": 3430,
+      "dma_modeled_cycles": 6052,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "cnn_676x8x9",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 425,
+      "dma_sessions": 255,
+      "read_beats": 10880,
+      "write_beats": 2720,
+      "actual_c_sha256": "ffce3eec45bb6fe46ea15e4370d7cfeca3fd8e6fdcd1793f9d04e8e0cba05462",
+      "control_edges": 17001,
+      "internal_modeled_cycles": 4845,
+      "dma_modeled_cycles": 14450,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "page_edge",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "1bcb27508b2548705f25f39d8f8ff4b5b3b6bc17646ab5eafbe77b2d71c19a67",
+      "control_edges": 824,
+      "internal_modeled_cycles": 256,
+      "dma_modeled_cycles": 615,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "above_4g",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "3fdd1f154b01a99590d53568856908c411e338d5055137f64005bb782fd4ce65",
+      "control_edges": 201,
+      "internal_modeled_cycles": 57,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "u64_end",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 5,
+      "dma_sessions": 3,
+      "read_beats": 128,
+      "write_beats": 32,
+      "actual_c_sha256": "4f7d799d4804f33b24a77a9922fad74c5ee5aab524bcbeb2ac14b40531a83bcf",
+      "control_edges": 193,
+      "internal_modeled_cycles": 49,
+      "dma_modeled_cycles": 170,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "k4096_positive",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 194,
+      "dma_sessions": 129,
+      "read_beats": 8192,
+      "write_beats": 32,
+      "actual_c_sha256": "45e071f6c2e1cc6b3878201796ad8015137bf0e0781d2c1a13fe824ce2fe131c",
+      "control_edges": 13990,
+      "internal_modeled_cycles": 5089,
+      "dma_modeled_cycles": 8738,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "k4096_negative",
+      "stalled": false,
+      "status": "PASS",
+      "actions": 194,
+      "dma_sessions": 129,
+      "read_beats": 8192,
+      "write_beats": 32,
+      "actual_c_sha256": "4f12a75bb1d24e4ef062daaa2a94ca51fae98ce5a7c1669c7bbf3817d4bcf209",
+      "control_edges": 13990,
+      "internal_modeled_cycles": 5089,
+      "dma_modeled_cycles": 8738,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "chunk_cancellation",
+      "stalled": true,
+      "status": "PASS",
+      "actions": 8,
+      "dma_sessions": 5,
+      "read_beats": 256,
+      "write_beats": 32,
+      "actual_c_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "control_edges": 534,
+      "internal_modeled_cycles": 144,
+      "dma_modeled_cycles": 411,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "page_edge",
+      "stalled": true,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "1bcb27508b2548705f25f39d8f8ff4b5b3b6bc17646ab5eafbe77b2d71c19a67",
+      "control_edges": 1080,
+      "internal_modeled_cycles": 288,
+      "dma_modeled_cycles": 836,
+      "physical_timing_verified": false
+    },
+    {
+      "id": "dirty_1x10x65",
+      "stalled": true,
+      "status": "PASS",
+      "actions": 16,
+      "dma_sessions": 10,
+      "read_beats": 512,
+      "write_beats": 64,
+      "actual_c_sha256": "86b28ef288eb87d059e73c81b463ec465d373fbb8373aa1599023f491a426170",
+      "control_edges": 1074,
+      "internal_modeled_cycles": 289,
+      "dma_modeled_cycles": 828,
+      "physical_timing_verified": false
+    }
+  ],
+  "requests": [
+    {
+      "id": "zero_m",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "zero_n",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "zero_k",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "over_m",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "over_n",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "over_k",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "action_cap_exact",
+      "status": "PASS",
+      "error_code": 0,
+      "action_count": 65536,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "action_cap_exceeded",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "unaligned_a_base",
+      "status": "PASS",
+      "error_code": 2,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "unaligned_b_base",
+      "status": "PASS",
+      "error_code": 2,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "unaligned_c_base",
+      "status": "PASS",
+      "error_code": 2,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "a_span_overflow",
+      "status": "PASS",
+      "error_code": 3,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "c_span_overflow",
+      "status": "PASS",
+      "error_code": 3,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "ab_overlap",
+      "status": "PASS",
+      "error_code": 4,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "ac_overlap",
+      "status": "PASS",
+      "error_code": 4,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "truncated_allowed_span",
+      "status": "PASS",
+      "error_code": 9,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "high_bits_on_32bit_dma",
+      "status": "PASS",
+      "error_code": 9,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "dimension_precedes_alignment",
+      "status": "PASS",
+      "error_code": 1,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "a_alignment_precedes_b_overflow",
+      "status": "PASS",
+      "error_code": 2,
+      "action_count": 0,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "adjacent_valid_spans",
+      "status": "PASS",
+      "error_code": 0,
+      "action_count": 5,
+      "scope": "real CSR START validation; not executed GEMM"
+    },
+    {
+      "id": "last_uint64_byte_valid",
+      "status": "PASS",
+      "error_code": 0,
+      "action_count": 5,
+      "scope": "real CSR START validation; not executed GEMM"
+    }
+  ]
+}

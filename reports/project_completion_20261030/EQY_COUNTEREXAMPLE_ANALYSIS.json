@@ -1,0 +1,21 @@
+{
+  "gold": {
+    "implementation.boundary.rst_ni": [
+      669
+    ],
+    "implementation.core.controller.rst_ni": [
+      669
+    ]
+  },
+  "gate": {
+    "implementation.boundary.rst_ni": [
+      1596
+    ],
+    "implementation.core.controller.rst_ni": [
+      1596
+    ]
+  },
+  "scope": "Diagnostic partition counterexample permits unequal reset aliases that are the same signal in both actual frontends; not a DUT counterexample",
+  "trace": "asic/build/equivalence_eqy/eqy_grouped_state_6g_20261030/strategies/npu_asic_top.implementation.ack_previous/pdr/npu_asic_top.implementation.ack_previous/engine_0/trace.vcd",
+  "trace_sha256": "3a88b3a60a33655f7b1e94e9c8aaef2cc529a81758fd721653999dc03eaabd2b"
+}

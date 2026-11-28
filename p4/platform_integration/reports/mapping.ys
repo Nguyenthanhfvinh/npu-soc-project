@@ -1,0 +1,10 @@
+read_verilog -lib -sv /usr/share/yosys/xilinx/cells_xtra.v
+read_verilog -sv -DSYNTHESIS /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv
+hierarchy -check -top npu_platform_wrapper
+proc
+opt
+memory
+opt
+check -assert
+stat
+write_json /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/reports/mapped.json

@@ -1,0 +1,2 @@
+QUEUE CUT FUNCTIONAL PASS: {'status': 'PASS', 'cycles': 50035, 'full_cut_checks': 9341, 'peek_checks': 13991, 'exists_checks': 49988} ; full queue waits one clock for a free input slot; no full-SoC equivalence claimed
+Queue CUT=1 CVA6 simulator built

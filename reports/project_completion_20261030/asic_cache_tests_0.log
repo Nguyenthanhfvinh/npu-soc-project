@@ -1,0 +1,9 @@
+test_detects_edit_even_with_restored_mtime (test_evidence_hash_cache.EvidenceHashCacheTests.test_detects_edit_even_with_restored_mtime) ... ok
+test_refuses_file_changing_during_hash (test_evidence_hash_cache.EvidenceHashCacheTests.test_refuses_file_changing_during_hash) ... ok
+test_rehashes_edited_file (test_evidence_hash_cache.EvidenceHashCacheTests.test_rehashes_edited_file) ... ok
+test_reuses_unchanged_file_without_rehashing (test_evidence_hash_cache.EvidenceHashCacheTests.test_reuses_unchanged_file_without_rehashing) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

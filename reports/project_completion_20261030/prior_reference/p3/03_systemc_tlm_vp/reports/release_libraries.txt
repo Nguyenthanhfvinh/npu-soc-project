@@ -1,0 +1,12 @@
+Command: ['ldd', '/tmp/npu_p303_build_3pgm_ewq/release/npu_vp']
+Return code: 0
+Started UTC: 2026-10-18T11:13:28.383444+00:00
+	linux-vdso.so.1 (0x0000736bb3784000)
+	libsystemc-3.0.2.so => /usr/lib/x86_64-linux-gnu/libsystemc-3.0.2.so (0x0000736bb3587000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000736bb3200000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000736bb3559000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000736bb2e00000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x0000736bb30da000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000736bb3786000)
+
+STDERR:

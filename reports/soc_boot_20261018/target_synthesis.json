@@ -1,0 +1,33 @@
+{
+  "status": "PASS_SYNTHESIS_ONLY",
+  "family": "xcup",
+  "part": "xcvu9p-flga2104-2L-e",
+  "yosys_check_errors": 0,
+  "cells": {
+    "LUT4": 1153,
+    "LUT2": 7063,
+    "LUT5": 300,
+    "INV": 5636,
+    "CARRY4": 1117,
+    "FDCE": 5313,
+    "LUT6": 3206,
+    "LUT3": 846,
+    "MUXF7": 1956,
+    "FDRE": 1152,
+    "MUXF8": 790,
+    "RAMB36E2": 3,
+    "MUXF9": 196,
+    "LUT1": 463,
+    "DSP48E2": 74,
+    "FDPE": 2
+  },
+  "lut": 13031,
+  "ff": 6467,
+  "dsp": 74,
+  "ramb36": 3,
+  "carry8": 0,
+  "carry4": 1117,
+  "clock_ns": 10.0,
+  "routed_timing": "SEPARATE_VIVADO_IMPLEMENTATION_GATE",
+  "scope": "NPU wrapper only; not full Cheshire utilization or timing closure"
+}

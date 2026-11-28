@@ -1,0 +1,20 @@
+flowchart TB
+    CPU["CVA6 CPU + bare-metal driver"]
+    XBAR["Cheshire AXI4 + Regbus"]
+    MEM["System DDR - packed A B C"]
+    CSR["NPU CSR / FSM"]
+    DMA["NPU AXI DMA - serialized stages"]
+    AB["A Buffer 512B | B Buffer 512B"]
+    FEED["Valid K/M/N mask + skew"]
+    ARRAY["8x8 PE mesh - 64 local INT32 ACC"]
+    COL["Collector + C Buffer 256B"]
+    IRQ["DONE / ERROR IRQ"]
+    CPU <-->|MMIO| XBAR
+    XBAR <-->|AXI memory path| MEM
+    XBAR --> CSR
+    DMA <-->|AXI master| XBAR
+    CSR -.-> DMA
+    CSR -.-> FEED
+    CSR -.-> COL
+    DMA --> AB --> FEED --> ARRAY --> COL --> DMA
+    CSR --> IRQ --> CPU

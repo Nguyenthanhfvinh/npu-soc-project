@@ -1,0 +1,12 @@
+{
+  "top": "npu_asic_top",
+  "cells": 111,
+  "bbox_um": [
+    0.0,
+    0.0,
+    754.01,
+    754.14
+  ],
+  "empty_cells": [],
+  "orphan_cells": []
+}

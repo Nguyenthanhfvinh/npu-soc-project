@@ -1,0 +1,4 @@
+error[E24]: Error in manifest "/home/vinh/npu-tests/cheshire-boot/.bender/git/checkouts/cva6-20c9d7cbe0dd6995/Bender.yml".
+ ├─› caused by: Include directory /home/vinh/npu-tests/cheshire-boot/.bender/git/checkouts/cva6-20c9d7cbe0dd6995/core/cache_subsystem/hpdcache/rtl/include doesn't exist.
+ ╰─› help: Please check that the include directory exists and is correct.
+          Info Checked out 26 dependencies in 39ms

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>npu-soc</spirit:vendor>
+  <spirit:library>ip</spirit:library>
+  <spirit:name>npu</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>m_axi_dma</spirit:name>
+      <spirit:busType spirit:vendor="amba.com" spirit:library="AMBA4" spirit:name="AXI4" spirit:version="r0p0_0"/>
+      <spirit:master/>
+    </spirit:busInterface>
+    <spirit:busInterface>
+      <spirit:name>s_csr_regbus</spirit:name>
+      <spirit:busType spirit:vendor="pulp-platform.org" spirit:library="interface" spirit:name="reg_iface" spirit:version="1.0"/>
+      <spirit:slave/>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:model>
+    <spirit:views>
+      <spirit:view>
+        <spirit:name>rtl</spirit:name>
+        <spirit:envIdentifier>systemVerilog:Kactus2:</spirit:envIdentifier>
+        <spirit:topLevelModuleName>npu_platform_wrapper</spirit:topLevelModuleName>
+      </spirit:view>
+    </spirit:views>
+  </spirit:model>
+</spirit:component>

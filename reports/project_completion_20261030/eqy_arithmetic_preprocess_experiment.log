@@ -1,0 +1,32 @@
+ABC command line: "read_aiger model/design_aiger.aig; fold; strash; dc2; dch; pdr -v -l".
+
+Warning: The last 5 outputs are interpreted as constraints.
+VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 119. MonoCNF = no. SkipGen = no. SolveAll = no.
+Frame Clauses                                                     Max Queue Flops Time
+  1 : 0 96                                                                1    98      0.16 sec  T/O =  0  PRV =  0
+  2 : 0 49 21 ~50                                                          5   102      0.32 sec  T/O =  0  PRV =  0
+Timing out on output 0 in frame 2 (retrying in next anytime pass).
+  2 : 0 49 21 ~50                                                          0   102      0.32 sec  T/O =  1  PRV =  0
+  3 : 0 2 1 48 ~51                                                         0   102      0.46 sec  T/O =  1  PRV =  0
+All outputs solved or timed out in frame 3.
+Starting new anytime pass, reusing clauses.
+Frame Clauses                                                     Max Queue Flops Time
+  1 : 0 51 ~51                                                             0     0      0.25 sec  T/O =  0  PRV =  0
+  2 : 0 2 49 ~51                                                           0     0      0.26 sec  T/O =  0  PRV =  0
+  3 : 0 2 1 48 ~51                                                         0     0      0.26 sec  T/O =  0  PRV =  0
+  4 : 0 2 1 1 47 ~51                                                       0     0      0.32 sec  T/O =  0  PRV =  0
+  5 : 0 2 1 1 15 51 ~51                                                    3    34      0.43 sec  T/O =  0  PRV =  0
+  6 : 0 2 1 0 0 0 48 ~55                                                   0    34      0.54 sec  T/O =  0  PRV =  0
+Proved output 0 in frame 507594576 (converged).
+Block =  131  Oblig =   148  Clause =   139  Call =  1025 (sat=50.4%)  Cex =   0  Start =   1
+SAT solving =     0.51 sec ( 44.59 %)
+  unsat     =     0.28 sec ( 24.59 %)
+  sat       =     0.23 sec ( 20.00 %)
+Generalize  =     0.23 sec ( 20.32 %)
+Push clause =     0.28 sec ( 24.81 %)
+Ternary sim =     0.01 sec (  0.65 %)
+Containment =     0.00 sec (  0.00 %)
+CNF compute =     0.05 sec (  4.13 %)
+Refinement  =     0.00 sec (  0.00 %)
+TOTAL       =     1.13 sec (100.00 %)
+Property proved.  Time =     1.14 sec

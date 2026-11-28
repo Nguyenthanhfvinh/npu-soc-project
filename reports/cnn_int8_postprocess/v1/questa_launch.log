@@ -1,0 +1,4 @@
+# do {D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sim/questa/questa.do}
+# C:/questasim64_10.7c/tcl/vsim
+# ** Error: Start Questa in fpga/zedboard/sim/questa (use run.cmd).
+# Executing ONERROR command at macro D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\fpga\zedboard\sim\questa\questa.do line 9

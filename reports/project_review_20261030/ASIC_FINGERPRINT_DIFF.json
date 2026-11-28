@@ -1,0 +1,12 @@
+{
+  "record": "asic/reports/physical.json",
+  "expected_input_count": 624,
+  "changed_or_missing_expected_inputs": [
+    {
+      "path": "asic/physical.py",
+      "expected_sha256": "b23fadd62dd6b6bbcdf133abdaa67df3615c6c3e1de4203c3c376faa4da1d0a6",
+      "actual_sha256": "b3c55d1204be542939d0d3f6e8a7f526bbdc77fa7084824bf580fef1283bea85"
+    }
+  ],
+  "scope": "Comparison of recorded physical input hashes against current files; full stage freshness results are in ASIC_summary.log"
+}

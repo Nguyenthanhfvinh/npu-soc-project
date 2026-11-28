@@ -1,0 +1,20 @@
+========================================================================
+ ZedBoard Zynq-7020 (100 MHz NPU SoC) JTAG Bring-Up & Verification
+========================================================================
+Connecting to hw_server...
+[1/4] Resetting Zynq-7020 APU / System...
+[2/4] Programming PL Bitstream: D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/reports/soc_100mhz/zedboard_soc_wrapper.bit
+[3/4] Running ps7_init & ps7_post_config (DDR3 533 MHz, FCLK0 100 MHz, UART1 50 MHz, Level Shifters)...
+[4/4] Downloading & Launching ARM Cortex-A9 Firmware: D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sw/build/zedboard_npu_mnist.elf
+Waiting for Cortex-A9 #0 completion breakpoint (live log streaming on UART1 @ 115200 8N1)...
+  Cortex-A9 #0 halted cleanly (Stopped: (Breakpoint)) after 1500 ms.
+------------------------------------------------------------------------
+ZEDBOARD HARDWARE RESULT : PASS
+  MLP Accuracy           : 99 / 100
+  CNN Accuracy           : 97 / 100
+  Bit-Exact Mismatches   : 0
+  GIC ID 61 IRQs Handled : 4 (expected 4)
+  256x256x256 PL Cycles  : 998419 (@ 100.0 MHz)
+  100-img MLP-Turbo Time : 38773 us
+  100-img CNN-Turbo Time : 66347 us
+------------------------------------------------------------------------

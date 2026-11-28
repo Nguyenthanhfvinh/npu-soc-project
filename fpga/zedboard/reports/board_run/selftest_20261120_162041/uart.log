@@ -1,0 +1,484 @@
+
+========================================================================
+  ZedBoard NPU Interactive Inference Demo (JTAG trans
+========================================================================
+  ZedBoard NPU robustness self-test (error paths, recovery, size limits)
+========================================================================
+
+=== G0 Sanity: IDs, capability registers, DMA window ===
+  [PASS] ID NPU0 / ABI 1.0 / ZED1
+        caps=15 max_m=1024 max_n=256 max_k=4096 max_actions=65536
+  [PASS] capability registers 0x50..0x60
+  [PASS] EXT DMA window = 0x1000_0000..0x10FF_FFFF
+  [PASS] NPU IDLE, isolation released
+        bitstream DMA options: 0xc (v2: TRIM_K + DMA_PIPE)
+  [PASS] EXT option probe
+
+=== G1 Illegal MMIO accesses (expect AXI SLVERR -> data abort, no state change) ===
+  [PASS] control: legal write/read raise no abort
+  [PASS] W CONTROL=3 (undefined command)
+  [PASS] W IRQ_ENABLE=4 (reserved bit)
+  [PASS] W IRQ_STATUS=4 (reserved bit)
+  [PASS] W REJECT_STATUS=2 (reserved bit)
+  [PASS] W ID (read-only)
+  [PASS] W STATUS (read-only)
+  [PASS] W ERROR_CODE (read-only)
+  [PASS] W ABI_VERSION (read-only)
+  [PASS] W JOBS_COMPLETED (read-only)
+  [PASS] W MAX_M capability (read-only)
+  [PASS] W CSR offset 0x100 (unmapped)
+  [PASS] W EXT_ID (read-only)
+  [PASS] W EXT perf counter (read-only)
+  [PASS] W ISO_CTRL=0 (not a command)
+  [PASS] W ISO_CTRL=3 (not a command)
+  [PASS] W ISO_CTRL=RECOVER while not isolated
+  [PASS] W ISO_CTRL=RELEASE while not recovered
+  [PASS] W ISO_STATUS (read-only)
+  [PASS] R CSR 0x064 (past last register)
+  [PASS] R CSR 0xFFC
+  [PASS] R ISO 0x014
+  [PASS] R ISO 0x100
+  [PASS] R EXT 0x03C
+  [PASS] R EXT 0xFFC
+  [PASS] R 0x3000 (unmapped page)
+  [PASS] R 0xFFFC (unmapped page)
+        aborts=1 M=0x11223344
+  [PASS] W byte-strobe to M register (WSTRB != 0xF) rejected, M unchanged
+        status=16 iso=0x0 irq_en=0x0 irq_st=0x0 reject=0x0
+  [PASS] state unchanged after all rejected accesses
+  [PASS] CSR still writable afterwards
+
+=== G2 Job validation (bad jobs must end in ERROR with the right code, no DMA) ===
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] M=0 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] N=0 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] K=0 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] M=1025 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] N=257 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] K=4097 -> 1
+        status=4 ERROR_CODE=1 (exp 1) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] 512x256x641: 71 680 actions > 65 536 -> 1
+        status=4 ERROR_CODE=2 (exp 2) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A not 8-byte aligned -> 2
+        status=4 ERROR_CODE=2 (exp 2) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] B not 8-byte aligned -> 2
+        status=4 ERROR_CODE=2 (exp 2) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] C not 8-byte aligned -> 2
+        status=4 ERROR_CODE=3 (exp 3) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A + span overflows 64 bits -> 3
+        status=4 ERROR_CODE=4 (exp 4) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A == B (overlap) -> 4
+        status=4 ERROR_CODE=4 (exp 4) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A/C overlap -> 4
+        status=4 ERROR_CODE=4 (exp 4) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] B/C overlap -> 4
+        status=4 ERROR_CODE=9 (exp 9) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A below DMA window -> 9
+        status=4 ERROR_CODE=9 (exp 9) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] C crosses top of DMA window -> 9
+        status=4 ERROR_CODE=9 (exp 9) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] B above 4 GiB (B_HI=1) -> 9
+        status=4 ERROR_CODE=9 (exp 9) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] A in OCM/code (0x0010_0000) -> 9
+        status=4 ERROR_CODE=4 (exp 4) irq=0x2 jobs 0->0 after W1C: status=16 err=0
+  [PASS] B 1 KiB after A, ABI 1.0 (A span 8 KiB) -> 4
+        status=2 ERROR_CODE=0
+  [PASS] same buffers with A_BROADCAST (A span 1 KiB) -> accepted, DONE
+
+=== G3 Behaviour while BUSY / DONE (256x256x256, ~10-16 ms job) ===
+        status at start=1, REJECT after 2nd START=0x1
+  [PASS] START while BUSY -> REJECT_STATUS=1
+        SLVERR M/A_LO/K = 1/1/1, readback M=256 A_LO=0x10000000 K=256
+  [PASS] config writes while BUSY -> SLVERR, registers unchanged
+  [PASS] START while DONE -> rejected, stays DONE
+  [PASS] W1C DONE -> IDLE
+        mismatches=0 canary=ok
+  [PASS] job result bit-exact despite rejected START / config writes / EXT change
+  [PASS] REJECT_STATUS W1C
+
+=== G4 Soft reset (idle, DONE, and mid-job at 4 points x 3 engine modes) ===
+        status=16 M=0 N=0 K=0 A=0x0 IRQ_EN=0
+  [PASS] SOFT_RESET in IDLE clears configuration
+        status before=2 after SOFT_RESET=16 IRQ_STATUS=0x0
+  [PASS] SOFT_RESET in DONE -> IDLE, IRQ pending cleared
+        mode 0x0 right after START: abort at action 0/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, v1 engine, right after START
+        mode 0x0 at 1/4: abort at action 1664/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, v1 engine, 1/4
+        mode 0x0 at 1/2: abort at action 3328/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, v1 engine, 1/2
+        mode 0x0 at 15/16: abort at action 6240/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, v1 engine, 15/16
+        mode 0xc right after START: abort at action 0/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, TRIM+PIPE, right after START
+        mode 0xc at 1/4: abort at action 1664/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, TRIM+PIPE, 1/4
+        mode 0xc at 1/2: abort at action 3328/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, TRIM+PIPE, 1/2
+        mode 0xc at 15/16: abort at action 6240/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, TRIM+PIPE, 15/16
+        mode 0xd right after START: abort at action 0/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, BCAST+TRIM+PIPE, right after START
+        mode 0xd at 1/4: abort at action 1664/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, BCAST+TRIM+PIPE, 1/4
+        mode 0xd at 1/2: abort at action 3328/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, BCAST+TRIM+PIPE, 1/2
+        mode 0xd at 15/16: abort at action 6240/6656 (status 1) -> status 16, HP0 drained, M=0 jobs=0 outstanding r/w=0/0 canary ok, rerun bit-exact
+  [PASS] soft reset mid-job, BCAST+TRIM+PIPE, 15/16
+
+=== G5 Isolation supervisor (ISOLATE -> ACK -> RECOVER -> RELEASE) ===
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=16 (IDLE, abort already retired) epoch 0->1
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+  [PASS] isolation cycle while IDLE
+        mode 0x0: isolate at action 0/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=9 (QUIESCE, held until RECOVER) epoch 1->2
+        while isolated: status after SOFT_RESET=9, START -> REJECT=0x1 status=9
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun bit-exact
+  [PASS] isolate mid-job, v1 engine, right after START
+        mode 0x0: isolate at action 1664/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=9 (QUIESCE, held until RECOVER) epoch 2->3
+        while isolated: status after SOFT_RESET=9, START -> REJECT=0x1 status=9
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun bit-exact
+  [PASS] isolate mid-job, v1 engine, 1/4
+        mode 0x0: isolate at action 3328/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=9 (QUIESCE, held until RECOVER) epoch 3->4
+        while isolated: status after SOFT_RESET=9, START -> REJECT=0x1 status=9
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun bit-exact
+  [PASS] isolate mid-job, v1 engine, 1/2
+        mode 0x0: isolate at action 4992/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=9 (QUIESCE, held until RECOVER) epoch 4->5
+        while isolated: status after SOFT_RESET=9, START -> REJECT=0x1 status=9
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun bit-exact
+  [PASS] isolate mid-job, v1 engine, 3/4
+        mode 0xc: isolate at action 0/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 5->6
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, TRIM+PIPE, right after START
+        mode 0xc: isolate at action 1664/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 6->7
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, TRIM+PIPE, 1/4
+        mode 0xc: isolate at action 3328/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 7->8
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, TRIM+PIPE, 1/2
+        mode 0xc: isolate at action 4992/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 8->9
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, TRIM+PIPE, 3/4
+        mode 0xd: isolate at action 0/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 9->10
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, BCAST+TRIM+PIPE, right after START
+        mode 0xd: isolate at action 1664/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 10->11
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, BCAST+TRIM+PIPE, 1/4
+        mode 0xd: isolate at action 3328/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 11->12
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, BCAST+TRIM+PIPE, 1/2
+        mode 0xd: isolate at action 4992/6656 (status 1)
+        isolate: SLVERR=0 ISO_STATUS=0x3 NPU status=2 (IDLE, abort already retired) epoch 12->13
+        while isolated: status after SOFT_RESET=16, START -> REJECT=0x1 status=16
+        RELEASE before RECOVER SLVERR=1, RECOVER SLVERR=0 ISO_STATUS=0x7 status=16 outstanding r/w=0/0
+        START before RELEASE -> REJECT=0x1 status=16; RELEASE SLVERR=0 ISO_STATUS=0x0 status=16 HP0 drained
+        canary ok, rerun skipped (isolation cycle failed)
+  [FAIL] isolate mid-job, BCAST+TRIM+PIPE, 3/4
+
+=== G6 Size limits and shapes that are not multiples of 8 ===
+        1x1x1: CPU reference + packing 0 ms (B span 512 B, C span 256 B)
+        557 PL cycles, 8 us wall
+  [PASS] smallest 1x1x1 opts=0x0
+        228 PL cycles, 5 us wall
+  [PASS] smallest 1x1x1 opts=0xC
+        556 PL cycles, 8 us wall
+  [PASS] smallest 1x1x1 opts=0x1
+        228 PL cycles, 5 us wall
+  [PASS] smallest 1x1x1 opts=0xD
+        7x9x63: CPU reference + packing 0 ms (B span 1024 B, C span 512 B)
+        1247 PL cycles, 15 us wall
+  [PASS] odd 7x9x63 opts=0x0
+        838 PL cycles, 11 us wall
+  [PASS] odd 7x9x63 opts=0xC
+        1237 PL cycles, 15 us wall
+  [PASS] odd 7x9x63 opts=0x1
+        826 PL cycles, 11 us wall
+  [PASS] odd 7x9x63 opts=0xD
+        9x7x65: CPU reference + packing 0 ms (B span 2048 B, C span 512 B)
+        1809 PL cycles, 21 us wall
+  [PASS] odd 9x7x65 opts=0x0
+        897 PL cycles, 12 us wall
+  [PASS] odd 9x7x65 opts=0xC
+        1821 PL cycles, 21 us wall
+  [PASS] odd 9x7x65 opts=0x1
+        897 PL cycles, 12 us wall
+  [PASS] odd 9x7x65 opts=0xD
+        13x27x300: CPU reference + packing 1 ms (B span 20480 B, C span 2048 B)
+        15447 PL cycles, 157 us wall
+  [PASS] odd 13x27x300 opts=0x0
+        8736 PL cycles, 90 us wall
+  [PASS] odd 13x27x300 opts=0xC
+        15442 PL cycles, 157 us wall
+  [PASS] odd 13x27x300 opts=0x1
+        8689 PL cycles, 90 us wall
+  [PASS] odd 13x27x300 opts=0xD
+        33x17x129: CPU reference + packing 1 ms (B span 23040 B, C span 3840 B)
+        18388 PL cycles, 187 us wall
+  [PASS] odd 33x17x129 opts=0x0
+        9405 PL cycles, 97 us wall
+  [PASS] odd 33x17x129 opts=0xC
+        18210 PL cycles, 185 us wall
+  [PASS] odd 33x17x129 opts=0x1
+        9312 PL cycles, 96 us wall
+  [PASS] odd 33x17x129 opts=0xD
+        1x256x1: CPU reference + packing 0 ms (B span 16384 B, C span 8192 B)
+        17875 PL cycles, 181 us wall
+  [PASS] max N, K=1 1x256x1 opts=0x0
+        7279 PL cycles, 76 us wall
+  [PASS] max N, K=1 1x256x1 opts=0xC
+        17840 PL cycles, 181 us wall
+  [PASS] max N, K=1 1x256x1 opts=0x1
+        7253 PL cycles, 75 us wall
+  [PASS] max N, K=1 1x256x1 opts=0xD
+        1024x8x64: CPU reference + packing 9 ms (B span 65536 B, C span 32768 B)
+        79845 PL cycles, 801 us wall
+  [PASS] max M 1024x8x64 opts=0x0
+        53679 PL cycles, 540 us wall
+  [PASS] max M 1024x8x64 opts=0xC
+        79852 PL cycles, 801 us wall
+  [PASS] max M 1024x8x64 opts=0x1
+        53690 PL cycles, 540 us wall
+  [PASS] max M 1024x8x64 opts=0xD
+        8x256x4096: CPU reference + packing 172 ms (B span 1048576 B, C span 8192 B)
+        681820 PL cycles, 6821 us wall
+  [PASS] max N + max K 8x256x4096 opts=0x0
+        386888 PL cycles, 3872 us wall
+  [PASS] max N + max K 8x256x4096 opts=0xC
+        681815 PL cycles, 6821 us wall
+  [PASS] max N + max K 8x256x4096 opts=0x1
+        387019 PL cycles, 3873 us wall
+  [PASS] max N + max K 8x256x4096 opts=0xD
+        1024x8x4096: CPU reference + packing 710 ms (B span 4194304 B, C span 32768 B)
+        2727218 PL cycles, 27275 us wall
+  [PASS] max M + max K 1024x8x4096 opts=0x0
+        1547660 PL cycles, 15479 us wall
+  [PASS] max M + max K 1024x8x4096 opts=0xC
+        2727218 PL cycles, 27275 us wall
+  [PASS] max M + max K 1024x8x4096 opts=0x1
+        1547561 PL cycles, 15478 us wall
+  [PASS] max M + max K 1024x8x4096 opts=0xD
+        1024x256x64: CPU reference + packing 183 ms (B span 2097152 B, C span 1048576 B)
+        2555894 PL cycles, 25562 us wall
+  [PASS] max M + max N 1024x256x64 opts=0x0
+        1717811 PL cycles, 17181 us wall
+  [PASS] max M + max N 1024x256x64 opts=0xC
+        2544210 PL cycles, 25445 us wall
+  [PASS] max M + max N 1024x256x64 opts=0x1
+        1707916 PL cycles, 17082 us wall
+  [PASS] max M + max N 1024x256x64 opts=0xD
+        1023x255x255: CPU reference + packing 875 ms (B span 8388608 B, C span 1048576 B)
+        6628800 PL cycles, 66291 us wall
+  [PASS] max-1 dims, 57 344 actions 1023x255x255 opts=0x1
+        3934392 PL cycles, 39347 us wall
+  [PASS] max-1 dims, 57 344 actions 1023x255x255 opts=0xD
+        512x256x640: CPU reference + packing 1137 ms (B span 10485760 B, C span 524288 B)
+        7314589 PL cycles, 73149 us wall
+  [PASS] exactly 65 536 actions 512x256x640 opts=0x1
+        4210790 PL cycles, 42111 us wall
+  [PASS] exactly 65 536 actions 512x256x640 opts=0xD
+
+=== G7 Random shapes, engine modes and unaligned B/C bases (40 jobs) ===
+        #0 B+0x990 C+0x2e0
+        2225 PL cycles, 25 us wall
+  [PASS] fuzz 3x15x311 opts=0xC
+        #1 B+0xdd8 C+0xbc8
+        5955 PL cycles, 62 us wall
+  [PASS] fuzz 48x7x264 opts=0xD
+        #2 B+0x770 C+0x618
+        13468 PL cycles, 137 us wall
+  [PASS] fuzz 14x39x386 opts=0xC
+        #3 B+0x940 C+0x1f8
+        11489 PL cycles, 118 us wall
+  [PASS] fuzz 18x26x255 opts=0xD
+        #4 B+0x620 C+0x370
+        35418 PL cycles, 357 us wall
+  [PASS] fuzz 27x45x417 opts=0x9
+        #5 B+0xfe8 C+0x808
+        2886 PL cycles, 32 us wall
+  [PASS] fuzz 18x29x5 opts=0xD
+        #6 B+0x5f8 C+0x2e8
+        7600 PL cycles, 79 us wall
+  [PASS] fuzz 17x15x186 opts=0x5
+        #7 B+0xf28 C+0x9d8
+        65065 PL cycles, 654 us wall
+  [PASS] fuzz 39x33x442 opts=0x0
+        #8 B+0x6a8 C+0x1c8
+        13492 PL cycles, 138 us wall
+  [PASS] fuzz 47x2x359 opts=0x1
+        #9 B+0x598 C+0xd68
+        12461 PL cycles, 127 us wall
+  [PASS] fuzz 33x7x426 opts=0x4
+        #10 B+0x360 C+0xb38
+        33246 PL cycles, 335 us wall
+  [PASS] fuzz 31x39x482 opts=0x9
+        #11 B+0xa78 C+0xa20
+        2327 PL cycles, 26 us wall
+  [PASS] fuzz 2x30x15 opts=0x1
+        #12 B+0xfd8 C+0x8f8
+        4629 PL cycles, 49 us wall
+  [PASS] fuzz 31x14x107 opts=0x8
+        #13 B+0xeb8 C+0x840
+        2143 PL cycles, 24 us wall
+  [PASS] fuzz 1x35x30 opts=0x5
+        #14 B+0x338 C+0x638
+        1777 PL cycles, 21 us wall
+  [PASS] fuzz 13x12x73 opts=0xC
+        #15 B+0x9c0 C+0xa48
+        34059 PL cycles, 343 us wall
+  [PASS] fuzz 20x39x383 opts=0x5
+        #16 B+0x020 C+0xeb0
+        2481 PL cycles, 28 us wall
+  [PASS] fuzz 2x12x179 opts=0x5
+        #17 B+0x338 C+0x0c0
+        1549 PL cycles, 18 us wall
+  [PASS] fuzz 7x11x189 opts=0xC
+        #18 B+0x960 C+0x110
+        26327 PL cycles, 266 us wall
+  [PASS] fuzz 44x47x141 opts=0x8
+        #19 B+0x1e0 C+0x6e8
+        15212 PL cycles, 155 us wall
+  [PASS] fuzz 23x9x386 opts=0x1
+        #20 B+0x588 C+0x770
+        15233 PL cycles, 155 us wall
+  [PASS] fuzz 34x25x185 opts=0xD
+        #21 B+0x428 C+0x828
+        16731 PL cycles, 170 us wall
+  [PASS] fuzz 44x36x81 opts=0x8
+        #22 B+0xd30 C+0xfb8
+        9735 PL cycles, 100 us wall
+  [PASS] fuzz 39x3x319 opts=0x4
+        #23 B+0xce0 C+0x8f8
+        69906 PL cycles, 702 us wall
+  [PASS] fuzz 43x31x486 opts=0x1
+        #24 B+0xb98 C+0x768
+        6274 PL cycles, 66 us wall
+  [PASS] fuzz 2x37x162 opts=0x1
+        #25 B+0x050 C+0x170
+        19775 PL cycles, 201 us wall
+  [PASS] fuzz 26x23x474 opts=0x8
+        #26 B+0x178 C+0x4a8
+        3359 PL cycles, 36 us wall
+  [PASS] fuzz 22x7x292 opts=0x9
+        #27 B+0xd20 C+0xf98
+        67959 PL cycles, 682 us wall
+  [PASS] fuzz 42x34x377 opts=0x1
+        #28 B+0xc30 C+0x580
+        15104 PL cycles, 154 us wall
+  [PASS] fuzz 44x16x167 opts=0x0
+        #29 B+0xf58 C+0x718
+        1472 PL cycles, 18 us wall
+  [PASS] fuzz 2x3x418 opts=0x8
+        #30 B+0xf28 C+0xc48
+        18353 PL cycles, 186 us wall
+  [PASS] fuzz 27x35x211 opts=0x9
+        #31 B+0xdb8 C+0x080
+        25098 PL cycles, 254 us wall
+  [PASS] fuzz 21x34x505 opts=0xD
+        #32 B+0x7d0 C+0x408
+        2438 PL cycles, 27 us wall
+  [PASS] fuzz 44x1x61 opts=0xC
+        #33 B+0x790 C+0xee8
+        23812 PL cycles, 241 us wall
+  [PASS] fuzz 22x44x377 opts=0x9
+        #34 B+0x7c0 C+0x108
+        32801 PL cycles, 331 us wall
+  [PASS] fuzz 36x36x379 opts=0xC
+        #35 B+0xab8 C+0x3a0
+        13272 PL cycles, 136 us wall
+  [PASS] fuzz 18x31x276 opts=0x8
+        #36 B+0x418 C+0x8c0
+        9392 PL cycles, 97 us wall
+  [PASS] fuzz 10x21x212 opts=0x0
+        #37 B+0x758 C+0x9a8
+        5683 PL cycles, 60 us wall
+  [PASS] fuzz 17x16x126 opts=0x5
+        #38 B+0x810 C+0xa00
+        26284 PL cycles, 266 us wall
+  [PASS] fuzz 30x25x269 opts=0x4
+        #39 B+0xc98 C+0xbc0
+        22755 PL cycles, 230 us wall
+  [PASS] fuzz 30x22x258 opts=0x1
+
+=== G8 Extreme operand values (int32 accumulator range) ===
+        8x8x4096: CPU reference + packing 6 ms (B span 32768 B, C span 256 B)
+        21303 PL cycles, 216 us wall
+  [PASS] A=-128 B=-128 (+67 108 864) 8x8x4096 opts=0x0
+        12085 PL cycles, 124 us wall
+  [PASS] A=-128 B=-128 (+67 108 864) 8x8x4096 opts=0xC
+        21292 PL cycles, 216 us wall
+  [PASS] A=-128 B=-128 (+67 108 864) 8x8x4096 opts=0x1
+        12100 PL cycles, 124 us wall
+  [PASS] A=-128 B=-128 (+67 108 864) 8x8x4096 opts=0xD
+        8x8x4096: CPU reference + packing 6 ms (B span 32768 B, C span 256 B)
+        21308 PL cycles, 216 us wall
+  [PASS] A=-128 B=+127 (-66 584 576) 8x8x4096 opts=0x0
+        12081 PL cycles, 124 us wall
+  [PASS] A=-128 B=+127 (-66 584 576) 8x8x4096 opts=0xC
+        21321 PL cycles, 216 us wall
+  [PASS] A=-128 B=+127 (-66 584 576) 8x8x4096 opts=0x1
+        12096 PL cycles, 124 us wall
+  [PASS] A=-128 B=+127 (-66 584 576) 8x8x4096 opts=0xD
+        reference C[0][0] = -66584576
+
+=== G9 GIC SPI 61 interrupt path (after all of the above) ===
+  [PASS] zb_npu_init(use_gic_irq=true)
+        15412 PL cycles, 158 us wall
+  [PASS] IRQ completion 13x27x300 opts=0x0
+        bad job via IRQ path: rc=-1 (expect -1)
+  [PASS] IRQ error reporting (M=0 -> ERROR_CODE 1 through the IRQ handler)
+        8649 PL cycles, 90 us wall
+  [PASS] IRQ completion 13x27x300 opts=0xD
+        IRQs handled: 3 (expect 3)
+  [PASS] one IRQ per job (2 OK + 1 error)
+
+========================================================================
+SELFTEST SUMMARY: 177 passed, 8 failed, 185 total | SLVERR aborts caught: 43 | 6334 ms
+SELFTEST RESULT : FAIL
+========================================================================

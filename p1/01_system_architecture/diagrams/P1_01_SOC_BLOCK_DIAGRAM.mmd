@@ -1,0 +1,30 @@
+flowchart TB
+    APP[AI Application / Runtime] --> DRIVER[Bare-metal NPU Driver]
+    subgraph SOC[Cheshire RISC-V SoC]
+      CPU[CVA6 CPU]
+      AXI[AXI4 Interconnect + Regbus]
+      IC[Interrupt Controller]
+      CPU <-->|CPU MMIO and system-memory access| AXI
+      IC --> CPU
+    end
+    DRIVER --> CPU
+    subgraph MEM[System Memory Path]
+      RAM[RAM model or DDR-backed memory: A / B / C / model tensors]
+    end
+    subgraph NPU[Custom Tensor NPU V0]
+      CSR[NPU CSR / Command Controller]
+      LDST[AXI4 NPU DMA / Load-Store]
+      SPM[Local A/B Scratchpads]
+      ARRAY[8x8 INT8 PE Array]
+      ACC[INT32 Accumulator + Output Staging]
+      CSR --> LDST
+      CSR --> ARRAY
+      LDST <--> SPM
+      SPM --> ARRAY
+      ARRAY --> ACC
+      ACC --> LDST
+    end
+    AXI -->|mapped Regbus transactions| CSR
+    LDST <-->|AXI4 initiator traffic| AXI
+    AXI <-->|memory-mapped transactions| RAM
+    CSR -->|sticky DONE/ERROR| IC

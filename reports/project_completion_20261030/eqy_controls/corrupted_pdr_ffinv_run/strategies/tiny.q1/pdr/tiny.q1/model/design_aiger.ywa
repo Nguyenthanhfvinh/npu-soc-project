@@ -1,0 +1,25 @@
+{
+  "version": "Yosys Witness Aiger map",
+  "gennerator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "latch_count": 4,
+  "input_count": 4,
+  "clocks": [
+    {"edge": "posedge", "input": 0, "offset": 0, "path": ["\\__pi_clk"]}
+  ],
+  "inputs": [
+    {"input": 0, "offset": 0, "path": ["\\__pi_clk"]},
+    {"input": 1, "offset": 0, "path": ["\\__pi_q0"]},
+    {"input": 2, "offset": 0, "path": ["\\__pi_rst_n"]}
+  ],
+  "seqs": [],
+  "inits": [
+    {"input": 3, "offset": 0, "path": ["\\_witness_", "\\anyinit_flatten_gate__procdff_20"]}
+  ],
+  "asserts": [
+    ["\\_witness_", "\\assert_flatten___po_q1__assert__assert________________partitions_tiny_q1_sv_66_41"]
+  ],
+  "assumes": [
+    ["$auto$formalff.cc:758:execute$170"],
+    ["\\_witness_", "\\assume_auto_xprop_cc_1227_execute_60"]
+  ]
+}

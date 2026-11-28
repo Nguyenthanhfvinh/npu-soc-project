@@ -1,0 +1,31 @@
+{
+  "status": "STOPPED_TO_RETAIN_RECOVERY_CORRELATION",
+  "started_utc": "2026-10-30T11:41:38.732986+00:00",
+  "driver_sha256": "b070ce872437691242a731c83fb18b2a9f7673ef699c7b9cfce3d939d2798190",
+  "executions": [
+    {
+      "status": "UNPROVEN",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/prove_eqy.py",
+        "--name",
+        "eqy_preprocessed_20261030",
+        "--memory-limit-mb",
+        "8192",
+        "--timeout",
+        "7200",
+        "--partition-timeout",
+        "300"
+      ],
+      "started_utc": "2026-10-30T11:41:38.736502+00:00",
+      "log": "reports/project_completion_20261030/eqy_preprocessed_driver.log",
+      "physical_signoff": false,
+      "returncode": 1,
+      "finished_utc": "2026-10-30T12:01:03.895330+00:00",
+      "reason": "Counterexample requires recovery_ack=1 while isolation_ack=0; retain all combinational output definitions"
+    }
+  ],
+  "physical_signoff": false,
+  "finished_utc": "2026-10-30T12:01:03.895330+00:00"
+}

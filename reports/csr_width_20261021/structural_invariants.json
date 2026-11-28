@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "module_header_unchanged": true,
+  "mmio_decode_unchanged": true,
+  "always_ff_snapshot_unchanged": true,
+  "state_update_changed_only_in_proven_action_expression": true,
+  "new_pipeline_stages": 0,
+  "old_sha256": "b7575535489943fd56662b5e5298b57f1df0e92be1d3ec7d2530620b3d834652",
+  "new_sha256": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9"
+}

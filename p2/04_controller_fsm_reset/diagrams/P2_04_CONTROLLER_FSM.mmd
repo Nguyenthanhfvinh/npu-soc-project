@@ -1,0 +1,11 @@
+flowchart TB
+    CPU["CPU / P2-01 ABI 1.0"] --> FSM["P2-04 R1 Controller FSM"]
+    FSM -->|"stage_valid and payload held across reset"| OFFER["Offered Action Register"]
+    OFFER -->|"valid and ready acceptance"| OWNER["In-flight Stage Ownership"]
+    OWNER --> DMA["P2-03 DMA / P2-02 Compute"]
+    DMA -->|"done / fault / quiesced callback"| FSM
+    FSM --> QUIESCE["QUIESCE: retain offered or owned stage"]
+    QUIESCE -->|"safe accepted drain"| IDLE["SOFT_RESET cleanup and IDLE"]
+    FSM --> HOLD["FAULT_HOLD: retain ownership"]
+    HOLD -->|"external verified isolation only"| REC["ERROR or reset IDLE"]
+    FSM -->|"terminal events"| IRQ["P2-01 W1C DONE/ERROR: preserve IRQ enable and rejection"]

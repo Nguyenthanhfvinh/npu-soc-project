@@ -1,0 +1,21 @@
+{
+  "status": "FINISHED",
+  "stage": "closure_queue_resume_explore_20261030",
+  "input_stage": "closure_queue_spread_ui_r2",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "fpga/vcu118/run_resume_physopt.py",
+    "--run",
+    "--name",
+    "closure_queue_resume_explore_20261030",
+    "--input-stage",
+    "closure_queue_spread_ui_r2"
+  ],
+  "started_utc": "2026-10-30T03:11:55.083338+00:00",
+  "log": "reports/project_completion_20261030/fpga_resume_explore.log",
+  "requires_full_soc_validation": true,
+  "previous_stage": "closure_queue_postphys_20261030",
+  "returncode": 1,
+  "finished_utc": "2026-10-30T04:40:47.294802+00:00"
+}

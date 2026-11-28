@@ -1,0 +1,58 @@
+set_thread_count 2
+read_liberty /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_lef /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.tech.lef
+read_lef /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_mapped.v
+link_design npu_asic_top
+read_sdc /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/constraints/npu_asic.sdc
+initialize_floorplan -utilization 35 -aspect_ratio 1.0 -core_space 12 -site FreePDK45_38x28_10R_NP_162NW_34O
+make_tracks
+source /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/setRC.tcl
+add_global_connection -net VDD -inst_pattern .* -pin_pattern VDD -power
+add_global_connection -net VSS -inst_pattern .* -pin_pattern VSS -ground
+global_connect
+set_voltage_domain -name CORE -power VDD -ground VSS
+define_pdn_grid -name core -voltage_domains CORE
+add_pdn_ring -grid core -layers {metal6 metal7} -widths {2 2} -spacings {2 2} -core_offsets {4 4}
+add_pdn_stripe -grid core -layer metal1 -width 0.17 -followpins
+add_pdn_stripe -grid core -layer metal4 -width 1.6 -pitch 40 -offset 10
+add_pdn_stripe -grid core -layer metal7 -width 1.6 -pitch 40 -offset 10
+add_pdn_connect -grid core -layers {metal1 metal4}
+add_pdn_connect -grid core -layers {metal4 metal6}
+add_pdn_connect -grid core -layers {metal4 metal7}
+add_pdn_connect -grid core -layers {metal6 metal7}
+pdngen
+place_pins -hor_layers metal5 -ver_layers metal6
+global_placement -density 0.45 -timing_driven -routability_driven
+detailed_placement
+estimate_parasitics -placement
+repair_design
+detailed_placement
+clock_tree_synthesis -root_buf CLKBUF_X3 -buf_list {CLKBUF_X1 CLKBUF_X2 CLKBUF_X3} -sink_clustering_enable
+set_propagated_clock [all_clocks]
+estimate_parasitics -placement
+repair_timing -setup
+repair_timing -hold
+detailed_placement
+check_placement -verbose
+write_db /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/placed_cts.odb
+write_def /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/placed_cts.def
+set_routing_layers -signal metal2-metal10 -clock metal4-metal10
+global_route -guide_file /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/route.guide -verbose
+estimate_parasitics -global_routing
+detailed_route -output_drc /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/route_drc.rpt -output_maze /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/route_maze.log -bottom_routing_layer metal2 -top_routing_layer metal10 -droute_end_iter 30
+filler_placement {FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32}
+write_db /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/routed.odb
+write_def /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/routed.def
+report_checks -path_delay max -group_path_count 10 -format full_clock_expanded
+report_checks -path_delay min -group_path_count 10 -format full_clock_expanded
+report_check_types -max_slew -max_capacitance -max_fanout -violators
+check_setup -verbose
+report_design_area
+report_power
+write_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_physical.v
+write_sdc /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_physical.sdc
+set fp [open /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/physical_metrics.json w]
+puts $fp [format {{"setup_wns_ns": %.9f, "hold_wns_ns": %.9f, "setup_tns_ns": %.9f}} [sta::worst_slack -max] [sta::worst_slack -min] [sta::total_negative_slack -max]]
+close $fp
+exit

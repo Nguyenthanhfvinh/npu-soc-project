@@ -1,0 +1,18 @@
+=== 2026-11-15T14:29:20Z START python3 -B asic/physical.py --route
+synthesis source/artifact integrity PASS
+{"setup_wns_ns": 5.55935802, "hold_wns_ns": -0.040959126, "setup_tns_ns": 0.0}
+=== 2026-11-15T16:12:42Z END rc=0 python3 -B asic/physical.py --route
+=== 2026-11-15T16:12:42Z START python3 -B asic/postroute_timing.py
+physical source/artifact integrity PASS
+=== 2026-11-15T16:17:25Z END rc=0 python3 -B asic/postroute_timing.py
+=== 2026-11-15T16:17:25Z START python3 -B asic/audit_constants.py
+PASS_CONSTANT_ENDPOINT_CLASSIFICATION constants 89 unresolved []
+=== 2026-11-15T16:17:52Z END rc=0 python3 -B asic/audit_constants.py
+=== 2026-11-15T16:17:52Z START python3 -B asic/streamout.py
+physical source/artifact integrity PASS
+=== 2026-11-15T16:21:05Z END rc=0 python3 -B asic/streamout.py
+=== 2026-11-15T16:21:05Z START python3 -B asic/check_drc.py
+physical source/artifact integrity PASS
+GDS stream/readback integrity PASS; physical sign-off OPEN
+DRC_VIOLATIONS 16
+=== 2026-11-15T16:44:55Z END rc=1 python3 -B asic/check_drc.py

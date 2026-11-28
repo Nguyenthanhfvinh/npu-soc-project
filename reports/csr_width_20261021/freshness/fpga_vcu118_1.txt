@@ -1,0 +1,5 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py', '--check']
+QUEUE CUT FUNCTIONAL PASS: {'status': 'PASS', 'cycles': 50035, 'full_cut_checks': 9341, 'peek_checks': 13991, 'exists_checks': 49988} ; full queue waits one clock for a free input slot; no full-SoC equivalence claimed
+RESET MACRO EQUIVALENCE PASS: AMD models, 32 variants, directed/random simulation and temporal induction; no netlist ECO applied
+ATTACHMENT RTL PASS normal/-O: MMIO, actual packed GEMM, bus stalls, W1C and fail-closed recovery; physical MIG/board OPEN
+VCU118 BUILD FRESH: PASS_ROUTED_TIMING_DRC; zero hash mismatches/skips; physical isolation and board sign-off OPEN

@@ -1,0 +1,23 @@
+
+========================================================================
+  ZedBoard NPU Interactive Inference Demo (JTAG trans
+========================================================================
+  ZedBoard Zynq-7020 NPU SoC Acceleration Benchmark (ARM A9 + PL NPU)
+========================================================================
+NPU Hardware Verified : ABI v1.0 | Extension ZED1 | PL Clock = 100 MHz
+
+=== [1] PURE GEMM BENCHMARK (ARM Cortex-A9 i-k-j vs ZedBoard 100 MHz NPU) ===
+NPU v1 = ABI 1.0 DMA | NPU v2 = OPT_DMA_PIPE+OPT_TRIM_K (supported by this bitstream)
+Shape (MxNxK)   | CPU (us) | NPU v1 (us) | v1 PL Cyc | NPU v2 (us) | v2 PL Cyc | v1 Spd  | v2 Spd
+----------------+----------+-------------+-----------+-------------+-----------+---------+--------
+ 16x 16x 64     |      181 |       24.98 |      2498 |       16.75 |      1675 |    7.25x |   10.81x
+ 64x 64x 64     |     3353 |      399.09 |     39909 |      268.54 |     26854 |    8.40x |   12.48x
+128x128x128     |    26215 |     2430.86 |    243086 |     1552.51 |    155251 |   10.78x |   16.88x
+256x256x256     |   253652 |    16408.46 |   1640846 |     9984.19 |    998419 |   15.45x |   25.40x
+
+=== [2] 100-IMAGE TRAINED MNIST END-TO-END RESULTS ===
+MLP (784->100->10) Accuracy : 99 / 100 | Bit-Exact Tensor Mismatches: 0
+CNN (Conv3x8->Pool2->FC10)  : 97 / 100 | GIC IRQ 61 WFI Check (4 IRQs): PASS
+MLP Total (100 imgs): CPU=153241 us | NPU-Std=120030 us | NPU-Turbo=38773 us
+CNN Total (100 imgs): CPU=91113 us | NPU-Std=208230 us | NPU-Turbo=66347 us
+OVERALL STATUS: PASS (100% BIT-EXACT PARITY WITH GOLDEN MODEL)

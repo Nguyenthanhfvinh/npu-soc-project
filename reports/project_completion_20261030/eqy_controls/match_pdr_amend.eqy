@@ -1,0 +1,17 @@
+[gold]
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v
+prep -top gold
+rename gold tiny
+async2sync
+[gate]
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v
+prep -top gate
+rename gate tiny
+async2sync
+[partition *]
+amend *
+[strategy pdr]
+use sby
+engine abc pdr
+option vcd_sim on
+timeout 30

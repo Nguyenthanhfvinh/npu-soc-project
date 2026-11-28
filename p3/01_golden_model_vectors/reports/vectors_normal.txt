@@ -1,0 +1,6 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/generate_vectors.py --check
+Return code: 0
+STDOUT:
+CHECK PASS: 20 GEMM cases, 21 request cases; /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/vectors
+
+STDERR:

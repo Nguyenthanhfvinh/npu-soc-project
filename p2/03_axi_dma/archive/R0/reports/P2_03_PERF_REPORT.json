@@ -1,0 +1,39 @@
+{
+  "status": "MAS Python-only",
+  "unit_tests": 34,
+  "cases": [
+    {
+      "shape": "1x10x1352",
+      "output_tiles": 2,
+      "k_chunks": 22,
+      "p2_02_compute_collector": 3430,
+      "p2_03_dma_no_stall": 6056,
+      "serial_subtotal": 9486
+    },
+    {
+      "shape": "676x8x9",
+      "output_tiles": 85,
+      "k_chunks": 1,
+      "p2_02_compute_collector": 4845,
+      "p2_03_dma_no_stall": 14620,
+      "serial_subtotal": 19465
+    },
+    {
+      "shape": "32x16x128",
+      "output_tiles": 8,
+      "k_chunks": 2,
+      "p2_02_compute_collector": 1528,
+      "p2_03_dma_no_stall": 2464,
+      "serial_subtotal": 3992
+    },
+    {
+      "shape": "64x64x64",
+      "output_tiles": 64,
+      "k_chunks": 1,
+      "p2_02_compute_collector": 7168,
+      "p2_03_dma_no_stall": 11008,
+      "serial_subtotal": 18176
+    }
+  ],
+  "caveat": "P2-02 R1/ABI P2-01 not programmatically imported; memory responder has no additional latency; zero-stall logical clocks, no SoC RTL"
+}

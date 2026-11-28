@@ -1,0 +1,109 @@
+{
+  "status": "COMPLETED_IDEAL_STA_SCREENING_NOT_ROUTED",
+  "started_utc": "2026-11-01T05:06:42.398656+00:00",
+  "physical_signoff": false,
+  "scope": "SS mapping at 8 ns ABC target with unchanged RTL; ideal-clock, no-wire STA screening only",
+  "inputs": {
+    "reports/project_completion_20261030/try_slow_mapping_20261101.py": "0f8c38611c6c760779baff587c6fde738d522c34c7ef759cb44481a77ab50ba3",
+    "asic/build/synthesis.ys": "2dc5078beaa3054ea10ddbf0c31c41d50e5c56cc3219f7f4bf08e9796db8d0f4",
+    "asic/build/slow_mapping_20261101/synthesis.ys": "5aa6b648980b18bfdce566d4e138e9b81ca216fdcc3bb581e3b91e22e0e8d930",
+    "asic/toolchain/nangate45_corners/Nangate45_slow.lib": "899e4a91977dde6aaca8e99073ae7a02fa546510bb4a393e6bab4a8ee2f98b16",
+    "asic/toolchain/nangate45_corners/provenance.json": "92d7a493e8334ad669b8a93c3ad3c894851242432a8ef86783780611cff274bb",
+    "asic/physical.py": "cb03bb5fa3fed3d6108b3625f493a28db1066f73535b4965377c236826a2fe0c",
+    "asic/common.py": "b9f283104b370a3126df4d3ebea7ce5f30b2467df019fab3bc94b6bc0bc70ffd",
+    "asic/tools/bootstrap_corner_libraries.py": "89baec102973c12fd81e8580417f0acd632a0e8c507fea0a05afa554f85239f0",
+    "asic/build/npu_asic_mapped.v": "f1b0e587406a01362088755b19290386e4f285f05b7ed23a564a50c2b8dcc361",
+    "asic/platform/nangate45/lef/NangateOpenCellLibrary.tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "asic/platform/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "asic/constraints/npu_asic.sdc": "f65e04ebaa740cf76986f2cead50882021e3c6abdad26d381e6f3eeca29b80bc",
+    "asic/rtl/npu_asic_top.sv": "54cf7dbd7a71c1915831c3143e0877347524b6aab1097e4e0a43a9a66b171961",
+    "p4/rtl/npu_array.sv": "23f2793d91b9e68a19e3c9815b2b1b5692e52e9d25ccdd6bf49a54281576d8c1",
+    "p4/rtl/npu_axi_dma.sv": "3128805cc9ba2f4b8678b57d277b061b02f1409142abb4ad704ad3b1410446d6",
+    "p4/rtl/npu_axi_isolation.sv": "cbade8a96012ce04918b3dda76c39fc0541718c37e8f52d6120cd074f7847eda",
+    "p4/rtl/npu_collector.sv": "f209716651722b3482ac4311bcfb4321888f9629e155b7a68cfdaed0217f05fc",
+    "p4/rtl/npu_compute.sv": "c4a132a3767d19f1981eadb548406e5ae4da888386b36f65e634ff89a69aa9fa",
+    "p4/rtl/npu_controller.sv": "e7178bd659683bca4619558ef4157bcbf89c64e3b59484670cd8f60589e124fb",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "p4/rtl/npu_ddr_commit_fence.sv": "9ac71f90d4f5b2ede9a621be23cf6100270763fef1ee9011179cd5664c6231e0",
+    "p4/rtl/npu_isolation_guard.sv": "dcb40c45faa491b54d7f7fb6875ece692a18adb851596f8f75020fe4648f9d67",
+    "p4/rtl/npu_pe.sv": "632335284591279dc119221a68ce970483cc8a56e1407d52541c199b5e04c26f",
+    "p4/rtl/npu_platform_wrapper.sv": "5cd18ef1b0da2884c8dd713d249f935cfc5484ffaabdb7bb57220505889c3067",
+    "p4/rtl/npu_scratchpad.sv": "50820722ae3e0b67ec0155a772c433070bbe12ab3d88efcb251f650a24f78c8a",
+    "p4/rtl/npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "p4/rtl/npu_sram_macro.sv": "247afb2d2116d59f5965ba69023b71fee0d7d4b6426aeda55b2fb2caf0941eec",
+    "p4/rtl/npu_top.sv": "91effe6cf6a0eb98e97f03b1f5e9749cfdf8fd1946cd99ac8c90dc697ed5da55"
+  },
+  "commands": [
+    {
+      "command": [
+        "yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/slow_mapping_20261101/synthesis.ys"
+      ],
+      "started_utc": "2026-11-01T05:06:42.987474+00:00",
+      "log": "asic/build/slow_mapping_20261101/synthesis.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T05:07:22.857430+00:00",
+      "log_sha256": "72f72415de58793018e14afe7116fef8f75b4f3ae148e917f56c098a9b043267"
+    },
+    {
+      "command": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/slow_mapping_20261101/baseline.tcl"
+      ],
+      "started_utc": "2026-11-01T05:07:23.598610+00:00",
+      "log": "asic/build/slow_mapping_20261101/baseline.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T05:07:29.291426+00:00",
+      "log_sha256": "1256ebbea88c44ae49a37ce9aa07d2a1c23289f7e4c29534ec3910a173c947eb"
+    },
+    {
+      "command": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/slow_mapping_20261101/ss_mapped.tcl"
+      ],
+      "started_utc": "2026-11-01T05:07:29.301814+00:00",
+      "log": "asic/build/slow_mapping_20261101/ss_mapped.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T05:07:34.843765+00:00",
+      "log_sha256": "1256ebbea88c44ae49a37ce9aa07d2a1c23289f7e4c29534ec3910a173c947eb"
+    }
+  ],
+  "artifacts": {
+    "asic/build/slow_mapping_20261101/baseline.log": "1256ebbea88c44ae49a37ce9aa07d2a1c23289f7e4c29534ec3910a173c947eb",
+    "asic/build/slow_mapping_20261101/baseline.tcl": "1e0976f0c890daef9b3d68e10c93cd842b0ea688d70635775590db4b2c81f4a3",
+    "asic/build/slow_mapping_20261101/baseline_ideal_metrics.json": "d6b112e0d1cf914e4a1d8e031e494d77de538b5bfca17ef7db838340f70816a7",
+    "asic/build/slow_mapping_20261101/npu_asic_mapped.json": "dc4c08787ccdabe31d07be7a619c2150b878b55ab0db71784de366737e092a05",
+    "asic/build/slow_mapping_20261101/npu_asic_mapped.v": "f1b0e587406a01362088755b19290386e4f285f05b7ed23a564a50c2b8dcc361",
+    "asic/build/slow_mapping_20261101/ss_mapped.log": "1256ebbea88c44ae49a37ce9aa07d2a1c23289f7e4c29534ec3910a173c947eb",
+    "asic/build/slow_mapping_20261101/ss_mapped.tcl": "0516c50c7b850e756e4b13343b2f62ef506efb3537e936d2522ea8115f0f8ccd",
+    "asic/build/slow_mapping_20261101/ss_mapped_ideal_metrics.json": "d6b112e0d1cf914e4a1d8e031e494d77de538b5bfca17ef7db838340f70816a7",
+    "asic/build/slow_mapping_20261101/synthesis.log": "72f72415de58793018e14afe7116fef8f75b4f3ae148e917f56c098a9b043267",
+    "asic/build/slow_mapping_20261101/synthesis.ys": "5aa6b648980b18bfdce566d4e138e9b81ca216fdcc3bb581e3b91e22e0e8d930",
+    "asic/build/slow_mapping_20261101/synthesis_stat.json": "bc7f53d4eac92f510d8e96287b8735bec2f3c4e8843eaddd614dc1ffcc2fe5a0"
+  },
+  "tools": {
+    "/usr/bin/yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "/usr/bin/yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46"
+  },
+  "mapping_metrics": {
+    "cell_count": 103413,
+    "cell_area_um2": 186518.934
+  },
+  "baseline": {
+    "setup_wns_ns": -782.940753058,
+    "hold_wns_ns": -5.560021934,
+    "setup_tns_ns": -1455663.395305022
+  },
+  "ss_mapped": {
+    "setup_wns_ns": -782.940753058,
+    "hold_wns_ns": -5.560021934,
+    "setup_tns_ns": -1455663.395305022
+  },
+  "finished_utc": "2026-11-01T05:07:35.282605+00:00"
+}

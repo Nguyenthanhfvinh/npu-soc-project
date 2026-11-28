@@ -1,0 +1,99 @@
+{
+  "scope": "Verification firmware, model cycles at 100 MHz; no board bandwidth or production inference claim",
+  "modes": {
+    "normal": {
+      "vectors": {
+        "executions": 20,
+        "cycles_min": 16228,
+        "cycles_median": 17734.0,
+        "cycles_max": 69996,
+        "bus_MB_s_min": 30.79,
+        "bus_MB_s_median": 46.988699999999994,
+        "bus_MB_s_max": 160.775,
+        "npu_bus_MB_s_median": 25.94964420790533,
+        "physically_written_byte_MB_s_median": 5.28099580971161,
+        "retired_instructions": 13720,
+        "fence_instructions": 80,
+        "wfi_instructions": 40,
+        "mret_instructions": 20
+      },
+      "mlp": {
+        "executions": 100,
+        "cycles_min": 507201,
+        "cycles_median": 507372.0,
+        "cycles_max": 507532,
+        "bus_MB_s_min": 72.0364,
+        "bus_MB_s_median": 72.0595,
+        "bus_MB_s_max": 72.0825,
+        "npu_bus_MB_s_median": 35.672445464631934,
+        "physically_written_byte_MB_s_median": 18.75211876127937,
+        "retired_instructions": 8099467,
+        "fence_instructions": 700,
+        "wfi_instructions": 300,
+        "mret_instructions": 200
+      },
+      "cnn": {
+        "executions": 100,
+        "cycles_min": 2767120,
+        "cycles_median": 2768537.0,
+        "cycles_max": 2770132,
+        "bus_MB_s_min": 22.0544,
+        "bus_MB_s_median": 22.066850000000002,
+        "bus_MB_s_max": 22.0772,
+        "npu_bus_MB_s_median": 5.5757968920046945,
+        "physically_written_byte_MB_s_median": 6.245428542222842,
+        "retired_instructions": 75185365,
+        "fence_instructions": 700,
+        "wfi_instructions": 300,
+        "mret_instructions": 200
+      }
+    },
+    "optimized": {
+      "vectors": {
+        "executions": 20,
+        "cycles_min": 16228,
+        "cycles_median": 17734.0,
+        "cycles_max": 69996,
+        "bus_MB_s_min": 30.79,
+        "bus_MB_s_median": 46.988699999999994,
+        "bus_MB_s_max": 160.775,
+        "npu_bus_MB_s_median": 25.94964420790533,
+        "physically_written_byte_MB_s_median": 5.28099580971161,
+        "retired_instructions": 13720,
+        "fence_instructions": 80,
+        "wfi_instructions": 40,
+        "mret_instructions": 20
+      },
+      "mlp": {
+        "executions": 100,
+        "cycles_min": 507201,
+        "cycles_median": 507372.0,
+        "cycles_max": 507532,
+        "bus_MB_s_min": 72.0364,
+        "bus_MB_s_median": 72.0595,
+        "bus_MB_s_max": 72.0825,
+        "npu_bus_MB_s_median": 35.672445464631934,
+        "physically_written_byte_MB_s_median": 18.75211876127937,
+        "retired_instructions": 8099467,
+        "fence_instructions": 700,
+        "wfi_instructions": 300,
+        "mret_instructions": 200
+      },
+      "cnn": {
+        "executions": 100,
+        "cycles_min": 2767120,
+        "cycles_median": 2768537.0,
+        "cycles_max": 2770132,
+        "bus_MB_s_min": 22.0544,
+        "bus_MB_s_median": 22.066850000000002,
+        "bus_MB_s_max": 22.0772,
+        "npu_bus_MB_s_median": 5.5757968920046945,
+        "physically_written_byte_MB_s_median": 6.245428542222842,
+        "retired_instructions": 75185365,
+        "fence_instructions": 700,
+        "wfi_instructions": 300,
+        "mret_instructions": 200
+      }
+    }
+  }
+}

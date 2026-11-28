@@ -1,0 +1,3 @@
+# running in tiny.q1/engine_0/
+read_rtlil ../model/design_prep.il
+sim -hdlname -summary trace.json -append 0 -r trace.yw -vcd trace.vcd

@@ -1,0 +1,10 @@
+flowchart LR
+  Host[Host driver / Python network orchestration] -->|TLM CSR b_transport| CSR[ABI 1.0 target]
+  CSR --> Seq[SystemC sequencer / retained owner]
+  Seq --> Compute[Functional INT8 GEMM / local buffers]
+  Seq --> DMA[TLM DMA initiator]
+  DMA -->|bounded INCR burst abstraction| RAM[Addressed RAM target]
+  CSR -->|sc_signal bool| IRQ[Host IRQ observation]
+  Oracle[Independent P3 golden / frozen artifacts] -. expected only .-> Check[External scoreboard]
+  RAM -->|actual C image| Check
+  Compute -->|packed output through DMA| RAM

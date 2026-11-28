@@ -1,0 +1,40 @@
+{
+  "status": "SELECTED_CONTRACT",
+  "cheshire_revision": "292d2c091ffed3e194b0f437b5b3460813905e26",
+  "cva6_revision": "4c02b24fe7c04690f626776a92274da24f80d1da",
+  "axi_revision": "78831b6feba265d5ee2683bbf42b4150f8a35c43",
+  "target": "VCU118 xcvu9p-flga2104-2L-e",
+  "csr_base": "0x03010000",
+  "isolation_base": "0x03011000",
+  "dma_uncached_half_open": [
+    "0x80400000",
+    "0x80800000"
+  ],
+  "axi": {
+    "addr_bits": 48,
+    "data_bits": 64,
+    "master_id_bits": 2,
+    "master_id": 0,
+    "user_bits": 2,
+    "user": 0,
+    "max_burst_beats": 16,
+    "outstanding_bursts": 1,
+    "xbar_id_bits": 4
+  },
+  "clock_hz": 100000000,
+  "cdc": "common domain, no CDC",
+  "plic_base": "0x04000000",
+  "plic_source": 58,
+  "plic_context": 0,
+  "plic_num_sources": 64,
+  "plic_contexts": 2,
+  "clint_base": "0x02040000",
+  "cache": "cached DDR length restricted to 4 MiB by pinned patch; DMA uncached, FENCE is ordering only",
+  "physical_build_boot_timing_verified": false,
+  "upstream_inputs": {
+    "hw/cheshire_pkg.sv": "6cbd472394db4dc25d6c17f2c92f1cfca9345198bdc81a2a1ee8540a952ef724",
+    "hw/cheshire_soc.sv": "94356db09cc48812932c997c159f2cf6fec26cf264a46a243d5edfa813e8be11",
+    "Bender.lock": "4b742b95142f8d23b9b65316c61ea79c12c4dc51832f32935126d60d77f171f8",
+    "target/xilinx/scripts/common.tcl": "ebcbdfec30d507b18757aaf6733900e236bc790ca96b5d7ea04a5bdf4aa9b911"
+  }
+}

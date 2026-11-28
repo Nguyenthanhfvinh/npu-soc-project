@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "yosys_check_errors": 0,
+  "physical_RAMBs": 3,
+  "proof": "bounded safety, 40 clocks, composed real gasket/fence, arbitrary AW/W ordering/stalls/early B/length1..16; no fairness or completion guarantee",
+  "simulation_only_payload_abstraction": true
+}

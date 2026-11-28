@@ -1,0 +1,4 @@
+plugin -i /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/plugins/eqy_partition.so
+read_rtlil combined.il
+insbuf -chain
+eqy_partition -matched_ids matched.ids -partition_ids partition.ids

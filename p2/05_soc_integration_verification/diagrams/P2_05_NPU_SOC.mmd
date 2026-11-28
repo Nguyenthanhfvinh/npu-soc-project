@@ -1,0 +1,17 @@
+flowchart TB
+    SW["CVA6 bare-metal runtime / cache / IRQ: planned"] --> BUS["Cheshire Regbus bridge: platform gate OPEN"]
+    BUS --> CSR["P2-01 ABI 1.0 / 25 CSRs"]
+    CSR --> FSM["P2-04 stage owner / reset / FAULT_HOLD"]
+    FSM --> DMA["P2-03 AXI DMA / one burst / independent AW-W"]
+    FSM --> COMPUTE["P2-02 PRIME / skew / 8x8 INT8 MAC"]
+    DMA <-->|"AXI logical 64-bit profile"| RAM["System RAM / DDR: behavioral image; physical gate OPEN"]
+    DMA --> AB["A 512 B + B 512 B / valid after full stage"]
+    AB --> COMPUTE
+    COMPUTE --> ACC["64 local INT32 accumulators"]
+    ACC --> COL["Collector 32 x 64b / C buffer 256 B"]
+    COL --> DMA
+    DMA -->|"engine completion / safe drain or protocol fault"| FSM
+    FSM -->|"terminal events / existing FAULT_HOLD projection"| CSR
+    CSR --> IRQ["Level IRQ; actual route OPEN"]
+    IRQ --> SW
+    ISO["Platform isolation / outstanding recovery: OPEN"] -.-> FSM

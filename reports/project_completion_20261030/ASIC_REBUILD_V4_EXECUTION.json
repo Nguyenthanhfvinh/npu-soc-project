@@ -1,0 +1,96 @@
+{
+  "status": "COMPLETED_WITH_PVT_TIMING_OPEN",
+  "started_utc": "2026-10-30T10:00:01.486582+00:00",
+  "executions": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/physical.py",
+        "--route"
+      ],
+      "started_utc": "2026-10-30T10:00:01.488164+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_0_physical.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T10:53:52.205021+00:00",
+      "log_sha256": "e5d1a234b2fe749a14663a377ce2abb5f7fa24ac7adaf04ef4adeb1b9ca1815e"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/postroute_timing.py"
+      ],
+      "started_utc": "2026-10-30T10:53:52.215120+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_1_postroute_timing.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T10:57:53.589167+00:00",
+      "log_sha256": "d338f0c96b79dc7a902280b93b3d7480cd930cdfa1f9366e3d3e8b5d7f0e6ae5"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/streamout.py"
+      ],
+      "started_utc": "2026-10-30T10:57:53.595641+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_2_streamout.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T11:01:05.508659+00:00",
+      "log_sha256": "d338f0c96b79dc7a902280b93b3d7480cd930cdfa1f9366e3d3e8b5d7f0e6ae5"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/check_drc.py"
+      ],
+      "started_utc": "2026-10-30T11:01:05.512998+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_3_check_drc.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T11:16:03.131849+00:00",
+      "log_sha256": "d97250b86de3b3ece733fcd580be905f3c32ab4ccc2f0fe28e9c8c5c651c9ca3"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/audit_constants.py"
+      ],
+      "started_utc": "2026-10-30T11:16:03.136156+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_4_audit_constants.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T11:16:19.536512+00:00",
+      "log_sha256": "77fe129714be8ed92d42326b03a8e50682b28030a8099d53acbd14407286d4eb"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/summarize.py",
+        "--write"
+      ],
+      "started_utc": "2026-10-30T11:16:19.540133+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_5_summarize.log",
+      "returncode": 0,
+      "finished_utc": "2026-10-30T11:17:18.520305+00:00",
+      "log_sha256": "1755267c1457735ae3cd71ab17c728a8003b1ed557fd5e3d795d062e5a98f8ca"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/check_pvt.py"
+      ],
+      "started_utc": "2026-10-30T11:17:18.524099+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v4_6_check_pvt.log",
+      "returncode": 1,
+      "finished_utc": "2026-10-30T11:18:48.952295+00:00",
+      "log_sha256": "5819f568ba59ca04623b3b10eb65865822ac44cd9242de56a6a07fcc681b50d0"
+    }
+  ],
+  "physical_signoff": false,
+  "driver_sha256": "831be66add0e271ceafeb09454a1a7b89285e8eb0c2d41fe8aa4622ec489118c",
+  "scope": "Actual fresh P&R and extracted/GDS/DRC/PVT educational checks",
+  "finished_utc": "2026-10-30T11:18:48.962855+00:00"
+}

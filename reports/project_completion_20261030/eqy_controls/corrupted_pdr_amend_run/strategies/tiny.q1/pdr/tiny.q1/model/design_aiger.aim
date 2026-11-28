@@ -1,0 +1,7 @@
+input 0 0 __cp_q0__gate
+input 1 0 __pi_clk
+input 2 0 __pi_d
+input 3 0 __pi_rst_n
+init 4 0 _witness_.anyinit_flatten_gate__procdff_20
+latch 4 0 _witness_.anyinit_flatten_gate__procdff_20
+ninitff 5

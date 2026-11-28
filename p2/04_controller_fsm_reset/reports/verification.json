@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "p1/02_pe_array_dataflow/systolic_reference.py": "ddd392cc65dd81f64ee186f4e78385fe1baa33cac50ea7a54194605426d8664b",
+    "p1/03_scratchpad_dma/scratchpad_dma_reference.py": "b9bf2b1c288255bdc9aa93d2469dca6323e86435ed4bf4fc47eaa64b38d9a308",
+    "p1/03_scratchpad_dma/sync_parent_readmes.py": "347158b3808c6014dff5e8234515aa7ea8eccf88c345103472ea9602693fbdc2",
+    "p1/03_scratchpad_dma/test_against_p102.py": "0ec2fa6aba1ed3c2b1360f7aec62fbf3dc18e7da8b1ffbbbbcfc92f9dc8a1286",
+    "p1/03_scratchpad_dma/test_sync_parent_readmes.py": "f3a5c7f99ce1e9d074501ece68018a34943869ae19792b7eb090d518b93d472e",
+    "p1/04_control_csr_integration/controller_ddr_integration.py": "cfa6c159159a1530037f8fff0b6a927a79eb4f7218a2f172d0fc8f1ade158c2a",
+    "p1/04_control_csr_integration/controller_reference.py": "526b6b4c84e2e87bcb91facd1165ddfd5a30b86f55492a9ced4bff4527bad164",
+    "p1/04_control_csr_integration/test_against_p103.py": "413c2a4d13fdcc5d8cb0e4b22b75abf199126ecd4d4b67c19d02c6c5b8f503d3",
+    "p1/05_performance_has_review/performance_reference.py": "a6c61cf8e93d7ca3ca4d71f9298c17e08d53cce7ac082740685e890ec82c5823",
+    "p1/05_performance_has_review/tests/test_cross_stage.py": "47e74ebbe3d23f272a47bce00bd5162f2d46f3aa17e13d8f147062f21f3809fa",
+    "p1/05_performance_has_review/tests/test_performance.py": "22182a68e28fc7d40975b6c41f577ab869692c46173947d5616a3cc6b739de08",
+    "p2/01_register_abi_interfaces/csr_reference.py": "ff9fffc19d7019a7bba747d441c82b5ace11383883c7ef86ef4db1b5f16a1646",
+    "p2/01_register_abi_interfaces/generate_abi.py": "642215d92d17c0232a105d96faa6eefefc60d107ea5fc90cdbfd2338f841ea0c",
+    "p2/01_register_abi_interfaces/stage_interface.py": "bb41fa29f54bdeb32ae8e0dca7f1802a5daec6180061113d55f1d5bf1e58c1cb",
+    "p2/02_compute_timing_feeder/compute_timing_reference.py": "9b02dd48f0b905d927d443a950bb055bfffafd6815df53c3380b996fb85f79be",
+    "p2/02_compute_timing_feeder/controller_compute_integration.py": "4273c510df4dcdee1bc541cbdac2acda7fe21f8166f612922a08e777fb9d3c8f",
+    "p2/02_compute_timing_feeder/test_against_p102_p103.py": "be3688e9f7530e73bf9d6aaa08375576ca36b82ffeb74b12e40a33427b9a4c7d",
+    "p2/03_axi_dma/axi_dma_reference.py": "bdb21ed15c96b619b7c091701340048d2a4532f85fb906d634887633907e5fab",
+    "p2/03_axi_dma/controller_dma_integration.py": "98923e5d35573d806c3d23faf11e46c4ad14f40473eb8a00c05dc7403086620d",
+    "p2/03_axi_dma/generate_reports.py": "0ad903d0c4d024ba879cb8ef5e7a3fc547da0152ea87b66ecdc5be90158d57d1",
+    "p2/04_controller_fsm_reset/controller_fsm_live_integration.py": "b119aa49ac17a183dfd83942fa5ad0ed3be4fc9321a895fb8c83f281d30dc697",
+    "p2/04_controller_fsm_reset/controller_fsm_reference.py": "8e9cb03197c1cce9928df454ca8b9cae14e79f9a67960700974a5a0618cf352d",
+    "p2/04_controller_fsm_reset/test_against_p103.py": "6ffa4bb40176d72da7acfb65d753741f4fe586e7988c71cf26442e366ff2d9e2",
+    "p2/04_controller_fsm_reset/test_controller_fsm_live.py": "79c44f2b6e97fce7aa066029b2dbe77888d66c7afd5a0148d53ec342bdf1cde9",
+    "p2/05_soc_integration_verification/verify_handoff.py": "dd592b6cb4f0b17cf10b1bc3aaa945f25c6b89f303f241f294dedcbff5300fa0",
+    "p2/04_controller_fsm_reset/tests/test_controller_fsm.py": "d60116e706b27d8a99246bf90ecf1024f43b2a393a8908bab7a550b42c923491",
+    "p2/04_controller_fsm_reset/tests/test_live_integration.py": "253b4abf3eae2bf4072603dc29ecbd2e24d7a4f927c382466dfa14437921afa2",
+    "p2/03_axi_dma/tests/test_axi_dma.py": "b8cec30dbf8dea087357312a3e5cc2a95db96a7dd066f1a08aecdd84ebc08bdf",
+    "p2/03_axi_dma/tests/test_integration.py": "3b7ccc2cb6c09979ce863e8c2be89c0ec792d1684b6f206a08ba3a5fa9c2b2c8",
+    "p2/03_axi_dma/tests/test_regressions.py": "c9ef14384110f9853006264de68fa9ab8195ab7530c444774ea7680df2a398e8",
+    "p2/03_axi_dma/tests/test_reports.py": "680b05079e71a610f3e539f9a3707cc78bc52f114ca96029466a8a6423e077b3",
+    "p2/02_compute_timing_feeder/tests/test_compute_timing.py": "9272847056200c358d1554a4fecf7ea74d689e6eb2805d7e167f46c0b955aa26",
+    "p2/02_compute_timing_feeder/tests/test_controller_integration.py": "7af46eed7f877e86763d88bfab8efafe103890a5cb85a9ce020f4e5eaf065b50",
+    "p2/02_compute_timing_feeder/tests/test_cross_stage.py": "1085a01b0b591d18b76162c4b19768cb48239d2351e56014d5b98addb772b4a1",
+    "p2/02_compute_timing_feeder/tests/test_edge_contract.py": "25445375ad6838e32b4badf6f415f79de7609d97e489d8925bf348cc90e13086",
+    "p2/01_register_abi_interfaces/tests/test_contract.py": "1f2ee83c41b4c668d2104d682a2ab454c98bd4cc12fe7d2ee89932d5c3708b52",
+    "p2/01_register_abi_interfaces/tests/test_csr.py": "dbc37c21aab8abbcd963fc3e3a07106b52dcc6c1cf9e9811f54a2b1e1d43d55b"
+  },
+  "results": [
+    {
+      "suite": "discovery",
+      "optimization": 0,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_TEST_RESULTS.json",
+      "sha256": "cd663add4ee3fde6abd03182a735698d7da3b191bca472e4d5038f720d43d934",
+      "log_sha256": "d42e079dd5fd9583ce00637485518a55c04fc26b42a1beaed8270e17b08bac7a"
+    },
+    {
+      "suite": "discovery",
+      "optimization": 1,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_TEST_RESULTS_OPT.json",
+      "sha256": "9fc9629f9b98abba657549014d14f00fa0feec09f9e14b1f8efa91e6c8acfa31",
+      "log_sha256": "1c82ff0fe2f18027f225fb7416d6105b1478822f7e52bdf6aaa19bf23b0e2d7e"
+    },
+    {
+      "suite": "live",
+      "optimization": 0,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_LIVE_INT_RESULTS.json",
+      "sha256": "a2341c7913007e73fde6557a4d2399729f4b757822e9d73da4a8d868548e6b50",
+      "log_sha256": "56a6590657e0a394cbb64ea16862bac737761da15caf303b3e1cf8bdc545b2e2"
+    },
+    {
+      "suite": "live",
+      "optimization": 1,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_LIVE_INT_RESULTS_OPT.json",
+      "sha256": "db5b1e2e5776e5a7b7716ca4e0d452ace88a78886a8a1704e78a7dcd3c80eced",
+      "log_sha256": "e08ac027a00950ed1df3e99041c93b4375ea1b8a62d0ce8ab093ddf6b1670591"
+    },
+    {
+      "suite": "crosscheck",
+      "optimization": 0,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_P103_CROSSCHECK.json",
+      "sha256": "4251861ffeca1fb3bfe6f4e69bc7bee16af5ee65e17ca5b7b33fb121dacefb72",
+      "log_sha256": "03d0d802fd913f68f956c19a286b99947dfdbd5d87ee3c6bf81c38e229b9b19d"
+    },
+    {
+      "suite": "crosscheck",
+      "optimization": 1,
+      "result": "p2/04_controller_fsm_reset/reports/P2_04_P103_CROSSCHECK_OPT.json",
+      "sha256": "18f0b9358da918e193e657793917570aee286ca6a166dce2508f9939457e76fa",
+      "log_sha256": "b2a618660e5601a14f1b6d9f741518c1bd859e24025ae915cc2d45fd093e34f3"
+    }
+  ],
+  "skip_count": 0
+}

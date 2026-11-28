@@ -1,0 +1,5 @@
+read_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/gold.il
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/proof/gold.il

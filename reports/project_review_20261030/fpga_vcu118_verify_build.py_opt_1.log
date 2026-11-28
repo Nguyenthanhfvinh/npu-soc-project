@@ -1,0 +1,13 @@
+
+STDERR:
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py", line 252, in <module>
+    record() if args.record else check()
+                                 ~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py", line 210, in check
+    need(set(row.get('unsealed_streams',[]))==live_report_paths(),'Active attempt scope changed')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 20, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Active attempt scope changed

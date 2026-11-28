@@ -1,0 +1,28 @@
+{
+  "creator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "modules": {
+    "tiny": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/control.v:1.1-1.43"
+      },
+      "ports": {
+        "o": {
+          "direction": "output",
+          "bits": [ "0" ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "o": {
+          "hide_name": 0,
+          "bits": [ "0" ],
+          "attributes": {
+            "src": "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/control.v:1.20-1.21"
+          }
+        }
+      }
+    }
+  }
+}

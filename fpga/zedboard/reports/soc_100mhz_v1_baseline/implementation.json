@@ -1,0 +1,31 @@
+{
+  "status": "PASS_BITSTREAM_AND_XSA_READY",
+  "scope": "Full ZedBoard Zynq-7020 PS + PL NPU SoC @ 100.0 MHz",
+  "part": "xc7z020clg484-1",
+  "freq_mhz": 100.0,
+  "started_utc": "2026-11-18T02:13:40+00:00",
+  "finished_utc": "2026-11-18T02:20:09+00:00",
+  "setup_wns_ns": 0.269,
+  "hold_whs_ns": 0.029,
+  "slice_luts": 12448,
+  "slice_luts_pct": 23.4,
+  "lut_cells_by_prefix": 18618,
+  "slice_registers": 10439,
+  "slice_registers_pct": 9.81,
+  "ramb36e1": 3,
+  "ramb36e1_pct": 2.14,
+  "dsp48e1": 3,
+  "dsp48e1_pct": 1.36,
+  "drc_errors": 0,
+  "bitstream": {
+    "file": "zedboard_soc_wrapper.bit",
+    "bytes": 1826918,
+    "compressed": true,
+    "sha256": "4ac73e3e706eb8714dc41c3d79f7a24f4544aba2d44b5681408dadc2bf6d3208"
+  },
+  "xsa": {
+    "file": "zedboard_soc_wrapper.xsa",
+    "bytes": 317050,
+    "sha256": "18f64f23178a6a8c0245f19c234ddb636ead6e2a54e417313a7b9b70c4e34c24"
+  }
+}

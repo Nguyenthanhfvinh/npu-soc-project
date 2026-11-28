@@ -1,0 +1,17 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/run_verification.py', '--worker', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/reports/normal.json']
+test_01_twenty_vectors (test_rtl.RTLTests.test_01_twenty_vectors) ... ok
+test_02_twenty_one_requests (test_rtl.RTLTests.test_02_twenty_one_requests) ... ok
+test_03_aw_w_orders_stalls_ce_page (test_rtl.RTLTests.test_03_aw_w_orders_stalls_ce_page) ... ok
+test_04_retained_offer_reset (test_rtl.RTLTests.test_04_retained_offer_reset) ... ok
+test_05_reset_owned_dma_compute_collect (test_rtl.RTLTests.test_05_reset_owned_dma_compute_collect) ... ok
+test_06_read_response_errors_no_compute (test_rtl.RTLTests.test_06_read_response_errors_no_compute) ... ok
+test_07_write_error_partial_invalid (test_rtl.RTLTests.test_07_write_error_partial_invalid) ... ok
+test_08_fault_hold_hardware_recovery (test_rtl.RTLTests.test_08_fault_hold_hardware_recovery) ... ok
+test_09_mmio_masks_w1c_busy_start (test_rtl.RTLTests.test_09_mmio_masks_w1c_busy_start) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 16.981s
+
+OK
+
+STDERR:

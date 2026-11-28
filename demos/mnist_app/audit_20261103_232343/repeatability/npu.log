@@ -1,0 +1,2 @@
+progress cycles=10000 pc=800001ac read=80101188 data=0 status=10 instructions=3414 writes=3360
+progress cycles=100000 pc=80000208 read=804000c8 data=0 status=10 instructions=19412 writes=26984

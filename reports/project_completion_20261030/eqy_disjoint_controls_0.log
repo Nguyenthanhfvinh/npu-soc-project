@@ -1,0 +1,21 @@
+test_binds_only_overlapping_top_outputs (test_eqy_boundaries.BoundaryTests.test_binds_only_overlapping_top_outputs) ... ok
+test_excludes_reencoded_combinational_alias (test_eqy_boundaries.BoundaryTests.test_excludes_reencoded_combinational_alias) ... ok
+test_never_cuts_a_top_output_state_alias_again (test_eqy_boundaries.BoundaryTests.test_never_cuts_a_top_output_state_alias_again) ... ok
+test_regex_escapes_array_identifiers_and_disables_other_matches (test_eqy_boundaries.BoundaryTests.test_regex_escapes_array_identifiers_and_disables_other_matches) ... ok
+test_rejects_missing_top_output (test_eqy_boundaries.BoundaryTests.test_rejects_missing_top_output) ... ok
+test_selects_only_common_state_and_all_ports (test_eqy_boundaries.BoundaryTests.test_selects_only_common_state_and_all_ports) ... ok
+test_accepts_equivalent_reencoded_state (test_eqy_controls.EqyControls.test_accepts_equivalent_reencoded_state) ... ok
+test_accepts_separately_proved_array_words (test_eqy_controls.EqyControls.test_accepts_separately_proved_array_words) ... ok
+test_amended_partitions_reject_corrupted_recoding (test_eqy_controls.EqyControls.test_amended_partitions_reject_corrupted_recoding) ... ok
+test_preserves_aliased_outputs_and_nested_reset (test_eqy_controls.EqyControls.test_preserves_aliased_outputs_and_nested_reset) ... ok
+test_rejects_combinational_inversion_with_trace (test_eqy_controls.EqyControls.test_rejects_combinational_inversion_with_trace) ... ok
+test_rejects_corrupted_array_word_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_array_word_with_trace) ... ok
+test_rejects_corrupted_nested_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_nested_reset_with_trace) ... ok
+test_rejects_corrupted_next_state_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_next_state_with_trace) ... ok
+test_rejects_corrupted_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_reset_with_trace) ... ok
+test_state_boundaries_preserve_correlated_recoding (test_eqy_controls.EqyControls.test_state_boundaries_preserve_correlated_recoding) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.685s
+
+OK

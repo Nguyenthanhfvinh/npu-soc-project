@@ -1,0 +1,8 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/generate_artifacts.py --check
+Return code: 0
+Started UTC: 2026-11-22T09:04:50.151681+00:00
+Finished UTC: 2026-11-22T09:04:50.887541+00:00
+STDOUT:
+CHECK PASS: 57 files; 3 synthetic network cases
+
+STDERR:

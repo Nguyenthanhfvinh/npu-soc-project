@@ -1,0 +1,28 @@
+flowchart LR
+    DMA_R["DMA read: READ_A / READ_B"]
+    A["A SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
+    B["B SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
+    SA["A row skew: lane i trễ i enabled edge"]
+    SB["B column skew: lane j trễ j enabled edge"]
+    PE["8×8 registered PE mesh: A sang phải, B đi xuống"]
+    ACC["64 accumulator INT32 trong PE: giữ output tại chỗ"]
+    COL["Collector: 32 write × 64 bit"]
+    C["C SRAM: 32 × 64 bit = 256 B"]
+    DMA_W["DMA write: WRITE_C"]
+    CTRL["Controller R2: bank q mod 2; COMPUTE q overlap READ q+1"]
+    DMA_R -->|"64 beat cho mỗi buffer"| A
+    DMA_R -->|"64 beat cho mỗi buffer"| B
+    A -->|"Sync read: 8 INT8 / enabled edge"| SA
+    B -->|"Sync read: 8 INT8 / enabled edge"| SB
+    SA --> PE
+    SB --> PE
+    PE -->|"MAC: acc += signed A × signed B"| ACC
+    ACC -->|"Sau K chunk cuối"| COL
+    COL --> C
+    C -->|"32 beat, có SRAM read latency"| DMA_W
+    CTRL -.-> A
+    CTRL -.-> B
+    CTRL -.-> SA
+    CTRL -.-> SB
+    CTRL -.-> PE
+    CTRL -.-> COL

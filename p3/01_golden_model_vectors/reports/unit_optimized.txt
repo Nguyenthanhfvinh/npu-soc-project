@@ -1,0 +1,48 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/run_verification.py --worker
+Return code: 0
+STDOUT:
+test_chunk_boundary_cancellation_and_zero (test_golden.GoldenTests.test_chunk_boundary_cancellation_and_zero) ... ok
+test_dirty_padding_only_changes_invalid_bytes (test_golden.GoldenTests.test_dirty_padding_only_changes_invalid_bytes) ... ok
+test_golden_has_only_stdlib_dependencies (test_golden.GoldenTests.test_golden_has_only_stdlib_dependencies) ... ok
+test_hand_dot_products_and_no_fused_postprocessing (test_golden.GoldenTests.test_hand_dot_products_and_no_fused_postprocessing) ... ok
+test_hand_stage_order_and_wire_encoding (test_golden.GoldenTests.test_hand_stage_order_and_wire_encoding) ... ok
+test_invalid_dimension_and_padding_arguments (test_golden.GoldenTests.test_invalid_dimension_and_padding_arguments) ... ok
+test_invalid_matrix_shapes (test_golden.GoldenTests.test_invalid_matrix_shapes) ... ok
+test_job_action_cap_and_uint64_exclusive_end (test_golden.GoldenTests.test_job_action_cap_and_uint64_exclusive_end) ... ok
+test_k4096_extremes_exact_int32 (test_golden.GoldenTests.test_k4096_extremes_exact_int32) ... ok
+test_malformed_platform_policy_rejected (test_golden.GoldenTests.test_malformed_platform_policy_rejected) ... ok
+test_non_int8_types_and_values (test_golden.GoldenTests.test_non_int8_types_and_values) ... ok
+test_operand_tile_replication_and_k64_offsets (test_golden.GoldenTests.test_operand_tile_replication_and_k64_offsets) ... ok
+test_output_int32_and_shape_validation (test_golden.GoldenTests.test_output_int32_and_shape_validation) ... ok
+test_output_tile_offsets_and_padding_rejection (test_golden.GoldenTests.test_output_tile_offsets_and_padding_rejection) ... ok
+test_page_edge_burst_plan_hand_checkpoint (test_golden.GoldenTests.test_page_edge_burst_plan_hand_checkpoint) ... ok
+test_request_error_precedence (test_golden.GoldenTests.test_request_error_precedence) ... ok
+test_scalar_binary_layout_hand_bytes (test_golden.GoldenTests.test_scalar_binary_layout_hand_bytes) ... ok
+test_tuple_matrices_and_transpose_identity (test_golden.GoldenTests.test_tuple_matrices_and_transpose_identity) ... ok
+test_actual_sources_are_installed_project_modules (test_installed_contracts.InstalledContractTests.test_actual_sources_are_installed_project_modules) ... ok
+test_all_exported_actions_and_wire_payloads_against_installed_contracts (test_installed_contracts.InstalledContractTests.test_all_exported_actions_and_wire_payloads_against_installed_contracts) ... ok
+test_all_exported_request_checkpoints_against_actual_csr (test_installed_contracts.InstalledContractTests.test_all_exported_request_checkpoints_against_actual_csr) ... ok
+test_all_exported_vectors_against_p102_p103 (test_installed_contracts.InstalledContractTests.test_all_exported_vectors_against_p102_p103) ... ok
+test_deterministic_small_matrix_crosschecks (test_installed_contracts.InstalledContractTests.test_deterministic_small_matrix_crosschecks) ... ok
+test_dirty_vector_against_actual_tile_wave (test_installed_contracts.InstalledContractTests.test_dirty_vector_against_actual_tile_wave) ... ok
+test_exact_action_cap_oracle_agrees_with_installed_generator (test_installed_contracts.InstalledContractTests.test_exact_action_cap_oracle_agrees_with_installed_generator) ... ok
+test_independent_artifact_drives_real_live_engines (test_installed_contracts.InstalledContractTests.test_independent_artifact_drives_real_live_engines) ... ok
+test_cli_optimized_checks_same_bytes (test_vectors.VectorTests.test_cli_optimized_checks_same_bytes) ... ok
+test_committed_bundle_is_exactly_reproducible (test_vectors.VectorTests.test_committed_bundle_is_exactly_reproducible) ... ok
+test_corrupted_payload_rejected_by_consumer_and_generator (test_vectors.VectorTests.test_corrupted_payload_rejected_by_consumer_and_generator) ... ok
+test_duplicate_keys_and_nonfinite_json_rejected (test_vectors.VectorTests.test_duplicate_keys_and_nonfinite_json_rejected) ... ok
+test_every_payload_matches_logical_contract (test_vectors.VectorTests.test_every_payload_matches_logical_contract) ... ok
+test_extra_files_rejected_without_overwriting (test_vectors.VectorTests.test_extra_files_rejected_without_overwriting) ... ok
+test_hex_addresses_preserve_above_53bit_and_uint64_end (test_vectors.VectorTests.test_hex_addresses_preserve_above_53bit_and_uint64_end) ... ok
+test_metadata_and_actions_corruption_rejected (test_vectors.VectorTests.test_metadata_and_actions_corruption_rejected) ... ok
+test_missing_and_truncated_files_rejected (test_vectors.VectorTests.test_missing_and_truncated_files_rejected) ... ok
+test_read_only_check_does_not_create_missing_directory (test_vectors.VectorTests.test_read_only_check_does_not_create_missing_directory) ... ok
+test_two_generations_have_identical_bytes (test_vectors.VectorTests.test_two_generations_have_identical_bytes) ... ok
+test_unsafe_vector_name_rejected (test_vectors.VectorTests.test_unsafe_vector_name_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 4.916s
+
+OK
+
+STDERR:

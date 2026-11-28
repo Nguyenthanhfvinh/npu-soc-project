@@ -1,0 +1,96 @@
+    {
+    "Project": "APB-CSR-Generator",
+    "Module": "JSON debug file",
+    "Function": "Used to check the configuration after generation",
+    "Author": "Vinh (user)",
+    "Generator": "vinh",
+    "Generator version": "3.4",
+    "Page": "VLSI Technology",
+    "Table - Configuration": [
+    {
+        "Module Name": "m_zed_ctrl_csr",
+        "Address Width": "12",
+        "Data Width": "32",
+        "Protocol": "AXI4-Lite",
+        "Asynchronous": "0",
+        "Strobe Mode": "REJECT",
+        "AXI Outstanding Mode": "SINGLE",
+        "AXI Read Depth": "2",
+        "AXI Write Depth": "2",
+        "AHB Endian": "LITTLE",
+        "Register Event Sideband": "0"
+    }
+    ],
+    "Table - Register Definition": [
+        {
+        "Register Name": "zed_ctrl",
+        "Offset": "0x0000",
+        "Repeat Mode": "NONE",
+        "Count or Default": "1",
+        "Offset Stride": "4",
+        "Maximum Count": "1",
+        "Reset Value": "0x00000000",
+        "Descriprtion": "Address relative to ZED1 at 0x43C02000. Aligned 32-bit little-endian accesses use the PL clock. Reject partial writes without side effects.",
+        "Bits": [
+            {
+                "Bit Name": "reserved",
+                "Bit Type": "ro",
+                "Bit Field": "[31:5]",
+                "Reset Value": "0x0",
+                "Description": "This field is unused.
+Read-as-zero and write-ignored."
+            },
+            {
+                "Bit Name": "cnn_int8",
+                "Bit Type": "rw",
+                "Bit Field": "[4]",
+                "Reset Value": "0x0",
+                "Description": "Select the output layout at accepted START. Check shape before DMA.
+Values:
+0x0: Raw INT32.
+0x1: Fixed MNIST convolution (676 x 8 x 9), packed INT8."
+            },
+            {
+                "Bit Name": "dma_pipe",
+                "Bit Type": "rw",
+                "Bit Field": "[3]",
+                "Reset Value": "0x0",
+                "Description": "Enable pipelined DMA transfers.
+Values:
+0x0: Disabled.
+0x1: Enabled."
+            },
+            {
+                "Bit Name": "trim_k",
+                "Bit Type": "rw",
+                "Bit Field": "[2]",
+                "Reset Value": "0x0",
+                "Description": "Fetch only valid K words of an input chunk.
+Values:
+0x0: Disabled.
+0x1: Enabled."
+            },
+            {
+                "Bit Name": "perf_clear",
+                "Bit Type": "wo",
+                "Bit Field": "[1]",
+                "Reset Value": "0x0",
+                "Description": "Pulse counter clear once per accepted write with this bit set. Reads return zero. The integration must preserve a clear on consecutive writes.
+Values:
+0x0: No action.
+0x1: Clear counters."
+            },
+            {
+                "Bit Name": "a_broadcast",
+                "Bit Type": "rw",
+                "Bit Field": "[0]",
+                "Reset Value": "0x0",
+                "Description": "Reuse an A tile across N tiles.
+Values:
+0x0: Disabled.
+0x1: Enabled."
+            }
+          ]
+        }
+    ]
+}

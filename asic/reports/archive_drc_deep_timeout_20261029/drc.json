@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-10-29T04:12:44.783582+00:00",
+  "inputs": {
+    "asic/check_drc.py": "ecd279b2605ccb4fb40fcb3e1820c9cdd1c49bf87783b56eb68ba5ac629c078a",
+    "asic/streamout.py": "42ef93e38717a937e0c3fb71754a16dee88ca9426b83530783dce8eff8a2fc3e",
+    "asic/reports/streamout.json": "2f1ad6d4ccc6a0fab0b8023c119c2413e995de44b26fe934a7eacfb3c99b6701",
+    "asic/build/npu_asic_top.gds": "da26d3ac71f5b7c3d5b5a5a2383b078a893b39e180eb3a58db7194e6b2ddc46d",
+    "asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45.lydrc": "4e35cad6786f21c6e233fb606bea59bb44e1a12713008cf7367d65a1a3de2147"
+  },
+  "commands": [],
+  "artifacts": {},
+  "physical_signoff": false,
+  "error": "Command '['/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_native/root/usr/lib/klayout/klayout', '-b', '-rd', 'in_gds=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_top.gds', '-rd', 'report_file=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/npu_asic_drc.lyrdb', '-r', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45.lydrc']' timed out after 7200 seconds",
+  "finished_utc": "2026-10-29T06:31:46.853065+00:00"
+}

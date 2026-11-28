@@ -1,0 +1,17 @@
+{
+  "status": "PASS_INSPECTION_NOT_CDC_SIGNOFF",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "fpga/vcu118/inspect_candidate_cdc.py",
+    "--stage",
+    "closure_queue_postphys_20261030",
+    "--name",
+    "cdc_postphys_20261030"
+  ],
+  "started_utc": "2026-10-30T06:08:50.636376+00:00",
+  "log": "reports/project_completion_20261030/cdc_inspection_driver.log",
+  "physical_signoff": false,
+  "returncode": 0,
+  "finished_utc": "2026-10-30T06:14:27.396770+00:00"
+}

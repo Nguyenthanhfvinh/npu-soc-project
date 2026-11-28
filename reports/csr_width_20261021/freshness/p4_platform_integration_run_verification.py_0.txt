@@ -1,0 +1,4 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/run_verification.py', '--check']
+PLATFORM RTL PASS: 20 vectors, 7 HAL rejections, 2 physical-fence recovery cases, 200 trained networks/400 jobs, normal/-O; 3 RAMB36E2; Yosys 0 errors; 40-clock composed write-isolation proof; no CVA6 boot/DDR silicon/FPGA sign-off
+
+STDERR:

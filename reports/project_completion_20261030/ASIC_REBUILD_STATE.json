@@ -1,0 +1,23 @@
+{
+  "status": "COMPLETED_WITH_PVT_TIMING_OPEN",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/check_pvt.py"
+  ],
+  "reason": "Fresh TT route with guarded empty-ground cleanup and legalized diodes; extracted TT, GDS DRC and separate real SS/FF timing required",
+  "accepted_baseline_archive": "reports/project_completion_20261030/asic_before_rebuild/ARTIFACTS.json",
+  "physical_signoff": false,
+  "hold_optimization_margin_ns": 0.0,
+  "phase": 6,
+  "phase_count": 7,
+  "started_utc": "2026-10-30T10:00:01.486582+00:00",
+  "current_log": "reports/project_completion_20261030/asic_rebuild_v4_6_check_pvt.log",
+  "execution_record": "reports/project_completion_20261030/ASIC_REBUILD_V4_EXECUTION.json",
+  "hold_max_buffer_percent": 20,
+  "physical_optimization_corners": [
+    "typical"
+  ],
+  "returncode": 1,
+  "finished_utc": "2026-10-30T11:18:48.962855+00:00"
+}

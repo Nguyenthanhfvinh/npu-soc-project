@@ -1,0 +1,12 @@
+
+STDERR:
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py", line 272, in <module>
+    else:check()
+         ~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py", line 243, in check
+    require(data['inputs']==inputs(),'VP evidence stale: source/spec/vector/navigation changed')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py", line 25, in require
+    raise ValueError(message)
+ValueError: VP evidence stale: source/spec/vector/navigation changed

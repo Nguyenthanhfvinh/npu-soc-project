@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov  1 09:40:41 2026
+# Process ID         : 13316
+# Current directory  : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118
+# Command line       : vivado.exe -mode batch -source D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/baseline_locality.tcl -log D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.log -journal D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.jou -tclargs D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118 D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/vivado/npu_vcu118.runs/impl_1/npu_cheshire_vcu118_top_opt.dcp closure_baseline_locality_20261101 D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/npu_vcu118_closure_queue_resume_explore_20261030.dcp
+# Log file           : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.log
+# Journal file       : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.jou
+# Running On         : Thinkbook
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16833 MB
+# Swap memory        : 9663 MB
+# Total Virtual      : 26496 MB
+# Available Virtual  : 11052 MB
+#-----------------------------------------------------------
+source D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/baseline_locality.tcl

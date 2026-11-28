@@ -1,0 +1,877 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-18T16:46:11.718994+00:00",
+  "scope": "Actual CVA6/Cheshire + R2 NPU RTL; modeled 100 MHz; not board timing",
+  "baseline": "Scalar C GCC -O2; fresh boot; static weights preloaded; dynamic packing and CPU postprocessing included",
+  "repetitions": 3,
+  "sources": {
+    "demos/mnist_app/firmware.c": "f496de29d27c61db3dc4e2eb27ff08017155003c6472836c433697e1b6d0cffb",
+    "demos/mnist_app/rtl_backend.py": "a5764fbc7409b01e592e0aeb12dd94d3eb9ba231ae7db1ca618264a6fb4edbff",
+    "demos/mnist_app/model.py": "c6c3139e64fc50674dd38aaf382f3263d9efc46832af6aef8fa2374f38600572",
+    "demos/mnist_app/simulator_binding.py": "916ff6b64a27de7e92d5def4cd33067d2940a841b7b6f836f5fd7a7ad7088f00",
+    "demos/mnist_app/benchmark_suite.py": "230dd6366150f8187c18726560a2f832e2ba80654176a5fd5c8a9b4bb45a3149",
+    "demos/npu_speedup/run_benchmark.py": "4ed7c158d6212abe05f58a70b91a131f9b74275e87a530350cc038c1a3d023b5",
+    "demos/npu_speedup/benchmark.c": "40b650837de7b0febaed1ce9c3ba36a47e03ff2e43de4eae539b760052947635",
+    "platform/cheshire_v0/firmware/crt0.S": "71cef0b75e0c0f527ad30c8325f6dd2ac8d71efd427fa9859754c650b8dfebd9",
+    "platform/cheshire_v0/firmware/cheshire_npu.ld": "1792387dc2b7440aab9a6b56d63872e69c3567739b219713c81576bc1c7dcea1",
+    "platform/cheshire_v0/npu_hal.c": "e2a4f8806ee2ff163fd77e7f29b9d875342709ed20dfd83181dbfb91e6aa6823",
+    "platform/cheshire_v0/npu_hal.h": "51d77b743785c15b304f00a17537cbcb0aa14eee7e58338d990f759529da0dea",
+    "p2/01_register_abi_interfaces/include/npu_csr.h": "ae0ac9162b778f5825f736904bdf1230d031edf8b3fd16791967839af0b63f37",
+    "p3/02_quantized_mlp_cnn/cpu_ops.c": "0c1ddf0e381a84fb8e0386a9a7781984c47452204831c17837a9e9e50c190087",
+    "p3/02_quantized_mlp_cnn/cpu_ops.h": "da7c0d28cea7e56fc06ea96a9edcd20687ec94ffd77cb94e6c4c3f352901887d",
+    "p3/02_quantized_mlp_cnn/golden_ops.py": "c704ead4324876bfdc250881736ad730e27eb8aec59b24f43505e75c4e26cb31",
+    "p3/01_golden_model_vectors/golden_reference.py": "0b08add5d78e5b4cef1049a45d1dc50548d235b5884e89c43fb8a52d41415e6f",
+    "p3/04_trained_workloads/trained_data.py": "9b4e1a7304cc8addd1007d5d6cf49b17984d9b66cc22575c71d27fa0b81684c5",
+    "p3/04_trained_workloads/trained_golden.py": "89ca970eae2fe621ed644d617c1a46c72b9d721c9f35e46500235d06e9723b58",
+    "p3/04_trained_workloads/artifacts/SHA256SUMS.txt": "873e239ff1209f7190290872a5585b282516eddcfd5b63e2ef5d126671126d55",
+    "p3/04_trained_workloads/artifacts/mlp.json": "fdfae32fe0e0fe3866cc7dd5473d304e798f45ec59f61f2c7d6b0105c9018e71",
+    "p3/04_trained_workloads/artifacts/cnn.json": "9e9dd7d087c1234d3fa675d7148ace7d35f5410a9fb60e7cb3b38ba41e935f77",
+    "p4/rtl/npu_array.sv": "23f2793d91b9e68a19e3c9815b2b1b5692e52e9d25ccdd6bf49a54281576d8c1",
+    "p4/rtl/npu_axi_dma.sv": "3128805cc9ba2f4b8678b57d277b061b02f1409142abb4ad704ad3b1410446d6",
+    "p4/rtl/npu_axi_isolation.sv": "cbade8a96012ce04918b3dda76c39fc0541718c37e8f52d6120cd074f7847eda",
+    "p4/rtl/npu_collector.sv": "f209716651722b3482ac4311bcfb4321888f9629e155b7a68cfdaed0217f05fc",
+    "p4/rtl/npu_compute.sv": "c4a132a3767d19f1981eadb548406e5ae4da888386b36f65e634ff89a69aa9fa",
+    "p4/rtl/npu_controller.sv": "7a32692ec739c1b4cb058d27844ffe5985115d44b1954c572d95b741eb5ceb91",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "p4/rtl/npu_ddr_commit_fence.sv": "9ac71f90d4f5b2ede9a621be23cf6100270763fef1ee9011179cd5664c6231e0",
+    "p4/rtl/npu_isolation_guard.sv": "dcb40c45faa491b54d7f7fb6875ece692a18adb851596f8f75020fe4648f9d67",
+    "p4/rtl/npu_pe.sv": "632335284591279dc119221a68ce970483cc8a56e1407d52541c199b5e04c26f",
+    "p4/rtl/npu_platform_wrapper.sv": "5cd18ef1b0da2884c8dd713d249f935cfc5484ffaabdb7bb57220505889c3067",
+    "p4/rtl/npu_scratchpad.sv": "50820722ae3e0b67ec0155a772c433070bbe12ab3d88efcb251f650a24f78c8a",
+    "p4/rtl/npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "p4/rtl/npu_sram_macro.sv": "247afb2d2116d59f5965ba69023b71fee0d7d4b6426aeda55b2fb2caf0941eec",
+    "p4/rtl/npu_top.sv": "5fbcc04e6e299f154e4492137f0b5fb86257792ac7ad20884a3532fef595f263",
+    "p4/soc_boot/ddr_reset_proof.sv": "a242e30d9d7f4c0608977ba13ccbf55d9fed4bb8b12147136792a280db68debc",
+    "p4/soc_boot/npu_cheshire_soc.sv": "4e8691f68fe2a12f71358bea1d8c0ce6ed1b2e760e028fe0308acf7699f63530",
+    "p4/soc_boot/npu_ddr_queued_target.sv": "934967ef4cff1bedbba56182053b792371109ff2ad2c7080697d10c894a99eaa",
+    "p4/soc_boot/npu_target_reset_supervisor.sv": "c316a62ca0ff17e2612b3cea18ee18933bdbb76858849ae134ab4162b991b268",
+    "p4/soc_boot/replay_guard_tb.sv": "18f95e309d81c6cf800daf76b0f02d4fa52d7498bf4a2dffdfe5993a589439aa",
+    "p4/soc_boot/target_reset_tb.sv": "10c9401cbec56cef780cb3cc78d1f034d81886792f502d4d816091db242935d2",
+    "p4/soc_boot/simulator.cpp": "a5b4b3e95fa370f854a22f998a57ed5366148281c67d344ebd929154855255af",
+    "p4/assertions/npu_assertions.sv": "7836bb16c85e395bfb527badfad851a58d92bc8fe8b7a17c827483ddf547c2e5",
+    "p4/platform_integration/RAMB36E2_verilator.v": "ca0aee8c6223a266d0aeeb10383f04a1b8da8ba98f6e689caf8e61510307e9ef",
+    "platform/cheshire_v0/cheshire_npu_cfg_pkg.sv": "73a6422e64c3ce3803ab4ccf6e0c0d7ca56e5d32dd840e286634c59868860616",
+    "reports/soc_boot_20261018/cheshire.f": "0bd92f4e2fbbe9a9dbc26f5797e66624f500260159c0c09b80850197749c6aaf",
+    "demos/mnist_app/build_verified_simulator.py": "436ea7c2947b97f7d7e540baeaadacbec753c55ba16d05d58f4cc1874bbb8a07",
+    "demos/mnist_app/rtl_build/manifest.json": "050897d08ce6fb4d6cec26a843e49ffa945569c72473cef99aeffa3637b4ba27"
+  },
+  "provenance": {
+    "status": "TRAINED",
+    "started_utc": "2026-10-18T10:05:35.165858+00:00",
+    "dataset_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+    "dataset_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+    "dataset_license": "CC-BY-SA-3.0; MNIST Yann LeCun/Corinna Cortes; see Keras MNIST source",
+    "training_examples": 60000,
+    "validation_indices": [
+      3,
+      10,
+      13,
+      25,
+      28,
+      55,
+      69,
+      71,
+      101,
+      126,
+      2,
+      5,
+      14,
+      29,
+      31,
+      37,
+      39,
+      40,
+      46,
+      57,
+      1,
+      35,
+      38,
+      43,
+      47,
+      72,
+      77,
+      82,
+      106,
+      119,
+      18,
+      30,
+      32,
+      44,
+      51,
+      63,
+      68,
+      76,
+      87,
+      90,
+      4,
+      6,
+      19,
+      24,
+      27,
+      33,
+      42,
+      48,
+      49,
+      56,
+      8,
+      15,
+      23,
+      45,
+      52,
+      53,
+      59,
+      102,
+      120,
+      127,
+      11,
+      21,
+      22,
+      50,
+      54,
+      66,
+      81,
+      88,
+      91,
+      98,
+      0,
+      17,
+      26,
+      34,
+      36,
+      41,
+      60,
+      64,
+      70,
+      75,
+      61,
+      84,
+      110,
+      128,
+      134,
+      146,
+      177,
+      179,
+      181,
+      184,
+      7,
+      9,
+      12,
+      16,
+      20,
+      58,
+      62,
+      73,
+      78,
+      92
+    ],
+    "validation_examples": 100,
+    "calibration": "first 512 training examples only",
+    "optimizer": "Adam lr=0.001, batch=128, weight decay=1e-4, numpy float32",
+    "numpy": "2.3.5",
+    "models": {
+      "mlp": {
+        "seed": 3030401,
+        "epochs": 8,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 0.37042943108876547,
+            "elapsed_s": 0.9961358300001848
+          },
+          {
+            "epoch": 2,
+            "loss": 0.17826719785134,
+            "elapsed_s": 1.011241250999774
+          },
+          {
+            "epoch": 3,
+            "loss": 0.13203840918540954,
+            "elapsed_s": 1.021318882000287
+          },
+          {
+            "epoch": 4,
+            "loss": 0.10559237916866938,
+            "elapsed_s": 1.1259468279999965
+          },
+          {
+            "epoch": 5,
+            "loss": 0.08754079852104187,
+            "elapsed_s": 1.1192003650003244
+          },
+          {
+            "epoch": 6,
+            "loss": 0.07602308613856633,
+            "elapsed_s": 1.1313132690002021
+          },
+          {
+            "epoch": 7,
+            "loss": 0.06692859100302061,
+            "elapsed_s": 1.1332179059995724
+          },
+          {
+            "epoch": 8,
+            "loss": 0.05865699157913526,
+            "elapsed_s": 1.1430552490000991
+          }
+        ],
+        "float_subset_correct": 99,
+        "validation_examples": 100,
+        "parameters_sha256": "fdfae32fe0e0fe3866cc7dd5473d304e798f45ec59f61f2c7d6b0105c9018e71",
+        "checkpoint_sha256": "4e0832ca6db651901aa4c2a096cee2cc634bbbac0bb5539e8c4a89ef41b22a65"
+      },
+      "cnn": {
+        "seed": 3030402,
+        "epochs": 6,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 0.38369617195129396,
+            "elapsed_s": 8.177830517000075
+          },
+          {
+            "epoch": 2,
+            "loss": 0.15990392515659332,
+            "elapsed_s": 8.1204602480002
+          },
+          {
+            "epoch": 3,
+            "loss": 0.11824790122111638,
+            "elapsed_s": 8.119837106999967
+          },
+          {
+            "epoch": 4,
+            "loss": 0.09839728734095891,
+            "elapsed_s": 8.060262040999987
+          },
+          {
+            "epoch": 5,
+            "loss": 0.08691081537803014,
+            "elapsed_s": 8.163138983999943
+          },
+          {
+            "epoch": 6,
+            "loss": 0.07741686373949051,
+            "elapsed_s": 8.070271364999826
+          }
+        ],
+        "float_subset_correct": 97,
+        "validation_examples": 100,
+        "parameters_sha256": "9e9dd7d087c1234d3fa675d7148ace7d35f5410a9fb60e7cb3b38ba41e935f77",
+        "checkpoint_sha256": "7d8d22226545edfe65d7713c81d02170403866c0647385073e6e9c0d3634046e"
+      }
+    },
+    "finished_utc": "2026-10-18T10:06:32.696982+00:00"
+  },
+  "selection": "First available subset image per digit, no filtering by prediction or speedup",
+  "networks": [
+    {
+      "model": "mlp",
+      "digit": 0,
+      "subset_index": 0,
+      "original_test_index": 3,
+      "runs": [
+        "mlp_digit0_repeat0/result.json",
+        "mlp_digit0_repeat1/result.json",
+        "mlp_digit0_repeat2/result.json"
+      ],
+      "prediction": 0,
+      "cpu": {
+        "median": 1051315,
+        "minimum": 1051315,
+        "maximum": 1051315
+      },
+      "npu": {
+        "median": 479160,
+        "minimum": 479160,
+        "maximum": 479160
+      },
+      "speedup": 2.194079221971784
+    },
+    {
+      "model": "cnn",
+      "digit": 0,
+      "subset_index": 0,
+      "original_test_index": 3,
+      "runs": [
+        "cnn_digit0_repeat0/result.json",
+        "cnn_digit0_repeat1/result.json",
+        "cnn_digit0_repeat2/result.json"
+      ],
+      "prediction": 0,
+      "cpu": {
+        "median": 2810568,
+        "minimum": 2810568,
+        "maximum": 2810568
+      },
+      "npu": {
+        "median": 2478500,
+        "minimum": 2478500,
+        "maximum": 2478500
+      },
+      "speedup": 1.133979423038128
+    },
+    {
+      "model": "mlp",
+      "digit": 1,
+      "subset_index": 10,
+      "original_test_index": 2,
+      "runs": [
+        "mlp_digit1_repeat0/result.json",
+        "mlp_digit1_repeat1/result.json",
+        "mlp_digit1_repeat2/result.json"
+      ],
+      "prediction": 1,
+      "cpu": {
+        "median": 1051185,
+        "minimum": 1051185,
+        "maximum": 1051185
+      },
+      "npu": {
+        "median": 479030,
+        "minimum": 479030,
+        "maximum": 479030
+      },
+      "speedup": 2.1944032732814227
+    },
+    {
+      "model": "cnn",
+      "digit": 1,
+      "subset_index": 10,
+      "original_test_index": 2,
+      "runs": [
+        "cnn_digit1_repeat0/result.json",
+        "cnn_digit1_repeat1/result.json",
+        "cnn_digit1_repeat2/result.json"
+      ],
+      "prediction": 1,
+      "cpu": {
+        "median": 2810088,
+        "minimum": 2810088,
+        "maximum": 2810088
+      },
+      "npu": {
+        "median": 2478029,
+        "minimum": 2478029,
+        "maximum": 2478029
+      },
+      "speedup": 1.134001256643889
+    },
+    {
+      "model": "mlp",
+      "digit": 2,
+      "subset_index": 20,
+      "original_test_index": 1,
+      "runs": [
+        "mlp_digit2_repeat0/result.json",
+        "mlp_digit2_repeat1/result.json",
+        "mlp_digit2_repeat2/result.json"
+      ],
+      "prediction": 2,
+      "cpu": {
+        "median": 1051276,
+        "minimum": 1051276,
+        "maximum": 1051276
+      },
+      "npu": {
+        "median": 479121,
+        "minimum": 479121,
+        "maximum": 479121
+      },
+      "speedup": 2.1941764189004447
+    },
+    {
+      "model": "cnn",
+      "digit": 2,
+      "subset_index": 20,
+      "original_test_index": 1,
+      "runs": [
+        "cnn_digit2_repeat0/result.json",
+        "cnn_digit2_repeat1/result.json",
+        "cnn_digit2_repeat2/result.json"
+      ],
+      "prediction": 2,
+      "cpu": {
+        "median": 2810820,
+        "minimum": 2810820,
+        "maximum": 2810820
+      },
+      "npu": {
+        "median": 2478752,
+        "minimum": 2478752,
+        "maximum": 2478752
+      },
+      "speedup": 1.1339658021455958
+    },
+    {
+      "model": "mlp",
+      "digit": 3,
+      "subset_index": 30,
+      "original_test_index": 18,
+      "runs": [
+        "mlp_digit3_repeat0/result.json",
+        "mlp_digit3_repeat1/result.json",
+        "mlp_digit3_repeat2/result.json"
+      ],
+      "prediction": 3,
+      "cpu": {
+        "median": 1051324,
+        "minimum": 1051324,
+        "maximum": 1051324
+      },
+      "npu": {
+        "median": 479169,
+        "minimum": 479169,
+        "maximum": 479169
+      },
+      "speedup": 2.19405679415822
+    },
+    {
+      "model": "cnn",
+      "digit": 3,
+      "subset_index": 30,
+      "original_test_index": 18,
+      "runs": [
+        "cnn_digit3_repeat0/result.json",
+        "cnn_digit3_repeat1/result.json",
+        "cnn_digit3_repeat2/result.json"
+      ],
+      "prediction": 8,
+      "cpu": {
+        "median": 2811515,
+        "minimum": 2811515,
+        "maximum": 2811515
+      },
+      "npu": {
+        "median": 2479456,
+        "minimum": 2479456,
+        "maximum": 2479456
+      },
+      "speedup": 1.133924134971542
+    },
+    {
+      "model": "mlp",
+      "digit": 4,
+      "subset_index": 40,
+      "original_test_index": 4,
+      "runs": [
+        "mlp_digit4_repeat0/result.json",
+        "mlp_digit4_repeat1/result.json",
+        "mlp_digit4_repeat2/result.json"
+      ],
+      "prediction": 4,
+      "cpu": {
+        "median": 1051361,
+        "minimum": 1051361,
+        "maximum": 1051361
+      },
+      "npu": {
+        "median": 479206,
+        "minimum": 479206,
+        "maximum": 479206
+      },
+      "speedup": 2.193964599775462
+    },
+    {
+      "model": "cnn",
+      "digit": 4,
+      "subset_index": 40,
+      "original_test_index": 4,
+      "runs": [
+        "cnn_digit4_repeat0/result.json",
+        "cnn_digit4_repeat1/result.json",
+        "cnn_digit4_repeat2/result.json"
+      ],
+      "prediction": 4,
+      "cpu": {
+        "median": 2809247,
+        "minimum": 2809247,
+        "maximum": 2809247
+      },
+      "npu": {
+        "median": 2477200,
+        "minimum": 2477200,
+        "maximum": 2477200
+      },
+      "speedup": 1.1340412562570645
+    },
+    {
+      "model": "mlp",
+      "digit": 5,
+      "subset_index": 50,
+      "original_test_index": 8,
+      "runs": [
+        "mlp_digit5_repeat0/result.json",
+        "mlp_digit5_repeat1/result.json",
+        "mlp_digit5_repeat2/result.json"
+      ],
+      "prediction": 6,
+      "cpu": {
+        "median": 1051353,
+        "minimum": 1051353,
+        "maximum": 1051353
+      },
+      "npu": {
+        "median": 479198,
+        "minimum": 479198,
+        "maximum": 479198
+      },
+      "speedup": 2.1939845324897016
+    },
+    {
+      "model": "cnn",
+      "digit": 5,
+      "subset_index": 50,
+      "original_test_index": 8,
+      "runs": [
+        "cnn_digit5_repeat0/result.json",
+        "cnn_digit5_repeat1/result.json",
+        "cnn_digit5_repeat2/result.json"
+      ],
+      "prediction": 6,
+      "cpu": {
+        "median": 2810560,
+        "minimum": 2810560,
+        "maximum": 2810560
+      },
+      "npu": {
+        "median": 2478510,
+        "minimum": 2478510,
+        "maximum": 2478510
+      },
+      "speedup": 1.1339716200459147
+    },
+    {
+      "model": "mlp",
+      "digit": 6,
+      "subset_index": 60,
+      "original_test_index": 11,
+      "runs": [
+        "mlp_digit6_repeat0/result.json",
+        "mlp_digit6_repeat1/result.json",
+        "mlp_digit6_repeat2/result.json"
+      ],
+      "prediction": 6,
+      "cpu": {
+        "median": 1051329,
+        "minimum": 1051329,
+        "maximum": 1051329
+      },
+      "npu": {
+        "median": 479175,
+        "minimum": 479175,
+        "maximum": 479175
+      },
+      "speedup": 2.1940397558303335
+    },
+    {
+      "model": "cnn",
+      "digit": 6,
+      "subset_index": 60,
+      "original_test_index": 11,
+      "runs": [
+        "cnn_digit6_repeat0/result.json",
+        "cnn_digit6_repeat1/result.json",
+        "cnn_digit6_repeat2/result.json"
+      ],
+      "prediction": 6,
+      "cpu": {
+        "median": 2810599,
+        "minimum": 2810599,
+        "maximum": 2810599
+      },
+      "npu": {
+        "median": 2478547,
+        "minimum": 2478547,
+        "maximum": 2478547
+      },
+      "speedup": 1.1339704270284163
+    },
+    {
+      "model": "mlp",
+      "digit": 7,
+      "subset_index": 70,
+      "original_test_index": 0,
+      "runs": [
+        "mlp_digit7_repeat0/result.json",
+        "mlp_digit7_repeat1/result.json",
+        "mlp_digit7_repeat2/result.json"
+      ],
+      "prediction": 7,
+      "cpu": {
+        "median": 1051196,
+        "minimum": 1051196,
+        "maximum": 1051196
+      },
+      "npu": {
+        "median": 479041,
+        "minimum": 479041,
+        "maximum": 479041
+      },
+      "speedup": 2.194375846743807
+    },
+    {
+      "model": "cnn",
+      "digit": 7,
+      "subset_index": 70,
+      "original_test_index": 0,
+      "runs": [
+        "cnn_digit7_repeat0/result.json",
+        "cnn_digit7_repeat1/result.json",
+        "cnn_digit7_repeat2/result.json"
+      ],
+      "prediction": 7,
+      "cpu": {
+        "median": 2810709,
+        "minimum": 2810709,
+        "maximum": 2810709
+      },
+      "npu": {
+        "median": 2478650,
+        "minimum": 2478650,
+        "maximum": 2478650
+      },
+      "speedup": 1.133967684021544
+    },
+    {
+      "model": "mlp",
+      "digit": 8,
+      "subset_index": 80,
+      "original_test_index": 61,
+      "runs": [
+        "mlp_digit8_repeat0/result.json",
+        "mlp_digit8_repeat1/result.json",
+        "mlp_digit8_repeat2/result.json"
+      ],
+      "prediction": 8,
+      "cpu": {
+        "median": 1051350,
+        "minimum": 1051350,
+        "maximum": 1051350
+      },
+      "npu": {
+        "median": 479195,
+        "minimum": 479195,
+        "maximum": 479195
+      },
+      "speedup": 2.193992007429126
+    },
+    {
+      "model": "cnn",
+      "digit": 8,
+      "subset_index": 80,
+      "original_test_index": 61,
+      "runs": [
+        "cnn_digit8_repeat0/result.json",
+        "cnn_digit8_repeat1/result.json",
+        "cnn_digit8_repeat2/result.json"
+      ],
+      "prediction": 8,
+      "cpu": {
+        "median": 2811225,
+        "minimum": 2811225,
+        "maximum": 2811225
+      },
+      "npu": {
+        "median": 2479162,
+        "minimum": 2479162,
+        "maximum": 2479162
+      },
+      "speedup": 1.1339416302766823
+    },
+    {
+      "model": "mlp",
+      "digit": 9,
+      "subset_index": 90,
+      "original_test_index": 7,
+      "runs": [
+        "mlp_digit9_repeat0/result.json",
+        "mlp_digit9_repeat1/result.json",
+        "mlp_digit9_repeat2/result.json"
+      ],
+      "prediction": 9,
+      "cpu": {
+        "median": 1051280,
+        "minimum": 1051280,
+        "maximum": 1051280
+      },
+      "npu": {
+        "median": 479125,
+        "minimum": 479125,
+        "maximum": 479125
+      },
+      "speedup": 2.194166449256457
+    },
+    {
+      "model": "cnn",
+      "digit": 9,
+      "subset_index": 90,
+      "original_test_index": 7,
+      "runs": [
+        "cnn_digit9_repeat0/result.json",
+        "cnn_digit9_repeat1/result.json",
+        "cnn_digit9_repeat2/result.json"
+      ],
+      "prediction": 9,
+      "cpu": {
+        "median": 2809532,
+        "minimum": 2809532,
+        "maximum": 2809532
+      },
+      "npu": {
+        "median": 2477469,
+        "minimum": 2477469,
+        "maximum": 2477469
+      },
+      "speedup": 1.1340331604552871
+    }
+  ],
+  "finished_utc": "2026-11-18T17:28:24.270641+00:00",
+  "gemm_source": {
+    "subset_index": 0,
+    "digit": 0
+  },
+  "gemm_artifacts": {
+    "benchmark.bin": "48e1b83c2d8db644c2d426d70af5191bc610fe0312a021e3a9d05e13afa34cff",
+    "benchmark.dump": "a0fb7623d93811caa5581ea253f9a0aff9c2296e14a23a2760b1e1dabc05ef91",
+    "benchmark.elf": "08053b08c7e88e36fe52a4f6a496467fb2aa526aa9c3643555a6cf5eb2943b05",
+    "compile.log": "227240eb855e3aab81ade70c74976daf8657bfa0c0e0b0ef4e2bfc8a7538efa9",
+    "m1_n100_k784/a.bin": "dc4b0b43709b246b48a9817e5c57f83d5625c5e9fe5ad619d003b6b9f9b6c165",
+    "m1_n100_k784/b.bin": "9ade44816eef19ce42ea2d29b7f1854749842aa95c2868508af6acd4a0881cfe",
+    "m1_n100_k784/b_packed.bin": "2bf0026e52e4151ab78128282de2b95ba7580acf16c03cf1f4a1ab619b3f8b45",
+    "m1_n100_k784/cpu_0.json": "ac927d12d04e49950376532cb7a152be2a304c0abe6b566d5e9e1afee62f4015",
+    "m1_n100_k784/cpu_0.json.C.bin": "0b477c92569e5b57881485ced4ef70f78bdee3c5c58a3b81f1b52864e1dc8aca",
+    "m1_n100_k784/cpu_0.log": "d5aba1369b26b541a2e3d313c17cc945aa5285a1e51029c77707c795d50e2089",
+    "m1_n100_k784/cpu_0.maps.txt": "f17ef86bca0b6b930c20a61a66231b5cccb48b7e1a016a57f9082d61b5fa7254",
+    "m1_n100_k784/cpu_0.params.bin": "85b4023a3fc34cad231373726f3c886d40427461cd677c1277811228c2551744",
+    "m1_n100_k784/cpu_1.json": "ac927d12d04e49950376532cb7a152be2a304c0abe6b566d5e9e1afee62f4015",
+    "m1_n100_k784/cpu_1.json.C.bin": "0b477c92569e5b57881485ced4ef70f78bdee3c5c58a3b81f1b52864e1dc8aca",
+    "m1_n100_k784/cpu_1.log": "80f1f47bffbd0b7b8bcafd6c50297da976d4df66d026bd793a12ae70b66b90a8",
+    "m1_n100_k784/cpu_1.maps.txt": "805f34fc99d0612d67d5c75c2913c81b35559dcf3bf56a99ce56e8ac6cae84ba",
+    "m1_n100_k784/cpu_1.params.bin": "85b4023a3fc34cad231373726f3c886d40427461cd677c1277811228c2551744",
+    "m1_n100_k784/cpu_2.json": "ac927d12d04e49950376532cb7a152be2a304c0abe6b566d5e9e1afee62f4015",
+    "m1_n100_k784/cpu_2.json.C.bin": "0b477c92569e5b57881485ced4ef70f78bdee3c5c58a3b81f1b52864e1dc8aca",
+    "m1_n100_k784/cpu_2.log": "1eb300354fb492eca425cfb986fbf3afd3b30e6d22c867bfd646c8c3168dc10b",
+    "m1_n100_k784/cpu_2.maps.txt": "57ce13723c7eef51516dac3ddcb51bad4e01b2f90a091604f9a296eeedaf31ce",
+    "m1_n100_k784/cpu_2.params.bin": "85b4023a3fc34cad231373726f3c886d40427461cd677c1277811228c2551744",
+    "m1_n100_k784/golden.bin": "f9c32eb25908e6032994958fec0a86534b93a5b60309526b8063515128e6537f",
+    "m1_n100_k784/npu_0.json": "14cb75d6fda5c0f6b3588ac6776f4d2f8bb9997e7d5b19a531edb10f56ac0d3a",
+    "m1_n100_k784/npu_0.json.C.bin": "dc8ad331e4b856a3af8dbb1b50bb8e21ab80e83c9a7bc2b77e50a997ced69ad6",
+    "m1_n100_k784/npu_0.log": "8971fb173926f3f78080bec109dd3c3e5621f660484b48929b25190541e58f68",
+    "m1_n100_k784/npu_0.maps.txt": "dd08d2919f00b8c07db9cd19c524d573d75a13bb6c8418c6961b07f028781804",
+    "m1_n100_k784/npu_0.params.bin": "3573f808d6a901a9f713cc7e92a5e886158fe0fb079ce8d6e199477239d44af8",
+    "m1_n100_k784/npu_1.json": "14cb75d6fda5c0f6b3588ac6776f4d2f8bb9997e7d5b19a531edb10f56ac0d3a",
+    "m1_n100_k784/npu_1.json.C.bin": "dc8ad331e4b856a3af8dbb1b50bb8e21ab80e83c9a7bc2b77e50a997ced69ad6",
+    "m1_n100_k784/npu_1.log": "8c75a3929469a0a6f30855d5b461a7f35430537be7452c9e0177f57a76ad49ab",
+    "m1_n100_k784/npu_1.maps.txt": "09f7e065a850f2950a56db761ea7f1d0b07901765fe7f979624fe55d6bb96cd9",
+    "m1_n100_k784/npu_1.params.bin": "3573f808d6a901a9f713cc7e92a5e886158fe0fb079ce8d6e199477239d44af8",
+    "m1_n100_k784/npu_2.json": "14cb75d6fda5c0f6b3588ac6776f4d2f8bb9997e7d5b19a531edb10f56ac0d3a",
+    "m1_n100_k784/npu_2.json.C.bin": "dc8ad331e4b856a3af8dbb1b50bb8e21ab80e83c9a7bc2b77e50a997ced69ad6",
+    "m1_n100_k784/npu_2.log": "f49bb56a543e3436d2a9c83f81e64bb230b3cae5048b35c8e290a27d53962368",
+    "m1_n100_k784/npu_2.maps.txt": "bab56a778886020ddafa36a7e6073f308fde3ba1bf1620dfeeef89ec9d636e7f",
+    "m1_n100_k784/npu_2.params.bin": "3573f808d6a901a9f713cc7e92a5e886158fe0fb079ce8d6e199477239d44af8",
+    "m1_n10_k100/a.bin": "a3a7aab68730445a1599129219bf67ec117bbba134af0988fb10b7a2e8184f33",
+    "m1_n10_k100/b.bin": "9a62315bc9752fd3f890d87f91545e317f0277fd198306128826ea71c6e5a828",
+    "m1_n10_k100/b_packed.bin": "165e88fed8cce9879af10e0b61c2e2141dd9a6302e4a13ac8f5b0a9345659b4d",
+    "m1_n10_k100/cpu_0.json": "6b1053ad5c2f91e0287aa1c776a0883a91ef9323c60bfb04704f9ab122063cdb",
+    "m1_n10_k100/cpu_0.json.C.bin": "6b60ccc1ec418c67904dc73e4ed67dc0b448a8eef350972d5f5b1ed996c94234",
+    "m1_n10_k100/cpu_0.log": "5b2281b6bfb86e2be2f641196bf5040438f9999daee0c4259998a4fd3252ef60",
+    "m1_n10_k100/cpu_0.maps.txt": "f678f3dcf63b04dd6bfe47103c122f6d53bab211aeb4cda6e666d0fdbc17f687",
+    "m1_n10_k100/cpu_0.params.bin": "a755a2869dce1e16d33e86194f31a790d71c8597890430d06d97cdfa4f00e793",
+    "m1_n10_k100/cpu_1.json": "6b1053ad5c2f91e0287aa1c776a0883a91ef9323c60bfb04704f9ab122063cdb",
+    "m1_n10_k100/cpu_1.json.C.bin": "6b60ccc1ec418c67904dc73e4ed67dc0b448a8eef350972d5f5b1ed996c94234",
+    "m1_n10_k100/cpu_1.log": "7c04152868e059460ee289d349180f93c5ef7cdd1bc06bff056c72ae438fdaaa",
+    "m1_n10_k100/cpu_1.maps.txt": "bf931b6b45e36ac964599b4d9a2f8c40f0c4488b21000aaf56df8d86345474ce",
+    "m1_n10_k100/cpu_1.params.bin": "a755a2869dce1e16d33e86194f31a790d71c8597890430d06d97cdfa4f00e793",
+    "m1_n10_k100/cpu_2.json": "6b1053ad5c2f91e0287aa1c776a0883a91ef9323c60bfb04704f9ab122063cdb",
+    "m1_n10_k100/cpu_2.json.C.bin": "6b60ccc1ec418c67904dc73e4ed67dc0b448a8eef350972d5f5b1ed996c94234",
+    "m1_n10_k100/cpu_2.log": "6fce1f20ce1a412e54ae7cc5f98d0d3845f77d8278b704d20534880f556497bc",
+    "m1_n10_k100/cpu_2.maps.txt": "37f82102dac394fcd452d9eb007243b4bf98df19c9aee9abc4ccb79fdc3f5f08",
+    "m1_n10_k100/cpu_2.params.bin": "a755a2869dce1e16d33e86194f31a790d71c8597890430d06d97cdfa4f00e793",
+    "m1_n10_k100/golden.bin": "5254042d008d1b26d9a1b1da20a53a6d46edb51db79a30496b0cd5851c34af62",
+    "m1_n10_k100/npu_0.json": "efc021df93433b470ecc063dc08da741d712b91f9b4c8ac5e070b2b824adf9ab",
+    "m1_n10_k100/npu_0.json.C.bin": "49201bbdc32f5e7bb70e46b0636292e8b35162f61d90475009943e3ae101c3a1",
+    "m1_n10_k100/npu_0.log": "aa22ab6414300d096c65b2ab6ac2be838183a4f24efa0546ee0c7e0e54225ecf",
+    "m1_n10_k100/npu_0.maps.txt": "41d983665160d9bf57fc81aa86788a54913091f8bb0f8fecc652146b061f59fc",
+    "m1_n10_k100/npu_0.params.bin": "ab7ab44dc2430f9380fa847565d2daebb5da3b51c076bf7f9f37e28900087b54",
+    "m1_n10_k100/npu_1.json": "efc021df93433b470ecc063dc08da741d712b91f9b4c8ac5e070b2b824adf9ab",
+    "m1_n10_k100/npu_1.json.C.bin": "49201bbdc32f5e7bb70e46b0636292e8b35162f61d90475009943e3ae101c3a1",
+    "m1_n10_k100/npu_1.log": "dfb3726c85a4da46e9c35b084986d0b14bfe1b4b8f34a753fc386f5407c9487d",
+    "m1_n10_k100/npu_1.maps.txt": "49ab908c75d97f97151d3b51e57c6bd4b562776cb95cd06ee363e193753f3369",
+    "m1_n10_k100/npu_1.params.bin": "ab7ab44dc2430f9380fa847565d2daebb5da3b51c076bf7f9f37e28900087b54",
+    "m1_n10_k100/npu_2.json": "efc021df93433b470ecc063dc08da741d712b91f9b4c8ac5e070b2b824adf9ab",
+    "m1_n10_k100/npu_2.json.C.bin": "49201bbdc32f5e7bb70e46b0636292e8b35162f61d90475009943e3ae101c3a1",
+    "m1_n10_k100/npu_2.log": "eb3cbe8946be1dd39bc546c2e362d7fdb8b9ecd3ad14f86f6a04c4decc950067",
+    "m1_n10_k100/npu_2.maps.txt": "3aebff9091635ea91541122c92ea9debfec962edd7d3ebc7d8c94639cd4c68b4",
+    "m1_n10_k100/npu_2.params.bin": "ab7ab44dc2430f9380fa847565d2daebb5da3b51c076bf7f9f37e28900087b54",
+    "m1_n10_k1352/a.bin": "83b47d9268d10924530758bbc552701259de03f34653b41b523ce07ec29dcff1",
+    "m1_n10_k1352/b.bin": "e934dea8aef8f5c6720ff2f13c9404612312bc3cca2b50e1fec618e8920c46f1",
+    "m1_n10_k1352/b_packed.bin": "32f7d52f70b965284d793fa77a661ed32720db5a34ae73ac0a0b49047b6d8670",
+    "m1_n10_k1352/cpu_0.json": "b8d8d604b5fb5c8d4b602994035c1550f61e2bf6198f8fc615195f28c1268390",
+    "m1_n10_k1352/cpu_0.json.C.bin": "c12e8433640c039f0d739dea88e13cf0ad3bbf6d2718ec74608a8771b2c408b1",
+    "m1_n10_k1352/cpu_0.log": "0e81b0b1595153202381862a291ca68c0d890532f574ba9f7d4ba6cb6e3864e7",
+    "m1_n10_k1352/cpu_0.maps.txt": "4615473243d3c0cc96b12e7b3a8fd59f223c6cf00ab42f98753b0f67ce9c28f8",
+    "m1_n10_k1352/cpu_0.params.bin": "7a44c834b5a9cebffe97404a5069c0b462a7389ae9ff9faab0c4ef95fcec4d27",
+    "m1_n10_k1352/cpu_1.json": "b8d8d604b5fb5c8d4b602994035c1550f61e2bf6198f8fc615195f28c1268390",
+    "m1_n10_k1352/cpu_1.json.C.bin": "c12e8433640c039f0d739dea88e13cf0ad3bbf6d2718ec74608a8771b2c408b1",
+    "m1_n10_k1352/cpu_1.log": "b2cd0ef84924f5771c1f98f8f7ecbc5a9e3d31b077c6eacf64bef3b6deb27e9c",
+    "m1_n10_k1352/cpu_1.maps.txt": "dd4e71fa3a7263e9e61d4961db79b2159ec2907ec544d705b56bf66ae4fbf1a8",
+    "m1_n10_k1352/cpu_1.params.bin": "7a44c834b5a9cebffe97404a5069c0b462a7389ae9ff9faab0c4ef95fcec4d27",
+    "m1_n10_k1352/cpu_2.json": "b8d8d604b5fb5c8d4b602994035c1550f61e2bf6198f8fc615195f28c1268390",
+    "m1_n10_k1352/cpu_2.json.C.bin": "c12e8433640c039f0d739dea88e13cf0ad3bbf6d2718ec74608a8771b2c408b1",
+    "m1_n10_k1352/cpu_2.log": "4fd082d86fc4e288f08ef3ccf26c68473f18864ae8330facce6dd1eab503766a",
+    "m1_n10_k1352/cpu_2.maps.txt": "a6ca3b4fc0f30e5de72d5956e56d70f34304c71b1bd6c9c6e693e831a26a8120",
+    "m1_n10_k1352/cpu_2.params.bin": "7a44c834b5a9cebffe97404a5069c0b462a7389ae9ff9faab0c4ef95fcec4d27",
+    "m1_n10_k1352/golden.bin": "1420c84536ff2293be7370f07245a0c7c12eb6d9645bc2cfb0df74004f4f0d36",
+    "m1_n10_k1352/npu_0.json": "405bf9e1baec12d1f5a7c0e7fc78f3a31737f867c9fa0a572b81b4f380261bca",
+    "m1_n10_k1352/npu_0.json.C.bin": "b4cba384e7418ba3a7a39fa949c32ee0b33511c3001feed502bcd5e42bfb23e7",
+    "m1_n10_k1352/npu_0.log": "c76d9af3db9ced7dea25c0437db53fd2b5476a65de6c78aeb0b960bb8e9ab0e1",
+    "m1_n10_k1352/npu_0.maps.txt": "8f622a783d1def29eacfbbc83e985c5af7de565e5c9f008082a4d51dcf7f7f08",
+    "m1_n10_k1352/npu_0.params.bin": "956c5e1391495730f67ae1734229f61a36f395cb34151fd967c1aa0ab9514bab",
+    "m1_n10_k1352/npu_1.json": "405bf9e1baec12d1f5a7c0e7fc78f3a31737f867c9fa0a572b81b4f380261bca",
+    "m1_n10_k1352/npu_1.json.C.bin": "b4cba384e7418ba3a7a39fa949c32ee0b33511c3001feed502bcd5e42bfb23e7",
+    "m1_n10_k1352/npu_1.log": "e99a8d42df2ea26debd4b2afc26700fc4b20974d00fbd50883a040376c0b60a3",
+    "m1_n10_k1352/npu_1.maps.txt": "813db64a21b2d01daf0a579090eb931592f9863635df60d17303ce3adc477b92",
+    "m1_n10_k1352/npu_1.params.bin": "956c5e1391495730f67ae1734229f61a36f395cb34151fd967c1aa0ab9514bab",
+    "m1_n10_k1352/npu_2.json": "405bf9e1baec12d1f5a7c0e7fc78f3a31737f867c9fa0a572b81b4f380261bca",
+    "m1_n10_k1352/npu_2.json.C.bin": "b4cba384e7418ba3a7a39fa949c32ee0b33511c3001feed502bcd5e42bfb23e7",
+    "m1_n10_k1352/npu_2.log": "018fc643372849d6876ab0aefc97e1c21b844f1a2c36f707d1024176dadcb96d",
+    "m1_n10_k1352/npu_2.maps.txt": "86e94df9e21045c08db981c87a20f95e1da9f59ea6a42eeb1b133738811636e4",
+    "m1_n10_k1352/npu_2.params.bin": "956c5e1391495730f67ae1734229f61a36f395cb34151fd967c1aa0ab9514bab",
+    "m676_n8_k9/a.bin": "7ff668610f2d345804775d7943c7e11166b1b43423ed8b5ad915a8035b1ccfdd",
+    "m676_n8_k9/b.bin": "88907402a473eda227b664bc4be79aa73130351bc4808415415cee0d81b8fa52",
+    "m676_n8_k9/b_packed.bin": "517c6abfabe84bd1e7b8b605143067fc07167d8681c3f0acf49130cab06de253",
+    "m676_n8_k9/cpu_0.json": "7dd746e1f5505bbfe55bd6d13701aa6b704d31c1d078bbd71db94e5e685bbc3f",
+    "m676_n8_k9/cpu_0.json.C.bin": "75edcad568b7cdb10166128a6489cadb39f918f6c309cb60973c1afe4947f890",
+    "m676_n8_k9/cpu_0.log": "80805dac9b135f84da6a76ec919b27fdab593dbfd06572cff8866431e7f9856e",
+    "m676_n8_k9/cpu_0.maps.txt": "a58609fe11954ebed0f088562daea23bf21391e79e91be04d3d5587c8af8bc43",
+    "m676_n8_k9/cpu_0.params.bin": "6b8e15b232cfe1b48814d7282eba1bbb0cb304292ea733db8ddb502dbe50453a",
+    "m676_n8_k9/cpu_1.json": "7dd746e1f5505bbfe55bd6d13701aa6b704d31c1d078bbd71db94e5e685bbc3f",
+    "m676_n8_k9/cpu_1.json.C.bin": "75edcad568b7cdb10166128a6489cadb39f918f6c309cb60973c1afe4947f890",
+    "m676_n8_k9/cpu_1.log": "ba3ae3585f26b942d44d5dba2d2e4b5804e6770e94d6c418b945131ba2abfae5",
+    "m676_n8_k9/cpu_1.maps.txt": "e49cb9480b0756dff9169f34433e7fc87e8b36ca16ebd64568eb0ca83ba2b57a",
+    "m676_n8_k9/cpu_1.params.bin": "6b8e15b232cfe1b48814d7282eba1bbb0cb304292ea733db8ddb502dbe50453a",
+    "m676_n8_k9/cpu_2.json": "7dd746e1f5505bbfe55bd6d13701aa6b704d31c1d078bbd71db94e5e685bbc3f",
+    "m676_n8_k9/cpu_2.json.C.bin": "75edcad568b7cdb10166128a6489cadb39f918f6c309cb60973c1afe4947f890",
+    "m676_n8_k9/cpu_2.log": "6dee61ea7167f9c42f9ca95e512010807d690768b574e1ae7e1a8e6fe4b13cff",
+    "m676_n8_k9/cpu_2.maps.txt": "19d1da5a053c2d926be4a77ae8df9ab80d5cf6ecc9b77965f4128c2aad3d2527",
+    "m676_n8_k9/cpu_2.params.bin": "6b8e15b232cfe1b48814d7282eba1bbb0cb304292ea733db8ddb502dbe50453a",
+    "m676_n8_k9/golden.bin": "8c507b0b4764a216c03dd059db72cd253cb7bfc22ec14e1825598c1e35855a92",
+    "m676_n8_k9/npu_0.json": "18579603a22adc9ef3251cbbb0b4919d4264bacc4824eca05d1a0c8ad88d81a0",
+    "m676_n8_k9/npu_0.json.C.bin": "b2bfa27b6f6d6252bac546f68058510686bb7fd6cc2fe4cab66c4ff2147e5b13",
+    "m676_n8_k9/npu_0.log": "bc70c00358be7035f9053337eea0284af689790f8842df14154cbbbb2855a620",
+    "m676_n8_k9/npu_0.maps.txt": "800bc4673dfe1bbafd484cd7f1c93440d39bfe5e62773411c64e5826a1a34515",
+    "m676_n8_k9/npu_0.params.bin": "17bf3cd52b5aba3eb8524091328aa07a9934fab67ec8097da615624432d6523d",
+    "m676_n8_k9/npu_1.json": "18579603a22adc9ef3251cbbb0b4919d4264bacc4824eca05d1a0c8ad88d81a0",
+    "m676_n8_k9/npu_1.json.C.bin": "b2bfa27b6f6d6252bac546f68058510686bb7fd6cc2fe4cab66c4ff2147e5b13",
+    "m676_n8_k9/npu_1.log": "3c9b8479a024ce4b603ffb2fd1690c3ea3081d7cadb3c0b4d950d40d907bd2ea",
+    "m676_n8_k9/npu_1.maps.txt": "9a251461b01eda3cc7124ff1334bc8ec4c634a9453a94cc2404265f87a31470d",
+    "m676_n8_k9/npu_1.params.bin": "17bf3cd52b5aba3eb8524091328aa07a9934fab67ec8097da615624432d6523d",
+    "m676_n8_k9/npu_2.json": "18579603a22adc9ef3251cbbb0b4919d4264bacc4824eca05d1a0c8ad88d81a0",
+    "m676_n8_k9/npu_2.json.C.bin": "b2bfa27b6f6d6252bac546f68058510686bb7fd6cc2fe4cab66c4ff2147e5b13",
+    "m676_n8_k9/npu_2.log": "5c95b6e16191d9738cf25ce77a9c04969e54f889552e021a249bd7f8f9053a0a",
+    "m676_n8_k9/npu_2.maps.txt": "5d10e670d4ca13c999e80c5b143100519e3239ded8fa78e027b795012234ef0a",
+    "m676_n8_k9/npu_2.params.bin": "17bf3cd52b5aba3eb8524091328aa07a9934fab67ec8097da615624432d6523d",
+    "objcopy.log": "673b6db651cadc7e0bd89e14841102bb1954c4cfd5585b8e7aba55eb72eb81d9"
+  },
+  "gemm_results_sha256": "65c9c457e845df529cfc57923c5d5c6255951b632d81a164e0aa7792e479bb74"
+}

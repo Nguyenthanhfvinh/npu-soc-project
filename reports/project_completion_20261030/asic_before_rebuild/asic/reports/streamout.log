@@ -1,0 +1,5 @@
+["/usr/bin/python3", "-B", "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/layout_stream.py"]
+Warning: DEF UNITS does not match reader DBU (DEF UNITS is 2000 and corresponds to a DBU of 0.0005, but reader DBU is set to 0.0001) (line=5, cell=, file=routed.def)
+{"top": "npu_asic_top", "cells": 111, "bbox_um": [0.0, 0.0, 754.01, 754.14], "empty_cells": [], "orphan_cells": [], "scope": "Routed DEF plus real Nangate45 cell GDS; stream/readback integrity only, no DRC/LVS"}
+
+STDERR:

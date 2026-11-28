@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "systemc_version": "SystemC 2.3.4-Accellera --- Oct  5 2026 16:59:19",
+  "engine": "rtl_cosim_verilator_sc",
+  "sim_time_ns": 7856299,
+  "total_mmio_reads": 474634,
+  "total_mmio_writes": 703,
+  "dma_read_bytes": 3499008,
+  "dma_write_bytes": 306944,
+  "dma_4k_boundary_violations": 0,
+  "afi_hp0_fifo_drain_events": 50,
+  "gic_spi61_iar_acks": 5,
+  "gic_spi61_eoir_completions": 5,
+  "uart1_baud_hz": 115207,
+  "leds_ld7_ld0": 254,
+  "jtag_mailbox": {
+    "magic": "0x5a424d42",
+    "state": 2,
+    "stage": 5,
+    "progress": 5,
+    "mlp_ok": 5,
+    "cnn_ok": 5,
+    "mismatches": 0,
+    "irq_count": 4,
+    "gemm_cycles": 26304
+  },
+  "diagnostics": [
+    {"name": "1. PS7 UART1 / GlobalTimer / GP0 Hardware IDs", "passed": true, "detail": "UART1=115207 Bd (0 early B), GTimer dt=224 ticks, IDs=NPU0/v1.0/ZED1 @ 100 MHz"},
+    {"name": "2. CSR VAL1->VAL2 Pipeline & Broadcast Span", "passed": true, "detail": "BAD_DIM=-1, UNALIGN=-2, OVL(std)=-4, OVL(bcast)=0, WIN=-9"},
+    {"name": "3. Isolation Supervisor (0x43C0_1000) Recovery", "passed": true, "detail": "ISO_STATUS: req/ack=0x3 -> rec=0x7 -> rel=0x0 | epoch 0->1 | STATUS=16"},
+    {"name": "4. S_AXI_HP0 AFI FIFO Drain & SLCR Reset Guard", "passed": true, "detail": "AFI FIFO drains=2 (polls=8), SLCR FPGA0_OUT_RST=1 guard rc=-111"},
+    {"name": "5. GEMM 3x20x140 Ping-Pong R2 Cycle Accuracy", "passed": true, "detail": "total=2019, comp=573, dma_rd=1224, dma_wr=108, ovl=414 cyc (Std & Broadcast bit-exact)"},
+    {"name": "6. ScuGIC SPI 61 WFI & W1C-Before-EOIR Check", "passed": true, "detail": "ID=61 (High-Level, Prio=0xa0, CPU0), IAR/EOIR=1/1, PrematureEOIR=0"},
+    {"name": "7. S_AXI_HP0 64-bit DMA 4K-Split & Cache Attrs", "passed": true, "detail": "4K Violations=0, AWCACHE=4'b0010/ARCACHE=4'b0011, DMA RD=31744 B / WR=3328 B"}
+  ]
+}

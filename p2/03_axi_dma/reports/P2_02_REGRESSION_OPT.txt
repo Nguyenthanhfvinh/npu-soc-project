@@ -1,0 +1,46 @@
+Python: 3.12.10
+Run from root: python -O -m unittest discover -s p2/02_compute_timing_feeder/tests -v
+
+test_4096_extreme (test_compute_timing.TimingTests.test_4096_extreme) ... ok
+test_bad_stalls (test_compute_timing.TimingTests.test_bad_stalls) ... ok
+test_collector_writes_all_padding_zero (test_compute_timing.TimingTests.test_collector_writes_all_padding_zero) ... ok
+test_dirty_padding_mask (test_compute_timing.TimingTests.test_dirty_padding_mask) ... ok
+test_invalid_data (test_compute_timing.TimingTests.test_invalid_data) ... ok
+test_invalid_ram_and_chunk (test_compute_timing.TimingTests.test_invalid_ram_and_chunk) ... ok
+test_k_edges (test_compute_timing.TimingTests.test_k_edges) ... ok
+test_keep_acc_across_chunks (test_compute_timing.TimingTests.test_keep_acc_across_chunks) ... ok
+test_mn_tails (test_compute_timing.TimingTests.test_mn_tails) ... ok
+test_perf_formula_and_stall_count (test_compute_timing.TimingTests.test_perf_formula_and_stall_count) ... ok
+test_signed_mac_single (test_compute_timing.TimingTests.test_signed_mac_single) ... ok
+test_stalls_hold_pipeline (test_compute_timing.TimingTests.test_stalls_hold_pipeline) ... ok
+test_sync_ram_latency_and_busy (test_compute_timing.TimingTests.test_sync_ram_latency_and_busy) ... ok
+test_two_independent_ports (test_compute_timing.TimingTests.test_two_independent_ports) ... ok
+test_compute_drain_precedes_collect_and_bresp_precedes_job_done (test_controller_integration.ControllerComputeTests.test_compute_drain_precedes_collect_and_bresp_precedes_job_done) ... ok
+test_early_controller_advance_cannot_commit_stale_compute (test_controller_integration.ControllerComputeTests.test_early_controller_advance_cannot_commit_stale_compute) ... ok
+test_faults_map_existing_codes_and_stop_before_any_c_write (test_controller_integration.ControllerComputeTests.test_faults_map_existing_codes_and_stop_before_any_c_write) ... ok
+test_hard_reset_revokes_compute_event_ownership (test_controller_integration.ControllerComputeTests.test_hard_reset_revokes_compute_event_ownership) ... ok
+test_invalid_shape_and_rejected_dma_range_cannot_launch (test_controller_integration.ControllerComputeTests.test_invalid_shape_and_rejected_dma_range_cannot_launch) ... ok
+test_live_p201_controller_drives_ddr_fc_tails_and_full_cnn (test_controller_integration.ControllerComputeTests.test_live_p201_controller_drives_ddr_fc_tails_and_full_cnn) ... ok
+test_mutated_dma_descriptor_rejected_before_any_read (test_controller_integration.ControllerComputeTests.test_mutated_dma_descriptor_rejected_before_any_read) ... ok
+test_no_compute_before_both_loads_or_collect_before_last_k (test_controller_integration.ControllerComputeTests.test_no_compute_before_both_loads_or_collect_before_last_k) ... ok
+test_partial_compute_ce_freeze_then_resume (test_controller_integration.ControllerComputeTests.test_partial_compute_ce_freeze_then_resume) ... ok
+test_soft_reset_before_compute_engine_begins_drains_offered_stage (test_controller_integration.ControllerComputeTests.test_soft_reset_before_compute_engine_begins_drains_offered_stage) ... ok
+test_soft_reset_mid_wave_drains_no_collect_store_or_done (test_controller_integration.ControllerComputeTests.test_soft_reset_mid_wave_drains_no_collect_store_or_done) ... ok
+test_stalls_hold_controller_action_and_datapath (test_controller_integration.ControllerComputeTests.test_stalls_hold_controller_action_and_datapath) ... ok
+test_p102_compute (test_against_p102_p103.Crosscheck.test_p102_compute) ... ok
+test_p103_packing_and_results (test_against_p102_p103.Crosscheck.test_p103_packing_and_results) ... ok
+test_p105_conditional_serialized_budget_reconciliation (test_against_p102_p103.Crosscheck.test_p105_conditional_serialized_budget_reconciliation) ... ok
+test_bounded_skew_registers_and_one_read_per_valid_k (test_edge_contract.EdgeContractTests.test_bounded_skew_registers_and_one_read_per_valid_k) ... ok
+test_ce_freezes_pending_ram_response_skew_pe_and_accumulator (test_edge_contract.EdgeContractTests.test_ce_freezes_pending_ram_response_skew_pe_and_accumulator) ... ok
+test_cycle_formula_rejects_invalid_stall_count (test_edge_contract.EdgeContractTests.test_cycle_formula_rejects_invalid_stall_count) ... ok
+test_invalid_packed_buffers_and_ce_raise_valueerror_before_mutation (test_edge_contract.EdgeContractTests.test_invalid_packed_buffers_and_ce_raise_valueerror_before_mutation) ... ok
+test_invalid_stall_keys_and_durations_are_not_silently_ignored (test_edge_contract.EdgeContractTests.test_invalid_stall_keys_and_durations_are_not_silently_ignored) ... ok
+test_multiple_frozen_edges_per_tick_count_and_result (test_edge_contract.EdgeContractTests.test_multiple_frozen_edges_per_tick_count_and_result) ... ok
+test_pack_helper_rejects_bad_origins_and_k (test_edge_contract.EdgeContractTests.test_pack_helper_rejects_bad_origins_and_k) ... ok
+test_tile_lifecycle_and_cumulative_k_contract (test_edge_contract.EdgeContractTests.test_tile_lifecycle_and_cumulative_k_contract) ... ok
+test_wave_done_only_on_last_bottom_right_mac (test_edge_contract.EdgeContractTests.test_wave_done_only_on_last_bottom_right_mac) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.689s
+
+OK

@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-10-29T07:00:17.097044+00:00",
+  "inputs": {
+    "placed_cts_odb": "a0a3e9e9560a631abeca716dc13f87e52e98b128728bc8705975f4be0f37f3ff",
+    "synthesis_record": "7c76ac03f4b17dd9762950a75e55c640b5d3dbca2cb6f59daa6d3787633ba4dc",
+    "nangate_tech_lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "nangate_macro_lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "setrc_tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+    "sdc": "f65e04ebaa740cf76986f2cead50882021e3c6abdad26d381e6f3eeca29b80bc",
+    "openroad": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+    "driver": "b1506e65528a6dc6417829ab1601b5d8bc92602241e2405c12e24525a45024f8"
+  },
+  "scope": "Isolated global-route antenna repair experiment from placed_cts.odb; does not replace routed baseline",
+  "repair_cell": "ANTENNA_X1",
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/antenna_repair_trial.tcl"
+      ],
+      "started_utc": "2026-10-29T07:00:17.097072+00:00",
+      "finished_utc": "2026-10-29T07:01:15.389038+00:00",
+      "returncode": 1,
+      "log": "asic/reports/antenna_repair_trial.log",
+      "sha256": "93e8094eabe47962413ea927e380d98a618b12fb469c249414ad0d611c091eb0"
+    }
+  ],
+  "artifacts": {},
+  "error": "OpenROAD v2.0-17598-ga008522d8 \nFeatures included (+) or not (-): +Charts +GPU +GUI +Python : None\nThis program is licensed under the BSD-3 license. See the LICENSE file for details.\nComponents of this program may be licensed under more restrictive licenses which must be honored.\n[INFO ORD-0030] Using 2 thread(s).\n[INFO GRT-0020] Min routing layer: metal2\n[INFO GRT-0021] Max routing layer: metal10\n[INFO GRT-0022] Global adjustment: 0%\n[INFO GRT-0023] Grid origin: (0, 0)\n[INFO GRT-0043] No OR_DEFAULT vias defined.\n[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350\n[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400\n[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400\n[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800\n[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800\n[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800\n[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000\n[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000\n[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000\n[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000\n[INFO GRT-0019] Found 2795 clock nets.\n[INFO GRT-0001] Minimum degree: 2\n[INFO GRT-0002] Maximum degree: 123\n[INFO GRT-0003] Macros: 0\n[INFO GRT-0043] No OR_DEFAULT vias defined.\n[INFO GRT-0004] Blockages: 0\n\n[INFO GRT-0053] Routing resources analysis:\n          Routing      Original      Derated      Resource\nLayer     Direction    Resources     Resources    Reduction (%)\n---------------------------------------------------------------\nmetal1     Horizontal          0             0          0.00%\nmetal2     Vertical      1417691       1384858          2.32%\nmetal3     Horizontal    1933215       1917738          0.80%\nmetal4     Vertical       902167        817762          9.36%\nmetal5     Horizontal     902167        897165          0.55%\nmetal6     Vertical       902167        886449          1.74%\nmetal7     Horizontal     257762        221593          14.03%\nmetal8     Vertical       257762        256686          0.42%\nmetal9     Horizontal     128881        127806          0.83%\nmetal10    Vertical       128881        127806          0.83%\n---------------------------------------------------------------\n\n[INFO GRT-0197] Via related to pin nodes: 717785\n[INFO GRT-0198] Via related Steiner nodes: 16455\n[INFO GRT-0199] Via filling finished.\n[INFO GRT-0111] Final number of vias: 901401\n[INFO GRT-0112] Final usage 3D: 3547048\n\n[INFO GRT-0096] Final congestion report:\nLayer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow\n---------------------------------------------------------------------------------------\nmetal1               0             0            0.00%             0 /  0 /  0\nmetal2         1384858        365003           26.36%             0 /  0 /  0\nmetal3         1917738        403161           21.02%             0 /  0 /  0\nmetal4          817762         34970            4.28%             0 /  0 /  0\nmetal5          897165         21469            2.39%             0 /  0 /  0\nmetal6          886449         18012            2.03%             0 /  0 /  0\nmetal7          221593           152            0.07%             0 /  0 /  0\nmetal8          256686            78            0.03%             0 /  0 /  0\nmetal9          127806             0            0.00%             0 /  0 /  0\nmetal10         127806             0            0.00%             0 /  0 /  0\n---------------------------------------------------------------------------------------\nTotal          6637863        842845           12.70%             0 /  0 /  0\n\n[INFO GRT-0018] Total wirelength: 2464686 um\n[INFO GRT-0014] Routed nets: 111396\n[INFO GRT-0043] No OR_DEFAULT vias defined.\n[INFO ANT-0002] Found 0 net violations.\n[INFO ANT-0001] Found 0 pin violations.\n[ERROR GRT-0244] Diode ANTENNA_X1/A ANTENNADIFFAREA is zero.\nError: antenna_repair_trial.tcl, 12 GRT-0244\n",
+  "finished_utc": "2026-10-29T07:01:15.392196+00:00"
+}

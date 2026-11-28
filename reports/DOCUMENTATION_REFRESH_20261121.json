@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-21",
+  "updated": [
+    "README.md",
+    "PROJECT_STATUS_REPORT.md",
+    "DOCUMENTATION.md",
+    "reports/README.md",
+    "demos/README.md",
+    "reports/benchmark_real_mnist/README.md",
+    "reports/do_an_npu/README.md",
+    "fpga/zedboard/README.md",
+    "exports/DOCS_TONG_HOP.md"
+  ],
+  "cleanup": "Replaced stale aggregate with current-source links; removed obsolete board-pending status; retained historical logs, test inputs and generated artifacts. Older exports are not regenerated.",
+  "checks": "Recounted 10000 CSV rows and bitstream SHA256; no simulation rerun.",
+  "obsolete_exports_removed": [
+    {
+      "path": "deliverables/NPU_IP_Project_Images.pdf",
+      "replacement": "deliverables/NPU_IP_Project_Images_v3.pdf",
+      "sha256": "d3ed12999218086f67379bcd54ac3d9059eb8706000fc3cfa011c940981778ac"
+    },
+    {
+      "path": "exports/NPU_SoC_Docs_20261118.zip",
+      "replacement": "DOCUMENTATION.md",
+      "sha256": "d243228044f72a646941c193927b3ef559de41171c23566ab0bade63e53833b4"
+    }
+  ]
+}

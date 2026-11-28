@@ -1,0 +1,6 @@
+{
+  "status": "REDIRECT_TO_CURRENT",
+  "role": "Compatibility link only; no old report or snapshot payload retained",
+  "record": "p3/02_quantized_mlp_cnn/reports/verification.json",
+  "project_report": "PROJECT_STATUS_REPORT.md"
+}

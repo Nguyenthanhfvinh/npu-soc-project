@@ -1,0 +1,261 @@
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 /tmp/ccz1IZD6.o
+ .data          0x0000000000000000        0x0 /tmp/ccz1IZD6.o
+ .bss           0x0000000000000000        0x0 /tmp/ccz1IZD6.o
+ .riscv.attributes
+                0x0000000000000000       0x65 /tmp/ccz1IZD6.o
+ .text          0x0000000000000000        0x0 /tmp/ccaoWk7D.o
+ .data          0x0000000000000000        0x0 /tmp/ccaoWk7D.o
+ .bss           0x0000000000000000        0x0 /tmp/ccaoWk7D.o
+ .text.memcpy   0x0000000000000000       0x18 /tmp/ccaoWk7D.o
+ .text.memset   0x0000000000000000       0x14 /tmp/ccaoWk7D.o
+ .text.memmove  0x0000000000000000       0x36 /tmp/ccaoWk7D.o
+ .comment       0x0000000000000000       0x34 /tmp/ccaoWk7D.o
+ .riscv.attributes
+                0x0000000000000000       0x67 /tmp/ccaoWk7D.o
+ .text          0x0000000000000000        0x0 /tmp/ccKA5jJb.o
+ .data          0x0000000000000000        0x0 /tmp/ccKA5jJb.o
+ .bss           0x0000000000000000        0x0 /tmp/ccKA5jJb.o
+ .text.npu_hal_wait
+                0x0000000000000000       0x48 /tmp/ccKA5jJb.o
+ .text.npu_hal_abort
+                0x0000000000000000       0x68 /tmp/ccKA5jJb.o
+ .comment       0x0000000000000000       0x34 /tmp/ccKA5jJb.o
+ .riscv.attributes
+                0x0000000000000000       0x63 /tmp/ccKA5jJb.o
+ .text          0x0000000000000000        0x0 /tmp/ccl58HTz.o
+ .data          0x0000000000000000        0x0 /tmp/ccl58HTz.o
+ .bss           0x0000000000000000        0x0 /tmp/ccl58HTz.o
+ .text.npu_round_shift
+                0x0000000000000000       0x4a /tmp/ccl58HTz.o
+ .text.npu_sat8
+                0x0000000000000000       0x20 /tmp/ccl58HTz.o
+ .text.npu_pixels
+                0x0000000000000000       0x30 /tmp/ccl58HTz.o
+ .text.npu_copy_i8
+                0x0000000000000000       0x2e /tmp/ccl58HTz.o
+ .comment       0x0000000000000000       0x34 /tmp/ccl58HTz.o
+ .riscv.attributes
+                0x0000000000000000       0x63 /tmp/ccl58HTz.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+CODE             0x0000000080000000 0x0000000000100000 xrw
+PARAM            0x0000000080100000 0x0000000000200000 r
+STACK            0x0000000080300000 0x0000000000100000 rw
+DMA              0x0000000080400000 0x0000000000400000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccz1IZD6.o
+LOAD /tmp/ccaoWk7D.o
+LOAD /tmp/ccKA5jJb.o
+LOAD /tmp/ccl58HTz.o
+LOAD /opt/toolchains/riscv-none-elf/bin/../lib/gcc/riscv-none-elf/15.2.0/rv64imac_zaamo_zalrsc/lp64/libgcc.a
+
+.text           0x0000000080000000     0x141a
+ *(.text.start)
+ .text.start    0x0000000080000000       0xe2 /tmp/ccz1IZD6.o
+                0x0000000080000000                _start
+                0x0000000080000080                trap_vector
+ *(.text .text.*)
+ .text.wait_irq
+                0x00000000800000e2       0x1e /tmp/ccaoWk7D.o
+ .text.finish   0x0000000080000100       0x6a /tmp/ccaoWk7D.o
+ .text.check    0x000000008000016a       0x84 /tmp/ccaoWk7D.o
+ .text.submit   0x00000000800001ee       0xa2 /tmp/ccaoWk7D.o
+ .text.gemm     0x0000000080000290      0x1bc /tmp/ccaoWk7D.o
+ .text.machine_trap
+                0x000000008000044c       0x94 /tmp/ccaoWk7D.o
+                0x000000008000044c                machine_trap
+ .text.startup.main
+                0x00000000800004e0      0x520 /tmp/ccaoWk7D.o
+                0x00000000800004e0                main
+ .text.direct_read
+                0x0000000080000a00        0x4 /tmp/ccKA5jJb.o
+ .text.direct_write
+                0x0000000080000a04        0x4 /tmp/ccKA5jJb.o
+ .text.npu_hal_fence
+                0x0000000080000a08        0x6 /tmp/ccKA5jJb.o
+                0x0000000080000a08                npu_hal_fence
+ .text.npu_hal_init
+                0x0000000080000a0e       0x94 /tmp/ccKA5jJb.o
+                0x0000000080000a0e                npu_hal_init
+ .text.npu_hal_validate
+                0x0000000080000aa2       0xf4 /tmp/ccKA5jJb.o
+                0x0000000080000aa2                npu_hal_validate
+ .text.npu_hal_submit
+                0x0000000080000b96      0x10a /tmp/ccKA5jJb.o
+                0x0000000080000b96                npu_hal_submit
+ .text.npu_hal_poll
+                0x0000000080000ca0       0x86 /tmp/ccKA5jJb.o
+                0x0000000080000ca0                npu_hal_poll
+ .text.npu_hal_recover
+                0x0000000080000d26       0xce /tmp/ccKA5jJb.o
+                0x0000000080000d26                npu_hal_recover
+ .text.npu_hal_reset_target
+                0x0000000080000df4       0x6a /tmp/ccKA5jJb.o
+                0x0000000080000df4                npu_hal_reset_target
+ .text.npu_hal_irq
+                0x0000000080000e5e       0x48 /tmp/ccKA5jJb.o
+                0x0000000080000e5e                npu_hal_irq
+ .text.npu_bias
+                0x0000000080000ea6       0xb0 /tmp/ccl58HTz.o
+                0x0000000080000ea6                npu_bias
+ .text.npu_requant
+                0x0000000080000f56       0xbc /tmp/ccl58HTz.o
+                0x0000000080000f56                npu_requant
+ .text.npu_relu
+                0x0000000080001012       0x3c /tmp/ccl58HTz.o
+                0x0000000080001012                npu_relu
+ .text.npu_im2col
+                0x000000008000104e      0x112 /tmp/ccl58HTz.o
+                0x000000008000104e                npu_im2col
+ .text.npu_weight_matrix
+                0x0000000080001160       0x86 /tmp/ccl58HTz.o
+                0x0000000080001160                npu_weight_matrix
+ .text.npu_pool2
+                0x00000000800011e6      0x1a6 /tmp/ccl58HTz.o
+                0x00000000800011e6                npu_pool2
+ .text.npu_argmax
+                0x000000008000138c       0x8e /tmp/ccl58HTz.o
+                0x000000008000138c                npu_argmax
+
+.rodata         0x0000000080001420      0x140
+ *(.rodata .rodata.*)
+ .rodata        0x0000000080001420      0x140 /tmp/ccaoWk7D.o
+
+.rela.dyn       0x0000000080001560        0x0
+ .rela.text.start
+                0x0000000080001560        0x0 /tmp/ccz1IZD6.o
+
+.data           0x0000000080001560        0x0
+                0x0000000080001d60                __global_pointer$ = (. + 0x800)
+ *(.sdata .sdata.* .data .data.*)
+
+.bss            0x0000000080001560       0x68
+                0x0000000080001560                __bss_start = .
+ *(.bss .bss.* .sbss .sbss.* COMMON)
+ .sbss.prediction
+                0x0000000080001560        0x4 /tmp/ccaoWk7D.o
+ *fill*         0x0000000080001564        0x4 
+ .sbss.compares
+                0x0000000080001568        0x8 /tmp/ccaoWk7D.o
+ .sbss.irq_result
+                0x0000000080001570        0x4 /tmp/ccaoWk7D.o
+ *fill*         0x0000000080001574        0x4 
+ .sbss.complete_count
+                0x0000000080001578        0x8 /tmp/ccaoWk7D.o
+ .sbss.claim_count
+                0x0000000080001580        0x8 /tmp/ccaoWk7D.o
+ .sbss.irq_seen
+                0x0000000080001588        0x8 /tmp/ccaoWk7D.o
+ .bss.hal       0x0000000080001590       0x38 /tmp/ccaoWk7D.o
+                0x00000000800015c8                . = ALIGN (0x8)
+                0x00000000800015c8                __bss_end = .
+
+.noinit         0x00000000800015c8    0x14568
+ *(.noinit)
+ .noinit        0x00000000800015c8    0x14568 /tmp/ccaoWk7D.o
+
+.dma            0x0000000080400000   0x400000
+                0x0000000080400000                __dma_start = .
+                0x0000000080800000                . = (. + 0x400000)
+ *fill*         0x0000000080400000   0x400000 
+                0x0000000080800000                __dma_end = .
+                0x0000000080400000                __stack_top = (ORIGIN (STACK) + LENGTH (STACK))
+                0x0000000000000001                ASSERT (((__dma_start == 0x80400000) && (__dma_end == 0x80800000)), DMA carve-out changed)
+                0x0000000000000001                ASSERT ((__bss_end < 0x80100000), code/data collides with immutable test inputs)
+
+/DISCARD/
+ *(.comment .eh_frame .riscv.attributes)
+OUTPUT(/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/soc_boot_20261018/firmware.elf elf64-littleriscv)
+
+.debug_line     0x0000000000000000     0x3c45
+ .debug_line    0x0000000000000000      0x190 /tmp/ccz1IZD6.o
+ .debug_line    0x0000000000000190     0x14a7 /tmp/ccaoWk7D.o
+ .debug_line    0x0000000000001637     0x12b2 /tmp/ccKA5jJb.o
+ .debug_line    0x00000000000028e9     0x135c /tmp/ccl58HTz.o
+
+.debug_line_str
+                0x0000000000000000      0x29d
+ .debug_line_str
+                0x0000000000000000      0x29d /tmp/ccz1IZD6.o
+                                         0x76 (size before relaxing)
+ .debug_line_str
+                0x000000000000029d        0x0 /tmp/ccaoWk7D.o
+                                        0x1c1 (size before relaxing)
+ .debug_line_str
+                0x000000000000029d        0x0 /tmp/ccKA5jJb.o
+                                        0x119 (size before relaxing)
+ .debug_line_str
+                0x000000000000029d        0x0 /tmp/ccl58HTz.o
+                                        0x15d (size before relaxing)
+
+.debug_info     0x0000000000000000     0x3c58
+ .debug_info    0x0000000000000000       0x29 /tmp/ccz1IZD6.o
+ .debug_info    0x0000000000000029     0x1deb /tmp/ccaoWk7D.o
+ .debug_info    0x0000000000001e14     0x1050 /tmp/ccKA5jJb.o
+ .debug_info    0x0000000000002e64      0xdf4 /tmp/ccl58HTz.o
+
+.debug_abbrev   0x0000000000000000      0x8f1
+ .debug_abbrev  0x0000000000000000       0x14 /tmp/ccz1IZD6.o
+ .debug_abbrev  0x0000000000000014      0x3aa /tmp/ccaoWk7D.o
+ .debug_abbrev  0x00000000000003be      0x2ff /tmp/ccKA5jJb.o
+ .debug_abbrev  0x00000000000006bd      0x234 /tmp/ccl58HTz.o
+
+.debug_aranges  0x0000000000000000      0x2a0
+ .debug_aranges
+                0x0000000000000000       0x30 /tmp/ccz1IZD6.o
+ .debug_aranges
+                0x0000000000000030       0xc0 /tmp/ccaoWk7D.o
+ .debug_aranges
+                0x00000000000000f0       0xe0 /tmp/ccKA5jJb.o
+ .debug_aranges
+                0x00000000000001d0       0xd0 /tmp/ccl58HTz.o
+
+.debug_str      0x0000000000000000      0x58d
+ .debug_str     0x0000000000000000      0x58d /tmp/ccz1IZD6.o
+                                         0x82 (size before relaxing)
+ .debug_str     0x000000000000058d        0x0 /tmp/ccaoWk7D.o
+                                        0x459 (size before relaxing)
+ .debug_str     0x000000000000058d        0x0 /tmp/ccKA5jJb.o
+                                        0x30c (size before relaxing)
+ .debug_str     0x000000000000058d        0x0 /tmp/ccl58HTz.o
+                                        0x2c1 (size before relaxing)
+
+.debug_loclists
+                0x0000000000000000     0x2f85
+ .debug_loclists
+                0x0000000000000000     0x1085 /tmp/ccaoWk7D.o
+ .debug_loclists
+                0x0000000000001085      0xb05 /tmp/ccKA5jJb.o
+ .debug_loclists
+                0x0000000000001b8a     0x13fb /tmp/ccl58HTz.o
+
+.debug_rnglists
+                0x0000000000000000      0x7e1
+ .debug_rnglists
+                0x0000000000000000      0x2a4 /tmp/ccaoWk7D.o
+ .debug_rnglists
+                0x00000000000002a4      0x209 /tmp/ccKA5jJb.o
+ .debug_rnglists
+                0x00000000000004ad      0x334 /tmp/ccl58HTz.o
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 /tmp/ccaoWk7D.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /tmp/ccKA5jJb.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /tmp/ccl58HTz.o
+
+.debug_frame    0x0000000000000000      0x608
+ .debug_frame   0x0000000000000000      0x188 /tmp/ccaoWk7D.o
+ .debug_frame   0x0000000000000188      0x2d0 /tmp/ccKA5jJb.o
+ .debug_frame   0x0000000000000458      0x1b0 /tmp/ccl58HTz.o

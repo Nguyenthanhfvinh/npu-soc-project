@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED_ON_NONZERO",
+  "started_utc": "2026-10-30T05:17:37.357702+00:00",
+  "scope": "Fresh P&R across actual TT/SS/FF libraries, same estimated RC; extracted checks and GDS/DRC follow; not foundry sign-off",
+  "executions": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/physical.py",
+        "--route"
+      ],
+      "started_utc": "2026-10-30T05:17:37.359530+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v2_0_physical.log",
+      "returncode": 1,
+      "finished_utc": "2026-10-30T05:19:38.140428+00:00",
+      "log_sha256": "d2776a220aafb24bf100f14edaaae719121a7503047dab9979344caa60d65fd7"
+    }
+  ],
+  "finished_utc": "2026-10-30T05:19:38.144107+00:00"
+}

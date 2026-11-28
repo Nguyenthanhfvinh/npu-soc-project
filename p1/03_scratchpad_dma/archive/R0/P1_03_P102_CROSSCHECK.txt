@@ -1,0 +1,1 @@
+PASS: 32 independent shapes agree with P1-02 R1 matmul_ref and ideal_systolic_gemm

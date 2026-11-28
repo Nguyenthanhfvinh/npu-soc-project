@@ -1,0 +1,29 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/crosscheck_vectors.py --out /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/reports/live_normal.json
+Return code: 0
+STDOUT:
+LIVE scalar_positive
+LIVE scalar_negative
+LIVE mixed_signed
+LIVE zero_output
+LIVE chunk_cancellation
+LIVE k63
+LIVE k64
+LIVE k65_m_tail
+LIVE mn7
+LIVE mn9
+LIVE tail_17x19x65
+LIVE dirty_1x10x65
+LIVE dirty_17x19x65
+LIVE fc_1x10x1352
+LIVE cnn_676x8x9
+LIVE page_edge
+LIVE above_4g
+LIVE u64_end
+LIVE k4096_positive
+LIVE k4096_negative
+LIVE chunk_cancellation with deterministic stalls
+LIVE page_edge with deterministic stalls
+LIVE dirty_1x10x65 with deterministic stalls
+PASS: 23 actual live runs, 21 CSR request cases
+
+STDERR:

@@ -1,0 +1,23 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py', '--worker', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/reports/normal.json']
+mlp 10 /100, exact; correct 10
+mlp 20 /100, exact; correct 20
+mlp 30 /100, exact; correct 30
+mlp 40 /100, exact; correct 40
+mlp 50 /100, exact; correct 50
+mlp 60 /100, exact; correct 59
+mlp 70 /100, exact; correct 69
+mlp 80 /100, exact; correct 79
+mlp 90 /100, exact; correct 89
+mlp 100 /100, exact; correct 99
+cnn 10 /100, exact; correct 10
+cnn 20 /100, exact; correct 20
+cnn 30 /100, exact; correct 30
+cnn 40 /100, exact; correct 39
+cnn 50 /100, exact; correct 49
+cnn 60 /100, exact; correct 58
+cnn 70 /100, exact; correct 68
+cnn 80 /100, exact; correct 78
+cnn 90 /100, exact; correct 88
+cnn 100 /100, exact; correct 97
+
+STDERR:

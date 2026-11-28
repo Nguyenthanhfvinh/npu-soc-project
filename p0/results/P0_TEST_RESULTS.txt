@@ -1,0 +1,51 @@
+test_argmax_1d (test_npu_reference.TestCPUFallback.test_argmax_1d) ... ok
+test_conv_im2col_vs_direct (test_npu_reference.TestCPUFallback.test_conv_im2col_vs_direct) ... ok
+test_maxpool2d_basic (test_npu_reference.TestCPUFallback.test_maxpool2d_basic) ... ok
+test_maxpool2d_negative (test_npu_reference.TestCPUFallback.test_maxpool2d_negative) ... ok
+test_softmax_cpu_basic (test_npu_reference.TestCPUFallback.test_softmax_cpu_basic) ... ok
+test_vector_add_basic (test_npu_reference.TestCPUFallback.test_vector_add_basic) ... ok
+test_vector_add_saturation_boundaries (test_npu_reference.TestCPUFallback.test_vector_add_saturation_boundaries) ... ok
+test_vector_add_shape_mismatch (test_npu_reference.TestCPUFallback.test_vector_add_shape_mismatch) ... ok
+test_vector_relu (test_npu_reference.TestCPUFallback.test_vector_relu) ... ok
+test_vector_scale (test_npu_reference.TestCPUFallback.test_vector_scale) ... ok
+test_vector_scale_invalid (test_npu_reference.TestCPUFallback.test_vector_scale_invalid) ... ok
+test_vector_scale_with_saturation (test_npu_reference.TestCPUFallback.test_vector_scale_with_saturation) ... ok
+test_bias_and_overflow (test_npu_reference.TestMatrixGEMM.test_bias_and_overflow) ... ok
+test_bias_rounding_saturation_relu (test_npu_reference.TestMatrixGEMM.test_bias_rounding_saturation_relu) ... ok
+test_gemm_basic (test_npu_reference.TestMatrixGEMM.test_gemm_basic) ... ok
+test_non_multiple_of_eight_and_signed_random (test_npu_reference.TestMatrixGEMM.test_non_multiple_of_eight_and_signed_random) ... ok
+test_dimension_exceeds_v1_contract (test_npu_reference.TestOperatorRejection.test_dimension_exceeds_v1_contract) ... ok
+test_invalid_dimensions (test_npu_reference.TestOperatorRejection.test_invalid_dimensions) ... ok
+test_invalid_shift_parameter (test_npu_reference.TestOperatorRejection.test_invalid_shift_parameter) ... ok
+test_reject_floating_point_silently (test_npu_reference.TestOperatorRejection.test_reject_floating_point_silently) ... ok
+test_attention_subgraph_forward_pass (test_npu_reference.TestWorkloadValidation.test_attention_subgraph_forward_pass) ... ok
+test_attention_subgraph_summary (test_npu_reference.TestWorkloadValidation.test_attention_subgraph_summary) ... ok
+test_cnn_forward_pass (test_npu_reference.TestWorkloadValidation.test_cnn_forward_pass) ... ok
+test_cnn_mac_budget (test_npu_reference.TestWorkloadValidation.test_cnn_mac_budget) ... ok
+test_mlp_forward_pass (test_npu_reference.TestWorkloadValidation.test_mlp_forward_pass) ... ok
+test_mlp_network_summary (test_npu_reference.TestWorkloadValidation.test_mlp_network_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.162s
+
+OK
+
+=== P0-R1 Workload Summary ===
+Workload 1 (MLP - MUST):
+  - FC1: 784x128 = 100,352 MACs (HW)
+  - FC2: 128x10  =   1,280 MACs (HW)
+  - Total: 101,632 MACs
+  - Operators: gemm_int8 (HW), requantize_int8 (HW), argmax_1d (CPU fallback)
+
+Workload 2 (CNN - MUST):
+  - Conv2D: 676x9x8 = 48,672 MACs (HW via im2col)
+  - FC: 1x1352x10   = 13,520 MACs (HW)
+  - Total: 62,192 MACs
+  - Operators: im2col (CPU fallback), gemm_int8 (HW), requantize_int8 (HW), maxpool2d (CPU fallback), argmax_1d (CPU fallback)
+
+Workload 3 (Attention Subgraph - SHOULD):
+  - Q @ K^T: 16x32x16 = 8,192 MACs (HW)
+  - Softmax: 16x16 (CPU fallback)
+  - Attn @ V: 16x16x32 = 8,192 MACs (HW)
+  - Total NPU MACs: 16,384 MACs
+  - Operators: gemm_int8 (HW), softmax_cpu (CPU fallback), gemm_int8 (HW)

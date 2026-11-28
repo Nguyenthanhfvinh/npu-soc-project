@@ -1,0 +1,11 @@
+========================================================================
+ ZedBoard NPU robustness self-test (error paths, recovery, size limits)
+========================================================================
+[1/4] Resetting Zynq-7020 APU / System...
+[2/4] Programming PL Bitstream: D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/reports/soc_100mhz/zedboard_soc_wrapper.bit
+[3/4] Running ps7_init & ps7_post_config...
+[4/4] Downloading & Launching self-test firmware: D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sw/build/zedboard_npu_selftest.elf
+Waiting for the self-test to finish (UART1 shows each test)...
+  Cortex-A9 #0 halted (Stopped: (Breakpoint)) after 6500 ms.
+------------------------------------------------------------------------
+SELFTEST HARDWARE RESULT : FAIL (state=0x3 group=G10 run=185 passed=177 failed=8 total=185)

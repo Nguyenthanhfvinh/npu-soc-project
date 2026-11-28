@@ -1,0 +1,12 @@
+test_extreme_signed (__main__.SystolicTests.test_extreme_signed) ... ok
+test_full_8x8_k1 (__main__.SystolicTests.test_full_8x8_k1) ... ok
+test_full_8x8_k64 (__main__.SystolicTests.test_full_8x8_k64) ... ok
+test_k_4096_one_output (__main__.SystolicTests.test_k_4096_one_output) ... ok
+test_k_chunks_preserve_acc (__main__.SystolicTests.test_k_chunks_preserve_acc) ... ok
+test_partial_1x8 (__main__.SystolicTests.test_partial_1x8) ... ok
+test_tail_3x5 (__main__.SystolicTests.test_tail_3x5) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+OK

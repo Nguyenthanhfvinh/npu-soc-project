@@ -1,0 +1,207 @@
+{
+  "status": "TRAINED",
+  "started_utc": "2026-10-18T10:05:35.165858+00:00",
+  "dataset_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+  "dataset_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "dataset_license": "CC-BY-SA-3.0; MNIST Yann LeCun/Corinna Cortes; see Keras MNIST source",
+  "training_examples": 60000,
+  "validation_indices": [
+    3,
+    10,
+    13,
+    25,
+    28,
+    55,
+    69,
+    71,
+    101,
+    126,
+    2,
+    5,
+    14,
+    29,
+    31,
+    37,
+    39,
+    40,
+    46,
+    57,
+    1,
+    35,
+    38,
+    43,
+    47,
+    72,
+    77,
+    82,
+    106,
+    119,
+    18,
+    30,
+    32,
+    44,
+    51,
+    63,
+    68,
+    76,
+    87,
+    90,
+    4,
+    6,
+    19,
+    24,
+    27,
+    33,
+    42,
+    48,
+    49,
+    56,
+    8,
+    15,
+    23,
+    45,
+    52,
+    53,
+    59,
+    102,
+    120,
+    127,
+    11,
+    21,
+    22,
+    50,
+    54,
+    66,
+    81,
+    88,
+    91,
+    98,
+    0,
+    17,
+    26,
+    34,
+    36,
+    41,
+    60,
+    64,
+    70,
+    75,
+    61,
+    84,
+    110,
+    128,
+    134,
+    146,
+    177,
+    179,
+    181,
+    184,
+    7,
+    9,
+    12,
+    16,
+    20,
+    58,
+    62,
+    73,
+    78,
+    92
+  ],
+  "validation_examples": 100,
+  "calibration": "first 512 training examples only",
+  "optimizer": "Adam lr=0.001, batch=128, weight decay=1e-4, numpy float32",
+  "numpy": "2.3.5",
+  "models": {
+    "mlp": {
+      "seed": 3030401,
+      "epochs": 8,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.37042943108876547,
+          "elapsed_s": 0.9961358300001848
+        },
+        {
+          "epoch": 2,
+          "loss": 0.17826719785134,
+          "elapsed_s": 1.011241250999774
+        },
+        {
+          "epoch": 3,
+          "loss": 0.13203840918540954,
+          "elapsed_s": 1.021318882000287
+        },
+        {
+          "epoch": 4,
+          "loss": 0.10559237916866938,
+          "elapsed_s": 1.1259468279999965
+        },
+        {
+          "epoch": 5,
+          "loss": 0.08754079852104187,
+          "elapsed_s": 1.1192003650003244
+        },
+        {
+          "epoch": 6,
+          "loss": 0.07602308613856633,
+          "elapsed_s": 1.1313132690002021
+        },
+        {
+          "epoch": 7,
+          "loss": 0.06692859100302061,
+          "elapsed_s": 1.1332179059995724
+        },
+        {
+          "epoch": 8,
+          "loss": 0.05865699157913526,
+          "elapsed_s": 1.1430552490000991
+        }
+      ],
+      "float_subset_correct": 99,
+      "validation_examples": 100,
+      "parameters_sha256": "fdfae32fe0e0fe3866cc7dd5473d304e798f45ec59f61f2c7d6b0105c9018e71",
+      "checkpoint_sha256": "4e0832ca6db651901aa4c2a096cee2cc634bbbac0bb5539e8c4a89ef41b22a65"
+    },
+    "cnn": {
+      "seed": 3030402,
+      "epochs": 6,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.38369617195129396,
+          "elapsed_s": 8.177830517000075
+        },
+        {
+          "epoch": 2,
+          "loss": 0.15990392515659332,
+          "elapsed_s": 8.1204602480002
+        },
+        {
+          "epoch": 3,
+          "loss": 0.11824790122111638,
+          "elapsed_s": 8.119837106999967
+        },
+        {
+          "epoch": 4,
+          "loss": 0.09839728734095891,
+          "elapsed_s": 8.060262040999987
+        },
+        {
+          "epoch": 5,
+          "loss": 0.08691081537803014,
+          "elapsed_s": 8.163138983999943
+        },
+        {
+          "epoch": 6,
+          "loss": 0.07741686373949051,
+          "elapsed_s": 8.070271364999826
+        }
+      ],
+      "float_subset_correct": 97,
+      "validation_examples": 100,
+      "parameters_sha256": "9e9dd7d087c1234d3fa675d7148ace7d35f5410a9fb60e7cb3b38ba41e935f77",
+      "checkpoint_sha256": "7d8d22226545edfe65d7713c81d02170403866c0647385073e6e9c0d3634046e"
+    }
+  },
+  "finished_utc": "2026-10-18T10:06:32.696982+00:00"
+}

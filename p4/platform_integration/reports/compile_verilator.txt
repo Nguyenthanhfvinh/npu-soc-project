@@ -1,0 +1,718 @@
+['verilator', '--cc', '--exe', '--build', '--timing', '--assert', '--coverage-user', '-Wno-fatal', '--top-module', 'npu_hal_soc', '--Mdir', '/home/vinh/npu-tests/platform-build-final', '-o', 'libnpu_hal_soc.so', '-I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/common_cells/include', '-I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/include', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/common_cells/src/cf_math_pkg.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/src/reg_intf.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_util_pkg.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_reg_pkg.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_arb.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_ext.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/common_cells/src/sync.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/prim_pulp_platform/prim_flop_2sync.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_reg_top.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_gateway.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_target.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/assertions/npu_assertions.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/hal_bridge.cpp', '-CFLAGS', '-std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include', '-LDFLAGS', '-shared /home/vinh/npu-tests/platform-build-final/npu_hal.o', '-MAKEFLAGS', 'OPT_FAST=-O3 OPT_SLOW=-O1', '-j', '2']
+make: Entering directory '/home/vinh/npu-tests/platform-build-final'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -O3  -c -o hal_bridge.o /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/hal_bridge.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -c -o verilated_cov.o /usr/share/verilator/include/verilated_cov.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -x c++-header Vnpu_hal_soc__pch.h -o Vnpu_hal_soc__pch.h.fast.gch
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -x c++-header Vnpu_hal_soc__pch.h -o Vnpu_hal_soc__pch.h.slow.gch
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc.o Vnpu_hal_soc.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc___024root__DepSet_hea3944d2__0.o Vnpu_hal_soc___024root__DepSet_hea3944d2__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc___024root__DepSet_hea3944d2__1.o Vnpu_hal_soc___024root__DepSet_hea3944d2__1.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc___024root__DepSet_h9331016b__0.o Vnpu_hal_soc___024root__DepSet_h9331016b__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h6d482bea__0.o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h6d482bea__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h11e22c73__0.o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h11e22c73__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_ha62a82e8__0.o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_ha62a82e8__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__0.o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__0.cpp
+g++ -O3  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.fast -c -o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__1.o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__1.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc__ConstPool_0.o Vnpu_hal_soc__ConstPool_0.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc___024root__Slow.o Vnpu_hal_soc___024root__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc___024root__DepSet_hea3944d2__0__Slow.o Vnpu_hal_soc___024root__DepSet_hea3944d2__0__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc___024root__DepSet_h9331016b__0__Slow.o Vnpu_hal_soc___024root__DepSet_h9331016b__0__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc_rv_plic_target__N40__Slow.o Vnpu_hal_soc_rv_plic_target__N40__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h11e22c73__0__Slow.o Vnpu_hal_soc_rv_plic_target__N40__DepSet_h11e22c73__0__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc_RAMB36E2__pi1__Slow.o Vnpu_hal_soc_RAMB36E2__pi1__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_ha62a82e8__0__Slow.o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_ha62a82e8__0__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__0__Slow.o Vnpu_hal_soc_RAMB36E2__pi1__DepSet_h9d21d36e__0__Slow.cpp
+g++ -O1  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -fPIC -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0 -I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include   -fcoroutines -include Vnpu_hal_soc__pch.h.slow -c -o Vnpu_hal_soc__Syms.o Vnpu_hal_soc__Syms.cpp
+echo "" > Vnpu_hal_soc__ALL.verilator_deplist.tmp
+g++    hal_bridge.o verilated.o verilated_cov.o verilated_timing.o verilated_threads.o Vnpu_hal_soc__ALL.a   -shared /home/vinh/npu-tests/platform-build-final/npu_hal.o  -pthread -lpthread -latomic   -o libnpu_hal_soc.so
+rm Vnpu_hal_soc__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/vinh/npu-tests/platform-build-final'
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 11.764 MB sources in 35 modules, into 5.602 MB in 19 C++ files needing 0.005 MB
+- Verilator: Walltime 25.400 s (elab=0.133, cvt=1.032, bld=23.661); cpu 1.445 s on 2 threads; alloced 63.051 MB
+
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'arlock_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:14: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |              ^~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.032
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awlock_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:23: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                       ^~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'arcache_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:50: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                  ^~~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awcache_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:60: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                            ^~~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'arqos_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:70: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                                      ^~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awqos_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:78: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                                              ^~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'arregion_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:86: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                                                      ^~~~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awregion_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:9:97: ... Location of port declaration
+    9 |  output wire arlock_o,awlock_o,output wire [3:0] arcache_o,awcache_o,arqos_o,awqos_o,arregion_o,awregion_o,
+      |                                                                                                 ^~~~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'arprot_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:10:20: ... Location of port declaration
+   10 |  output wire [2:0] arprot_o,awprot_o,output wire [1:0] aruser_o,awuser_o,wuser_o,
+      |                    ^~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awprot_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:10:29: ... Location of port declaration
+   10 |  output wire [2:0] arprot_o,awprot_o,output wire [1:0] aruser_o,awuser_o,wuser_o,
+      |                             ^~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'aruser_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:10:56: ... Location of port declaration
+   10 |  output wire [2:0] arprot_o,awprot_o,output wire [1:0] aruser_o,awuser_o,wuser_o,
+      |                                                        ^~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'awuser_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:10:65: ... Location of port declaration
+   10 |  output wire [2:0] arprot_o,awprot_o,output wire [1:0] aruser_o,awuser_o,wuser_o,
+      |                                                                 ^~~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'wuser_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:10:74: ... Location of port declaration
+   10 |  output wire [2:0] arprot_o,awprot_o,output wire [1:0] aruser_o,awuser_o,wuser_o,
+      |                                                                          ^~~~~~~
+%Warning-PINMISSING: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/npu_hal_soc.sv:35:23: Cell has missing pin: 'boundary_idle_o'
+   35 |  npu_platform_wrapper dut(.clk_i,.rst_ni,.external_fault_i(1'b0),.csr_valid_i(csr_valid_i && !plic_select),.csr_write_i,.csr_addr_i,.csr_wdata_i,.csr_wstrb_i,
+      |                       ^~~
+                     /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:20:63: ... Location of port declaration
+   20 |  output wire [31:0] action_index_o,action_count_o,output wire boundary_idle_o
+      |                                                               ^~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/common_cells/src/cf_math_pkg.sv:18:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   18 | package cf_math_pkg;
+      |         ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_util_pkg.sv:9:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    9 | package prim_util_pkg;
+      |         ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_reg_pkg.sv:7:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | package rv_plic_reg_pkg;
+      |         ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_arb.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg_arb #(
+      |        ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg #(
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_ext.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg_ext #(
+      |        ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/common_cells/src/sync.sv:13:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   13 | module sync #(
+      |        ^~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/prim_pulp_platform/prim_flop_2sync.sv:8:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | module prim_flop_2sync #(
+      |        ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:19:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   19 | module prim_max_tree #(
+      |        ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_reg_top.sv:10:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   10 | module rv_plic_reg_top #(
+      |        ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_reg_top.sv:8817:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+ 8817 | module rv_plic_reg_top_intf
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_gateway.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module rv_plic_gateway #(
+      |        ^~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic_target.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module rv_plic_target #(
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/generated/rv_plic/rtl/rv_plic.sv:19:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   19 | module rv_plic import rv_plic_reg_pkg::*; #(
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_array (
+      |        ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_axi_dma (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_axi_isolation (
+      |        ^~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_collector (
+      |        ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_compute (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_controller (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_csr #(parameter logic [63:0] BASE=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_ddr_commit_fence (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_isolation_guard #(parameter logic [63:0] BASE=64'h1000) (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_pe (
+      |        ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_platform_wrapper #(parameter integer SRAM_TECH=1) (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_scratchpad #(parameter integer WORDS=64,parameter integer AW=$clog2(WORDS),parameter integer TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_skew (
+      |        ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BASE=64'h1000,parameter integer SRAM_TECH=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/assertions/npu_assertions.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_assertions (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:370:21: Operator VAR 'CASCADE_ORDER_A_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_A' generates 32 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  370 |   localparam [48:1] CASCADE_ORDER_A_REG = CASCADE_ORDER_A;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:371:21: Operator VAR 'CASCADE_ORDER_B_REG' expects 48 bits on the Initial value, but Initial value's VARREF 'CASCADE_ORDER_B' generates 32 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  371 |   localparam [48:1] CASCADE_ORDER_B_REG = CASCADE_ORDER_B;
+      |                     ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:372:21: Operator VAR 'CLOCK_DOMAINS_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'CLOCK_DOMAINS' generates 48 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  372 |   localparam [88:1] CLOCK_DOMAINS_REG = CLOCK_DOMAINS;
+      |                     ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:373:20: Operator VAR 'DOA_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOA_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  373 |   localparam [0:0] DOA_REG_REG = DOA_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:374:20: Operator VAR 'DOB_REG_REG' expects 1 bits on the Initial value, but Initial value's VARREF 'DOB_REG' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  374 |   localparam [0:0] DOB_REG_REG = DOB_REG;
+      |                    ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:537:20: Operator VAR 'READ_WIDTH_A_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  537 |   localparam [6:0] READ_WIDTH_A_REG = READ_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:538:20: Operator VAR 'READ_WIDTH_B_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'READ_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  538 |   localparam [5:0] READ_WIDTH_B_REG = READ_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:541:22: Operator VAR 'SIM_COLLISION_CHECK_REG' expects 120 bits on the Initial value, but Initial value's VARREF 'SIM_COLLISION_CHECK' generates 24 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  541 |   localparam [120:1] SIM_COLLISION_CHECK_REG = SIM_COLLISION_CHECK;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:545:21: Operator VAR 'WRITE_MODE_A_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_A' generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  545 |   localparam [88:1] WRITE_MODE_A_REG = WRITE_MODE_A;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:546:21: Operator VAR 'WRITE_MODE_B_REG' expects 88 bits on the Initial value, but Initial value's VARREF 'WRITE_MODE_B' generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  546 |   localparam [88:1] WRITE_MODE_B_REG = WRITE_MODE_B;
+      |                     ^~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:547:20: Operator VAR 'WRITE_WIDTH_A_REG' expects 6 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_A' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  547 |   localparam [5:0] WRITE_WIDTH_A_REG = WRITE_WIDTH_A;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:548:20: Operator VAR 'WRITE_WIDTH_B_REG' expects 7 bits on the Initial value, but Initial value's VARREF 'WRITE_WIDTH_B' generates 32 bits.
+                                                                                                                      : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+  548 |   localparam [6:0] WRITE_WIDTH_B_REG = WRITE_WIDTH_B;
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1369:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 1369 |        mem_wr_a = {32'h0, CASDINA_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1371:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 1371 |        mem_wr_a = {32'h0, DINADIN_in};
+      |                 ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1417:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 1417 |          memp_wr_b = {32'h0, CASDINPB_in};
+      |                    ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1419:20: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 1419 |          memp_wr_b = {32'b0, DINPBDINP_in};
+      |                    ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2212:23: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'READ_WIDTH_B_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2212 |     (READ_WIDTH_B_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                       ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2223:24: Operator EQ expects 32 or 7 bits on the LHS, but LHS's VARREF 'WRITE_WIDTH_A_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2223 |     (WRITE_WIDTH_A_REG == 72) ? {{ADDR_WIDTH-6{1'b1}}, 6'h00} :
+      |                        ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2237:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2237 |   always @(READ_WIDTH_A_BIN) rd_loops_a <= READ_WIDTH_A_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2238:41: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2238 |   always @(READ_WIDTH_B_BIN) rd_loops_b <= READ_WIDTH_B_BIN;
+      |                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2240:57: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2240 |     if (READ_WIDTH_A_BIN > READ_WIDTH_B_BIN) rd_loops_f <= READ_WIDTH_A_BIN;
+      |                                                         ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2241:21: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'READ_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2241 |     else rd_loops_f <= READ_WIDTH_B_BIN;
+      |                     ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2243:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_A_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2243 |   always @(WRITE_WIDTH_A_BIN) wr_loops_a <= WRITE_WIDTH_A_BIN;
+      |                                          ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2244:42: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'WRITE_WIDTH_B_BIN' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2244 |   always @(WRITE_WIDTH_B_BIN) wr_loops_b <= WRITE_WIDTH_B_BIN;
+      |                                          ^~
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2258:20: Implicit conversion of real to integer
+ 2258 |     t_max_a = $time/1.0;
+      |                    ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2259:50: Implicit conversion of real to integer
+ 2259 |     @ (negedge CLKARDCLK_in) t_max_a = $time/1.0 - t_max_a;
+      |                                                  ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2271:23: Implicit conversion of real to integer
+ 2271 |   clk_period_a = $time/1.0;
+      |                       ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2273:28: Implicit conversion of real to integer
+ 2273 |   clk_period_a = $time/1.0 - clk_period_a;
+      |                            ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2282:23: Implicit conversion of real to integer
+ 2282 |   clk_period_b = $time/1.0;
+      |                       ^
+%Warning-REALCVT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2284:28: Implicit conversion of real to integer
+ 2284 |   clk_period_b = $time/1.0 - clk_period_b;
+      |                            ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2306:13: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's TIME generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2306 |     t_max_b = $time;
+      |             ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:46: Operator SUB expects 64 bits on the RHS, but RHS's VARREF 't_max_b' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                              ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2307:38: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2307 |     @ (negedge CLKBWRCLK_in) t_max_b = $time - t_max_b;
+      |                                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2385:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2385 |        DOUTADOUT_out = mem_a_reg ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2386:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2386 |        DOUTPADOUTP_out = memp_a_reg ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2389:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2389 |        DOUTADOUT_out = mem_rd_a_wf ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2390:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2390 |        DOUTPADOUTP_out = memp_rd_a_wf ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2393:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2393 |        DOUTADOUT_out = mem_a_pipe ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2394:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2394 |        DOUTPADOUTP_out = memp_a_pipe ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2397:22: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2397 |        DOUTADOUT_out = mem_a_lat ^ mem_rm_douta;
+      |                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2398:24: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2398 |        DOUTPADOUTP_out = memp_a_lat ^ memp_rm_douta;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:38: Operator XOR expects 64 bits on the RHS, but RHS's VARREF 'mem_rm_doutb' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                                      ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2431:24: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's XOR generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2431 |          DOUTBDOUT_out = mem_rd_b_wf ^ mem_rm_doutb;
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:41: Operator XOR expects 8 bits on the RHS, but RHS's VARREF 'memp_rm_doutb' generates 4 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                                         ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2432:26: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's XOR generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2432 |          DOUTPBDOUTP_out = memp_rd_b_wf ^ memp_rm_doutb;
+      |                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2478:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTADOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2478 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2477:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2477 |    assign CASDOUTA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2481:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPADOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2481 |                            (CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2480:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2480 |    assign CASDOUTPA_out = ((CASCADE_ORDER_A_BIN == CASCADE_ORDER_A_FIRST) ||
+      |                         ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2484:77: Operator COND expects 63 bits on the Conditional True, but Conditional True's VARREF 'DOUTBDOUT_out' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2484 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2483:24: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 63 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2483 |    assign CASDOUTB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                        ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2487:77: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'DOUTPBDOUTP_out' generates 4 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2487 |                            (CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_MIDDLE)) ?
+      |                                                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2486:25: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 7 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2486 |    assign CASDOUTPB_out = ((CASCADE_ORDER_B_BIN == CASCADE_ORDER_B_FIRST) ||
+      |                         ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2817:45: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'mem_rd_b_wf' generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2817 |      else if (mem_wr_en_b_wf) mem_b_reg_mux = mem_rd_b_wf;
+      |                                             ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2824:46: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'memp_rd_b_wf' generates 8 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2824 |      else if (mem_wr_en_b_wf) memp_b_reg_mux = memp_rd_b_wf;
+      |                                              ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2896:47: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2896 |             mem_rd_a_wf[raw] <= mem [rd_addr_a+raw];
+      |                                               ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2900:51: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2900 |              memp_rd_a_wf[raw] <= memp [(rd_addr_a/8)+raw];
+      |                                                   ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2911:42: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2911 |            ram_rd_a[raa] = mem [rd_addr_a+raa];
+      |                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2915:47: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2915 |              ramp_rd_a[raa] = memp [(rd_addr_a/8)+raa];
+      |                                               ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2925:27: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2925 |             mem_a_lat[ra] <= #100 INIT_A_int >> ra;
+      |                           ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2927:31: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2927 |                memp_a_lat[ra] <= #100 INIT_A_int >> (D_WIDTH+ra);
+      |                               ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2946:28: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2946 |              mem_a_lat[ra] <= #100 SRVAL_A_int >> ra;
+      |                            ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2948:32: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 72 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 2948 |                memp_a_lat[ra]  <= #100 SRVAL_A_int >> (D_WIDTH+ra);
+      |                                ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3004:45: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3004 |           mem_rd_b_wf[rbw] <= mem [rd_addr_b+rbw];
+      |                                             ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3006:50: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3006 |             memp_rd_b_wf[rbw] <= memp [(rd_addr_b/8)+rbw];
+      |                                                  ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3015:42: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3015 |           mem_rd_b[rbb] <= mem [rd_addr_b+rbb];
+      |                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3017:47: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3017 |             memp_rd_b[rbb] <= memp [(rd_addr_b/8)+rbb];
+      |                                               ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3027:27: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3027 |             mem_b_lat[rb] <= #100 INIT_B_int >> rb;
+      |                           ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3029:31: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3029 |                memp_b_lat[rb] <= #100 INIT_B_int >> (D_WIDTH/2+rb);
+      |                               ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3047:29: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3047 |               mem_b_lat[rb] <= #100 SRVAL_B_int >> rb;
+      |                             ^~
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3049:33: Operator ASSIGNDLY expects 1 bits on the Assign RHS, but Assign RHS's SHIFTR generates 36 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3049 |                  memp_b_lat[rb] <= #100 SRVAL_B_int >> (D_WIDTH/2+rb);
+      |                                 ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3079:44: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3079 |            if (mem_we_a[wa]) mem [wr_addr_a+wa] <= {mem_width{1'bx}};
+      |                                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3081:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3081 |              if (memp_we_a[wa]) memp [(wr_addr_a/8)+wa] <= {memp_width{1'bx}};
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3093:28: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3093 |              mem [wr_addr_a+wa] <= mem_wr_a[wa];
+      |                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3099:32: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_a' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3099 |                memp [(wr_addr_a/8)+wa] <= memp_wr_a[wa];
+      |                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3115:36: Operator NEQ expects 32 bits on the RHS, but RHS's VARREF 'READ_WIDTH_B_REG' generates 6 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3115 |          end else if (READ_WIDTH_B != READ_WIDTH_B_REG) begin
+      |                                    ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3113:27: Operator NEQ expects 32 bits on the RHS, but RHS's VARREF 'READ_WIDTH_A_REG' generates 7 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3113 |          if (READ_WIDTH_A != READ_WIDTH_A_REG) begin
+      |                           ^~
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3139:44: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3139 |            if (mem_we_b[wb]) mem [wr_addr_b+wb] <= {mem_width{1'bx}};
+      |                                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3141:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3141 |              if (memp_we_b[wb]) memp [(wr_addr_b/8)+wb] <= {memp_width{1'bx}};
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3153:48: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3153 |            mem_rd_b_rf[wb]    <= mem [rd_addr_b+wb];
+      |                                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3156:58: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'rd_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3156 |                memp_rd_b_rf[wb]        <= memp [rd_addr_b/8+wb];
+      |                                                          ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3161:28: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3161 |              mem [wr_addr_b+wb] <= mem_wr_b[wb];
+      |                            ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3167:32: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'wr_addr_b' generates 15 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3167 |                memp [(wr_addr_b/8)+wb] <= memp_wr_b[wb];
+      |                                ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3179:37: Operator COND expects 64 bits on the Conditional True, but Conditional True's REPLICATE generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3179 |   assign mem_rm_doutb = sdp_mode_rd ? {D_WIDTH/2{1'b0}} : {D_WIDTH{1'bx}}<<rd_loops_b;
+      |                                     ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3179:23: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 64 bits.
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3179 |   assign mem_rm_doutb = sdp_mode_rd ? {D_WIDTH/2{1'b0}} : {D_WIDTH{1'bx}}<<rd_loops_b;
+      |                       ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3206:30: Operator DIV expects 64 bits on the RHS, but RHS's VARREF 'clk_period_a' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3206 |          total_clks_a = $time/clk_period_a;
+      |                              ^
+%Warning-WIDTHEXPAND: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3256:30: Operator DIV expects 64 bits on the RHS, but RHS's VARREF 'clk_period_b' generates 32 bits.
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+ 3256 |          total_clks_b = $time/clk_period_b;
+      |                              ^
+%Warning-WIDTHTRUNC: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:130:13: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's VARREF 'k' generates 32 bits.
+                                                                                                                                                         : ... note: In instance 'npu_hal_soc.plic.gen_target[1].u_target.u_prim_max_tree'
+  130 |         idx = k;
+      |             ^
+%Warning-SIDEEFFECT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2971:45: Expression side effect may be mishandled
+                                                                                                                       : ... Suggest use a temporary variable in place of this expression
+ 2971 |             {memp_a_lat, mem_a_lat} <= #100 fn_cor_bit(synd_ecc[6:0], mem_rd_b_rf, memp_rd_b_rf);
+      |                                             ^~~~~~~~~~
+%Warning-SIDEEFFECT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2974:45: Expression side effect may be mishandled
+                                                                                                                       : ... Suggest use a temporary variable in place of this expression
+ 2974 |             {memp_a_lat, mem_a_lat} <= #100 fn_cor_bit(synd_ecc[6:0], ram_rd_a, ramp_rd_a);
+      |                                             ^~~~~~~~~~
+%Warning-INITIALDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2189:15: Non-blocking assignment '<=' in initial/final block
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                       : ... This will be executed as a blocking assignment '='!
+ 2189 |     INIT_MEM  <= #100 1'b1;
+      |               ^~
+%Warning-INITIALDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2190:15: Non-blocking assignment '<=' in initial/final block
+                                                                                                                       : ... note: In instance 'npu_hal_soc.dut.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                       : ... This will be executed as a blocking assignment '='!
+ 2190 |     INIT_MEM  <= #200 1'b0;
+      |               ^~
+%Warning-COMBDLY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:2240:57: Non-blocking assignment '<=' in combinational logic process
+                                                                                                                    : ... note: In instance 'npu_hal_soc.dut.core.a_ram.macro_ram.mapped.macro_cell'
+                                                                                                                    : ... This will be executed as a blocking assignment '='!
+ 2240 |     if (READ_WIDTH_A_BIN > READ_WIDTH_B_BIN) rd_loops_f <= READ_WIDTH_A_BIN;
+      |                                                         ^~
+                  *** See https://verilator.org/warn/COMBDLY before disabling this,
+                  else you may end up with different sim results.
+%Warning-MULTIDRIVEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1045:27: Signal has multiple driving blocks with different clocking: 'mem'
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3079:30: ... Location of first driving block
+ 3079 |            if (mem_we_a[wa]) mem [wr_addr_a+wa] <= {mem_width{1'bx}};
+      |                              ^~~
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3124:14: ... Location of other driving block
+ 3124 |              mem [j*256+i] <= INIT_TMP[i];
+      |              ^~~
+%Warning-MULTIDRIVEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1064:27: Signal has multiple driving blocks with different clocking: 'memp'
+                                                                                                                        : ... note: In instance 'npu_hal_soc.dut.core.c_ram.macro_ram.mapped.macro_cell'
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3081:33: ... Location of first driving block
+ 3081 |              if (memp_we_a[wa]) memp [(wr_addr_a/8)+wa] <= {memp_width{1'bx}};
+      |                                 ^~~~
+                      /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:3131:14: ... Location of other driving block
+ 3131 |              memp [j*256+i] <= INITP_TMP[i];
+      |              ^~~~
+%Warning-UNOPTFLAT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:82:15: Signal unoptimizable: Circular combinational logic: 'npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.gen_tree[5].gen_level[31].gen_nodes.sel'
+                                                                                                                                                       : ... note: In instance 'npu_hal_soc.plic.gen_target[0].u_target'
+   82 |         logic sel;  
+      |               ^~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:82:15:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.gen_tree[5].gen_level[31].gen_nodes.sel
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:91:37:      Example path: ASSIGNW
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:46:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.idx_tree
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:91:37:      Example path: ASSIGNW
+%Warning-UNOPTFLAT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:46:46: Signal unoptimizable: Circular combinational logic: 'npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.idx_tree'
+                                                                                                                                                       : ... note: In instance 'npu_hal_soc.plic.gen_target[0].u_target'
+   46 |   logic [2**(NumLevels+1)-2:0][SrcWidth-1:0] idx_tree;
+      |                                              ^~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:46:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.idx_tree
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:91:37:      Example path: ASSIGNW
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:46:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.idx_tree
+%Warning-UNOPTFLAT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:47:46: Signal unoptimizable: Circular combinational logic: 'npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.max_tree'
+                                                                                                                                                       : ... note: In instance 'npu_hal_soc.plic.gen_target[0].u_target'
+   47 |   logic [2**(NumLevels+1)-2:0][Width-1:0]    max_tree;
+      |                                              ^~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:47:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.max_tree
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:92:37:      Example path: ASSIGNW
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:47:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.max_tree
+%Warning-UNOPTFLAT: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:45:46: Signal unoptimizable: Circular combinational logic: 'npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.vld_tree'
+                                                                                                                                                       : ... note: In instance 'npu_hal_soc.plic.gen_target[0].u_target'
+   45 |   logic [2**(NumLevels+1)-2:0]               vld_tree;
+      |                                              ^~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:45:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.vld_tree
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:90:37:      Example path: ASSIGNW
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/vendor/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv:45:46:      Example path: npu_hal_soc.plic.gen_target[0].u_target.u_prim_max_tree.vld_tree

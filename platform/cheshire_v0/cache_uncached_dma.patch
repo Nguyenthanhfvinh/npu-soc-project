@@ -1,0 +1,11 @@
+diff --git a/hw/cheshire_pkg.sv b/hw/cheshire_pkg.sv
+--- a/hw/cheshire_pkg.sv
++++ b/hw/cheshire_pkg.sv
+@@ -505,3 +505,6 @@
+     ret.CachedRegionAddrBase  = {SPM_BASE_ADDR, cfg.LlcOutRegionStart,  CieBase};
+-    ret.CachedRegionLength    = {SizeSpm,       SizeLlcOut,             cfg.Cva6ExtCieLength};
++    // NPU baseline: first 4 MiB DDR cached; [80400000,80800000) uncached.
++    // Requires LLC output base 80000000; no overlapping cached alias allowed.
++    ret.CachedRegionLength    = {SizeSpm,       doub_bt'(64'h00400000),
++                                cfg.Cva6ExtCieLength};
+     ret.DebugEn               = 1;

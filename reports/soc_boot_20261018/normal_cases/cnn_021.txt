@@ -1,0 +1,4 @@
+['/home/vinh/npu-tests/cheshire-boot-build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/soc_boot_20261018/firmware.bin', '/tmp/npu_rv64_x7gp_kxr/maps.txt', '/tmp/npu_rv64_x7gp_kxr/result.json', '0']
+progress cycles=10000 pc=80001132 read=80001738 data=cdcdcdcdcdcdcdcd status=10 instructions=5577 writes=0
+progress cycles=100000 pc=80001130 read=80002b58 data=cdcdcdcdcdcdcdcd status=10 instructions=84032 writes=0
+progress cycles=1000000 pc=80000f32 read=8000bd38 data=cdcdcdcdcdcdcdcd status=10 instructions=393928 writes=82869

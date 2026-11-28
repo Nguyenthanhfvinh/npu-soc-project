@@ -1,0 +1,46 @@
+"""Match only top ports and common named sequential outputs, before async2sync.
+
+An internal combinational alias is not a valid independent state boundary.
+Excluding it does not remove any top output from the equivalence obligation.
+"""
+import re
+
+
+def frontend_tail(snapshot,ilang):
+    # Snapshot physical sequential outputs before async2sync adds reset muxes.
+    return [f'write_json {snapshot}','async2sync','opt_clean',f'write_rtlil {ilang}']
+
+
+def sequential_wires(module):
+    state_bits=set()
+    for cell in module['cells'].values():
+        kind=cell['type'].lower()
+        if 'dff' in kind or 'latch' in kind:
+            state_bits.update(bit for bit in cell['connections'].get('Q', []) if isinstance(bit,int))
+    return {name for name,wire in module['netnames'].items()
+            if any(isinstance(bit,int) and bit in state_bits for bit in wire['bits'])
+            and all(bit in state_bits if isinstance(bit,int) else bit in ('0','1') for bit in wire['bits'])}
+
+
+def select_boundaries(gold,gate,top):
+    g=gold['modules'][top];h=gate['modules'][top]
+    ports=lambda m:{n:(p['direction'],len(p['bits'])) for n,p in m['ports'].items()}
+    if ports(g)!=ports(h) or not any(p['direction']=='output' for p in g['ports'].values()):
+        raise ValueError('Top port interface differs or has no outputs')
+    states=sequential_wires(g)&sequential_wires(h)
+    states={n for n in states if not n.startswith('$')
+            and len(g['netnames'][n]['bits'])==len(h['netnames'][n]['bits'])}
+    names=sorted(states|set(g['ports']))
+    return dict(names=names,state_wires=sorted(states),ports=ports(g),
+                scope='All top ports plus common named sequential-output wires before async2sync; '
+                      'other combinational aliases are not independent proof inputs')
+
+
+def match_rules(boundaries,top):
+    lines=['[match '+top+']']
+    for name in boundaries['names']:
+        if any(char.isspace() for char in name) or '/' in name:
+            raise ValueError('Unsupported boundary identifier: '+name)
+        lines.append('final-gold-match /^'+re.escape(name)+'$/')
+    lines.append('gold-nomatch *')
+    return '\n'.join(lines)+'\n'

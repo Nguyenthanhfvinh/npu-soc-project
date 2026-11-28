@@ -1,0 +1,14 @@
+{
+  "format": "npu-v0-quantized-networks-v1",
+  "id": "mlp_b13",
+  "model": "mlp",
+  "input": {
+    "shape": [
+      13,
+      784
+    ],
+    "dtype": "i8"
+  },
+  "input_seed": 807534593,
+  "input_generation": "LCG32 high byte, then pixel >> 1 once before export"
+}

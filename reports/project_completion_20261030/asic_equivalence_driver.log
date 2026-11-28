@@ -1,0 +1,11 @@
+synthesis source/artifact integrity PASS
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/prove_equivalence.py", line 75, in <module>
+    main(args.check, args.timeout)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/prove_equivalence.py", line 57, in main
+    require(result.returncode == 0, 'Unproved synthesis equivalence; inspect equivalence.log')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/common.py", line 26, in require
+    raise ValueError(message)
+ValueError: Unproved synthesis equivalence; inspect equivalence.log

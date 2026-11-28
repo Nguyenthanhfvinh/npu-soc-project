@@ -1,0 +1,23 @@
+{
+  "status": "FINISHED",
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit",
+    "--",
+    "python3",
+    "-B",
+    "fpga/vcu118/run_baseline_locality.py",
+    "--run",
+    "--name",
+    "closure_baseline_locality_20261101"
+  ],
+  "started_utc": "2026-11-01T02:40:14.712965+00:00",
+  "driver_sha256": "48c83b2d18590c0eca520b648c1a286c8744c50867c4cf54fa577ee39b0da4d2",
+  "physical_signoff": false,
+  "returncode": 1,
+  "finished_utc": "2026-11-01T02:43:26.251348+00:00",
+  "log_sha256": "fc1e98349e94f358c1072ae51c22bd55db97aede42d9b01fe0509e04b499846c"
+}

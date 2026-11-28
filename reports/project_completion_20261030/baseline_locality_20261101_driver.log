@@ -1,0 +1,88 @@
+RESET MACRO EQUIVALENCE PASS: AMD models, 32 variants, directed/random simulation and temporal induction; no netlist ECO applied
+Original CUT=0 baseline; CVA6 X1Y6:X3Y8; UI spill follows all observed MIG RAM regions
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_baseline_locality.py", line 122, in <module>
+    elif args.run:run(args)
+                  ~~~^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_baseline_locality.py", line 79, in run
+    run_vivado(HERE/'baseline_locality.tcl',name,[win(HERE),win(checkpoint),name,win(reference_checkpoint)])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 54, in run_vivado
+    need(result.returncode==0,name+' failed: '+str(stream)+'\n'+stream.read_text(errors='replace')[-5000:])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 20, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: closure_baseline_locality_20261101 failed: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101_invocation.txt
+of_objects $capture_c] "$description capture clock"]
+##   if {$a eq $b} {error "Not a clock crossing: $description"}
+##   set periods [lsort -real [list [get_property PERIOD $a] [get_property PERIOD $b]]]
+##   if {[lindex $periods 0] < 3.0 || abs([lindex $periods 1]-10.0)>0.001} {
+##     error "Unexpected SoC/MIG periods for $description: $periods"
+##   }
+##   foreach cell $capture {
+##     if {![get_property ASYNC_REG $cell]} {error "Missing ASYNC_REG: $cell"}
+##   }
+##   set from [get_pins -of_objects $launch -filter {REF_PIN_NAME == Q}]
+##   set to [get_pins -of_objects $capture -filter {REF_PIN_NAME == D}]
+##   if {[llength $from] != [llength $launch] || [llength $to] != [llength $capture]} {
+##     error "Incomplete Gray pointer pin set: $description"
+##   }
+##   set_bus_skew 3.0 -from $launch -to $capture
+##   puts $stream "$description width=[llength $from] launch=$a capture=$b bound_ns=3.0"
+##   puts $stream "FROM $from"
+##   puts $stream "TO $to"
+## }
+## set cdc_root i_dram_wrapper/gen_cdc.i_axi_cdc_mig
+## set cdc_audit [open "$root/reports/${name}_bus_constraints.txt" w]
+## foreach channel {aw w b ar r} {
+##   set src [npu_require_one [get_cells -hier -quiet -filter "NAME =~ ${cdc_root}/*/i_cdc_fifo_gray_src_${channel}"] "$channel CDC source"]
+##   set dst [npu_require_one [get_cells -hier -quiet -filter "NAME =~ ${cdc_root}/*/i_cdc_fifo_gray_dst_${channel}"] "$channel CDC destination"]
+##   npu_qualify_gray_bus [npu_gray_pointer_cells $src wptr] [npu_first_sync_cells $dst] "$channel.write_pointer" $cdc_audit
+##   npu_qualify_gray_bus [npu_gray_pointer_cells $dst rptr] [npu_first_sync_cells $src] "$channel.read_pointer" $cdc_audit
+## }
+## close $cdc_audit
+# set cva6 [get_cells -hier -quiet -filter {NAME =~ i_cheshire_soc/gen_cva6* && REF_NAME == cva6}]
+# if {[llength $cva6]!=1} {error "Expected one CVA6 hierarchy"}
+# set compact [create_pblock ${name}_cva6]
+# foreach x {1 2 3} {
+#     foreach y {6 7 8} {
+#         set region [get_clock_regions -quiet X${x}Y${y}]
+#         if {[llength $region]!=1} {error "Missing CVA6 clock region X${x}Y${y}"}
+#         resize_pblock $compact -add "CLOCKREGION_X${x}Y${y}:CLOCKREGION_X${x}Y${y}"
+#     }
+# }
+# add_cells_to_pblock $compact $cva6
+# set_property IS_SOFT false $compact
+# set spill [get_cells -quiet {i_dram_wrapper/gen_cdc.i_axi_cdc_mig/i_axi_cdc_dst/i_cdc_fifo_gray_dst_w/i_spill_register/spill_register_flushable_i}]
+# if {[llength $spill]!=1} {error "Missing exact UI W spill"}
+# set locality [create_pblock ${name}_ui_spill]
+# foreach region $ui_regions {
+#     regsub {^CLOCKREGION_} $region {} region
+#     if {![regexp {^X[0-9]+Y[0-9]+$} $region]} {error "Unknown UI clock region"}
+#     resize_pblock $locality -add "CLOCKREGION_${region}:CLOCKREGION_${region}"
+# }
+# add_cells_to_pblock $locality $spill
+INFO: [Vivado 12-3520] Assignment of 'spill_register_flushable_i' to a pblock 'closure_baseline_locality_20261101_ui_spill' means that all children of 'i_spill_register' are in the pblock. Changing the pblock assignment to 'i_spill_register'.
+# set_property IS_SOFT false $locality
+# set f [open "$root/reports/${name}_normalized_acceptance.json" w]
+# puts $f "{\"status\":\"PASS_BASELINE_CHECKPOINT\",\"soc_period_ns\":10.0,\"npu_ramb36e2\":3,\"unresolved_blackboxes\":0,\"queue_cut\":0,\"fdcpe_macros\":0,\"reset_macros_reduced\":$normalized_resets,\"cva6_regions\":9,\"ui_regions\":[llength $ui_regions]}"
+# close $f
+# write_checkpoint -force "$root/build/${name}_normalized.dcp"
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.051 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.155 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.502 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/closure_baseline_locality_20261101_normalized.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:21 ; elapsed = 00:00:14 . Memory (MB): peak = 4163.656 ; gain = 0.000
+# report_utilization -pblocks [list $compact $locality] -file "$root/reports/${name}_pblocks_before_place.txt"
+ERROR: [Common 17-69] Command failed: '-pblocks' can take only one pblock as argument
+INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 09:43:21 2026...
+

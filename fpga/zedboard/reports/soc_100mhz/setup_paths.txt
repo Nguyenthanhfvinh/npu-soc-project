@@ -1,0 +1,1797 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Nov 20 14:33:51 2026
+| Host         : Thinkbook running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 20 -nworst 1 -file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/reports/soc_100mhz/setup_paths.txt
+| Design       : zedboard_soc_wrapper
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.533ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][7]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.038ns  (logic 2.672ns (29.565%)  route 6.366ns (70.435%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=1 LUT6=5)
+  Clock Path Skew:        -0.070ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.705ns = ( 12.705 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.642    10.771    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X52Y81         LUT6 (Prop_lut6_I0_O)        0.124    10.895 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1/O
+                         net (fo=32, routed)          1.146    12.042    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1_n_0
+    SLICE_X63Y77         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.526    12.705    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X63Y77         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][7]/C
+                         clock pessimism              0.229    12.934    
+                         clock uncertainty           -0.154    12.780    
+    SLICE_X63Y77         FDCE (Setup_fdce_C_CE)      -0.205    12.575    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][7]
+  -------------------------------------------------------------------
+                         required time                         12.575    
+                         arrival time                         -12.042    
+  -------------------------------------------------------------------
+                         slack                                  0.533    
+
+Slack (MET) :             0.545ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.030ns  (logic 2.672ns (29.590%)  route 6.358ns (70.410%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=1 LUT6=5)
+  Clock Path Skew:        -0.066ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.709ns = ( 12.709 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.642    10.771    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X52Y81         LUT6 (Prop_lut6_I0_O)        0.124    10.895 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1/O
+                         net (fo=32, routed)          1.139    12.034    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1_n_0
+    SLICE_X65Y79         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.530    12.709    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X65Y79         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/C
+                         clock pessimism              0.229    12.938    
+                         clock uncertainty           -0.154    12.784    
+    SLICE_X65Y79         FDCE (Setup_fdce_C_CE)      -0.205    12.579    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]
+  -------------------------------------------------------------------
+                         required time                         12.579    
+                         arrival time                         -12.034    
+  -------------------------------------------------------------------
+                         slack                                  0.545    
+
+Slack (MET) :             0.546ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][21]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.860ns  (logic 2.672ns (30.157%)  route 6.188ns (69.843%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=2 LUT6=4)
+  Clock Path Skew:        -0.234ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.641ns = ( 12.641 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.765    10.894    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X50Y80         LUT4 (Prop_lut4_I0_O)        0.124    11.018 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1/O
+                         net (fo=32, routed)          0.846    11.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1_n_0
+    SLICE_X49Y76         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.462    12.641    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y76         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][21]/C
+                         clock pessimism              0.129    12.770    
+                         clock uncertainty           -0.154    12.616    
+    SLICE_X49Y76         FDCE (Setup_fdce_C_CE)      -0.205    12.411    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][21]
+  -------------------------------------------------------------------
+                         required time                         12.411    
+                         arrival time                         -11.864    
+  -------------------------------------------------------------------
+                         slack                                  0.546    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[22]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[22]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[22]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[22]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[23]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[23]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[23]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[23]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[24]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[24]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[24]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[24]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[25]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[25]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[25]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[28]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[28]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[28]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[29]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[29]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[29]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[30]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[30]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[30]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.603ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[31]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.812ns  (logic 2.672ns (30.324%)  route 6.140ns (69.676%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.649ns = ( 12.649 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.891    11.020    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X51Y80         LUT3 (Prop_lut3_I2_O)        0.124    11.144 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25/O
+                         net (fo=32, routed)          0.671    11.816    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_n_0
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.470    12.649    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X49Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[31]/C
+                         clock pessimism              0.129    12.778    
+                         clock uncertainty           -0.154    12.624    
+    SLICE_X49Y83         FDCE (Setup_fdce_C_CE)      -0.205    12.419    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/jobs_q_reg[31]
+  -------------------------------------------------------------------
+                         required time                         12.419    
+                         arrival time                         -11.816    
+  -------------------------------------------------------------------
+                         slack                                  0.603    
+
+Slack (MET) :             0.608ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]/D
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.241ns  (logic 3.926ns (42.487%)  route 5.315ns (57.513%))
+  Logic Levels:           12  (CARRY4=5 LUT1=1 LUT3=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.059ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.702     2.996    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X65Y79         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y79         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/Q
+                         net (fo=16, routed)          0.866     4.318    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg_n_0_[6][0]
+    SLICE_X64Y77         LUT3 (Prop_lut3_I0_O)        0.124     4.442 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___38/O
+                         net (fo=2, routed)           0.590     5.033    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___38_n_0
+    SLICE_X64Y78         LUT5 (Prop_lut5_I1_O)        0.124     5.157 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q[3]_i_2/O
+                         net (fo=14, routed)          0.746     5.903    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q[3]_i_2_n_0
+    SLICE_X63Y82         LUT5 (Prop_lut5_I0_O)        0.124     6.027 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_10/O
+                         net (fo=1, routed)           0.658     6.685    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_10_n_0
+    SLICE_X65Y77         LUT6 (Prop_lut6_I1_O)        0.124     6.809 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_5/O
+                         net (fo=1, routed)           0.000     6.809    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_5_n_0
+    SLICE_X65Y77         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.210 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[1]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     7.210    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[1]_i_1_n_0
+    SLICE_X65Y78         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     7.432 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_14/O[0]
+                         net (fo=4, routed)           0.667     8.100    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_14_n_7
+    SLICE_X81Y74         LUT6 (Prop_lut6_I0_O)        0.299     8.399 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_16/O
+                         net (fo=2, routed)           0.784     9.183    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_16_n_0
+    SLICE_X81Y72         LUT5 (Prop_lut5_I1_O)        0.150     9.333 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_5/O
+                         net (fo=2, routed)           0.542     9.875    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_5_n_0
+    SLICE_X84Y72         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.728    10.603 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.603    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_1_n_0
+    SLICE_X84Y73         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    10.838 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[12]_i_1/O[0]
+                         net (fo=4, routed)           0.459    11.298    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_w[10]
+    SLICE_X83Y74         LUT1 (Prop_lut1_I0_O)        0.299    11.597 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q[20]_i_4/O
+                         net (fo=1, routed)           0.000    11.597    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q[20]_i_4_n_0
+    SLICE_X83Y74         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.640    12.237 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]_i_1/O[3]
+                         net (fo=1, routed)           0.000    12.237    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_w0[12]
+    SLICE_X83Y74         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.529    12.708    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X83Y74         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]/C
+                         clock pessimism              0.229    12.937    
+                         clock uncertainty           -0.154    12.783    
+    SLICE_X83Y74         FDCE (Setup_fdce_C_D)        0.062    12.845    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]
+  -------------------------------------------------------------------
+                         required time                         12.845    
+                         arrival time                         -12.237    
+  -------------------------------------------------------------------
+                         slack                                  0.608    
+
+Slack (MET) :             0.643ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[64]/D
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.954ns  (logic 6.453ns (72.072%)  route 2.501ns (27.928%))
+  Logic Levels:           16  (CARRY4=14 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.717ns = ( 12.717 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.997ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.703     2.997    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X67Y69         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y69         FDCE (Prop_fdce_C_Q)         0.456     3.453 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q_reg[4]/Q
+                         net (fo=1, routed)           1.361     4.814    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q[4]
+    DSP48_X3Y27          DSP48E1 (Prop_dsp48e1_A[4]_P[1])
+                                                      3.841     8.655 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tile_chunks_m1_w/P[1]
+                         net (fo=1, routed)           1.130     9.785    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_last_off_w[10]
+    SLICE_X80Y70         LUT2 (Prop_lut2_I1_O)        0.124     9.909 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q[12]_i_4/O
+                         net (fo=1, routed)           0.000     9.909    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q[12]_i_4_n_0
+    SLICE_X80Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.459 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.459    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[12]_i_1_n_0
+    SLICE_X80Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.573 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[16]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.573    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[16]_i_1_n_0
+    SLICE_X80Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.687 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[20]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.687    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[20]_i_1_n_0
+    SLICE_X80Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.801 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[24]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.801    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[24]_i_1_n_0
+    SLICE_X80Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.915 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[28]_i_1/CO[3]
+                         net (fo=1, routed)           0.009    10.925    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[28]_i_1_n_0
+    SLICE_X80Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.039 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[32]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.039    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[32]_i_1_n_0
+    SLICE_X80Y76         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.153 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[36]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.153    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[36]_i_1_n_0
+    SLICE_X80Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.267 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[40]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.267    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[40]_i_1_n_0
+    SLICE_X80Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.381 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[44]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.381    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[44]_i_1_n_0
+    SLICE_X80Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.495 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[48]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.495    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[48]_i_1_n_0
+    SLICE_X80Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.609 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[52]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.609    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[52]_i_1_n_0
+    SLICE_X80Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.723 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[56]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.723    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[56]_i_1_n_0
+    SLICE_X80Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.837 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[60]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.837    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[60]_i_1_n_0
+    SLICE_X80Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.951 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[64]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.951    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v1_w[64]
+    SLICE_X80Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.538    12.717    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y83         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[64]/C
+                         clock pessimism              0.229    12.946    
+                         clock uncertainty           -0.154    12.792    
+    SLICE_X80Y83         FDCE (Setup_fdce_C_D)       -0.198    12.594    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         12.594    
+                         arrival time                         -11.951    
+  -------------------------------------------------------------------
+                         slack                                  0.643    
+
+Slack (MET) :             0.657ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][3]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.917ns  (logic 2.672ns (29.966%)  route 6.245ns (70.034%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=1 LUT6=5)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.642    10.771    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X52Y81         LUT6 (Prop_lut6_I0_O)        0.124    10.895 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1/O
+                         net (fo=32, routed)          1.025    11.921    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[6][31]_i_1_n_0
+    SLICE_X61Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.529    12.708    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X61Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][3]/C
+                         clock pessimism              0.229    12.937    
+                         clock uncertainty           -0.154    12.783    
+    SLICE_X61Y80         FDCE (Setup_fdce_C_CE)      -0.205    12.578    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][3]
+  -------------------------------------------------------------------
+                         required time                         12.578    
+                         arrival time                         -11.921    
+  -------------------------------------------------------------------
+                         slack                                  0.657    
+
+Slack (MET) :             0.668ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[19]/D
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.181ns  (logic 3.866ns (42.111%)  route 5.315ns (57.889%))
+  Logic Levels:           12  (CARRY4=5 LUT1=1 LUT3=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.059ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.702     2.996    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X65Y79         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y79         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[6][0]/Q
+                         net (fo=16, routed)          0.866     4.318    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg_n_0_[6][0]
+    SLICE_X64Y77         LUT3 (Prop_lut3_I0_O)        0.124     4.442 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___38/O
+                         net (fo=2, routed)           0.590     5.033    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___38_n_0
+    SLICE_X64Y78         LUT5 (Prop_lut5_I1_O)        0.124     5.157 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q[3]_i_2/O
+                         net (fo=14, routed)          0.746     5.903    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_tiles_v1_q[3]_i_2_n_0
+    SLICE_X63Y82         LUT5 (Prop_lut5_I0_O)        0.124     6.027 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_10/O
+                         net (fo=1, routed)           0.658     6.685    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_10_n_0
+    SLICE_X65Y77         LUT6 (Prop_lut6_I1_O)        0.124     6.809 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_5/O
+                         net (fo=1, routed)           0.000     6.809    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[1]_i_5_n_0
+    SLICE_X65Y77         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.210 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[1]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     7.210    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[1]_i_1_n_0
+    SLICE_X65Y78         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     7.432 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_14/O[0]
+                         net (fo=4, routed)           0.667     8.100    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_14_n_7
+    SLICE_X81Y74         LUT6 (Prop_lut6_I0_O)        0.299     8.399 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_16/O
+                         net (fo=2, routed)           0.784     9.183    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_16_n_0
+    SLICE_X81Y72         LUT5 (Prop_lut5_I1_O)        0.150     9.333 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_5/O
+                         net (fo=2, routed)           0.542     9.875    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[9]_i_5_n_0
+    SLICE_X84Y72         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.728    10.603 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.603    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[9]_i_1_n_0
+    SLICE_X84Y73         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    10.838 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[12]_i_1/O[0]
+                         net (fo=4, routed)           0.459    11.298    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_w[10]
+    SLICE_X83Y74         LUT1 (Prop_lut1_I0_O)        0.299    11.597 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q[20]_i_4/O
+                         net (fo=1, routed)           0.000    11.597    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q[20]_i_4_n_0
+    SLICE_X83Y74         CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.580    12.177 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[20]_i_1/O[2]
+                         net (fo=1, routed)           0.000    12.177    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_w0[11]
+    SLICE_X83Y74         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.529    12.708    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X83Y74         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[19]/C
+                         clock pessimism              0.229    12.937    
+                         clock uncertainty           -0.154    12.783    
+    SLICE_X83Y74         FDCE (Setup_fdce_C_D)        0.062    12.845    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/c_last_off_v1_q_reg[19]
+  -------------------------------------------------------------------
+                         required time                         12.845    
+                         arrival time                         -12.177    
+  -------------------------------------------------------------------
+                         slack                                  0.668    
+
+Slack (MET) :             0.677ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[64]/D
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.914ns  (logic 6.453ns (72.393%)  route 2.461ns (27.607%))
+  Logic Levels:           16  (CARRY4=14 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.057ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.715ns = ( 12.715 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.001ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.707     3.001    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X84Y71         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X84Y71         FDCE (Prop_fdce_C_Q)         0.456     3.457 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q_reg[3]/Q
+                         net (fo=2, routed)           1.093     4.550    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/tiles_v1_q[3]
+    DSP48_X3Y30          DSP48E1 (Prop_dsp48e1_A[3]_P[1])
+                                                      3.841     8.391 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_tile_chunks_m1_w/P[1]
+                         net (fo=1, routed)           1.359     9.750    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_last_off_w[10]
+    SLICE_X67Y73         LUT2 (Prop_lut2_I1_O)        0.124     9.874 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q[12]_i_4/O
+                         net (fo=1, routed)           0.000     9.874    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q[12]_i_4_n_0
+    SLICE_X67Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.424 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.424    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[12]_i_1_n_0
+    SLICE_X67Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.538 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[16]_i_1/CO[3]
+                         net (fo=1, routed)           0.009    10.547    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[16]_i_1_n_0
+    SLICE_X67Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.661 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[20]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.661    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[20]_i_1_n_0
+    SLICE_X67Y76         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.775 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[24]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.775    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[24]_i_1_n_0
+    SLICE_X67Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.889 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[28]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.889    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[28]_i_1_n_0
+    SLICE_X67Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.003 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[32]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.003    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[32]_i_1_n_0
+    SLICE_X67Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.117 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[36]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.117    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[36]_i_1_n_0
+    SLICE_X67Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.231 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[40]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.231    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[40]_i_1_n_0
+    SLICE_X67Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.345 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[44]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.345    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[44]_i_1_n_0
+    SLICE_X67Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.459 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[48]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.459    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[48]_i_1_n_0
+    SLICE_X67Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.573 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[52]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.573    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[52]_i_1_n_0
+    SLICE_X67Y84         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.687 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[56]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.687    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[56]_i_1_n_0
+    SLICE_X67Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.801 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[60]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.801    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[60]_i_1_n_0
+    SLICE_X67Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.915 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[64]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.915    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v1_w[64]
+    SLICE_X67Y86         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.536    12.715    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X67Y86         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[64]/C
+                         clock pessimism              0.229    12.944    
+                         clock uncertainty           -0.154    12.790    
+    SLICE_X67Y86         FDCE (Setup_fdce_C_D)       -0.198    12.592    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/b_sum_v2_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         12.592    
+                         arrival time                         -11.915    
+  -------------------------------------------------------------------
+                         slack                                  0.677    
+
+Slack (MET) :             0.680ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][27]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.733ns  (logic 2.672ns (30.597%)  route 6.061ns (69.403%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=2 LUT6=4)
+  Clock Path Skew:        -0.228ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 12.647 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.765    10.894    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X50Y80         LUT4 (Prop_lut4_I0_O)        0.124    11.018 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1/O
+                         net (fo=32, routed)          0.719    11.737    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1_n_0
+    SLICE_X44Y81         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][27]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.468    12.647    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X44Y81         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][27]/C
+                         clock pessimism              0.129    12.776    
+                         clock uncertainty           -0.154    12.622    
+    SLICE_X44Y81         FDCE (Setup_fdce_C_CE)      -0.205    12.417    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][27]
+  -------------------------------------------------------------------
+                         required time                         12.417    
+                         arrival time                         -11.737    
+  -------------------------------------------------------------------
+                         slack                                  0.680    
+
+Slack (MET) :             0.682ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][14]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.729ns  (logic 2.672ns (30.610%)  route 6.057ns (69.390%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=2 LUT6=4)
+  Clock Path Skew:        -0.229ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.646ns = ( 12.646 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.765    10.894    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X50Y80         LUT4 (Prop_lut4_I0_O)        0.124    11.018 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1/O
+                         net (fo=32, routed)          0.715    11.733    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1_n_0
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.467    12.646    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][14]/C
+                         clock pessimism              0.129    12.775    
+                         clock uncertainty           -0.154    12.621    
+    SLICE_X44Y80         FDCE (Setup_fdce_C_CE)      -0.205    12.416    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][14]
+  -------------------------------------------------------------------
+                         required time                         12.416    
+                         arrival time                         -11.733    
+  -------------------------------------------------------------------
+                         slack                                  0.682    
+
+Slack (MET) :             0.682ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][22]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.729ns  (logic 2.672ns (30.610%)  route 6.057ns (69.390%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=2 LUT6=4)
+  Clock Path Skew:        -0.229ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.646ns = ( 12.646 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.765    10.894    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X50Y80         LUT4 (Prop_lut4_I0_O)        0.124    11.018 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1/O
+                         net (fo=32, routed)          0.715    11.733    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1_n_0
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][22]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.467    12.646    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][22]/C
+                         clock pessimism              0.129    12.775    
+                         clock uncertainty           -0.154    12.621    
+    SLICE_X44Y80         FDCE (Setup_fdce_C_CE)      -0.205    12.416    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][22]
+  -------------------------------------------------------------------
+                         required time                         12.416    
+                         arrival time                         -11.733    
+  -------------------------------------------------------------------
+                         slack                                  0.682    
+
+Slack (MET) :             0.682ns  (required time - arrival time)
+  Source:                 zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][25]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.729ns  (logic 2.672ns (30.610%)  route 6.057ns (69.390%))
+  Logic Levels:           15  (CARRY4=8 LUT2=1 LUT4=2 LUT6=4)
+  Clock Path Skew:        -0.229ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.646ns = ( 12.646 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.004ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.710     3.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X80Y68         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X80Y68         FDCE (Prop_fdce_C_Q)         0.456     3.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg[3]/Q
+                         net (fo=6, routed)           0.870     4.330    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/a_sum_v2_q_reg_n_0_[3]
+    SLICE_X65Y68         LUT2 (Prop_lut2_I1_O)        0.124     4.454 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400/O
+                         net (fo=1, routed)           0.000     4.454    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_400_n_0
+    SLICE_X65Y68         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.004 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350/CO[3]
+                         net (fo=1, routed)           0.000     5.004    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_350_n_0
+    SLICE_X65Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.118 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297/CO[3]
+                         net (fo=1, routed)           0.000     5.118    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_297_n_0
+    SLICE_X65Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.232 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253/CO[3]
+                         net (fo=1, routed)           0.000     5.232    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_253_n_0
+    SLICE_X65Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.346 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212/CO[3]
+                         net (fo=1, routed)           0.000     5.346    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_212_n_0
+    SLICE_X65Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.460 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171/CO[3]
+                         net (fo=1, routed)           0.000     5.460    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_171_n_0
+    SLICE_X65Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.574 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125/CO[3]
+                         net (fo=1, routed)           0.000     5.574    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_125_n_0
+    SLICE_X65Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.688 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70/CO[3]
+                         net (fo=1, routed)           0.009     5.697    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_70_n_0
+    SLICE_X65Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.811 f  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_34/CO[3]
+                         net (fo=1, routed)           1.463     7.274    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/allow_a1
+    SLICE_X61Y83         LUT6 (Prop_lut6_I2_O)        0.124     7.398 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12/O
+                         net (fo=3, routed)           0.466     7.864    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___12_i_12_n_0
+    SLICE_X62Y84         LUT4 (Prop_lut4_I3_O)        0.124     7.988 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2/O
+                         net (fo=4, routed)           0.588     8.576    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___25_i_2_n_0
+    SLICE_X56Y83         LUT6 (Prop_lut6_I5_O)        0.124     8.700 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6/O
+                         net (fo=3, routed)           0.699     9.399    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_6_n_0
+    SLICE_X52Y82         LUT6 (Prop_lut6_I1_O)        0.124     9.523 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___9_i_3/O
+                         net (fo=10, routed)          0.482    10.005    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/phase_q_reg[1]_0
+    SLICE_X52Y83         LUT6 (Prop_lut6_I4_O)        0.124    10.129 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13/O
+                         net (fo=44, routed)          0.765    10.894    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/i___13_n_0
+    SLICE_X50Y80         LUT4 (Prop_lut4_I0_O)        0.124    11.018 r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1/O
+                         net (fo=32, routed)          0.715    11.733    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q[8][31]_i_1_n_0
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  zedboard_soc_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    zedboard_soc_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  zedboard_soc_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10741, routed)       1.467    12.646    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/aclk
+    SLICE_X44Y80         FDCE                                         r  zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][25]/C
+                         clock pessimism              0.129    12.775    
+                         clock uncertainty           -0.154    12.621    
+    SLICE_X44Y80         FDCE (Setup_fdce_C_CE)      -0.205    12.416    zedboard_soc_i/npu_subsys_0/inst/u_impl/u_npu_wrapper/core/csr/cfg_q_reg[8][25]
+  -------------------------------------------------------------------
+                         required time                         12.416    
+                         arrival time                         -11.733    
+  -------------------------------------------------------------------
+                         slack                                  0.682    
+
+
+
+

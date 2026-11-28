@@ -1,0 +1,70 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/05_soc_integration_verification/verify_handoff.py --worker P204
+Return code: 0
+STDOUT:
+test_abort_mid_read_no_next_stage (test_controller_fsm.FSMTests.test_abort_mid_read_no_next_stage) ... ok
+test_abort_mid_write_no_ghost_done (test_controller_fsm.FSMTests.test_abort_mid_write_no_ghost_done) ... ok
+test_abort_pending_unaccepted (test_controller_fsm.FSMTests.test_abort_pending_unaccepted) ... ok
+test_action_cap (test_controller_fsm.FSMTests.test_action_cap) ... ok
+test_bad_boolean_ready (test_controller_fsm.FSMTests.test_bad_boolean_ready) ... ok
+test_cnn_676_action_count (test_controller_fsm.FSMTests.test_cnn_676_action_count) ... ok
+test_error_read_clean (test_controller_fsm.FSMTests.test_error_read_clean) ... ok
+test_error_write_clean (test_controller_fsm.FSMTests.test_error_write_clean) ... ok
+test_fail_closed_invalid_completion (test_controller_fsm.FSMTests.test_fail_closed_invalid_completion) ... ok
+test_fault_hold_no_rearm_without_external_proof (test_controller_fsm.FSMTests.test_fault_hold_no_rearm_without_external_proof) ... ok
+test_fault_hold_without_reset_to_error_after_proof (test_controller_fsm.FSMTests.test_fault_hold_without_reset_to_error_after_proof) ... ok
+test_fault_then_soft_reset_waits_proof (test_controller_fsm.FSMTests.test_fault_then_soft_reset_waits_proof) ... ok
+test_full_job (test_controller_fsm.FSMTests.test_full_job) ... ok
+test_immutability_under_backpressure (test_controller_fsm.FSMTests.test_immutability_under_backpressure) ... ok
+test_irq_level_mask (test_controller_fsm.FSMTests.test_irq_level_mask) ... ok
+test_issue_sequence_matches_p103_shape (test_controller_fsm.FSMTests.test_issue_sequence_matches_p103_shape) ... ok
+test_no_done_before_write_b_response (test_controller_fsm.FSMTests.test_no_done_before_write_b_response) ... ok
+test_no_massive_precomputed_actions (test_controller_fsm.FSMTests.test_no_massive_precomputed_actions) ... ok
+test_read_error_never_collects (test_controller_fsm.FSMTests.test_read_error_never_collects) ... ok
+test_soft_reset_terminal (test_controller_fsm.FSMTests.test_soft_reset_terminal) ... ok
+test_stale_token_different_epoch (test_controller_fsm.FSMTests.test_stale_token_different_epoch) ... ok
+test_start_after_done_requires_ack (test_controller_fsm.FSMTests.test_start_after_done_requires_ack) ... ok
+test_start_while_busy_reject (test_controller_fsm.FSMTests.test_start_while_busy_reject) ... ok
+test_validation_bounds (test_controller_fsm.FSMTests.test_validation_bounds) ... ok
+test_wrong_kind_not_consumed (test_controller_fsm.FSMTests.test_wrong_kind_not_consumed) ... ok
+test_r1_no_same_edge_new_accept_and_complete (test_controller_fsm.ReviewR1Regression.test_r1_no_same_edge_new_accept_and_complete) ... ok
+test_r1_p1_reset_pending_cannot_accept_new_job (test_controller_fsm.ReviewR1Regression.test_r1_p1_reset_pending_cannot_accept_new_job) ... ok
+test_r1_p1_reset_pending_offered_valid_stall_held (test_controller_fsm.ReviewR1Regression.test_r1_p1_reset_pending_offered_valid_stall_held) ... ok
+test_r1_p1_reset_repeated_while_stalled_is_idempotent (test_controller_fsm.ReviewR1Regression.test_r1_p1_reset_repeated_while_stalled_is_idempotent) ... ok
+test_r1_p1_stale_completion_does_not_swallow_new_handshake (test_controller_fsm.ReviewR1Regression.test_r1_p1_stale_completion_does_not_swallow_new_handshake) ... ok
+test_r1_p1_stale_completion_during_inflight_keeps_ownership (test_controller_fsm.ReviewR1Regression.test_r1_p1_stale_completion_during_inflight_keeps_ownership) ... ok
+test_r1_p1_stale_completion_on_quiesce_accept (test_controller_fsm.ReviewR1Regression.test_r1_p1_stale_completion_on_quiesce_accept) ... ok
+test_r1_p2_abort_pending_completion_without_quiesce_enters_hold (test_controller_fsm.ReviewR1Regression.test_r1_p2_abort_pending_completion_without_quiesce_enters_hold) ... ok
+test_r1_p2_done_ack_preserves_rejection_and_irq_mask (test_controller_fsm.ReviewR1Regression.test_r1_p2_done_ack_preserves_rejection_and_irq_mask) ... ok
+test_r1_p2_error_ack_preserves_rejection_and_irq_mask (test_controller_fsm.ReviewR1Regression.test_r1_p2_error_ack_preserves_rejection_and_irq_mask) ... ok
+test_r1_p2_fault_hold_ignores_repeated_complete_until_recovery (test_controller_fsm.ReviewR1Regression.test_r1_p2_fault_hold_ignores_repeated_complete_until_recovery) ... ok
+test_r1_p2_fault_hold_retains_ownership_on_matching_quiesced (test_controller_fsm.ReviewR1Regression.test_r1_p2_fault_hold_retains_ownership_on_matching_quiesced) ... ok
+test_r1_p2_hold_reset_requires_explicit_proof (test_controller_fsm.ReviewR1Regression.test_r1_p2_hold_reset_requires_explicit_proof) ... ok
+test_r1_p2_reset_clears_irq_enables_in_idle (test_controller_fsm.ReviewR1Regression.test_r1_p2_reset_clears_irq_enables_in_idle) ... ok
+test_r1_p2_reset_clears_irq_enables_on_terminal (test_controller_fsm.ReviewR1Regression.test_r1_p2_reset_clears_irq_enables_on_terminal) ... ok
+test_r1_p2_reset_clears_irq_enables_only_after_quiesce (test_controller_fsm.ReviewR1Regression.test_r1_p2_reset_clears_irq_enables_only_after_quiesce) ... ok
+test_r1_validation_error_precedes_handshake (test_controller_fsm.ReviewR1Regression.test_r1_validation_error_precedes_handshake) ... ok
+test_INT_01_fc_live_golden_stage_and_byte_scoreboard (test_controller_fsm_live.TestControllerFSMLive.test_INT_01_fc_live_golden_stage_and_byte_scoreboard)
+INT-01: FC 1x10x1352, actual full tuple/bytes/counts, no fabricated C. ... ok
+test_INT_02_cnn_tails_k_boundary_and_zero_c_padding (test_controller_fsm_live.TestControllerFSMLive.test_INT_02_cnn_tails_k_boundary_and_zero_c_padding)
+INT-02: full CNN, M/N/K tails and maximum legal K on real engines. ... ok
+test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze (test_controller_fsm_live.TestControllerFSMLive.test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze)
+INT-03: acceptance is real, holds/stalls preserve data, no duplicate work. ... ok
+test_INT_04_read_response_fault_drains_no_compute_or_commit (test_controller_fsm_live.TestControllerFSMLive.test_INT_04_read_response_fault_drains_no_compute_or_commit)
+INT-04: real SLVERR/DECERR -> ABI error 5, no failed input commit. ... ok
+test_INT_05_write_response_fault_partial_c_no_done_or_next_tile (test_controller_fsm_live.TestControllerFSMLive.test_INT_05_write_response_fault_partial_c_no_done_or_next_tile)
+INT-05: failed real BRESP leaves partial C invalid and stops later tiles. ... ok
+test_INT_06_soft_reset_offered_and_owned_read_drains_once (test_controller_fsm_live.TestControllerFSMLive.test_INT_06_soft_reset_offered_and_owned_read_drains_once)
+INT-06: hold offered VALID, then abort a real burst; never new compute. ... ok
+test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done (test_controller_fsm_live.TestControllerFSMLive.test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done)
+INT-07: actual W-before-AW, W stalls and final B drain on reset. ... ok
+test_INT_08_malformed_rlast_fault_hold_real_dma_and_recovery_gate (test_controller_fsm_live.TestControllerFSMLive.test_INT_08_malformed_rlast_fault_hold_real_dma_and_recovery_gate)
+INT-08: BAD_RLAST cannot be cleared by callback/W1C/reset alone. ... ok
+test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion (test_controller_fsm_live.TestControllerFSMLive.test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion)
+INT-09: real MMIO edge races, reject/masks, epochs and no forged DONE. ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.285s
+
+OK
+
+STDERR:

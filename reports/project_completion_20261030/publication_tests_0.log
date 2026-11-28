@@ -1,0 +1,18 @@
+test_only_the_check_timestamp_may_differ (test_asic_publication.AsicPublicationTests.test_only_the_check_timestamp_may_differ) ... ok
+test_reads_json_after_human_verifier_output (test_asic_publication.AsicPublicationTests.test_reads_json_after_human_verifier_output) ... ok
+test_rejects_a_failing_verifier (test_asic_publication.AsicPublicationTests.test_rejects_a_failing_verifier) ... ok
+test_rejects_stale_canonical_summary (test_asic_publication.AsicPublicationTests.test_rejects_stale_canonical_summary) ... ok
+test_rejects_tapeout_or_physical_signoff_claim (test_asic_publication.AsicPublicationTests.test_rejects_tapeout_or_physical_signoff_claim) ... ok
+test_rejects_truncated_or_wrong_kind_of_json (test_asic_publication.AsicPublicationTests.test_rejects_truncated_or_wrong_kind_of_json) ... ok
+test_cannot_borrow_cpu_result_by_relabeling_a_sibling (test_asic_publication.CandidateCpuPublicationTests.test_cannot_borrow_cpu_result_by_relabeling_a_sibling) ... ok
+test_preserves_candidate_identity_and_simulation_scope (test_asic_publication.CandidateCpuPublicationTests.test_preserves_candidate_identity_and_simulation_scope) ... ok
+test_rejects_changed_checkpoint (test_asic_publication.CandidateCpuPublicationTests.test_rejects_changed_checkpoint) ... ok
+test_accepts_only_the_four_reference_report_trees_and_fpga (test_reference_refresh.ReferenceRefreshTests.test_accepts_only_the_four_reference_report_trees_and_fpga) ... ok
+test_rejects_added_and_removed_protected_artifacts (test_reference_refresh.ReferenceRefreshTests.test_rejects_added_and_removed_protected_artifacts) ... ok
+test_rejects_changed_protected_evidence (test_reference_refresh.ReferenceRefreshTests.test_rejects_changed_protected_evidence) ... ok
+test_rejects_prefix_lookalikes (test_reference_refresh.ReferenceRefreshTests.test_rejects_prefix_lookalikes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+OK

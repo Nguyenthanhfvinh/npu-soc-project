@@ -1,0 +1,20 @@
+{
+  "status": "UNPROVEN",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/prove_eqy.py",
+    "--name",
+    "eqy_array_boundaries_20261030",
+    "--memory-limit-mb",
+    "3072",
+    "--timeout",
+    "3600"
+  ],
+  "started_utc": "2026-10-30T05:57:41.355007+00:00",
+  "log": "reports/project_completion_20261030/eqy_array_driver.log",
+  "memory_limit_mb": 3072,
+  "physical_signoff": false,
+  "returncode": 1,
+  "finished_utc": "2026-10-30T06:00:28.011395+00:00"
+}

@@ -1,0 +1,683 @@
+#include "zedboard_npu_driver.h"
+#include <stdarg.h>
+
+#ifdef ZEDBOARD_HOST_EMULATION
+/* =========================================================================
+ * Host Emulation Backend (for instant PC/WSL bit-exact self-verification)
+ * ========================================================================= */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+static uint8_t  g_sim_ddr[16 * 1024 * 1024] __attribute__((aligned(64)));
+static bool     g_a_bcast = false;
+static bool     g_use_irq_sim = false;
+static uint32_t g_irq_cnt_sim = 0;
+static struct zb_npu_perf g_perf;
+
+void *zb_phys_ptr(uint32_t phys_addr) {
+    if (phys_addr < ZB_DMA_WINDOW_FIRST || phys_addr > ZB_DMA_WINDOW_LAST) {
+        fprintf(stderr, "Bad DMA phys addr: 0x%08x\n", phys_addr);
+        abort();
+    }
+    return &g_sim_ddr[phys_addr - ZB_DMA_WINDOW_FIRST];
+}
+
+volatile struct zb_jtag_mailbox *zb_mailbox(void) {
+    return (volatile struct zb_jtag_mailbox *)zb_phys_ptr(ZB_JTAG_MAILBOX_ADDR);
+}
+
+void zb_platform_early_init(void) {
+    memset((void *)zb_mailbox(), 0, sizeof(struct zb_jtag_mailbox));
+    zb_mailbox()->magic = ZB_JTAG_MAILBOX_MAGIC;
+    zb_mailbox()->state = 1u;
+}
+
+int zb_npu_init(bool use_gic_irq) {
+    g_use_irq_sim = use_gic_irq;
+    if (!use_gic_irq) {
+        memset(&g_perf, 0, sizeof(g_perf));
+        g_perf.pl_clk_hz = 100000000u;
+        g_irq_cnt_sim = 0;
+    }
+    g_a_bcast = false;
+    return 0;
+}
+
+uint32_t zb_npu_irq_count(void) { return g_irq_cnt_sim; }
+void zb_npu_test_set_irq_line(bool enabled) { (void)enabled; } /* no GIC in host emulation */
+
+static uint32_t g_turbo_opts_sim = ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE;
+uint32_t zb_npu_dma_opts_supported(void) { return ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE; }
+void zb_npu_set_turbo_dma_opts(uint32_t opts) { g_turbo_opts_sim = opts & zb_npu_dma_opts_supported(); }
+uint32_t zb_npu_turbo_dma_opts(void) { return g_turbo_opts_sim; }
+void zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
+    (void)dma_opts; /* timing-only options: no functional effect in the behavioural model */
+    zb_npu_set_a_broadcast(a_broadcast, clear_perf);
+}
+
+void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
+    g_a_bcast = enable;
+    if (clear_perf) {
+        uint32_t hz = g_perf.pl_clk_hz;
+        memset(&g_perf, 0, sizeof(g_perf));
+        g_perf.pl_clk_hz = hz;
+    }
+}
+
+/* Cycle-faithful behavioural model of our ZedBoard NPU packed layout (both ABI 1.0 & A-Broadcast) */
+int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                    uint32_t m, uint32_t n, uint32_t k) {
+    uint32_t mt = (m + 7u) / 8u;
+    uint32_t nt = (n + 7u) / 8u;
+    uint32_t q  = (k + 63u) / 64u;
+    uint32_t a_tiles = g_a_bcast ? mt : (mt * nt);
+    uint32_t a_span  = a_tiles * q * 512u;
+    uint32_t b_span  = mt * nt * q * 512u;
+    uint32_t c_span  = mt * nt * 256u;
+
+    /* Exact CSR overlap & window validation matching npu_csr.sv */
+    if (m == 0 || m > 1024u || n == 0 || n > 256u || k == 0 || k > 4096u) return -1;
+    if ((a_phys & 7u) || (b_phys & 7u) || (c_phys & 7u)) return -2;
+    if ((a_phys <= b_phys + b_span - 1u && b_phys <= a_phys + a_span - 1u) ||
+        (a_phys <= c_phys + c_span - 1u && c_phys <= a_phys + a_span - 1u) ||
+        (b_phys <= c_phys + c_span - 1u && c_phys <= b_phys + b_span - 1u)) return -4;
+    if (a_phys < ZB_DMA_WINDOW_FIRST || a_phys + a_span - 1u > ZB_DMA_WINDOW_LAST ||
+        b_phys < ZB_DMA_WINDOW_FIRST || b_phys + b_span - 1u > ZB_DMA_WINDOW_LAST ||
+        c_phys < ZB_DMA_WINDOW_FIRST || c_phys + c_span - 1u > ZB_DMA_WINDOW_LAST) return -9;
+
+    const int8_t *a_buf = (const int8_t *)zb_phys_ptr(a_phys);
+    const int8_t *b_buf = (const int8_t *)zb_phys_ptr(b_phys);
+    int32_t      *c_buf = (int32_t *)zb_phys_ptr(c_phys);
+
+    for (uint32_t mi = 0; mi < mt; ++mi) {
+        for (uint32_t nj = 0; nj < nt; ++nj) {
+            uint32_t tile = mi * nt + nj;
+            int32_t acc[8][8] = {{0}};
+            for (uint32_t c = 0; c < q; ++c) {
+                uint32_t a_slot = g_a_bcast ? (mi * q + c) : (tile * q + c);
+                uint32_t b_slot = tile * q + c;
+                const int8_t *ap = a_buf + a_slot * 512u;
+                const int8_t *bp = b_buf + b_slot * 512u;
+                uint32_t valid_k = (k - c * 64u < 64u) ? (k - c * 64u) : 64u;
+                for (uint32_t kk = 0; kk < valid_k; ++kk) {
+                    for (uint32_t r = 0; r < 8u; ++r) {
+                        if (mi * 8u + r >= m) continue;
+                        int32_t av = ap[kk * 8u + r];
+                        for (uint32_t col = 0; col < 8u; ++col) {
+                            if (nj * 8u + col >= n) continue;
+                            int32_t bv = bp[kk * 8u + col];
+                            acc[r][col] += av * bv;
+                        }
+                    }
+                }
+            }
+            int32_t *cp = c_buf + tile * 64u;
+            for (uint32_t r = 0; r < 8u; ++r)
+                for (uint32_t col = 0; col < 8u; ++col)
+                    cp[r * 8u + col] = acc[r][col];
+        }
+    }
+
+    uint32_t tiles = mt * nt;
+    uint32_t comp = tiles * q * 80u;
+    uint32_t rd   = tiles * q * 136u;
+    uint32_t ovl  = (q > 1u) ? (tiles * (q - 1u) * 76u) : 0u;
+    uint32_t tot  = rd + comp - ovl + tiles * 68u;
+    g_perf.last_total_cyc   = tot;
+    g_perf.last_comp_cyc    = comp;
+    g_perf.last_dma_rd_cyc  = rd;
+    g_perf.last_dma_wr_cyc  = tiles * 36u;
+    g_perf.last_overlap_cyc = ovl;
+    g_perf.sum_total_cyc   += tot;
+    g_perf.sum_comp_cyc    += comp;
+    g_perf.sum_dma_rd_cyc  += rd;
+    g_perf.sum_overlap_cyc += ovl;
+    if (g_use_irq_sim) ++g_irq_cnt_sim;
+    return 0;
+}
+
+void zb_npu_read_perf(struct zb_npu_perf *out) { *out = g_perf; }
+
+uint64_t zb_timer_ticks(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * UINT64_C(333333333) + (uint64_t)ts.tv_nsec / 3u;
+}
+
+uint64_t zb_ticks_to_us_x100(uint64_t ticks) {
+    return (ticks * UINT64_C(300)) / UINT64_C(1000);
+}
+
+void zb_uart_puts(const char *s) { fputs(s, stdout); }
+void zb_uart_flush(void) { fflush(stdout); }
+
+void zb_uart_printf(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    vprintf(fmt, ap);
+    va_end(ap);
+}
+
+#else
+/* =========================================================================
+ * Hardware-Hardened ZedBoard Zynq-7020 Bare-Metal ARM Cortex-A9 Driver
+ * Direct hardware support for:
+ *   - Zynq PS UART1      @ 0xE0001000 (MIO 48..49, 50 MHz refclk -> 115200 8N1)
+ *   - Zynq S_AXI_HP0 AFI @ 0xF8008000 (Write-FIFO commit drain verification)
+ *   - ARM Global Timer   @ 0xF8F00200 (PERIPHCLK = CPU_3x2x = 333.333 MHz)
+ *   - ARM ScuGIC         @ 0xF8F00100 / 0xF8F01000 (IRQ_F2P[0] = ID 61, High-Level)
+ *   - PL NPU Subsystem   @ 0x43C00000 (ABI 1.0 + Isolation + ZED1 PerfCounters)
+ * ========================================================================= */
+
+/* Zynq PS UART1 Registers (UG585 Appendix B.33) */
+#define ZYNQ_UART1_BASE           UINT32_C(0xE0001000)
+#define ZYNQ_UART_CR_OFFSET       UINT32_C(0x00)
+#define ZYNQ_UART_MR_OFFSET       UINT32_C(0x04)
+#define ZYNQ_UART_IDR_OFFSET      UINT32_C(0x0C)
+#define ZYNQ_UART_ISR_OFFSET      UINT32_C(0x14)
+#define ZYNQ_UART_BAUDGEN_OFFSET  UINT32_C(0x18)
+#define ZYNQ_UART_SR_OFFSET       UINT32_C(0x2C)
+#define ZYNQ_UART_FIFO_OFFSET     UINT32_C(0x30)
+#define ZYNQ_UART_BAUDDIV_OFFSET  UINT32_C(0x34)
+#define ZYNQ_UART_SR_TXEMPTY      UINT32_C(1u << 3)
+#define ZYNQ_UART_SR_TXFULL       UINT32_C(1u << 4)
+#define ZYNQ_UART_SR_TACTIVE      UINT32_C(1u << 11)
+
+/* Zynq S_AXI_HP0 AFI Write FIFO & Outstanding Write Command Registers (UG585 Appendix B.3, axi_hp0 @ 0xF8008000):
+ * - Offset 0x20 (AFI_WRDATAFIFO_LEVEL): bits [7:0] = current 64-bit occupancy of the HP0 Write Data FIFO
+ * - Offset 0x24 (AFI_WRDEBUG):          bits [4:1] = OutWriteCommands in flight between AFI and SAM/DDRI
+ * Note: Offset 0x1C is AFI_WRQOS (static QoS), NOT write buffer occupancy!
+ * Reading AFI registers requires SLCR.FPGA_RST_CTRL (0xF8000240) bit [0] (FPGA0_OUT_RST) == 0.
+ */
+#define ZYNQ_SLCR_FPGA_RST_CTRL       UINT32_C(0xF8000240)
+#define ZYNQ_AFI_HP0_WRDATAFIFO_LEVEL UINT32_C(0xF8008020)
+#define ZYNQ_AFI_HP0_WRDEBUG          UINT32_C(0xF8008024)
+
+/* ARM Cortex-A9 MPCore Global Timer & ScuGIC */
+#define ARM_GTIMER_BASE           UINT32_C(0xF8F00200)
+#define ARM_GTIMER_CNT_LO         UINT32_C(0x00)
+#define ARM_GTIMER_CNT_HI         UINT32_C(0x04)
+#define ARM_GTIMER_CTRL           UINT32_C(0x08)
+#define ARM_GTIMER_ISR            UINT32_C(0x0C)   /* bit0 event flag, write 1 to clear */
+#define ARM_GTIMER_CMP_LO         UINT32_C(0x10)
+#define ARM_GTIMER_CMP_HI         UINT32_C(0x14)
+#define ARM_GTIMER_CTRL_COMP_EN   UINT32_C(1u << 1)
+#define ARM_GTIMER_CTRL_IRQ_EN    UINT32_C(1u << 2)
+#define ARM_GTIMER_CTRL_AUTO_INC  UINT32_C(1u << 3)
+#define ARM_GTIMER_IRQ_ID         UINT32_C(27)     /* Global Timer PPI, banked per CPU */
+
+#define ARM_GICC_BASE             UINT32_C(0xF8F00100)
+#define ARM_GICD_BASE             UINT32_C(0xF8F01000)
+#define ZYNQ_NPU_IRQ_ID           UINT32_C(61)
+
+/* 2.0 second hardware job timeout at 333.333 MHz PERIPHCLK */
+#define ZB_JOB_TIMEOUT_TICKS      UINT64_C(666666666)
+
+static volatile bool     g_use_irq      = false;
+static volatile bool     g_irq_fired    = false;
+static volatile uint32_t g_irq_err_code = 0u;
+static volatile uint32_t g_irq_count    = 0u;
+static volatile bool     g_irq_timeout  = false;   /* set by the Global Timer wake-up IRQ (ID 27) */
+
+static inline void mmio_wr32(uint32_t addr, uint32_t val) {
+    *(volatile uint32_t *)(uintptr_t)addr = val;
+}
+static inline uint32_t mmio_rd32(uint32_t addr) {
+    return *(volatile const uint32_t *)(uintptr_t)addr;
+}
+static inline void arm_dsb(void) {
+    __asm__ __volatile__("dsb sy" ::: "memory");
+}
+
+volatile struct zb_jtag_mailbox *zb_mailbox(void) {
+    return (volatile struct zb_jtag_mailbox *)(uintptr_t)ZB_JTAG_MAILBOX_ADDR;
+}
+
+/* Explicit UART1 initialization for JTAG bare-metal boot without FSBL:
+ * ZedBoard preset sets PCW_UART_PERIPHERAL_FREQMHZ = 50.000 MHz on MIO 48..49:
+ * Baud = 50,000,000 / (62 * (6 + 1)) = 115,207.37 Hz (+0.006% error), 8N1.
+ */
+static void zb_uart1_hw_init(void) {
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_IDR_OFFSET, 0xFFFFFFFFu);
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_CR_OFFSET, 0x00000128u); /* STOPBRK | TXDIS | RXDIS */
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_MR_OFFSET, 0x00000020u); /* Normal, 8-bit, No parity, 1 stop */
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_BAUDGEN_OFFSET, 62u);
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_BAUDDIV_OFFSET, 6u);
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_CR_OFFSET, 0x0000012Bu); /* Assert TXRST | RXRST */
+    for (uint32_t spin = 0; spin < 100000u; ++spin) {
+        if ((mmio_rd32(ZYNQ_UART1_BASE + ZYNQ_UART_CR_OFFSET) & 0x03u) == 0u) break;
+    }
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_ISR_OFFSET, 0xFFFFFFFFu);
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_CR_OFFSET, 0x00000114u); /* STOPBRK | TXEN | RXEN */
+    arm_dsb();
+}
+
+void zb_platform_early_init(void) {
+    /* Start ARM Global Timer (333.333 MHz) and initialize UART1 + JTAG Mailbox */
+    mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL, 1u);
+    zb_uart1_hw_init();
+
+    volatile uint32_t *mb_words = (volatile uint32_t *)(uintptr_t)ZB_JTAG_MAILBOX_ADDR;
+    for (uint32_t i = 0; i < sizeof(struct zb_jtag_mailbox) / sizeof(uint32_t); ++i) {
+        mb_words[i] = 0u;
+    }
+    zb_mailbox()->magic = ZB_JTAG_MAILBOX_MAGIC;
+    zb_mailbox()->state = 1u;
+    zb_mailbox()->stage = 1u;
+    arm_dsb();
+}
+
+/* Wait until S_AXI_HP0 Write Data FIFO (0xF8008020[7:0]) AND in-flight AFI->SAM/DDRI write
+ * commands (0xF8008024[4:1] OutWriteCommands) have completely drained to 0, then issue DSB+ISB
+ * so Cortex-A9 cannot hoist subsequent Normal Non-Cacheable DDR3 loads ahead of this Strongly-Ordered check.
+ */
+static bool drain_hp0_wbufs(void) {
+    arm_dsb();
+    if ((mmio_rd32(ZYNQ_SLCR_FPGA_RST_CTRL) & 1u) != 0u) {
+        return false;
+    }
+    uint64_t deadline = zb_timer_ticks() + ZB_JOB_TIMEOUT_TICKS;
+    for (;;) {
+        uint32_t fifo_lvl = mmio_rd32(ZYNQ_AFI_HP0_WRDATAFIFO_LEVEL) & 0xFFu;
+        uint32_t out_cmds = mmio_rd32(ZYNQ_AFI_HP0_WRDEBUG) & 0x1Eu;
+        if (fifo_lvl == 0u && out_cmds == 0u) {
+            __asm__ __volatile__("dsb sy\n\tisb sy" ::: "memory");
+            return true;
+        }
+        if (zb_timer_ticks() > deadline) {
+            return false;
+        }
+    }
+}
+
+/* IRQ handler invoked from 8-byte aligned _irq_trampoline in boot_a9.S */
+void zb_c_irq_handler(void) {
+    uint32_t iar = mmio_rd32(ARM_GICC_BASE + 0x0Cu);
+    uint32_t irq_id = iar & 0x3FFu;
+    if (irq_id == ZYNQ_NPU_IRQ_ID) {
+        uint32_t pend = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS);
+        /* Capture ERROR_CODE BEFORE W1C clearing IRQ_STATUS (since W1C resets err_q to 0!) */
+        if (pend & 2u) {
+            g_irq_err_code = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ERROR_CODE);
+            if (g_irq_err_code == 0u) g_irq_err_code = 99u;
+        }
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, pend ? pend : 3u);
+        (void)mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS); /* Flush AXI GP0 posted write before EOIR */
+        arm_dsb();
+        g_irq_count = g_irq_count + 1u;
+        g_irq_fired = true;
+    } else if (irq_id == ARM_GTIMER_IRQ_ID) {
+        /* Job deadline reached while waiting in WFI: disarm the comparator and report timeout. */
+        uint32_t ctrl = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL);
+        mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL, ctrl & ~(ARM_GTIMER_CTRL_COMP_EN | ARM_GTIMER_CTRL_IRQ_EN));
+        mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_ISR, 1u);
+        arm_dsb();
+        g_irq_timeout = true;
+    }
+    if (irq_id < 1020u) {
+        mmio_wr32(ARM_GICC_BASE + 0x10u, iar); /* EOIR */
+        arm_dsb();
+    }
+}
+
+/* Diagnostic CPU Exception Reporter invoked from boot_a9.S fault vectors */
+void zb_c_fault_handler(uint32_t exc_type, uint32_t fault_pc) {
+    uint32_t dfsr = 0, dfar = 0, ifsr = 0, ifar = 0;
+    __asm__ __volatile__("mrc p15, 0, %0, c5, c0, 0" : "=r"(dfsr));
+    __asm__ __volatile__("mrc p15, 0, %0, c6, c0, 0" : "=r"(dfar));
+    __asm__ __volatile__("mrc p15, 0, %0, c5, c0, 1" : "=r"(ifsr));
+    __asm__ __volatile__("mrc p15, 0, %0, c6, c0, 2" : "=r"(ifar));
+
+    volatile struct zb_jtag_mailbox *mb = zb_mailbox();
+    mb->magic     = ZB_JTAG_MAILBOX_MAGIC;
+    mb->state     = 0xDEADu;
+    mb->progress  = exc_type;
+    mb->fault_pc  = fault_pc;
+    mb->fault_fsr = (exc_type == 3u) ? ifsr : dfsr;
+    mb->fault_far = (exc_type == 3u) ? ifar : dfar;
+    arm_dsb();
+
+    zb_uart1_hw_init();
+    zb_uart_printf("\n!!! CPU EXCEPTION (type=%u) at PC=0x%08x | DFSR=0x%08x DFAR=0x%08x | IFSR=0x%08x IFAR=0x%08x !!!\n",
+                   exc_type, fault_pc, dfsr, dfar, ifsr, ifar);
+    zb_uart_flush();
+    extern void _zb_jtag_done(void);
+    _zb_jtag_done();
+    for (;;) {
+        __asm__ __volatile__("wfe");
+    }
+}
+
+static void gic_enable_npu_irq(void) {
+    __asm__ __volatile__("cpsid i" ::: "memory");
+    mmio_wr32(ARM_GICD_BASE + 0x000u, 0u);
+    mmio_wr32(ARM_GICC_BASE + 0x000u, 0u);
+
+    /* Clear any stale NPU pending interrupt before enabling GIC SPI 61 */
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 3u);
+    (void)mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS);
+
+    /* Configure ID 61 in GICD_ICFGR3 (0xC0C, bits [27:26] = 0b01 Active-HIGH level-sensitive) */
+    uint32_t icfgr_reg   = ARM_GICD_BASE + 0xC00u + ((ZYNQ_NPU_IRQ_ID / 16u) * 4u);
+    uint32_t icfgr_shift = (ZYNQ_NPU_IRQ_ID % 16u) * 2u;
+    uint32_t icfgr_val   = mmio_rd32(icfgr_reg) & ~(3u << icfgr_shift);
+    mmio_wr32(icfgr_reg, icfgr_val | (1u << icfgr_shift));
+
+    /* Clear any stale GIC distributor pending state in ICPENDR1 */
+    mmio_wr32(ARM_GICD_BASE + 0x284u, UINT32_C(1) << (ZYNQ_NPU_IRQ_ID - 32u));
+
+    /* Priority = 0xA0, Target = CPU0 (0x01) for ID 61 */
+    uint32_t ipriority_reg = ARM_GICD_BASE + 0x400u + (ZYNQ_NPU_IRQ_ID & ~3u);
+    uint32_t shift = (ZYNQ_NPU_IRQ_ID & 3u) * 8u;
+    mmio_wr32(ipriority_reg, (mmio_rd32(ipriority_reg) & ~(0xFFu << shift)) | (0xA0u << shift));
+
+    uint32_t itargets_reg = ARM_GICD_BASE + 0x800u + (ZYNQ_NPU_IRQ_ID & ~3u);
+    mmio_wr32(itargets_reg, (mmio_rd32(itargets_reg) & ~(0xFFu << shift)) | (0x01u << shift));
+
+    /* Enable ID 61 in ISENABLER1 (61 / 32 = 1, bit 29) */
+    mmio_wr32(ARM_GICD_BASE + 0x104u, UINT32_C(1) << (ZYNQ_NPU_IRQ_ID - 32u));
+
+    /* Global Timer PPI 27 = job-timeout wake-up source for the WFI wait (banked, CPU0 only).
+     * Comparator stays disarmed until zb_npu_run_gemm() arms it. */
+    {
+        uint32_t ctrl = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL);
+        mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL,
+                  ctrl & ~(ARM_GTIMER_CTRL_COMP_EN | ARM_GTIMER_CTRL_IRQ_EN | ARM_GTIMER_CTRL_AUTO_INC));
+        mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_ISR, 1u);
+        uint32_t gt_prio_reg = ARM_GICD_BASE + 0x400u + (ARM_GTIMER_IRQ_ID & ~3u);
+        uint32_t gt_shift    = (ARM_GTIMER_IRQ_ID & 3u) * 8u;
+        mmio_wr32(gt_prio_reg, (mmio_rd32(gt_prio_reg) & ~(0xFFu << gt_shift)) | (0xA0u << gt_shift));
+        mmio_wr32(ARM_GICD_BASE + 0x180u, UINT32_C(1) << ARM_GTIMER_IRQ_ID); /* ICENABLER0: clear stale */
+        mmio_wr32(ARM_GICD_BASE + 0x280u, UINT32_C(1) << ARM_GTIMER_IRQ_ID); /* ICPENDR0 */
+        mmio_wr32(ARM_GICD_BASE + 0x100u, UINT32_C(1) << ARM_GTIMER_IRQ_ID); /* ISENABLER0 */
+    }
+
+    mmio_wr32(ARM_GICC_BASE + 0x004u, 0xF0u); /* PMR */
+    mmio_wr32(ARM_GICD_BASE + 0x000u, 1u);
+    mmio_wr32(ARM_GICC_BASE + 0x000u, 1u);
+    arm_dsb();
+    __asm__ __volatile__("cpsie i\n\tisb sy" ::: "memory");
+}
+
+uint32_t zb_npu_irq_count(void) { return g_irq_count; }
+
+void zb_npu_test_set_irq_line(bool enabled) {
+    const uint32_t bit = UINT32_C(1) << (ZYNQ_NPU_IRQ_ID - 32u);
+    if (enabled) {
+        mmio_wr32(ARM_GICD_BASE + 0x284u, bit); /* ICPENDR1: drop stale pending state */
+        mmio_wr32(ARM_GICD_BASE + 0x104u, bit); /* ISENABLER1 */
+    } else {
+        mmio_wr32(ARM_GICD_BASE + 0x184u, bit); /* ICENABLER1 */
+    }
+    arm_dsb();
+}
+
+static uint32_t g_dma_opts_hw = 0u;     /* ZB_EXT_OPT_* implemented by the bitstream (probed) */
+static uint32_t g_turbo_dma_opts = 0u;  /* ZB_EXT_OPT_* applied on the Turbo path */
+
+int zb_npu_init(bool use_gic_irq) {
+    /* Ensure ARM Global Timer is enabled */
+    mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL, 1u);
+
+    /* Verify hardware IDs across M_AXI_GP0 */
+    if (mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ID) != NPU_ID_EXPECTED) return -1;
+    if (mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ABI_VERSION) != NPU_ABI_EXPECTED) return -2;
+    if (mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_ID) != ZB_EXT_ID_EXPECTED) return -3;
+
+    /* Cleanly return NPU CSR state machine to IDLE if a prior run left DONE/ERROR/BUSY */
+    uint32_t st = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_STATUS);
+    if (st != NPU_STATUS_IDLE) {
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 3u);
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_REJECT_STATUS, 1u);
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_CONTROL, NPU_CTRL_SOFT_RESET);
+        arm_dsb();
+        for (uint32_t spin = 0; spin < 10000u; ++spin) {
+            if (mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_STATUS) == NPU_STATUS_IDLE) break;
+        }
+    }
+
+    g_use_irq = use_gic_irq;
+    if (use_gic_irq) {
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_ENABLE, 3u);
+        gic_enable_npu_irq();
+    } else {
+        __asm__ __volatile__("cpsid i" ::: "memory");
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_ENABLE, 0u);
+        arm_dsb();
+    }
+    /* Feature probe: a v1 bitstream ignores EXT_CTRL bits 2/3 and reads them back as 0. */
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE);
+    g_dma_opts_hw = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL) & (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE);
+    if (!use_gic_irq) g_turbo_dma_opts = g_dma_opts_hw;
+    zb_npu_set_a_broadcast(false, !use_gic_irq);
+    return 0;
+}
+
+
+uint32_t zb_npu_dma_opts_supported(void) { return g_dma_opts_hw; }
+void zb_npu_set_turbo_dma_opts(uint32_t opts) { g_turbo_dma_opts = opts & g_dma_opts_hw; }
+uint32_t zb_npu_turbo_dma_opts(void) { return g_turbo_dma_opts; }
+
+void zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
+    uint32_t v = (a_broadcast ? 1u : 0u) | (clear_perf ? 2u : 0u) |
+                 (dma_opts & g_dma_opts_hw & (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE));
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, v);
+    (void)mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    arm_dsb();
+}
+
+void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
+    /* Standard ABI 1.0 path (enable=false) never uses the v2 DMA options. */
+    zb_npu_set_ext(enable, enable ? g_turbo_dma_opts : 0u, clear_perf);
+}
+
+int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                    uint32_t m, uint32_t n, uint32_t k) {
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_LO, a_phys);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_HI, 0u);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_B_LO, b_phys);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_B_HI, 0u);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_C_LO, c_phys);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_C_HI, 0u);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_M, m);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_N, n);
+    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_K, k);
+
+    if (g_use_irq) {
+        /* Race-free ARMv7-A WFI synchronization:
+         * Mask CPSR.I BEFORE firing START; WFI wakes immediately whenever GIC asserts nIRQ
+         * even while CPSR.I=1, then briefly unmask across ISB to execute zb_c_irq_handler. */
+        __asm__ __volatile__("cpsid i" ::: "memory");
+        g_irq_fired    = false;
+        g_irq_timeout  = false;
+        g_irq_err_code = 0u;
+        /* Arm the Global Timer comparator as a WFI wake-up at the job deadline, so a lost
+         * NPU interrupt ends in -110 instead of an endless WFI (V0 driver timeout requirement). */
+        const uint64_t deadline = zb_timer_ticks() + ZB_JOB_TIMEOUT_TICKS;
+        {
+            uint32_t ctrl = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL) &
+                            ~(ARM_GTIMER_CTRL_COMP_EN | ARM_GTIMER_CTRL_IRQ_EN | ARM_GTIMER_CTRL_AUTO_INC);
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL, ctrl);
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_ISR, 1u);
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CMP_LO, (uint32_t)deadline);
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CMP_HI, (uint32_t)(deadline >> 32));
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL,
+                      ctrl | ARM_GTIMER_CTRL_COMP_EN | ARM_GTIMER_CTRL_IRQ_EN);
+        }
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_ENABLE, 3u);
+        arm_dsb();
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_CONTROL, NPU_CTRL_START);
+        arm_dsb();
+
+        while (!g_irq_fired && !g_irq_timeout && zb_timer_ticks() <= deadline) {
+            __asm__ __volatile__(
+                "dsb sy\n\t"
+                "wfi\n\t"
+                "cpsie i\n\t"
+                "isb sy\n\t"
+                "cpsid i\n\t"
+                ::: "memory"
+            );
+        }
+        {
+            uint32_t ctrl = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL);
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_CTRL,
+                      ctrl & ~(ARM_GTIMER_CTRL_COMP_EN | ARM_GTIMER_CTRL_IRQ_EN));
+            mmio_wr32(ARM_GTIMER_BASE + ARM_GTIMER_ISR, 1u);
+            arm_dsb();
+        }
+        __asm__ __volatile__("cpsie i\n\tisb sy" ::: "memory");
+        if (!g_irq_fired) {
+            return -110; /* Hardware timeout: no NPU interrupt within ZB_JOB_TIMEOUT_TICKS */
+        }
+        if (g_irq_err_code != 0u) return -(int)g_irq_err_code;
+        if (!drain_hp0_wbufs()) return -111;
+        return 0;
+    } else {
+        /* Drain Cortex-A9 store buffer to Non-Cacheable DDR3 before firing NPU DMA */
+        arm_dsb();
+        mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_CONTROL, NPU_CTRL_START);
+        arm_dsb();
+
+        uint64_t deadline = zb_timer_ticks() + ZB_JOB_TIMEOUT_TICKS;
+        for (;;) {
+            uint32_t st = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_STATUS);
+            if (st & NPU_STATUS_DONE) {
+                mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 1u);
+                if (!drain_hp0_wbufs()) return -111;
+                return 0;
+            }
+            if (st & NPU_STATUS_ERROR) {
+                uint32_t err = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ERROR_CODE);
+                mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 2u);
+                arm_dsb();
+                return -(int)(err ? err : 99u);
+            }
+            if ((st & NPU_STATUS_BUSY) == 0u) {
+                uint32_t rej = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_REJECT_STATUS);
+                if (rej != 0u) {
+                    mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_REJECT_STATUS, rej);
+                    arm_dsb();
+                    return -16; /* EBUSY reject */
+                }
+            }
+            if (zb_timer_ticks() > deadline) {
+                return -110; /* Hardware timeout */
+            }
+        }
+    }
+}
+
+void zb_npu_read_perf(struct zb_npu_perf *out) {
+    out->last_total_cyc   = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_LAST_TOTAL);
+    out->last_comp_cyc    = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_LAST_COMP);
+    out->last_dma_rd_cyc  = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_LAST_DMA_RD);
+    out->last_dma_wr_cyc  = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_LAST_DMA_WR);
+    out->last_overlap_cyc = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_LAST_OVERLAP);
+    uint32_t lo           = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_SUM_TOTAL_LO);
+    uint32_t hi           = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_SUM_TOTAL_HI);
+    out->sum_total_cyc    = ((uint64_t)hi << 32) | lo;
+    out->sum_comp_cyc     = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_SUM_COMP);
+    out->sum_dma_rd_cyc   = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_SUM_DMA_RD);
+    out->sum_overlap_cyc  = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_SUM_OVERLAP);
+    out->pl_clk_hz        = mmio_rd32(ZB_NPU_EXT_BASE + ZB_PERF_CLK_HZ);
+}
+
+uint64_t zb_timer_ticks(void) {
+    uint32_t hi1, lo, hi2;
+    do {
+        hi1 = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CNT_HI);
+        lo  = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CNT_LO);
+        hi2 = mmio_rd32(ARM_GTIMER_BASE + ARM_GTIMER_CNT_HI);
+    } while (hi1 != hi2);
+    return ((uint64_t)hi1 << 32) | lo;
+}
+
+/* Zynq Cortex-A9 @ 666.666 MHz -> Global Timer runs at PERIPHCLK = 333.333 MHz */
+uint64_t zb_ticks_to_us_x100(uint64_t ticks) {
+    return (ticks * UINT64_C(300)) / UINT64_C(1000);
+}
+
+static void uart_putc(char c) {
+    if (c == '\n') uart_putc('\r');
+    for (uint32_t spin = 0; spin < 1000000u; ++spin) {
+        if ((mmio_rd32(ZYNQ_UART1_BASE + ZYNQ_UART_SR_OFFSET) & ZYNQ_UART_SR_TXFULL) == 0u) break;
+    }
+    mmio_wr32(ZYNQ_UART1_BASE + ZYNQ_UART_FIFO_OFFSET, (uint32_t)(uint8_t)c);
+}
+
+void zb_uart_puts(const char *s) {
+    while (*s) uart_putc(*s++);
+}
+
+void zb_uart_flush(void) {
+    for (uint32_t spin = 0; spin < 2000000u; ++spin) {
+        uint32_t sr = mmio_rd32(ZYNQ_UART1_BASE + ZYNQ_UART_SR_OFFSET);
+        if ((sr & ZYNQ_UART_SR_TXEMPTY) != 0u && (sr & ZYNQ_UART_SR_TACTIVE) == 0u) break;
+    }
+}
+
+static void uart_put_u64(uint64_t v, unsigned base, int width) {
+    char buf[24];
+    int n = 0;
+    if (v == 0) buf[n++] = '0';
+    else {
+        while (v > 0) {
+            unsigned d = (unsigned)(v % base);
+            buf[n++] = (char)(d < 10 ? ('0' + d) : ('a' + d - 10));
+            v /= base;
+        }
+    }
+    while (n < width) buf[n++] = (base == 16) ? '0' : ' ';
+    while (n--) uart_putc(buf[n]);
+}
+
+void zb_uart_printf(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    while (*fmt) {
+        if (*fmt != '%') { uart_putc(*fmt++); continue; }
+        ++fmt;
+        char pad = ' ';
+        if (*fmt == '0') { pad = '0'; ++fmt; }
+        int width = 0;
+        while (*fmt >= '0' && *fmt <= '9') { width = width * 10 + (*fmt - '0'); ++fmt; }
+        int is_ll = 0;
+        if (*fmt == 'l' && *(fmt + 1) == 'l') { is_ll = 1; fmt += 2; }
+        else if (*fmt == 'l') { ++fmt; }
+        char sp = *fmt ? *fmt++ : '\0';
+        switch (sp) {
+            case 's': { const char *s = va_arg(ap, const char *); zb_uart_puts(s ? s : "(null)"); break; }
+            case 'd': {
+                int64_t v = is_ll ? va_arg(ap, int64_t) : (int64_t)va_arg(ap, int);
+                if (v < 0) { uart_putc('-'); v = -v; }
+                char buf[24]; int n = 0; uint64_t uv = (uint64_t)v;
+                if (uv == 0) buf[n++] = '0';
+                else while (uv > 0) { buf[n++] = (char)('0' + (uv % 10u)); uv /= 10u; }
+                while (n < width) buf[n++] = pad;
+                while (n--) uart_putc(buf[n]);
+                break;
+            }
+            case 'u': {
+                uint64_t v = is_ll ? va_arg(ap, uint64_t) : (uint64_t)va_arg(ap, unsigned);
+                char buf[24]; int n = 0;
+                if (v == 0) buf[n++] = '0';
+                else while (v > 0) { buf[n++] = (char)('0' + (v % 10u)); v /= 10u; }
+                while (n < width) buf[n++] = pad;
+                while (n--) uart_putc(buf[n]);
+                break;
+            }
+            case 'x': {
+                uint64_t v = is_ll ? va_arg(ap, uint64_t) : (uint64_t)va_arg(ap, unsigned);
+                uart_put_u64(v, 16, width);
+                break;
+            }
+            case '%': uart_putc('%'); break;
+            default:  uart_putc(sp);  break;
+        }
+    }
+    va_end(ap);
+}
+#endif

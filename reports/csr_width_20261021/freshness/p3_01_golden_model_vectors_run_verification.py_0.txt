@@ -1,0 +1,5 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/01_golden_model_vectors/run_verification.py', '--check']
+PASS: 22 traceability rows; 14 P0 IDs; 6 suites x 2 modes, 200 test executions per mode, zero skips; 39 local files checked. Physical/RTL/SoC sign-off remains OPEN.
+P3-01 PASS: 38 tests, 20 GEMM vectors, 23 actual live runs and 21 CSR request cases per mode; no skips. VP/RTL/SoC remain OPEN.
+
+STDERR:

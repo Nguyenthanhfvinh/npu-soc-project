@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_SELECTION_NOT_PROOF",
+  "state_wire_count": 512,
+  "top_port_count": 72,
+  "output_amendments": [
+    "arvalid_o",
+    "awvalid_o",
+    "boundary_idle_o",
+    "bready_o",
+    "fault_o",
+    "irq_o",
+    "owner_o",
+    "rready_o",
+    "status_o",
+    "wlast_o",
+    "wvalid_o"
+  ],
+  "output_alias_bindings": [],
+  "omitted_overlapping_state_aliases": 760
+}

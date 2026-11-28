@@ -1,0 +1,13 @@
+Command: ['ldd', '/tmp/npu_p303_build_3pgm_ewq/debug_ubsan/npu_vp']
+Return code: 0
+Started UTC: 2026-10-18T11:14:31.231939+00:00
+	linux-vdso.so.1 (0x00007066b693e000)
+	libsystemc-3.0.2.so => /usr/lib/x86_64-linux-gnu/libsystemc-3.0.2.so (0x00007066b64c9000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007066b6200000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007066b60da000)
+	libubsan.so.1 => /usr/lib/x86_64-linux-gnu/libubsan.so.1 (0x00007066b5a00000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007066b60ac000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007066b5600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007066b6940000)
+
+STDERR:

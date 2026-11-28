@@ -1,0 +1,711 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `run.ys' --
+
+1. Executing Verilog-2005 frontend: ../../../partitions/tiny.q1.sv
+Parsing SystemVerilog input from `../../../partitions/tiny.q1.sv' to AST representation.
+Generating RTLIL representation for module `\miter'.
+Generating RTLIL representation for module `\miter_cmp_prop'.
+Generating RTLIL representation for module `\miter_def_prop'.
+Generating RTLIL representation for module `\gold.tiny.q1'.
+Generating RTLIL representation for module `\gate.tiny.q1'.
+Successfully finished Verilog frontend.
+
+2. Executing RTLIL frontend.
+Input filename: ../../../partitions/tiny.q1.il
+Replacing existing blackbox module \gate.tiny.q1.
+Replacing existing blackbox module \gold.tiny.q1.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \miter_cmp_prop
+Used module:     \gate.tiny.q1
+Used module:     \gold.tiny.q1
+Parameter 1 (\WIDTH) = 1
+Parameter 2 (\TYPE) = 48'011000010111001101110011011001010111001001110100
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\miter_cmp_prop'.
+Parameter 1 (\WIDTH) = 1
+Parameter 2 (\TYPE) = 48'011000010111001101110011011001010111001001110100
+Generating RTLIL representation for module `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop'.
+
+3.3. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     $paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop
+Used module:     \gate.tiny.q1
+Used module:     \gold.tiny.q1
+
+3.4. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     $paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop
+Used module:     \gate.tiny.q1
+Used module:     \gold.tiny.q1
+Removing unused module `\miter_def_prop'.
+Removing unused module `\miter_cmp_prop'.
+Removed 2 unused modules.
+Module $paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop directly or indirectly contains formal properties -> setting "keep" attribute.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell miter.__po_q1__assert ($paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop).
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:66$36'.
+Creating decoders for process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:60$31'.
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.\okay' from process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:60$31'.
+No latch inferred for signal `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.\i' from process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:60$31'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:66$36'.
+Removing empty process `$paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.$proc$../../../partitions/tiny.q1.sv:60$31'.
+Cleaned up 0 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.tiny.q1.
+Optimizing module $paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.
+<suppressed ~1 debug messages>
+Optimizing module gold.tiny.q1.
+Optimizing module miter.
+
+5. Executing ASYNC2SYNC pass.
+Replacing gate.tiny.q1.$procdff$20 ($adff): ARST=\rst_n, D=\q0, Q=\n1
+Replacing gold.tiny.q1.$procdff$20 ($adff): ARST=\rst_n, D=\q0, Q=\q1
+
+6. Executing FORMALFF pass.
+
+7. Executing SETUNDEF pass (replace undef values with defined constants).
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module gate.tiny.q1.
+Deleting now unused module $paramod$7c68cd0f50b67350b96c971f2e7bf39c83376225\miter_cmp_prop.
+Deleting now unused module gold.tiny.q1.
+<suppressed ~3 debug messages>
+
+9. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+10. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~1 debug messages>
+
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Final init constraint equation: $flatten\gold.$auto$async2sync.cc:228:execute$40 = 1'x
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[base case 1] Solving problem with 173 variables and 445 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[induction step 1] Solving problem with 354 variables and 914 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                   Dec       Hex                                 Bin
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\gate.$auto$async2sync.cc:228:execute$38                1         1                                   1
+  init $flatten\gold.$auto$async2sync.cc:228:execute$40                0         0                                   0
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     1 \__pi_clk                                                       0         0                                   0
+     1 \__pi_q0                                                        0         0                                   0
+     1 \__pi_rst_n                                                     1         1                                   1
+     1 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     1 \__po_q1__assert.in_gate                                        0         0                                   0
+     1 \__po_q1__assert.in_gold                                        0         0                                   0
+     1 \__po_q1__assert.okay                                           1         1                                   1
+     1 \__po_q1__gate                                                  0         0                                   0
+     1 \__po_q1__gold                                                  0         0                                   0
+     1 \gate.__pi_clk                                                  0         0                                   0
+     1 \gate.__pi_q0                                                   0         0                                   0
+     1 \gate.__pi_rst_n                                                1         1                                   1
+     1 \gate.__po_q1                                                   0         0                                   0
+     1 \gate.clk                                                       0         0                                   0
+     1 \gate.n1                                                        1         1                                   1
+     1 \gate.q0                                                        0         0                                   0
+     1 \gate.q1                                                        0         0                                   0
+     1 \gate.rst_n                                                     1         1                                   1
+     1 \gold.__pi_clk                                                  0         0                                   0
+     1 \gold.__pi_q0                                                   0         0                                   0
+     1 \gold.__pi_rst_n                                                1         1                                   1
+     1 \gold.__po_q1                                                   0         0                                   0
+     1 \gold.clk                                                       0         0                                   0
+     1 \gold.q0                                                        0         0                                   0
+     1 \gold.q1                                                        0         0                                   0
+     1 \gold.rst_n                                                     1         1                                   1
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     2 \__pi_clk                                                       0         0                                   0
+     2 \__pi_q0                                                        0         0                                   0
+     2 \__pi_rst_n                                                     1         1                                   1
+     2 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     2 \__po_q1__assert.in_gate                                        1         1                                   1
+     2 \__po_q1__assert.in_gold                                        0         0                                   0
+     2 \__po_q1__assert.okay                                           0         0                                   0
+     2 \__po_q1__gate                                                  1         1                                   1
+     2 \__po_q1__gold                                                  0         0                                   0
+     2 \gate.__pi_clk                                                  0         0                                   0
+     2 \gate.__pi_q0                                                   0         0                                   0
+     2 \gate.__pi_rst_n                                                1         1                                   1
+     2 \gate.__po_q1                                                   1         1                                   1
+     2 \gate.clk                                                       0         0                                   0
+     2 \gate.n1                                                        0         0                                   0
+     2 \gate.q0                                                        0         0                                   0
+     2 \gate.q1                                                        1         1                                   1
+     2 \gate.rst_n                                                     1         1                                   1
+     2 \gold.__pi_clk                                                  0         0                                   0
+     2 \gold.__pi_q0                                                   0         0                                   0
+     2 \gold.__pi_rst_n                                                1         1                                   1
+     2 \gold.__po_q1                                                   0         0                                   0
+     2 \gold.clk                                                       0         0                                   0
+     2 \gold.q0                                                        0         0                                   0
+     2 \gold.q1                                                        0         0                                   0
+     2 \gold.rst_n                                                     1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[base case 2] Solving problem with 378 variables and 988 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[induction step 2] Solving problem with 577 variables and 1512 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                   Dec       Hex                                 Bin
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\gate.$auto$async2sync.cc:228:execute$38                1         1                                   1
+  init $flatten\gold.$auto$async2sync.cc:228:execute$40                0         0                                   0
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     1 \__pi_clk                                                       0         0                                   0
+     1 \__pi_q0                                                        0         0                                   0
+     1 \__pi_rst_n                                                     0         0                                   0
+     1 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     1 \__po_q1__assert.in_gate                                        0         0                                   0
+     1 \__po_q1__assert.in_gold                                        0         0                                   0
+     1 \__po_q1__assert.okay                                           1         1                                   1
+     1 \__po_q1__gate                                                  0         0                                   0
+     1 \__po_q1__gold                                                  0         0                                   0
+     1 \gate.__pi_clk                                                  0         0                                   0
+     1 \gate.__pi_q0                                                   0         0                                   0
+     1 \gate.__pi_rst_n                                                0         0                                   0
+     1 \gate.__po_q1                                                   0         0                                   0
+     1 \gate.clk                                                       0         0                                   0
+     1 \gate.n1                                                        1         1                                   1
+     1 \gate.q0                                                        0         0                                   0
+     1 \gate.q1                                                        0         0                                   0
+     1 \gate.rst_n                                                     0         0                                   0
+     1 \gold.__pi_clk                                                  0         0                                   0
+     1 \gold.__pi_q0                                                   0         0                                   0
+     1 \gold.__pi_rst_n                                                0         0                                   0
+     1 \gold.__po_q1                                                   0         0                                   0
+     1 \gold.clk                                                       0         0                                   0
+     1 \gold.q0                                                        0         0                                   0
+     1 \gold.q1                                                        0         0                                   0
+     1 \gold.rst_n                                                     0         0                                   0
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     2 \__pi_clk                                                       0         0                                   0
+     2 \__pi_q0                                                        0         0                                   0
+     2 \__pi_rst_n                                                     1         1                                   1
+     2 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     2 \__po_q1__assert.in_gate                                        0         0                                   0
+     2 \__po_q1__assert.in_gold                                        0         0                                   0
+     2 \__po_q1__assert.okay                                           1         1                                   1
+     2 \__po_q1__gate                                                  0         0                                   0
+     2 \__po_q1__gold                                                  0         0                                   0
+     2 \gate.__pi_clk                                                  0         0                                   0
+     2 \gate.__pi_q0                                                   0         0                                   0
+     2 \gate.__pi_rst_n                                                1         1                                   1
+     2 \gate.__po_q1                                                   0         0                                   0
+     2 \gate.clk                                                       0         0                                   0
+     2 \gate.n1                                                        1         1                                   1
+     2 \gate.q0                                                        0         0                                   0
+     2 \gate.q1                                                        0         0                                   0
+     2 \gate.rst_n                                                     1         1                                   1
+     2 \gold.__pi_clk                                                  0         0                                   0
+     2 \gold.__pi_q0                                                   0         0                                   0
+     2 \gold.__pi_rst_n                                                1         1                                   1
+     2 \gold.__po_q1                                                   0         0                                   0
+     2 \gold.clk                                                       0         0                                   0
+     2 \gold.q0                                                        0         0                                   0
+     2 \gold.q1                                                        0         0                                   0
+     2 \gold.rst_n                                                     1         1                                   1
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     3 \__pi_clk                                                       0         0                                   0
+     3 \__pi_q0                                                        0         0                                   0
+     3 \__pi_rst_n                                                     1         1                                   1
+     3 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     3 \__po_q1__assert.in_gate                                        1         1                                   1
+     3 \__po_q1__assert.in_gold                                        0         0                                   0
+     3 \__po_q1__assert.okay                                           0         0                                   0
+     3 \__po_q1__gate                                                  1         1                                   1
+     3 \__po_q1__gold                                                  0         0                                   0
+     3 \gate.__pi_clk                                                  0         0                                   0
+     3 \gate.__pi_q0                                                   0         0                                   0
+     3 \gate.__pi_rst_n                                                1         1                                   1
+     3 \gate.__po_q1                                                   1         1                                   1
+     3 \gate.clk                                                       0         0                                   0
+     3 \gate.n1                                                        0         0                                   0
+     3 \gate.q0                                                        0         0                                   0
+     3 \gate.q1                                                        1         1                                   1
+     3 \gate.rst_n                                                     1         1                                   1
+     3 \gold.__pi_clk                                                  0         0                                   0
+     3 \gold.__pi_q0                                                   0         0                                   0
+     3 \gold.__pi_rst_n                                                1         1                                   1
+     3 \gold.__po_q1                                                   0         0                                   0
+     3 \gold.clk                                                       0         0                                   0
+     3 \gold.q0                                                        0         0                                   0
+     3 \gold.q1                                                        0         0                                   0
+     3 \gold.rst_n                                                     1         1                                   1
+
+** Trying induction with length 3 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[base case 3] Solving problem with 596 variables and 1572 clauses..
+Base case for induction length 3 proven.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[induction step 3] Solving problem with 815 variables and 2156 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                   Dec       Hex                                 Bin
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\gate.$auto$async2sync.cc:228:execute$38                0         0                                   0
+  init $flatten\gold.$auto$async2sync.cc:228:execute$40                1         1                                   1
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     1 \__pi_clk                                                       0         0                                   0
+     1 \__pi_q0                                                        0         0                                   0
+     1 \__pi_rst_n                                                     1         1                                   1
+     1 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     1 \__po_q1__assert.in_gate                                        1         1                                   1
+     1 \__po_q1__assert.in_gold                                        1         1                                   1
+     1 \__po_q1__assert.okay                                           1         1                                   1
+     1 \__po_q1__gate                                                  1         1                                   1
+     1 \__po_q1__gold                                                  1         1                                   1
+     1 \gate.__pi_clk                                                  0         0                                   0
+     1 \gate.__pi_q0                                                   0         0                                   0
+     1 \gate.__pi_rst_n                                                1         1                                   1
+     1 \gate.__po_q1                                                   1         1                                   1
+     1 \gate.clk                                                       0         0                                   0
+     1 \gate.n1                                                        0         0                                   0
+     1 \gate.q0                                                        0         0                                   0
+     1 \gate.q1                                                        1         1                                   1
+     1 \gate.rst_n                                                     1         1                                   1
+     1 \gold.__pi_clk                                                  0         0                                   0
+     1 \gold.__pi_q0                                                   0         0                                   0
+     1 \gold.__pi_rst_n                                                1         1                                   1
+     1 \gold.__po_q1                                                   1         1                                   1
+     1 \gold.clk                                                       0         0                                   0
+     1 \gold.q0                                                        0         0                                   0
+     1 \gold.q1                                                        1         1                                   1
+     1 \gold.rst_n                                                     1         1                                   1
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     2 \__pi_clk                                                       0         0                                   0
+     2 \__pi_q0                                                        0         0                                   0
+     2 \__pi_rst_n                                                     0         0                                   0
+     2 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     2 \__po_q1__assert.in_gate                                        0         0                                   0
+     2 \__po_q1__assert.in_gold                                        0         0                                   0
+     2 \__po_q1__assert.okay                                           1         1                                   1
+     2 \__po_q1__gate                                                  0         0                                   0
+     2 \__po_q1__gold                                                  0         0                                   0
+     2 \gate.__pi_clk                                                  0         0                                   0
+     2 \gate.__pi_q0                                                   0         0                                   0
+     2 \gate.__pi_rst_n                                                0         0                                   0
+     2 \gate.__po_q1                                                   0         0                                   0
+     2 \gate.clk                                                       0         0                                   0
+     2 \gate.n1                                                        1         1                                   1
+     2 \gate.q0                                                        0         0                                   0
+     2 \gate.q1                                                        0         0                                   0
+     2 \gate.rst_n                                                     0         0                                   0
+     2 \gold.__pi_clk                                                  0         0                                   0
+     2 \gold.__pi_q0                                                   0         0                                   0
+     2 \gold.__pi_rst_n                                                0         0                                   0
+     2 \gold.__po_q1                                                   0         0                                   0
+     2 \gold.clk                                                       0         0                                   0
+     2 \gold.q0                                                        0         0                                   0
+     2 \gold.q1                                                        0         0                                   0
+     2 \gold.rst_n                                                     0         0                                   0
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     3 \__pi_clk                                                       0         0                                   0
+     3 \__pi_q0                                                        1         1                                   1
+     3 \__pi_rst_n                                                     1         1                                   1
+     3 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     3 \__po_q1__assert.in_gate                                        0         0                                   0
+     3 \__po_q1__assert.in_gold                                        0         0                                   0
+     3 \__po_q1__assert.okay                                           1         1                                   1
+     3 \__po_q1__gate                                                  0         0                                   0
+     3 \__po_q1__gold                                                  0         0                                   0
+     3 \gate.__pi_clk                                                  0         0                                   0
+     3 \gate.__pi_q0                                                   1         1                                   1
+     3 \gate.__pi_rst_n                                                1         1                                   1
+     3 \gate.__po_q1                                                   0         0                                   0
+     3 \gate.clk                                                       0         0                                   0
+     3 \gate.n1                                                        1         1                                   1
+     3 \gate.q0                                                        1         1                                   1
+     3 \gate.q1                                                        0         0                                   0
+     3 \gate.rst_n                                                     1         1                                   1
+     3 \gold.__pi_clk                                                  0         0                                   0
+     3 \gold.__pi_q0                                                   1         1                                   1
+     3 \gold.__pi_rst_n                                                1         1                                   1
+     3 \gold.__po_q1                                                   0         0                                   0
+     3 \gold.clk                                                       0         0                                   0
+     3 \gold.q0                                                        1         1                                   1
+     3 \gold.q1                                                        0         0                                   0
+     3 \gold.rst_n                                                     1         1                                   1
+  ---- ----------------------------------------------------- ----------- --------- -----------------------------------
+     4 \__pi_clk                                                       0         0                                   0
+     4 \__pi_q0                                                        0         0                                   0
+     4 \__pi_rst_n                                                     1         1                                   1
+     4 \__po_q1__assert.i                                              1         1    00000000000000000000000000000001
+     4 \__po_q1__assert.in_gate                                        0         0                                   0
+     4 \__po_q1__assert.in_gold                                        1         1                                   1
+     4 \__po_q1__assert.okay                                           0         0                                   0
+     4 \__po_q1__gate                                                  0         0                                   0
+     4 \__po_q1__gold                                                  1         1                                   1
+     4 \gate.__pi_clk                                                  0         0                                   0
+     4 \gate.__pi_q0                                                   0         0                                   0
+     4 \gate.__pi_rst_n                                                1         1                                   1
+     4 \gate.__po_q1                                                   0         0                                   0
+     4 \gate.clk                                                       0         0                                   0
+     4 \gate.n1                                                        1         1                                   1
+     4 \gate.q0                                                        0         0                                   0
+     4 \gate.q1                                                        0         0                                   0
+     4 \gate.rst_n                                                     1         1                                   1
+     4 \gold.__pi_clk                                                  0         0                                   0
+     4 \gold.__pi_q0                                                   0         0                                   0
+     4 \gold.__pi_rst_n                                                1         1                                   1
+     4 \gold.__po_q1                                                   1         1                                   1
+     4 \gold.clk                                                       0         0                                   0
+     4 \gold.q0                                                        0         0                                   0
+     4 \gold.q1                                                        1         1                                   1
+     4 \gold.rst_n                                                     1         1                                   1
+
+** Trying induction with length 4 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[base case 4] Solving problem with 829 variables and 2202 clauses..
+Base case for induction length 4 proven.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \__pi_q0
+Import def constraint for this timestep: \__pi_rst_n
+Import def constraint for this timestep: \__pi_clk
+Imported 14 cells to SAT database.
+Import proof for assert: \__po_q1__assert.okay when 1'1.
+Import show expression: \__pi_clk
+Import show expression: \__pi_q0
+Import show expression: \__pi_rst_n
+Import show expression: \__po_q1__assert.i
+Import show expression: \__po_q1__assert.in_gate
+Import show expression: \__po_q1__assert.in_gold
+Import show expression: \__po_q1__assert.okay
+Import show expression: \__po_q1__gate
+Import show expression: \__po_q1__gold
+Import show expression: \gate.__pi_clk
+Import show expression: \gate.__pi_q0
+Import show expression: \gate.__pi_rst_n
+Import show expression: \gate.__po_q1
+Import show expression: \gate.clk
+Import show expression: \gate.n1
+Import show expression: \gate.q0
+Import show expression: \gate.q1
+Import show expression: \gate.rst_n
+Import show expression: \gold.__pi_clk
+Import show expression: \gold.__pi_q0
+Import show expression: \gold.__pi_rst_n
+Import show expression: \gold.__po_q1
+Import show expression: \gold.clk
+Import show expression: \gold.q0
+Import show expression: \gold.q1
+Import show expression: \gold.rst_n
+
+[induction step 4] Solving problem with 1068 variables and 2846 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: bfaeccec5f, CPU: user 0.01s system 0.00s, MEM: 15.77 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 51% 1x sat (0 sec), 15% 2x opt_expr (0 sec), ...

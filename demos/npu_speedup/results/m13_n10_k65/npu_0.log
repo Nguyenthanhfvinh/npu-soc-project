@@ -1,0 +1,2 @@
+['/home/vinh/npu-tests/cheshire-boot-build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/benchmark.bin', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/npu_0.maps.txt', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/npu_0.json', '0']
+progress cycles=10000 pc=800003d0 read=80101028 data=700f9f20a03fcf5 status=10 instructions=3389 writes=449

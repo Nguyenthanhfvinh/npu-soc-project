@@ -1,0 +1,4 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/verify_platform.py', '--check']
+PLATFORM fresh PASS: source pin, host HAL/RV64 object; no CVA6 execution claim
+
+STDERR:

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_AUXILIARY_EVIDENCE_INTEGRITY_ONLY",
+  "records": [
+    {
+      "path": "fpga/vcu118/reports/cdc_postphys_20261030_execution.json",
+      "status": "PASS_INSPECTION_NOT_CDC_SIGNOFF"
+    },
+    {
+      "path": "fpga/vcu118/reports/reset_cone_postphys_20261030_execution.json",
+      "status": "PASS_INSPECTION_NOT_CDC_SIGNOFF"
+    },
+    {
+      "path": "fpga/vcu118/reports/cdc_verified_20261102_execution.json",
+      "status": "PASS_INSPECTION_NOT_CDC_SIGNOFF"
+    },
+    {
+      "path": "reports/project_completion_20261030/RTL_LINT_EXECUTION.json",
+      "status": "LINT_COMPLETED_WITH_WARNINGS"
+    },
+    {
+      "path": "reports/project_completion_20261030/RTL_MAPPED_LINT_EXECUTION.json",
+      "status": "LINT_COMPLETED_WITH_WARNINGS"
+    }
+  ],
+  "checked_files": 769,
+  "physical_signoff": false
+}

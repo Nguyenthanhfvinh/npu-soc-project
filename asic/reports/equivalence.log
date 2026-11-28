@@ -1,0 +1,12 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/equivalence/prove.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/equivalence/gold.il
+
+2. Executing RTLIL frontend.
+Input filename: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/equivalence/gate.il
+
+3. Executing EQUIV_MAKE pass (creating equiv checking module).
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc

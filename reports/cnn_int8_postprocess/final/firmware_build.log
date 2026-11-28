@@ -1,0 +1,3 @@
+﻿text	   data	    bss	    dec	    hex	filename
+ 300680	      0	 771520	1072200	 105c48	D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\final\firmware\zedboard_npu_demo.elf
+[build_demo] D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\final\firmware\zedboard_npu_demo.elf zb_demo_sync=0x00102c78 _zb_jtag_done=0x00100228

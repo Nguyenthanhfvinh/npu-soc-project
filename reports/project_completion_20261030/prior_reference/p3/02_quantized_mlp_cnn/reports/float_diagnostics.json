@@ -1,0 +1,71 @@
+{
+  "diagnostic_only": true,
+  "source": "dequantized synthetic integer inputs/weights/bias; not a trained float model",
+  "classification_accuracy_claim": false,
+  "affects_integer_pass": false,
+  "cases": [
+    {
+      "id": "mlp_b1",
+      "max_abs_logit_error": 9790.0,
+      "mean_abs_logit_error": 3542.8,
+      "argmax_matches": 1,
+      "samples": 1,
+      "float_argmax": [
+        2
+      ],
+      "integer_argmax": [
+        2
+      ]
+    },
+    {
+      "id": "mlp_b13",
+      "max_abs_logit_error": 16403.0,
+      "mean_abs_logit_error": 4392.253846153846,
+      "argmax_matches": 13,
+      "samples": 13,
+      "float_argmax": [
+        2,
+        2,
+        2,
+        2,
+        9,
+        2,
+        9,
+        2,
+        2,
+        2,
+        2,
+        6,
+        2
+      ],
+      "integer_argmax": [
+        2,
+        2,
+        2,
+        2,
+        9,
+        2,
+        9,
+        2,
+        2,
+        2,
+        2,
+        6,
+        2
+      ]
+    },
+    {
+      "id": "cnn_b1",
+      "max_abs_logit_error": 30174.0,
+      "mean_abs_logit_error": 14292.2,
+      "argmax_matches": 1,
+      "samples": 1,
+      "float_argmax": [
+        6
+      ],
+      "integer_argmax": [
+        6
+      ]
+    }
+  ]
+}

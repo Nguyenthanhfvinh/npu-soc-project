@@ -1,0 +1,2 @@
+synthesis source/artifact integrity PASS
+{"setup_wns_ns": 5.609239454, "hold_wns_ns": -0.017732483, "setup_tns_ns": 0.0}

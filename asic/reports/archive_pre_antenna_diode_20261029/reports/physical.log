@@ -1,0 +1,344 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/platform/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING IFP-0028] Core area lower left (12.000, 12.000) snapped to (12.160, 12.600).
+[INFO IFP-0001] Added 521 rows of 3841 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO PDN-0001] Inserting grid: core
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of slots           5380
+[INFO PPL-0002] Number of I/O             757
+[INFO PPL-0003] Number of I/O w/sink      677
+[INFO PPL-0004] Number of I/O w/o sink    80
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 274129.53 um.
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: ( 12.160 12.600 ) ( 741.950 742.000 ) um
+[INFO GPL-0006] NumInstances:            103413
+[INFO GPL-0007] NumPlaceInstances:       103413
+[INFO GPL-0008] NumFixedInstances:            0
+[INFO GPL-0009] NumDummyInstances:            0
+[INFO GPL-0010] NumNets:                 120445
+[INFO GPL-0011] NumPins:                 387519
+[INFO GPL-0012] DieBBox:  (  0.000  0.000 ) ( 754.010 754.010 ) um
+[INFO GPL-0013] CoreBBox: ( 12.160 12.600 ) ( 741.950 742.000 ) um
+[INFO GPL-0016] CoreArea:            532308.826 um^2
+[INFO GPL-0017] NonPlaceInstsArea:        0.000 um^2
+[INFO GPL-0018] PlaceInstsArea:      186518.934 um^2
+[INFO GPL-0019] Util:                    35.040 %
+[INFO GPL-0020] StdInstsArea:        186518.934 um^2
+[INFO GPL-0021] MacroInstsArea:           0.000 um^2
+[InitialPlace]  Iter: 1 CG residual: 0.00056413 HPWL: 1929235900
+[InitialPlace]  Iter: 2 CG residual: 0.00020523 HPWL: 1299772031
+[InitialPlace]  Iter: 3 CG residual: 0.00004951 HPWL: 1265843418
+[InitialPlace]  Iter: 4 CG residual: 0.00004329 HPWL: 1254304297
+[InitialPlace]  Iter: 5 CG residual: 0.00003794 HPWL: 1244900514
+[InitialPlace]  Iter: 6 CG residual: 0.00003596 HPWL: 1235108222
+[InitialPlace]  Iter: 7 CG residual: 0.00003051 HPWL: 1224868856
+[InitialPlace]  Iter: 8 CG residual: 0.00003329 HPWL: 1214977357
+[InitialPlace]  Iter: 9 CG residual: 0.00002926 HPWL: 1206046012
+[InitialPlace]  Iter: 10 CG residual: 0.00003048 HPWL: 1199165410
+[InitialPlace]  Iter: 11 CG residual: 0.00003256 HPWL: 1193946457
+[InitialPlace]  Iter: 12 CG residual: 0.00002982 HPWL: 1191243691
+[InitialPlace]  Iter: 13 CG residual: 0.00004151 HPWL: 1189096443
+[InitialPlace]  Iter: 14 CG residual: 0.00002548 HPWL: 1188428185
+[InitialPlace]  Iter: 15 CG residual: 0.00002411 HPWL: 1187454137
+[InitialPlace]  Iter: 16 CG residual: 0.00002123 HPWL: 1187370998
+[InitialPlace]  Iter: 17 CG residual: 0.00002147 HPWL: 1186850589
+[InitialPlace]  Iter: 18 CG residual: 0.00002794 HPWL: 1186922979
+[InitialPlace]  Iter: 19 CG residual: 0.00001984 HPWL: 1186573777
+[InitialPlace]  Iter: 20 CG residual: 0.00002193 HPWL: 1186746898
+[INFO GPL-0031] FillerInit:NumGCells:    134985
+[INFO GPL-0032] FillerInit:NumGNets:     120445
+[INFO GPL-0033] FillerInit:NumGPins:     387519
+[INFO GPL-0023] TargetDensity:            0.450
+[INFO GPL-0024] AvrgPlaceInstArea:        1.804 um^2
+[INFO GPL-0025] IdealBinArea:             4.008 um^2
+[INFO GPL-0026] IdealBinCnt:             132809
+[INFO GPL-0027] TotalBinArea:        532308.826 um^2
+[INFO GPL-0028] BinCnt:       256    256
+[INFO GPL-0029] BinSize: (  2.851  2.849 )
+[INFO GPL-0030] NumBins: 65536
+[NesterovSolve] Iter:    1 overflow: 0.993 HPWL: 639393615
+[NesterovSolve] Iter:   10 overflow: 0.978 HPWL: 735655204
+[NesterovSolve] Iter:   20 overflow: 0.970 HPWL: 734052200
+[NesterovSolve] Iter:   30 overflow: 0.965 HPWL: 755667132
+[NesterovSolve] Iter:   40 overflow: 0.962 HPWL: 782909845
+[NesterovSolve] Iter:   50 overflow: 0.959 HPWL: 806729432
+[NesterovSolve] Iter:   60 overflow: 0.956 HPWL: 823489120
+[NesterovSolve] Iter:   70 overflow: 0.955 HPWL: 832485437
+[NesterovSolve] Iter:   80 overflow: 0.955 HPWL: 836487668
+[NesterovSolve] Iter:   90 overflow: 0.954 HPWL: 838424104
+[NesterovSolve] Iter:  100 overflow: 0.955 HPWL: 841160669
+[NesterovSolve] Iter:  110 overflow: 0.955 HPWL: 845514665
+[NesterovSolve] Iter:  120 overflow: 0.955 HPWL: 851821857
+[NesterovSolve] Iter:  130 overflow: 0.955 HPWL: 859880091
+[NesterovSolve] Iter:  140 overflow: 0.955 HPWL: 869864881
+[NesterovSolve] Iter:  150 overflow: 0.953 HPWL: 882157410
+[NesterovSolve] Iter:  160 overflow: 0.952 HPWL: 898283573
+[NesterovSolve] Iter:  170 overflow: 0.949 HPWL: 920056497
+[NesterovSolve] Iter:  180 overflow: 0.946 HPWL: 948397045
+[NesterovSolve] Iter:  190 overflow: 0.939 HPWL: 984277890
+[NesterovSolve] Iter:  200 overflow: 0.930 HPWL: 1030039202
+[NesterovSolve] Iter:  210 overflow: 0.918 HPWL: 1088191244
+[NesterovSolve] Iter:  220 overflow: 0.900 HPWL: 1161377283
+[NesterovSolve] Iter:  230 overflow: 0.878 HPWL: 1255322744
+[NesterovSolve] Iter:  240 overflow: 0.850 HPWL: 1368754945
+[NesterovSolve] Iter:  250 overflow: 0.819 HPWL: 1512395210
+[NesterovSolve] Iter:  260 overflow: 0.785 HPWL: 1632639736
+[INFO GPL-0100] Timing-driven iteration 1/6, virtual: true.
+[INFO GPL-0101] Iter: 260, overflow: 0.782, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.73e-09
+[INFO GPL-0103] Timing-driven: weighted 12012 nets.
+[NesterovSolve] Iter:  270 overflow: 0.758 HPWL: 1669853566
+[NesterovSolve] Iter:  280 overflow: 0.726 HPWL: 1778001975
+[NesterovSolve] Iter:  290 overflow: 0.690 HPWL: 1883734177
+[NesterovSolve] Iter:  300 overflow: 0.652 HPWL: 1946689510
+[INFO GPL-0100] Timing-driven iteration 2/6, virtual: true.
+[INFO GPL-0101] Iter: 304, overflow: 0.635, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.32e-09
+[INFO GPL-0103] Timing-driven: weighted 12012 nets.
+[NesterovSolve] Iter:  310 overflow: 0.615 HPWL: 1983927020
+[NesterovSolve] Snapshot saved at iter = 314
+[NesterovSolve] Iter:  320 overflow: 0.578 HPWL: 2035319422
+[NesterovSolve] Iter:  330 overflow: 0.540 HPWL: 2052326448
+[NesterovSolve] Iter:  340 overflow: 0.504 HPWL: 2048521092
+[INFO GPL-0100] Timing-driven iteration 3/6, virtual: true.
+[INFO GPL-0101] Iter: 345, overflow: 0.482, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.38e-09
+[INFO GPL-0103] Timing-driven: weighted 12012 nets.
+[NesterovSolve] Iter:  350 overflow: 0.463 HPWL: 2027360486
+[NesterovSolve] Iter:  360 overflow: 0.418 HPWL: 2060278370
+[NesterovSolve] Iter:  370 overflow: 0.380 HPWL: 2035108768
+[NesterovSolve] Iter:  380 overflow: 0.343 HPWL: 2001776643
+[NesterovSolve] Iter:  390 overflow: 0.311 HPWL: 1987303916
+[INFO GPL-0075] Routability iteration: 1
+[INFO GPL-0036] TileBBox: (    0    0 ) ( 4200 4200 ) DBU
+[INFO GPL-0038] TileCnt:     359  359
+[INFO GPL-0040] NumTiles: 128881
+[INFO GPL-0081] TotalRouteOverflow: 0.274816632270813
+[INFO GPL-0082] OverflowTileCnt: 1
+[INFO GPL-0083] 0.5%RC: 0.5546450435653213
+[INFO GPL-0084] 1.0%RC: 0.5026560346223847
+[INFO GPL-0085] 2.0%RC: 0.4527842611929906
+[INFO GPL-0086] 5.0%RC: 0.39119330056422064
+[INFO GPL-0087] FinalRC: 0.5286505
+[INFO GPL-0077] FinalRC lower than targetRC(1.01), routability not needed.
+[INFO GPL-0100] Timing-driven iteration 4/6, virtual: false.
+[INFO GPL-0101] Iter: 398, overflow: 0.284, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.63e-09
+[INFO GPL-0103] Timing-driven: weighted 11975 nets.
+[INFO GPL-0107] Timing-driven: RSZ delta area:     35899.36
+[INFO GPL-0108] Timing-driven: new target density: 0.51744086
+[NesterovSolve] Iter:  400 overflow: 0.295 HPWL: 2149848802
+[NesterovSolve] Iter:  410 overflow: 0.234 HPWL: 2827542919
+[NesterovSolve] Iter:  420 overflow: 0.226 HPWL: 2422447535
+[INFO GPL-0100] Timing-driven iteration 5/6, virtual: false.
+[INFO GPL-0101] Iter: 425, overflow: 0.204, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.61e-09
+[INFO GPL-0103] Timing-driven: weighted 11976 nets.
+[INFO GPL-0107] Timing-driven: RSZ delta area:     1174.39
+[INFO GPL-0108] Timing-driven: new target density: 0.5196471
+[NesterovSolve] Iter:  430 overflow: 0.195 HPWL: 2328535233
+[NesterovSolve] Iter:  440 overflow: 0.173 HPWL: 2246584082
+[NesterovSolve] Iter:  450 overflow: 0.151 HPWL: 2200691854
+[INFO GPL-0100] Timing-driven iteration 6/6, virtual: false.
+[INFO GPL-0101] Iter: 453, overflow: 0.144, keep rsz at: 0.3
+[INFO GPL-0106] Timing-driven: worst slack 5.65e-09
+[INFO GPL-0103] Timing-driven: weighted 11976 nets.
+[INFO GPL-0107] Timing-driven: RSZ delta area:     -343.672
+[INFO GPL-0108] Timing-driven: new target density: 0.5190015
+[NesterovSolve] Iter:  460 overflow: 0.133 HPWL: 2171534438
+[NesterovSolve] Iter:  470 overflow: 0.116 HPWL: 2152994825
+[NesterovSolve] Iter:  480 overflow: 0.101 HPWL: 2143791533
+[NesterovSolve] Finished with Overflow: 0.099420
+Placement Analysis
+---------------------------------
+total displacement     109878.2 u
+average displacement        1.0 u
+max displacement            4.2 u
+original HPWL         1192529.6 u
+legalized HPWL        1301735.4 u
+delta HPWL                    9 %
+
+[INFO RSZ-0058] Using max wire length 591um.
+[INFO RSZ-0036] Found 4 capacitance violations.
+[INFO RSZ-0038] Inserted 4 buffers in 4 nets.
+[INFO RSZ-0039] Resized 2308 instances.
+Placement Analysis
+---------------------------------
+total displacement        915.0 u
+average displacement        0.0 u
+max displacement            2.9 u
+original HPWL         1301844.0 u
+legalized HPWL        1302903.5 u
+delta HPWL                    0 %
+
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X1
+                    CLKBUF_X2
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk_i" found for clock "core_clk".
+[INFO CTS-0010]  Clock net "clk_i" has 16565 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net clk_i.
+[INFO CTS-0028]  Total number of sinks: 16565.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 10 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 2495.
+[INFO CTS-0024]  Normalized sink region: [(2.45643, 2.665), (99.9187, 105.104)].
+[INFO CTS-0025]     Width:  97.4622.
+[INFO CTS-0026]     Height: 102.4393.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 1248
+    Sub-region size: 97.4622 X 51.2197
+[INFO CTS-0034]     Segment length (rounded): 26.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 624
+    Sub-region size: 48.7311 X 51.2197
+[INFO CTS-0034]     Segment length (rounded): 24.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 312
+    Sub-region size: 48.7311 X 25.6098
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 156
+    Sub-region size: 24.3656 X 25.6098
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 78
+    Sub-region size: 24.3656 X 12.8049
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 6
+    Direction: Horizontal
+    Sinks per sub-region: 39
+    Sub-region size: 12.1828 X 12.8049
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 7
+    Direction: Vertical
+    Sinks per sub-region: 20
+    Sub-region size: 12.1828 X 6.4025
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 8
+    Direction: Horizontal
+    Sinks per sub-region: 10
+    Sub-region size: 6.0914 X 6.4025
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 2495.
+[INFO CTS-0018]     Created 2794 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 6.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 6.
+[INFO CTS-0015]     Created 2794 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:5, 3:26, 4:48, 5:154, 6:713, 7:1275, 8:363, 9:31, 10:26, 11:31, 12:33, 13:27, 14:11, 15:6, 16:2..
+[INFO CTS-0017]     Max level of the clock tree: 8.
+[INFO CTS-0098] Clock net "clk_i"
+[INFO CTS-0099]  Sinks 18777
+[INFO CTS-0100]  Leaf buffers 2495
+[INFO CTS-0101]  Average sink wire length 1010.49 um
+[INFO CTS-0102]  Path depth 5 - 6
+[INFO CTS-0207]  Leaf load cells 2212
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0046] Found 4750 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 2235 hold buffers.
+Placement Analysis
+---------------------------------
+total displacement      10170.8 u
+average displacement        0.1 u
+max displacement            7.3 u
+original HPWL         1390144.8 u
+legalized HPWL        1393178.9 u
+delta HPWL                    0 %
+
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0019] Found 2795 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 123
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0004] Blockages: 0
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical      1417691       1384858          2.32%
+metal3     Horizontal    1933215       1917738          0.80%
+metal4     Vertical       902167        817762          9.36%
+metal5     Horizontal     902167        897165          0.55%
+metal6     Vertical       902167        886449          1.74%
+metal7     Horizontal     257762        221593          14.03%
+metal8     Vertical       257762        256686          0.42%
+metal9     Horizontal     128881        127806          0.83%
+metal10    Vertical       128881        127806          0.83%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 717785
+[INFO GRT-0198] Via related Steiner nodes: 16455
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 901401
+[INFO GRT-0112] Final usage 3D: 3547048
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+metal1               0             0            0.00%             0 /  0 /  0
+metal2         1384858        365003           26.36%             0 /  0 /  0
+metal3         1917738        403161           21.02%             0 /  0 /  0
+metal4          817762         34970            4.28%             0 /  0 /  0
+metal5          897165         21469            2.39%             0 /  0 /  0
+metal6          886449         18012            2.03%             0 /  0 /  0
+metal7          221593           152            0.07%             0 /  0 /  0
+metal8          256686            78            0.03%             0 /  0 /  0
+metal9          127806             0            0.00%             0 /  0 /  0
+metal10         127806             0            0.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          6637863        842845           12.70%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 2464686 um
+[INFO GRT-0014] Routed nets: 111396
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       34
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+[ERROR DRT-0305] Net zero_ of signal type GROUND is not routable by TritonRoute. Move to special nets.
+Error: physical.tcl, 43 DRT-0305

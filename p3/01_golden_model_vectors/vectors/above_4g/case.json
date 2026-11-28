@@ -1,0 +1,128 @@
+{
+  "format": "npu-v0-golden-v1",
+  "id": "above_4g",
+  "description": "Deterministic 1x2x9; padding byte=0",
+  "job": {
+    "m": 1,
+    "n": 2,
+    "k": 9,
+    "a_base": "0x0000000100100000",
+    "b_base": "0x0000000100400000",
+    "c_base": "0x0000000100700000"
+  },
+  "job_id": 1,
+  "address_bits": 64,
+  "dma_regions": [
+    [
+      "0x0000000100100000",
+      "0x0000000100100200"
+    ],
+    [
+      "0x0000000100400000",
+      "0x0000000100400200"
+    ],
+    [
+      "0x0000000100700000",
+      "0x0000000100700100"
+    ]
+  ],
+  "padding_byte": 0,
+  "seed": 32,
+  "a": [
+    [
+      -65,
+      -82,
+      58,
+      90,
+      54,
+      12,
+      -93,
+      116,
+      73
+    ]
+  ],
+  "b": [
+    [
+      -21,
+      -48
+    ],
+    [
+      38,
+      95
+    ],
+    [
+      -41,
+      -48
+    ],
+    [
+      -18,
+      27
+    ],
+    [
+      76,
+      112
+    ],
+    [
+      -123,
+      35
+    ],
+    [
+      13,
+      89
+    ],
+    [
+      10,
+      68
+    ],
+    [
+      -25,
+      -87
+    ]
+  ],
+  "expected_c": [
+    [
+      -4995,
+      -5296
+    ]
+  ],
+  "sizes": {
+    "m_tiles": 1,
+    "n_tiles": 1,
+    "k_chunks": 1,
+    "output_tiles": 1,
+    "a_bytes": 512,
+    "b_bytes": 512,
+    "c_bytes": 256,
+    "action_count": 5
+  },
+  "files": {
+    "a_rowmajor_i8.bin": {
+      "bytes": 9,
+      "sha256": "67dbf9a2a0c3eef6f3098c9776bdb189713376be211d4a0cb703ea9761f60b77"
+    },
+    "b_rowmajor_i8.bin": {
+      "bytes": 18,
+      "sha256": "6bdfd0bf4cefc17e6a96ad3d895dc591d006cb735b8ba59ba193e6ad61995bab"
+    },
+    "c_rowmajor_i32.bin": {
+      "bytes": 8,
+      "sha256": "a284be42c5810f2079c5262187805c32014bf79cd8580e0fbd7c0304a3493ce9"
+    },
+    "a_packed.bin": {
+      "bytes": 512,
+      "sha256": "bb2455bf71986f8dcf28dbdb609794fb9b20c521ea3605b9c88998ae9b4b68bd"
+    },
+    "b_packed.bin": {
+      "bytes": 512,
+      "sha256": "e21e63f39bac585e1e34c7d13ef79c8b20ae6c79be62358f051e74132839a487"
+    },
+    "c_packed.bin": {
+      "bytes": 256,
+      "sha256": "3fdd1f154b01a99590d53568856908c411e338d5055137f64005bb782fd4ce65"
+    },
+    "actions.json": {
+      "bytes": 3399,
+      "sha256": "833e6fa828bc33455e2eed52da7ffbe852d84d11a569d007f90b4cc0d7fc9ee5"
+    }
+  }
+}

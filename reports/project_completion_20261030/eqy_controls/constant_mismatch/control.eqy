@@ -1,0 +1,16 @@
+[gold]
+read_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/gold.il
+[gate]
+read_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/constant_mismatch/gate.il
+[match tiny]
+final-gold-match /^o$/
+gold-nomatch *
+[collect tiny]
+[collect *]
+group /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/
+join *
+[strategy pdr]
+use sby
+engine abc pdr
+option vcd_sim on
+timeout 120

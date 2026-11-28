@@ -1,0 +1,19 @@
+flowchart TD
+    I["IDLE"] -->|"START"| V["VALIDATE"]
+    V -->|"valid"| A["READ_A"]
+    V -->|"invalid"| E["ERROR"]
+    A -->|"complete"| B["READ_B"]
+    B -->|"complete"| C["COMPUTE / WAVE DRAIN"]
+    C -->|"more K"| A
+    C -->|"last K"| L["COLLECT"]
+    L --> W["WRITE_C / WAIT BRESP"]
+    W -->|"more tiles"| A
+    W -->|"last BRESP"| D["DONE"]
+    D -->|"W1C DONE"| I
+    E -->|"W1C ERROR"| I
+    A -.->|"SOFT_RESET"| Q["QUIESCE"]
+    B -.->|"SOFT_RESET"| Q
+    C -.->|"SOFT_RESET"| Q
+    L -.->|"SOFT_RESET"| Q
+    W -.->|"SOFT_RESET"| Q
+    Q -->|"active stage drained"| I

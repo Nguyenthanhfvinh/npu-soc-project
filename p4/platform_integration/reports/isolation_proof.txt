@@ -1,0 +1,1096 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/reports/isolation_proof.ys' --
+
+1. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv' to AST representation.
+Generating RTLIL representation for module `\npu_axi_isolation'.
+Warning: Replacing memory \wb with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62
+Warning: Replacing memory \wd with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv' to AST representation.
+Generating RTLIL representation for module `\npu_ddr_commit_fence'.
+Warning: Replacing memory \mask with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29
+Warning: Replacing memory \data with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv' to AST representation.
+Generating RTLIL representation for module `\isolation_proof'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \isolation_proof
+Used module:     \npu_ddr_commit_fence
+Used module:     \npu_axi_isolation
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \isolation_proof
+Used module:     \npu_ddr_commit_fence
+Used module:     \npu_axi_isolation
+Removed 0 unused modules.
+Module isolation_proof directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173 in module npu_ddr_commit_fence.
+Marked 1 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173 in module npu_ddr_commit_fence.
+Removed 1 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170 in module npu_ddr_commit_fence.
+Marked 1 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170 in module npu_ddr_commit_fence.
+Marked 4 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142 in module npu_ddr_commit_fence.
+Removed 1 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111 in module npu_axi_isolation.
+Marked 1 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111 in module npu_axi_isolation.
+Removed 1 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108 in module npu_axi_isolation.
+Marked 1 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108 in module npu_axi_isolation.
+Marked 6 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66 in module npu_axi_isolation.
+Removed a total of 4 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 17 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$211'.
+  Set init value: \epoch = 0
+Found init rule in `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$210'.
+  Set init value: \ack = 1'0
+Found init rule in `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$209'.
+  Set init value: \iso = 1'0
+Found init rule in `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$208'.
+  Set init value: \rst = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+Found async reset \rst_ni in `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~39 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$211'.
+Creating decoders for process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$210'.
+Creating decoders for process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$209'.
+Creating decoders for process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$208'.
+Creating decoders for process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+     1/6: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:18$201_EN
+     2/6: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:17$197_EN
+     3/6: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:16$189_EN
+     4/6: $0\epoch[31:0]
+     5/6: $0\ack[0:0]
+     6/6: $0\iso[0:0]
+Creating decoders for process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173'.
+     1/1: $1$mem2reg_rd$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:21$115_DATA[7:0]$175
+Creating decoders for process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170'.
+     1/1: $1$mem2reg_rd$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:20$114_DATA[63:0]$172
+Creating decoders for process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+     1/49: $2$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_ADDR[3:0]$156
+     2/49: $2$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_DATA[7:0]$157
+     3/49: $2$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_ADDR[3:0]$154
+     4/49: $2$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_DATA[63:0]$155
+     5/49: $1$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_DATA[7:0]$151
+     6/49: $1$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_ADDR[3:0]$150
+     7/49: $1$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_DATA[63:0]$149
+     8/49: $1$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_ADDR[3:0]$148
+     9/49: $0\mask[15][7:0]
+    10/49: $0\mask[14][7:0]
+    11/49: $0\mask[13][7:0]
+    12/49: $0\mask[12][7:0]
+    13/49: $0\mask[11][7:0]
+    14/49: $0\mask[10][7:0]
+    15/49: $0\mask[9][7:0]
+    16/49: $0\mask[8][7:0]
+    17/49: $0\mask[7][7:0]
+    18/49: $0\mask[6][7:0]
+    19/49: $0\mask[5][7:0]
+    20/49: $0\mask[4][7:0]
+    21/49: $0\mask[3][7:0]
+    22/49: $0\mask[2][7:0]
+    23/49: $0\mask[1][7:0]
+    24/49: $0\mask[0][7:0]
+    25/49: $0\data[15][63:0]
+    26/49: $0\data[14][63:0]
+    27/49: $0\data[13][63:0]
+    28/49: $0\data[12][63:0]
+    29/49: $0\data[11][63:0]
+    30/49: $0\data[10][63:0]
+    31/49: $0\data[9][63:0]
+    32/49: $0\data[8][63:0]
+    33/49: $0\data[7][63:0]
+    34/49: $0\data[6][63:0]
+    35/49: $0\data[5][63:0]
+    36/49: $0\data[4][63:0]
+    37/49: $0\data[3][63:0]
+    38/49: $0\data[2][63:0]
+    39/49: $0\data[1][63:0]
+    40/49: $0\data[0][63:0]
+    41/49: $0\owner_epoch[31:0]
+    42/49: $0\index_q[4:0]
+    43/49: $0\count[4:0]
+    44/49: $0\len[7:0]
+    45/49: $0\addr[47:0]
+    46/49: $0\b_reported[0:0]
+    47/49: $0\active[0:0]
+    48/49: $0\have_aw[0:0]
+    49/49: $0\bvalid_o[0:0]
+Creating decoders for process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111'.
+     1/1: $1$mem2reg_rd$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:31$2_DATA[7:0]$113
+Creating decoders for process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108'.
+     1/1: $1$mem2reg_rd$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:31$1_DATA[63:0]$110
+Creating decoders for process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+     1/62: $2$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_ADDR[3:0]$90
+     2/62: $2$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_DATA[7:0]$91
+     3/62: $2$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_ADDR[3:0]$88
+     4/62: $2$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_DATA[63:0]$89
+     5/62: $1$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_DATA[7:0]$75
+     6/62: $1$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_ADDR[3:0]$74
+     7/62: $1$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_DATA[63:0]$73
+     8/62: $1$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_ADDR[3:0]$72
+     9/62: $0\wb[15][7:0]
+    10/62: $0\wb[14][7:0]
+    11/62: $0\wb[13][7:0]
+    12/62: $0\wb[12][7:0]
+    13/62: $0\wb[11][7:0]
+    14/62: $0\wb[10][7:0]
+    15/62: $0\wb[9][7:0]
+    16/62: $0\wb[8][7:0]
+    17/62: $0\wb[7][7:0]
+    18/62: $0\wb[6][7:0]
+    19/62: $0\wb[5][7:0]
+    20/62: $0\wb[4][7:0]
+    21/62: $0\wb[3][7:0]
+    22/62: $0\wb[2][7:0]
+    23/62: $0\wb[1][7:0]
+    24/62: $0\wb[0][7:0]
+    25/62: $0\wd[15][63:0]
+    26/62: $0\wd[14][63:0]
+    27/62: $0\wd[13][63:0]
+    28/62: $0\wd[12][63:0]
+    29/62: $0\wd[11][63:0]
+    30/62: $0\wd[10][63:0]
+    31/62: $0\wd[9][63:0]
+    32/62: $0\wd[8][63:0]
+    33/62: $0\wd[7][63:0]
+    34/62: $0\wd[6][63:0]
+    35/62: $0\wd[5][63:0]
+    36/62: $0\wd[4][63:0]
+    37/62: $0\wd[3][63:0]
+    38/62: $0\wd[2][63:0]
+    39/62: $0\wd[1][63:0]
+    40/62: $0\wd[0][63:0]
+    41/62: $0\bi[1:0]
+    42/62: $0\br[1:0]
+    43/62: $0\ri[1:0]
+    44/62: $0\rr[1:0]
+    45/62: $0\rd[63:0]
+    46/62: $0\bv[0:0]
+    47/62: $0\rl[0:0]
+    48/62: $0\rv[0:0]
+    49/62: $0\ws[4:0]
+    50/62: $0\wc[4:0]
+    51/62: $0\wn[7:0]
+    52/62: $0\wa[47:0]
+    53/62: $0\aw_sent[0:0]
+    54/62: $0\forwarding[0:0]
+    55/62: $0\aw_have[0:0]
+    56/62: $0\rseen[8:0]
+    57/62: $0\rn[7:0]
+    58/62: $0\ra[47:0]
+    59/62: $0\read_active[0:0]
+    60/62: $0\ar_offer[0:0]
+    61/62: $0\dropped_b_o[31:0]
+    62/62: $0\dropped_r_o[31:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\npu_ddr_commit_fence.$mem2reg_rd$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:21$115_DATA' from process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173'.
+No latch inferred for signal `\npu_ddr_commit_fence.$mem2reg_rd$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:20$114_DATA' from process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170'.
+No latch inferred for signal `\npu_axi_isolation.$mem2reg_rd$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:31$2_DATA' from process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111'.
+No latch inferred for signal `\npu_axi_isolation.$mem2reg_rd$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:31$1_DATA' from process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\isolation_proof.\rst' using process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+  created $dff cell `$procdff$1316' with positive edge clock.
+Creating register for signal `\isolation_proof.\iso' using process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+  created $dff cell `$procdff$1317' with positive edge clock.
+Creating register for signal `\isolation_proof.\ack' using process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+  created $dff cell `$procdff$1318' with positive edge clock.
+Creating register for signal `\isolation_proof.\epoch' using process `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+  created $dff cell `$procdff$1319' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\bvalid_o' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1324' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\have_aw' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1329' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\active' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1334' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\b_reported' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1339' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\addr' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1344' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\len' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1349' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\count' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1354' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\index_q' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1359' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\owner_epoch' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1364' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.\data[0]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1371' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[1]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1378' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[2]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1385' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[3]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1392' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[4]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1399' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[5]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1406' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[6]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1413' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[7]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1420' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[8]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1427' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[9]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1434' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[10]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1441' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[11]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1448' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[12]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1455' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[13]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1462' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[14]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1469' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\data[15]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1476' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[0]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1483' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[1]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1490' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[2]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1497' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[3]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1504' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[4]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1511' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[5]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1518' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[6]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1525' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[7]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1532' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[8]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1539' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[9]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1546' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[10]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1553' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[11]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1560' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[12]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1567' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[13]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1574' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[14]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1581' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.\mask[15]' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $dff cell `$procdff$1588' with positive edge clock.
+Creating register for signal `\npu_ddr_commit_fence.$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_ADDR' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1593' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.$mem2reg_wr$\data$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$116_DATA' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1598' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_ADDR' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1603' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_commit_fence.$mem2reg_wr$\mask$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$117_DATA' using process `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+  created $adff cell `$procdff$1608' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\dropped_r_o' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1613' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\dropped_b_o' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1618' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\ar_offer' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1623' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\read_active' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1628' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\ra' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1633' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rn' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1638' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rseen' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1643' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\aw_have' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1648' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\forwarding' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1653' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\aw_sent' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1658' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\wa' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1663' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\wn' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1668' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\wc' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1673' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\ws' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1678' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rv' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1683' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rl' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1688' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\bv' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1693' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rd' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1698' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\rr' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1703' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\ri' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1708' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\br' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1713' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\bi' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1718' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.\wd[0]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1725' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[1]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1732' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[2]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1739' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[3]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1746' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[4]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1753' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[5]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1760' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[6]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1767' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[7]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1774' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[8]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1781' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[9]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1788' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[10]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1795' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[11]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1802' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[12]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1809' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[13]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1816' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[14]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1823' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wd[15]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1830' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[0]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1837' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[1]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1844' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[2]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1851' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[3]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1858' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[4]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1865' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[5]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1872' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[6]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1879' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[7]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1886' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[8]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1893' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[9]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1900' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[10]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1907' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[11]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1914' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[12]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1921' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[13]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1928' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[14]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1935' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.\wb[15]' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $dff cell `$procdff$1942' with positive edge clock.
+Creating register for signal `\npu_axi_isolation.$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_ADDR' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1947' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$3_DATA' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1952' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_ADDR' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1957' with positive edge clock and positive level reset.
+Creating register for signal `\npu_axi_isolation.$mem2reg_wr$\wb$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$4_DATA' using process `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+  created $adff cell `$procdff$1962' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$211'.
+Removing empty process `isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$210'.
+Removing empty process `isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$209'.
+Removing empty process `isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:7$208'.
+Found and cleaned up 4 empty switches in `\isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+Removing empty process `isolation_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:11$182'.
+Found and cleaned up 1 empty switch in `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173'.
+Removing empty process `npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$173'.
+Found and cleaned up 1 empty switch in `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170'.
+Removing empty process `npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:0$170'.
+Found and cleaned up 10 empty switches in `\npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+Removing empty process `npu_ddr_commit_fence.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:25$142'.
+Found and cleaned up 1 empty switch in `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111'.
+Removing empty process `npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$111'.
+Found and cleaned up 1 empty switch in `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108'.
+Removing empty process `npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:0$108'.
+Found and cleaned up 21 empty switches in `\npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+Removing empty process `npu_axi_isolation.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:42$66'.
+Cleaned up 39 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+<suppressed ~2 debug messages>
+Optimizing module npu_ddr_commit_fence.
+<suppressed ~96 debug messages>
+Optimizing module npu_axi_isolation.
+<suppressed ~121 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module npu_ddr_commit_fence.
+Deleting now unused module npu_axi_isolation.
+<suppressed ~2 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+<suppressed ~30 debug messages>
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+Removed 567 unused cells and 1049 unused wires.
+<suppressed ~653 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module isolation_proof...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+<suppressed ~78 debug messages>
+Removed a total of 26 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\f.$procmux$719: \f.bvalid_o -> 1'0
+      Replacing known input bits on port A of cell $flatten\f.$procmux$717: \f.bvalid_o -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+Removed 0 unused cells and 48 unused wires.
+<suppressed ~21 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+4.8.14. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:15$188 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:65$100 ($add).
+Removed top 27 bits (of 32) from port Y of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:65$100 ($add).
+Removed top 4 bits (of 9) from port A of cell isolation_proof.$flatten\g.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:63$96 ($eq).
+Removed top 1 bits (of 9) from port A of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:63$95 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:63$95 ($add).
+Removed top 23 bits (of 32) from port Y of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:63$95 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$92 ($add).
+Removed top 27 bits (of 32) from port Y of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$92 ($add).
+Removed top 27 bits (of 32) from port B of cell isolation_proof.$flatten\g.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:28$28 ($lt).
+Removed top 28 bits (of 32) from port A of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:25$11 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:25$11 ($add).
+Removed top 27 bits (of 32) from port Y of cell isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:25$11 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:35$166 ($add).
+Removed top 26 bits (of 32) from port Y of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:35$166 ($add).
+Removed top 4 bits (of 9) from port A of cell isolation_proof.$flatten\f.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:30$162 ($eq).
+Removed top 1 bits (of 9) from port A of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:30$161 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:30$161 ($add).
+Removed top 23 bits (of 32) from port Y of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:30$161 ($add).
+Removed top 31 bits (of 32) from port B of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$158 ($add).
+Removed top 27 bits (of 32) from port Y of cell isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$158 ($add).
+Removed top 27 bits (of 32) from port B of cell isolation_proof.$flatten\f.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:17$123 ($lt).
+Removed top 27 bits (of 32) from wire isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:29$158_Y.
+Removed top 23 bits (of 32) from wire isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:30$161_Y.
+Removed top 26 bits (of 32) from wire isolation_proof.$flatten\f.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:35$166_Y.
+Removed top 27 bits (of 32) from wire isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:25$11_Y.
+Removed top 27 bits (of 32) from wire isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:62$92_Y.
+Removed top 23 bits (of 32) from wire isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:63$95_Y.
+Removed top 27 bits (of 32) from wire isolation_proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:65$100_Y.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Printing statistics.
+
+=== isolation_proof ===
+
+   Number of wires:                240
+   Number of wire bits:           1193
+   Number of public wires:         111
+   Number of public wire bits:     611
+   Number of ports:                  1
+   Number of port bits:              1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                179
+     $add                            8
+     $adff                          18
+     $anyseq                         6
+     $check                          3
+     $dff                            4
+     $eq                             5
+     $logic_and                     43
+     $logic_not                     15
+     $logic_or                       6
+     $lt                             4
+     $mux                           63
+     $reduce_bool                    1
+     $scopeinfo                      2
+     $sub                            1
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module isolation_proof...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+Replacing isolation_proof.$flatten\f.$procdff$1324 ($adff): ARST=\rst, D=$flatten\f.$0\bvalid_o[0:0], Q=\f.bvalid_o
+Replacing isolation_proof.$flatten\f.$procdff$1329 ($adff): ARST=\rst, D=$flatten\f.$0\have_aw[0:0], Q=\f.have_aw
+Replacing isolation_proof.$flatten\f.$procdff$1334 ($adff): ARST=\rst, D=$flatten\f.$0\active[0:0], Q=\f.active
+Replacing isolation_proof.$flatten\f.$procdff$1339 ($adff): ARST=\rst, D=$flatten\f.$0\b_reported[0:0], Q=\f.b_reported
+Replacing isolation_proof.$flatten\f.$procdff$1349 ($adff): ARST=\rst, D=$flatten\f.$0\len[7:0], Q=\f.len
+Replacing isolation_proof.$flatten\f.$procdff$1354 ($adff): ARST=\rst, D=$flatten\f.$0\count[4:0], Q=\f.count
+Replacing isolation_proof.$flatten\f.$procdff$1359 ($adff): ARST=\rst, D=$flatten\f.$0\index_q[4:0], Q=\f.index_q
+Replacing isolation_proof.$flatten\f.$procdff$1364 ($adff): ARST=\rst, D=$flatten\f.$0\owner_epoch[31:0], Q=\f.owner_epoch
+Replacing isolation_proof.$flatten\g.$procdff$1623 ($adff): ARST=\rst, D=$flatten\g.$0\ar_offer[0:0], Q=\g.ar_offer
+Replacing isolation_proof.$flatten\g.$procdff$1628 ($adff): ARST=\rst, D=$flatten\g.$0\read_active[0:0], Q=\g.read_active
+Replacing isolation_proof.$flatten\g.$procdff$1648 ($adff): ARST=\rst, D=$flatten\g.$0\aw_have[0:0], Q=\g.aw_have
+Replacing isolation_proof.$flatten\g.$procdff$1653 ($adff): ARST=\rst, D=$flatten\g.$0\forwarding[0:0], Q=\g.forwarding
+Replacing isolation_proof.$flatten\g.$procdff$1658 ($adff): ARST=\rst, D=$flatten\g.$0\aw_sent[0:0], Q=\g.aw_sent
+Replacing isolation_proof.$flatten\g.$procdff$1668 ($adff): ARST=\rst, D=$flatten\g.$0\wn[7:0], Q=\g.wn
+Replacing isolation_proof.$flatten\g.$procdff$1673 ($adff): ARST=\rst, D=$flatten\g.$0\wc[4:0], Q=\g.wc
+Replacing isolation_proof.$flatten\g.$procdff$1678 ($adff): ARST=\rst, D=$flatten\g.$0\ws[4:0], Q=\g.ws
+Replacing isolation_proof.$flatten\g.$procdff$1693 ($adff): ARST=\rst, D=$flatten\g.$0\bv[0:0], Q=\g.bv
+Replacing isolation_proof.$flatten\g.$procdff$1718 ($adff): ARST=\rst, D=$flatten\g.$0\bi[1:0], Q=\g.bi
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1319 ($dff) from module isolation_proof (D = $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/isolation_proof.sv:15$188_Y, Q = \epoch).
+Adding EN signal on $procdff$1318 ($dff) from module isolation_proof (D = 1'1, Q = \ack).
+Adding EN signal on $procdff$1317 ($dff) from module isolation_proof (D = 1'1, Q = \iso).
+Adding SRST signal on $flatten\g.$procdff$1623 ($sdff) from module isolation_proof (D = \g.ar_offer, Q = $auto$async2sync.cc:228:execute$2006, rval = 1'0).
+Adding SRST signal on $flatten\g.$procdff$1648 ($sdff) from module isolation_proof (D = $flatten\g.$procmux$1272_Y, Q = $auto$async2sync.cc:228:execute$2010, rval = 1'0).
+Adding SRST signal on $flatten\g.$procdff$1668 ($sdff) from module isolation_proof (D = \g.wn [7:4], Q = $auto$async2sync.cc:228:execute$2016 [7:4], rval = 4'0000).
+Adding SRST signal on $flatten\g.$procdff$1673 ($sdff) from module isolation_proof (D = $flatten\g.$procmux$1244_Y, Q = $auto$async2sync.cc:228:execute$2018, rval = 5'00000).
+Adding SRST signal on $flatten\g.$procdff$1678 ($sdff) from module isolation_proof (D = $flatten\g.$procmux$1233_Y, Q = $auto$async2sync.cc:228:execute$2020, rval = 5'00000).
+Adding SRST signal on $flatten\g.$procdff$1693 ($sdff) from module isolation_proof (D = $flatten\g.$procmux$1205_Y, Q = $auto$async2sync.cc:228:execute$2022, rval = 1'0).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+Removed 18 unused cells and 23 unused wires.
+<suppressed ~19 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+6.23. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \isolation_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \isolation_proof.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\isolation_proof'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \isolation_proof..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module isolation_proof.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$1984 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$1976 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$1982 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$1988 = 1'1
+Import set-constraint from init attribute: \ack = 1'0
+Import set-constraint from init attribute: \epoch = 0
+Import set-constraint from init attribute: \iso = 1'0
+Import set-constraint from init attribute: \rst = 1'0
+Final init constraint equation: { $auto$async2sync.cc:228:execute$2024 $auto$async2sync.cc:228:execute$2014 $auto$async2sync.cc:228:execute$2012 $auto$async2sync.cc:228:execute$2008 $auto$async2sync.cc:228:execute$2004 $auto$async2sync.cc:228:execute$2002 $auto$async2sync.cc:228:execute$2000 $auto$async2sync.cc:228:execute$1998 $auto$async2sync.cc:228:execute$1996 $auto$async2sync.cc:228:execute$1994 $auto$async2sync.cc:228:execute$1992 $auto$async2sync.cc:228:execute$1990 $auto$async2sync.cc:228:execute$2022 $auto$async2sync.cc:228:execute$2020 $auto$async2sync.cc:228:execute$2018 $auto$async2sync.cc:228:execute$2016 [3:0] $auto$async2sync.cc:228:execute$2016 [7:4] $auto$async2sync.cc:228:execute$2010 $auto$async2sync.cc:228:execute$2006 \rst \iso \epoch \ack $auto$async2sync.cc:110:execute$1988 $auto$async2sync.cc:110:execute$1982 $auto$async2sync.cc:110:execute$1976 $auto$async2sync.cc:101:execute$1984 } = 119'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 13:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 14:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 15:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 16:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 17:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 18:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 19:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 20:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 21:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 22:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 23:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 24:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 25:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 26:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 27:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 28:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 29:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 30:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 31:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 32:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 33:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 34:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 35:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 36:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 37:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 38:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 39:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Setting up time step 40:
+Final constraint equation: { } = { }
+Imported 198 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$1976 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1982 when $auto$async2sync.cc:101:execute$1984.
+Import proof for assert: $auto$async2sync.cc:110:execute$1988 when $auto$async2sync.cc:101:execute$1984.
+
+Solving problem with 144794 variables and 394377 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

@@ -1,0 +1,50 @@
+{
+  "status": "PASS_LOCAL_MNIST_APP",
+  "validated_utc": "2026-11-18T17:33:23.755310+00:00",
+  "test_count": 10,
+  "test_returncode": 0,
+  "test_log_sha256": "3ead2339560294bc10e224c172f060e31ec9d5d12183b9e0231c5bbcc75dca65",
+  "sources_sha256": {
+    "MO_APP_MNIST.cmd": "0c9a45a74f69458db24c2def25feafd7dbea0e260568673890108348057e03e9",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\app.py": "3da62b2d53d3d8fa2d40a3ab227d6bc4f79e0b93ee60aeabd69b2f0f1568599d",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\audit_integrity.py": "c94c6164796eef69a373860b1c9cb4a9b6aca7470e231d5cb583c6974339fd10",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\audit_repeatability.py": "68a5dea047ebb5c94b598387726ec29a35315c117a22307e4856f2014a92eec5",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\benchmark_suite.py": "230dd6366150f8187c18726560a2f832e2ba80654176a5fd5c8a9b4bb45a3149",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\build_verified_simulator.py": "436ea7c2947b97f7d7e540baeaadacbec753c55ba16d05d58f4cc1874bbb8a07",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\capture_preview.py": "d49ec161d55debba99c41e9922bfe84c2584f19d1b335ca6f538ef5c33cac96c",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\firmware.c": "f496de29d27c61db3dc4e2eb27ff08017155003c6472836c433697e1b6d0cffb",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\model.py": "c6c3139e64fc50674dd38aaf382f3263d9efc46832af6aef8fa2374f38600572",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\preprocess.py": "5ff7f24400904071664c70dc3748274743c308802db91612a311e6c25619c07b",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\publish_audit_report.py": "eb18751719a4e5e6d2b40146502bd2711b608f8c53221338a8a2adb0d899435d",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\README.md": "9c522f9cd6ac41c9e4950fe003f946be40e34fd82195bb6e93f2ada6a026f8cd",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\rtl_backend.py": "a5764fbc7409b01e592e0aeb12dd94d3eb9ba231ae7db1ca618264a6fb4edbff",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\run.cmd": "0abfef5d7b4d5bf5ed6ee3ed471df14253f3935d1a8bd7d830342e2402335502",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\simulator_binding.py": "916ff6b64a27de7e92d5def4cd33067d2940a841b7b6f836f5fd7a7ad7088f00",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\test_app.py": "52990b106e9fbde994be91837bcd3a906ceb4b90e3a066ae13e78dad11fa264b",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\verify_interactive.py": "09503e69a53fad6f77bedb139333cc0a8cef0b2f96f7254a4f524bcd2b1a3488",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\verify_package.py": "da60cc9b7e5f6e6bf98c5b478257a8fff7b686e365a3104079da79ee5554e643"
+  },
+  "interactive_sha256": "615343403c81a49a3f33e6f376ef0840603dea898339d657574bf80b1b2c2a03",
+  "measured_runs": [
+    {
+      "file": "runs\\validation_mlp\\result.json",
+      "sha256": "243b187c66c629bfff335cf6bcf1cd2dce4da81e951d40174eb964adabb3ad0d",
+      "model": "mlp",
+      "speedup": 2.194375846743807
+    },
+    {
+      "file": "runs\\validation_cnn\\result.json",
+      "sha256": "0235f814d934790bff58d5e1e76c034cba7bb99a9381b98dea9cdfa1af427959",
+      "model": "cnn",
+      "speedup": 1.133967684021544
+    },
+    {
+      "file": "runs\\20261118_234206_9b3c15\\result.json",
+      "sha256": "a8108734f21d0fa80571f412772c05a02a877634d7421fb51c95d99e057a3457",
+      "model": "mlp",
+      "speedup": 2.19405679415822
+    }
+  ],
+  "independent_audit_sha256": "09b836522b6edc94fb2198bab7912533ebecfdeba55ef2c8af4a0f474fac2808",
+  "scope": "Windows desktop app and actual baseline CVA6/NPU RTL network inference; not FPGA board execution"
+}

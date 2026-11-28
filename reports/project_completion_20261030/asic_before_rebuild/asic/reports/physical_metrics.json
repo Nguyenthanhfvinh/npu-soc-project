@@ -1,0 +1,9 @@
+{
+  "router_violation_count": 0,
+  "antenna_diodes": {
+    "cell": "ANTENNA_X1",
+    "clk_i": 24,
+    "rvalid_i": 2
+  },
+  "timing": "See postroute_timing.json; timing is rerun after promotion"
+}

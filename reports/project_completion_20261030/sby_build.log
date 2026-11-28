@@ -1,0 +1,7 @@
+mkdir -p /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin
+mkdir -p /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/python3
+cp sbysrc/sby_*.py /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/python3/
+sed -e 's|##yosys-program-prefix##|"''"|' < sbysrc/sby_core.py > /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/python3/sby_core.py
+sed -e 's|##yosys-sys-path##|sys.path += [os.path.dirname(__file__) + p for p in ["/share/python3", "/../share/yosys/python3"]]|;' \
+	-e "s|##yosys-release-version##|release_version = 'SBY v0.52'|;" < sbysrc/sby.py > /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/sby
+chmod +x /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/sby

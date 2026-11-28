@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NOT_PROMOTED",
+  "scope": "Private parallel address-validation prototype; no canonical RTL changes",
+  "assumptions": [
+    "Address lemmas use positive spans; invalid shapes have priority error 1",
+    "Overlap/range lemmas apply after overflow checks, as in the CSR error priority"
+  ],
+  "files": {
+    "reports/project_completion_20261030/prepare_parallel_csr_20261101.py": "907e6ecc89ae5d0aa6fd98862fb1827e4b29cd1a8135c5884274e6cd1cd3d43f",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61"
+  }
+}

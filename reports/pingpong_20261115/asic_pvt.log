@@ -1,0 +1,56 @@
+physical source/artifact integrity PASS
+physical source/artifact integrity PASS
+Extracted postroute timing evidence PASS; multi-corner/reset sign-off OPEN
+{
+  "status": "TIMING_OPEN_THREE_PVT_SAME_RC",
+  "corners": {
+    "typ": {
+      "voltage": 1.1,
+      "temperature_c": 25.0,
+      "process": 1.0,
+      "operating_condition": "typical",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": 5.412118462,
+        "hold_wns_ns": 0.001536882,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": true
+    },
+    "slow": {
+      "voltage": 0.95,
+      "temperature_c": 125.0,
+      "process": 1.0,
+      "operating_condition": "slow",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": -5.90952104,
+        "hold_wns_ns": 0.108547285,
+        "setup_tns_ns": -4366.063545393
+      },
+      "timing_met": false
+    },
+    "fast": {
+      "voltage": 1.25,
+      "temperature_c": 0.0,
+      "process": 1.0,
+      "operating_condition": "fast",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": 6.478652909,
+        "hold_wns_ns": -0.038408888,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": false
+    }
+  }
+}

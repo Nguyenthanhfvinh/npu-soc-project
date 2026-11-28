@@ -1,0 +1,14 @@
+flowchart TB
+    CS["P2-01 ABI / P2-04 Stage Controller"]
+    ASRAM["A SRAM 64 x 64b / read latency 1"]
+    BSRAM["B SRAM 64 x 64b / read latency 1"]
+    FEED["Operand Feeder: skew A by row i, B by col j; K/M/N masks"]
+    ARRAY["8 x 8 PE Array: signed 8x8 MAC; INT32 accumulator per PE"]
+    COL["Output Collector: 32 x 64b write cycles"]
+    CBUF["Packed C SRAM 256 B; padding zero"]
+    ASRAM --> FEED
+    BSRAM --> FEED
+    FEED --> ARRAY --> COL --> CBUF
+    CS -.->|start / reset_acc / valid_k / CE| FEED
+    ARRAY -.->|compute_done| CS
+    COL -.->|collect_done| CS

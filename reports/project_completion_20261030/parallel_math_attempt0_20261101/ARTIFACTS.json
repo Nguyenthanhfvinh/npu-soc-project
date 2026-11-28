@@ -1,0 +1,20 @@
+{
+  "scope": "Initial harness expected a suppressed -verify stdout marker; native negative VCD exists; no DUT promotion",
+  "files": {
+    "reports/project_completion_20261030/check_parallel_csr_math_20261101.py": "f0d90b84b1b7ed28cd16bab7a464caf6e12957716b904ee7883ca0188c61d36c",
+    "reports/project_completion_20261030/PARALLEL_CSR_MATH_20261101.json": "1e784e31550a2a3aaf49c526242d164f43d203862c31f71ca19b33f003bb8c2d",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.log": "83c9b06398f5dd52552129b895d7d1d1a8e44c86635a454d19197e4a5711766f",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.vcd": "3b72fb2c38c763c7a0971db8363b4cab09c2dcc690581b54e5400a3ed435e00d",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.ys": "cd690793bb782d6e87db97b8132b3b31db8a3401a4a3054b86142176eca73b38",
+    "asic/build/parallel_csr_20261101/fit_eq.log": "e7fdb0d748d009c322e255e7a4a018765075f5467aac4f016a6f835df3b54cea",
+    "asic/build/parallel_csr_20261101/fit_eq.ys": "aed6799161ef334a1be0d44410321159c9f6b54e73b4a09ef5f8ceaeff8b2b87",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/overflow_eq.log": "9fef09133fde06b220739f1aad34eea169f4b40a7608aac1cfe0ffd3908356c8",
+    "asic/build/parallel_csr_20261101/overflow_eq.ys": "762e92f5c4f8dc666e56c3fe1a0471d002be4d60a5065b93304ff7ec89c6c79f",
+    "asic/build/parallel_csr_20261101/overlap_eq.log": "23c3b1ee940305aad6119222b29c86e1679bfeb51d6bd8d5df28930c7fcbb3ee",
+    "asic/build/parallel_csr_20261101/overlap_eq.ys": "d6616cfff625e2be0a1752c649d87c8b1ff74b4ce52cc9b47d89030386a2ba4d",
+    "asic/build/parallel_csr_20261101/PREPARATION.json": "fdf8d9f1603d03c0e7105c12525d52a1b064a143405082cf988ee3956699db0e",
+    "asic/build/parallel_csr_20261101/strict_lemmas.sv": "934b7e97a99f3eaede54cbdbbacf465af14a3877d091ff4117c24c322070a17a"
+  }
+}

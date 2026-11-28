@@ -1,0 +1,13 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+define_corners corner1 [corner2] ... 
+read_liberty [-corner corner] [-min] [-max] [-infer_latches] filename 
+repair_timing [-setup] [-hold] [-recover_power percent_of_paths_with_slack]
+   [-setup_margin setup_margin] [-hold_margin hold_margin]
+   [-slack_margin slack_margin] [-libraries libs] [-allow_setup_violations]
+   [-skip_pin_swap] [-skip_gate_cloning] [-skip_buffering]
+   [-skip_buffer_removal] [-skip_last_gasp] [-repair_tns tns_end_percent]
+   [-max_passes passes] [-max_buffer_percent buffer_percent]
+   [-max_utilization util] [-match_cell_footprint] [-verbose] 

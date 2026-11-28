@@ -1,0 +1,22 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P104X', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/04_control_csr_integration/reports/P104X_normal.json']
+Started UTC: 2026-10-18T10:55:29.372091+00:00
+Finished UTC: 2026-10-18T10:55:29.792311+00:00
+Return code: 0
+test_32_shapes_verify_every_stage_and_ddr (cleanup_P104X.IntegrationTests.test_32_shapes_verify_every_stage_and_ddr) ... ok
+test_bad_shape_controller_rejects_before_any_ddr (cleanup_P104X.IntegrationTests.test_bad_shape_controller_rejects_before_any_ddr) ... ok
+test_corrupt_each_action_field_detected (cleanup_P104X.IntegrationTests.test_corrupt_each_action_field_detected) ... ok
+test_ddr_payload_corruption_detected_by_golden (cleanup_P104X.IntegrationTests.test_ddr_payload_corruption_detected_by_golden) ... ok
+test_fault_after_first_output_tile_no_following_write (cleanup_P104X.IntegrationTests.test_fault_after_first_output_tile_no_following_write) ... ok
+test_full_cnn_conv_shape_676x8x9 (cleanup_P104X.IntegrationTests.test_full_cnn_conv_shape_676x8x9) ... ok
+test_mutated_tile_address_fails_before_ddr_access (cleanup_P104X.IntegrationTests.test_mutated_tile_address_fails_before_ddr_access) ... ok
+test_read_fault_stops_future_actions (cleanup_P104X.IntegrationTests.test_read_fault_stops_future_actions) ... ok
+test_reset_during_read_drains_one_action_and_stops (cleanup_P104X.IntegrationTests.test_reset_during_read_drains_one_action_and_stops) ... ok
+test_reset_during_write_drains_no_done (cleanup_P104X.IntegrationTests.test_reset_during_write_drains_no_done) ... ok
+test_write_fault_stops_without_done (cleanup_P104X.IntegrationTests.test_write_fault_stops_without_done) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.248s
+
+OK
+
+STDERR:

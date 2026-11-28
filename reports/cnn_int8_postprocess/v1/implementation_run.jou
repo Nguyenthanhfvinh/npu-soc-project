@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Fri Nov 27 15:04:13 2026
+# Process ID         : 45252
+# Current directory  : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1
+# Command line       : vivado.exe -mode batch -source D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\fpga\zedboard\scripts\build_zedboard_soc.tcl -log implementation_run.log -journal implementation_run.jou -tclargs 100 D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\v1
+# Log file           : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1/implementation_run.log
+# Journal file       : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1\implementation_run.jou
+# Running On         : Thinkbook
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16833 MB
+# Swap memory        : 11274 MB
+# Total Virtual      : 28107 MB
+# Available Virtual  : 6856 MB
+#-----------------------------------------------------------
+source {D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\fpga\zedboard\scripts\build_zedboard_soc.tcl}

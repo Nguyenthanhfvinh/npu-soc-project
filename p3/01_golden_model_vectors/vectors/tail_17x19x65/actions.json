@@ -1,0 +1,2765 @@
+[
+  {
+    "index": 0,
+    "kind": "READ_A",
+    "tile": 0,
+    "chunk": 0,
+    "addr": "0x0000000000100000",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 0,
+      "addr": "0x0000000000100000",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "kind": "READ_B",
+    "tile": 0,
+    "chunk": 0,
+    "addr": "0x0000000000400000",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 0,
+      "addr": "0x0000000000400000",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "kind": "COMPUTE",
+    "tile": 0,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 3,
+    "kind": "READ_A",
+    "tile": 0,
+    "chunk": 1,
+    "addr": "0x0000000000100200",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 1,
+      "addr": "0x0000000000100200",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "kind": "READ_B",
+    "tile": 0,
+    "chunk": 1,
+    "addr": "0x0000000000400200",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 1,
+      "addr": "0x0000000000400200",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "kind": "COMPUTE",
+    "tile": 0,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 6,
+    "kind": "COLLECT",
+    "tile": 0,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 7,
+    "kind": "WRITE_C",
+    "tile": 0,
+    "chunk": null,
+    "addr": "0x0000000000700000",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 0,
+      "chunk": 0,
+      "addr": "0x0000000000700000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "kind": "READ_A",
+    "tile": 1,
+    "chunk": 0,
+    "addr": "0x0000000000100400",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 0,
+      "addr": "0x0000000000100400",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100400",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100480",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100500",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100580",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "kind": "READ_B",
+    "tile": 1,
+    "chunk": 0,
+    "addr": "0x0000000000400400",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 0,
+      "addr": "0x0000000000400400",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400400",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400480",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400500",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400580",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "kind": "COMPUTE",
+    "tile": 1,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 11,
+    "kind": "READ_A",
+    "tile": 1,
+    "chunk": 1,
+    "addr": "0x0000000000100600",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 1,
+      "addr": "0x0000000000100600",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100600",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100680",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100700",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100780",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "kind": "READ_B",
+    "tile": 1,
+    "chunk": 1,
+    "addr": "0x0000000000400600",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 1,
+      "addr": "0x0000000000400600",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400600",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400680",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400700",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400780",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "kind": "COMPUTE",
+    "tile": 1,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 14,
+    "kind": "COLLECT",
+    "tile": 1,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 15,
+    "kind": "WRITE_C",
+    "tile": 1,
+    "chunk": null,
+    "addr": "0x0000000000700100",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 1,
+      "chunk": 0,
+      "addr": "0x0000000000700100",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "kind": "READ_A",
+    "tile": 2,
+    "chunk": 0,
+    "addr": "0x0000000000100800",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 0,
+      "addr": "0x0000000000100800",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100800",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100880",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100900",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100980",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "kind": "READ_B",
+    "tile": 2,
+    "chunk": 0,
+    "addr": "0x0000000000400800",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 0,
+      "addr": "0x0000000000400800",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400800",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400880",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400900",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400980",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "kind": "COMPUTE",
+    "tile": 2,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 19,
+    "kind": "READ_A",
+    "tile": 2,
+    "chunk": 1,
+    "addr": "0x0000000000100a00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 1,
+      "addr": "0x0000000000100a00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100a00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100a80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100b00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100b80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "kind": "READ_B",
+    "tile": 2,
+    "chunk": 1,
+    "addr": "0x0000000000400a00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 1,
+      "addr": "0x0000000000400a00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400a00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400a80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400b00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400b80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "kind": "COMPUTE",
+    "tile": 2,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 22,
+    "kind": "COLLECT",
+    "tile": 2,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 23,
+    "kind": "WRITE_C",
+    "tile": 2,
+    "chunk": null,
+    "addr": "0x0000000000700200",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 2,
+      "chunk": 0,
+      "addr": "0x0000000000700200",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "kind": "READ_A",
+    "tile": 3,
+    "chunk": 0,
+    "addr": "0x0000000000100c00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 0,
+      "addr": "0x0000000000100c00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100c00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100c80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100d00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100d80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "kind": "READ_B",
+    "tile": 3,
+    "chunk": 0,
+    "addr": "0x0000000000400c00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 0,
+      "addr": "0x0000000000400c00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400c00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400c80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400d00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400d80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "kind": "COMPUTE",
+    "tile": 3,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 27,
+    "kind": "READ_A",
+    "tile": 3,
+    "chunk": 1,
+    "addr": "0x0000000000100e00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 1,
+      "addr": "0x0000000000100e00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000100e00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100e80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100f00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000100f80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "kind": "READ_B",
+    "tile": 3,
+    "chunk": 1,
+    "addr": "0x0000000000400e00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 1,
+      "addr": "0x0000000000400e00",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000400e00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400e80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400f00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000400f80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "kind": "COMPUTE",
+    "tile": 3,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 30,
+    "kind": "COLLECT",
+    "tile": 3,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 31,
+    "kind": "WRITE_C",
+    "tile": 3,
+    "chunk": null,
+    "addr": "0x0000000000700300",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 3,
+      "chunk": 0,
+      "addr": "0x0000000000700300",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "kind": "READ_A",
+    "tile": 4,
+    "chunk": 0,
+    "addr": "0x0000000000101000",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 0,
+      "addr": "0x0000000000101000",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "kind": "READ_B",
+    "tile": 4,
+    "chunk": 0,
+    "addr": "0x0000000000401000",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 0,
+      "addr": "0x0000000000401000",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "kind": "COMPUTE",
+    "tile": 4,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 35,
+    "kind": "READ_A",
+    "tile": 4,
+    "chunk": 1,
+    "addr": "0x0000000000101200",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 1,
+      "addr": "0x0000000000101200",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "kind": "READ_B",
+    "tile": 4,
+    "chunk": 1,
+    "addr": "0x0000000000401200",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 1,
+      "addr": "0x0000000000401200",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "kind": "COMPUTE",
+    "tile": 4,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 38,
+    "kind": "COLLECT",
+    "tile": 4,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 39,
+    "kind": "WRITE_C",
+    "tile": 4,
+    "chunk": null,
+    "addr": "0x0000000000700400",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 4,
+      "chunk": 0,
+      "addr": "0x0000000000700400",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700400",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700480",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "kind": "READ_A",
+    "tile": 5,
+    "chunk": 0,
+    "addr": "0x0000000000101400",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 0,
+      "addr": "0x0000000000101400",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101400",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101480",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101500",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101580",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 41,
+    "kind": "READ_B",
+    "tile": 5,
+    "chunk": 0,
+    "addr": "0x0000000000401400",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 0,
+      "addr": "0x0000000000401400",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401400",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401480",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401500",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401580",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "kind": "COMPUTE",
+    "tile": 5,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 43,
+    "kind": "READ_A",
+    "tile": 5,
+    "chunk": 1,
+    "addr": "0x0000000000101600",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 1,
+      "addr": "0x0000000000101600",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101600",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101680",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101700",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101780",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "kind": "READ_B",
+    "tile": 5,
+    "chunk": 1,
+    "addr": "0x0000000000401600",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 1,
+      "addr": "0x0000000000401600",
+      "byte_count": 512,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401600",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401680",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401700",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401780",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "kind": "COMPUTE",
+    "tile": 5,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 46,
+    "kind": "COLLECT",
+    "tile": 5,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 47,
+    "kind": "WRITE_C",
+    "tile": 5,
+    "chunk": null,
+    "addr": "0x0000000000700500",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 5,
+      "chunk": 0,
+      "addr": "0x0000000000700500",
+      "byte_count": 256,
+      "m_valid": 8,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700500",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700580",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "kind": "READ_A",
+    "tile": 6,
+    "chunk": 0,
+    "addr": "0x0000000000101800",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 0,
+      "addr": "0x0000000000101800",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101800",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101880",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101900",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101980",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "kind": "READ_B",
+    "tile": 6,
+    "chunk": 0,
+    "addr": "0x0000000000401800",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 0,
+      "addr": "0x0000000000401800",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401800",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401880",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401900",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401980",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "kind": "COMPUTE",
+    "tile": 6,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 51,
+    "kind": "READ_A",
+    "tile": 6,
+    "chunk": 1,
+    "addr": "0x0000000000101a00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 1,
+      "addr": "0x0000000000101a00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101a00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101a80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101b00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101b80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 52,
+    "kind": "READ_B",
+    "tile": 6,
+    "chunk": 1,
+    "addr": "0x0000000000401a00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 1,
+      "addr": "0x0000000000401a00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401a00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401a80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401b00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401b80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 53,
+    "kind": "COMPUTE",
+    "tile": 6,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 54,
+    "kind": "COLLECT",
+    "tile": 6,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 55,
+    "kind": "WRITE_C",
+    "tile": 6,
+    "chunk": null,
+    "addr": "0x0000000000700600",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 6,
+      "chunk": 0,
+      "addr": "0x0000000000700600",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700600",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700680",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 56,
+    "kind": "READ_A",
+    "tile": 7,
+    "chunk": 0,
+    "addr": "0x0000000000101c00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 0,
+      "addr": "0x0000000000101c00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101c00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101c80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101d00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101d80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 57,
+    "kind": "READ_B",
+    "tile": 7,
+    "chunk": 0,
+    "addr": "0x0000000000401c00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 0,
+      "addr": "0x0000000000401c00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401c00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401c80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401d00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401d80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 58,
+    "kind": "COMPUTE",
+    "tile": 7,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 59,
+    "kind": "READ_A",
+    "tile": 7,
+    "chunk": 1,
+    "addr": "0x0000000000101e00",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 1,
+      "addr": "0x0000000000101e00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000101e00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101e80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101f00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000101f80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 60,
+    "kind": "READ_B",
+    "tile": 7,
+    "chunk": 1,
+    "addr": "0x0000000000401e00",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 1,
+      "addr": "0x0000000000401e00",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000401e00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401e80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401f00",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000401f80",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 61,
+    "kind": "COMPUTE",
+    "tile": 7,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 62,
+    "kind": "COLLECT",
+    "tile": 7,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 63,
+    "kind": "WRITE_C",
+    "tile": 7,
+    "chunk": null,
+    "addr": "0x0000000000700700",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 7,
+      "chunk": 0,
+      "addr": "0x0000000000700700",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 8,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700700",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700780",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 64,
+    "kind": "READ_A",
+    "tile": 8,
+    "chunk": 0,
+    "addr": "0x0000000000102000",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 0,
+      "addr": "0x0000000000102000",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": true,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000102000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 65,
+    "kind": "READ_B",
+    "tile": 8,
+    "chunk": 0,
+    "addr": "0x0000000000402000",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 0,
+      "addr": "0x0000000000402000",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000402000",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402080",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402100",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402180",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 66,
+    "kind": "COMPUTE",
+    "tile": 8,
+    "chunk": 0,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 64,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 67,
+    "kind": "READ_A",
+    "tile": 8,
+    "chunk": 1,
+    "addr": "0x0000000000102200",
+    "size": 512,
+    "wire": {
+      "kind": 0,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 1,
+      "addr": "0x0000000000102200",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000102200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000102380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 68,
+    "kind": "READ_B",
+    "tile": 8,
+    "chunk": 1,
+    "addr": "0x0000000000402200",
+    "size": 512,
+    "wire": {
+      "kind": 1,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 1,
+      "addr": "0x0000000000402200",
+      "byte_count": 512,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000402200",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402280",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402300",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000402380",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  },
+  {
+    "index": 69,
+    "kind": "COMPUTE",
+    "tile": 8,
+    "chunk": 1,
+    "addr": null,
+    "size": 0,
+    "wire": {
+      "kind": 2,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 1,
+      "addr": "0x0000000000000000",
+      "byte_count": 0,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 1,
+      "clear_acc": false,
+      "last_k": true
+    },
+    "bursts": []
+  },
+  {
+    "index": 70,
+    "kind": "COLLECT",
+    "tile": 8,
+    "chunk": null,
+    "addr": null,
+    "size": 256,
+    "wire": {
+      "kind": 3,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 0,
+      "addr": "0x0000000000000000",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": []
+  },
+  {
+    "index": 71,
+    "kind": "WRITE_C",
+    "tile": 8,
+    "chunk": null,
+    "addr": "0x0000000000700800",
+    "size": 256,
+    "wire": {
+      "kind": 4,
+      "job_id": 1,
+      "tile": 8,
+      "chunk": 0,
+      "addr": "0x0000000000700800",
+      "byte_count": 256,
+      "m_valid": 1,
+      "n_valid": 3,
+      "k_valid": 0,
+      "clear_acc": false,
+      "last_k": false
+    },
+    "bursts": [
+      {
+        "addr": "0x0000000000700800",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      },
+      {
+        "addr": "0x0000000000700880",
+        "beats": 16,
+        "size": 3,
+        "len": 15,
+        "burst": "INCR"
+      }
+    ]
+  }
+]

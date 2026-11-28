@@ -1,0 +1,17 @@
+﻿python.exe : 
+At line:5 char:1
++ & "$fw/dependencies/python/python.exe" -B fpga/zedboard/sw/demo/zedbo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ERROR: ERR program: no targets found with "name =~ "APU*"". available targets: none
+Hint: board not visible on JTAG - check J17 cable, SW8 power, JP7..JP11 = GND, close Vivado Hardware Manager. Run 
+scripts\bringup.cmd -PreflightOnly.
+[mnist] \\wsl.localhost\Ubuntu\home\vinh\npu-tests\datasets\mnist.npz test[0:10000]
+[board] connecting to hw_server
+[board]  hw_server application started
+[board]  Use Ctrl-C to exit hw_server application
+[board]  hw_server application started
+[board]  Use Ctrl-C to exit hw_server application
+[board]  To connect to this hw_server instance use url: TCP:127.0.0.1:3121

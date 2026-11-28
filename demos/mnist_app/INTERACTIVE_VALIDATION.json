@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-18T16:43:56.254620+00:00",
+  "flow": "Tkinter desktop -> Windows WSL invocation -> RV64 compile -> CPU/NPU RTL -> validated UI result",
+  "measured": "runs\\20261118_234206_9b3c15",
+  "prediction": 3,
+  "speedup": 2.19405679415822,
+  "cancel_test": "runs\\20261118_234354_d78f80",
+  "errors": []
+}

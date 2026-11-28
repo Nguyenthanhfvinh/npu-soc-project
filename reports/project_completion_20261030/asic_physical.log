@@ -1,0 +1,10 @@
+synthesis source/artifact integrity PASS
+{
+  "router_violation_count": 0,
+  "antenna_diodes": {
+    "cell": "ANTENNA_X1",
+    "clk_i": 24,
+    "rvalid_i": 2
+  },
+  "archive": "asic/reports/archive_pre_antenna_diode_20261029"
+}

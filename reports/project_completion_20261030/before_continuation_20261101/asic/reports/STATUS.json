@@ -1,0 +1,178 @@
+{
+  "checked_utc": "2026-10-31T03:56:32.381193+00:00",
+  "scope": "NPU IP educational Nangate45 standard-cell memory baseline",
+  "stages": {
+    "rtl": {
+      "status": "PASS",
+      "record_sha256": "e99161fb49714bdb4087870cfcd46ef5811b2676b380c3e82f16689d0a596c32",
+      "started_utc": "2026-10-29T02:52:54.520369+00:00",
+      "finished_utc": "2026-10-29T02:56:59.151534+00:00"
+    },
+    "synthesis": {
+      "status": "PASS",
+      "record_sha256": "7c76ac03f4b17dd9762950a75e55c640b5d3dbca2cb6f59daa6d3787633ba4dc",
+      "started_utc": "2026-10-29T02:52:54.518245+00:00",
+      "finished_utc": "2026-10-29T02:54:02.466719+00:00",
+      "metrics": {
+        "cell_count": 103413,
+        "cell_area_um2": 186518.934,
+        "memory_implementation": "standard-cell flip-flops and muxes; 1280 bytes logical scratchpad",
+        "corner": "Nangate45 typical",
+        "clock_target_ns": 10.0,
+        "timing_status": "NOT_MEASURED_BY_SYNTHESIS"
+      }
+    },
+    "gate": {
+      "status": "PASS",
+      "record_sha256": "3911698922f2c1a364da83bda7374f786c5b6f4e9c2290f4a1cc25b14999e18f",
+      "started_utc": "2026-10-29T02:54:10.525701+00:00",
+      "finished_utc": "2026-10-29T03:00:49.473131+00:00"
+    },
+    "physical": {
+      "status": "PASS",
+      "record_sha256": "89e695032227ad285c0672c6587020955d2f8f58771a593b79fb495d181fb435",
+      "started_utc": "2026-10-30T10:00:01.582942+00:00",
+      "finished_utc": "2026-10-30T10:53:52.131893+00:00",
+      "metrics": {
+        "setup_wns_ns": 5.609239454,
+        "hold_wns_ns": -0.017732483,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": false,
+      "router_violation_count": 0,
+      "reported_cell_area_um2": 231174.0
+    },
+    "streamout": {
+      "status": "PASS",
+      "record_sha256": "0b478f0e64d0426099b039dc3121943b9ce94b13a31045364660fac27586b2cd",
+      "started_utc": "2026-10-30T11:00:53.289227+00:00",
+      "finished_utc": "2026-10-30T11:01:05.493192+00:00",
+      "metrics": {
+        "top": "npu_asic_top",
+        "cells": 111,
+        "bbox_um": [
+          0.0,
+          0.0,
+          754.01,
+          754.14
+        ],
+        "empty_cells": [],
+        "orphan_cells": [],
+        "scope": "Routed DEF plus real Nangate45 cell GDS; stream/readback integrity only, no DRC/LVS"
+      }
+    },
+    "postroute_timing": {
+      "status": "PASS",
+      "record_sha256": "45badff26020fca92e0a17bb0c7256464110b157641bb5ecdfdc18f43b9adca9",
+      "started_utc": "2026-10-30T10:56:50.813811+00:00",
+      "finished_utc": "2026-10-30T10:57:53.561673+00:00",
+      "metrics": {
+        "setup_wns_ns": 5.620430502,
+        "hold_wns_ns": 0.002034872,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": true
+    },
+    "drc": {
+      "status": "PASS",
+      "record_sha256": "636fafa9cc566fea2f305846bb833e8d629cc8da2b43d0b69160d2f99d82883e",
+      "started_utc": "2026-10-30T11:04:20.534692+00:00",
+      "finished_utc": "2026-10-30T11:16:03.116329+00:00",
+      "marker_count": 0,
+      "markers_by_category": {}
+    },
+    "constant_endpoints": {
+      "status": "PASS",
+      "record_sha256": "78937d2e4baad36fde9336aabe8d3966f2067362123160e9c1c7fd852e1a8a46",
+      "reported_endpoints": 89,
+      "unresolved": []
+    }
+  },
+  "physical_signoff": false,
+  "tapeout_ready": false,
+  "open_gates": [
+    "Foundry PDK and real SRAM decision",
+    "RTL-netlist equivalence proof",
+    "DFT/ATPG and memory test",
+    "Reset/CDC/RDC and constraints review",
+    "Extracted multi-corner STA",
+    "Sign-off DRC/LVS/antenna/IR/EM",
+    "Activity-based workload power"
+  ],
+  "mapping_equivalence": {
+    "status": "UNPROVEN",
+    "path": "asic/reports/eqy_equivalence.json",
+    "sha256": "3cea438f62270ad0b0adc9abacb2573967a078831a6c15ac92c649cc642b60fe",
+    "scope": "RTL versus pinned synthesized Nangate45 netlist; EQY partitions and SBY ABC-PDR with X propagation; functional HDL undef-aware refinement after async2sync, no physical ECO/DFT or silicon initial/reset qualification",
+    "physical_signoff": false,
+    "assumptions": [
+      "Uninitialized gold bits retain HDL unspecified-value semantics; no RTL-state initialization or reset waveform is imposed",
+      "One digital clock; async2sync on both designs; analog CDC/reset behavior excluded"
+    ],
+    "initial_state_equivalence_proven": false
+  },
+  "library_pvt_timing": {
+    "status": "TIMING_OPEN_THREE_PVT_SAME_RC",
+    "path": "asic/reports/pvt.json",
+    "sha256": "9439d43d5f31d74861a6a8357c448a865cb4fe7f606f0af0291958ae042800a2",
+    "scope": "Educational Nangate45 fast/typical/slow characterization with the same routed TT OpenRCX SPEF; 10 ns functional steady-state, not foundry multi-RC/multi-mode timing sign-off",
+    "physical_signoff": false,
+    "corners": {
+      "typ": {
+        "voltage": 1.1,
+        "temperature_c": 25.0,
+        "process": 1.0,
+        "operating_condition": "typical",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ],
+        "metrics": {
+          "setup_wns_ns": 5.620430502,
+          "hold_wns_ns": 0.002034872,
+          "setup_tns_ns": 0.0
+        },
+        "timing_met": true
+      },
+      "slow": {
+        "voltage": 0.95,
+        "temperature_c": 125.0,
+        "process": 1.0,
+        "operating_condition": "slow",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ],
+        "metrics": {
+          "setup_wns_ns": -5.418829094,
+          "hold_wns_ns": 0.061534446,
+          "setup_tns_ns": -1599.54656714
+        },
+        "timing_met": false
+      },
+      "fast": {
+        "voltage": 1.25,
+        "temperature_c": 0.0,
+        "process": 1.0,
+        "operating_condition": "fast",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ],
+        "metrics": {
+          "setup_wns_ns": 6.741373872,
+          "hold_wns_ns": -0.036755239,
+          "setup_tns_ns": 0.0
+        },
+        "timing_met": false
+      }
+    },
+    "multi_rc": false,
+    "multi_mode": false
+  },
+  "rtl_to_gds_execution_complete": true,
+  "typical_extracted_timing_met": true,
+  "educational_drc_clean": true,
+  "router_drc_clean": true,
+  "baseline_status": "PASS_EDUCATIONAL_BASELINE"
+}

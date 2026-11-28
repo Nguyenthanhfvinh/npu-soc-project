@@ -1,0 +1,30 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P102', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/02_pe_array_dataflow/reports/P102_normal.json']
+Started UTC: 2026-10-18T10:55:26.388535+00:00
+Finished UTC: 2026-10-18T10:55:26.755107+00:00
+Return code: 0
+test_cycle_estimate_continuous_vs_chunk (cleanup_P102.SystolicTests.test_cycle_estimate_continuous_vs_chunk) ... ok
+test_cycle_matches_simulation_for_skinny_layer (cleanup_P102.SystolicTests.test_cycle_matches_simulation_for_skinny_layer) ... ok
+test_extreme_signed (cleanup_P102.SystolicTests.test_extreme_signed) ... ok
+test_full_8x8_k1 (cleanup_P102.SystolicTests.test_full_8x8_k1) ... ok
+test_full_8x8_k64 (cleanup_P102.SystolicTests.test_full_8x8_k64) ... ok
+test_k_4096_one_output (cleanup_P102.SystolicTests.test_k_4096_one_output) ... ok
+test_k_chunks_preserve_acc (cleanup_P102.SystolicTests.test_k_chunks_preserve_acc) ... ok
+test_multi_tile_17x19 (cleanup_P102.SystolicTests.test_multi_tile_17x19) ... ok
+test_multi_tile_1x10 (cleanup_P102.SystolicTests.test_multi_tile_1x10) ... ok
+test_multi_tile_dim16 (cleanup_P102.SystolicTests.test_multi_tile_dim16) ... ok
+test_multi_tile_dim4 (cleanup_P102.SystolicTests.test_multi_tile_dim4) ... ok
+test_multi_tile_tail_mn (cleanup_P102.SystolicTests.test_multi_tile_tail_mn) ... ok
+test_partial_1x8 (cleanup_P102.SystolicTests.test_partial_1x8) ... ok
+test_reject_empty_ragged_or_mismatched (cleanup_P102.SystolicTests.test_reject_empty_ragged_or_mismatched) ... ok
+test_reject_invalid_configuration (cleanup_P102.SystolicTests.test_reject_invalid_configuration) ... ok
+test_reject_k_out_of_range (cleanup_P102.SystolicTests.test_reject_k_out_of_range) ... ok
+test_reject_non_int8_values (cleanup_P102.SystolicTests.test_reject_non_int8_values) ... ok
+test_tail_3x5 (cleanup_P102.SystolicTests.test_tail_3x5) ... ok
+test_tile_api_rejects_multi_tile (cleanup_P102.SystolicTests.test_tile_api_rejects_multi_tile) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.204s
+
+OK
+
+STDERR:

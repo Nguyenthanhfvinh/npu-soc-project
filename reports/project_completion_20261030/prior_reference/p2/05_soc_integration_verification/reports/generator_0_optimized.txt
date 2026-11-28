@@ -1,0 +1,6 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/generate_abi.py --check
+Return code: 0
+STDOUT:
+ABI generated files: verified
+
+STDERR:

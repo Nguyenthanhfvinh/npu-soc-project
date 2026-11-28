@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETED_IDEAL_STA_SCREENING_NOT_ROUTED",
+  "baseline": {
+    "setup_wns_ns": -782.940753058,
+    "hold_wns_ns": -5.560021934,
+    "setup_tns_ns": -1455663.395305022
+  },
+  "ss_mapped": {
+    "setup_wns_ns": -782.940753058,
+    "hold_wns_ns": -5.560021934,
+    "setup_tns_ns": -1455663.395305022
+  }
+}

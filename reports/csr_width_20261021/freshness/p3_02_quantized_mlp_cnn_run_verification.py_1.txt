@@ -1,0 +1,6 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/run_verification.py', '--check']
+PASS: 22 traceability rows; 14 P0 IDs; 6 suites x 2 modes, 200 test executions per mode, zero skips; 39 local files checked. Physical/RTL/SoC sign-off remains OPEN.
+P3-01 PASS: 38 tests, 20 GEMM vectors, 23 actual live runs and 21 CSR request cases per mode; no skips. VP/RTL/SoC remain OPEN.
+P3-02 PASS: 43 tests + 5 complete synthetic network runs (10 actual GEMM jobs), normal/-O, all 56 intermediate comparisons per mode; no skips. Host C11; no CVA6/RTL/accuracy signoff.
+
+STDERR:

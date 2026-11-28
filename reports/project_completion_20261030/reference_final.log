@@ -1,0 +1,15 @@
+PASS: 22 traceability rows; 14 P0 IDs; 6 suites x 2 modes, 200 test executions per mode, zero skips; 39 local files checked. Physical/RTL/SoC sign-off remains OPEN.
+P3-01 PASS: 38 tests, 20 GEMM vectors, 23 actual live runs and 21 CSR request cases per mode; no skips. VP/RTL/SoC remain OPEN.
+P3-02 PASS: 43 tests + 5 complete synthetic network runs (10 actual GEMM jobs), normal/-O, all 56 intermediate comparisons per mode; no skips. Host C11; no CVA6/RTL/accuracy signoff.
+Building actual SystemC VP: release
+release: unit normal
+release: whole networks normal
+release: unit optimized
+release: whole networks optimized
+Building actual SystemC VP: debug_ubsan
+debug_ubsan: unit normal
+debug_ubsan: unit optimized
+PASS: 22 traceability rows; 14 P0 IDs; 6 suites x 2 modes, 200 test executions per mode, zero skips; 39 local files checked. Physical/RTL/SoC sign-off remains OPEN.
+P3-01 PASS: 38 tests, 20 GEMM vectors, 23 actual live runs and 21 CSR request cases per mode; no skips. VP/RTL/SoC remain OPEN.
+P3-02 PASS: 43 tests + 5 complete synthetic network runs (10 actual GEMM jobs), normal/-O, all 56 intermediate comparisons per mode; no skips. Host C11; no CVA6/RTL/accuracy signoff.
+P3-03 PASS: actual SystemC/TLM LT; 24 directed tests normal/-O + Debug UBSan; 20 GEMM vectors/21 request checkpoints; 5 networks/10 GEMM/56 tensors per mode. AXI beat/RTL/CVA6/physical sign-off OPEN.

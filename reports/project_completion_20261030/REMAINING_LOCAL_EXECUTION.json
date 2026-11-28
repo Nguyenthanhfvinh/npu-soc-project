@@ -1,0 +1,32 @@
+{
+  "status": "STOPPED_TO_IMPROVE_PROOF",
+  "started_utc": "2026-10-30T11:18:52.028689+00:00",
+  "driver_sha256": "c85df36767fbc46043f679baa17181531048efda7506191bb5e36d7f3ce0cbf3",
+  "executions": [
+    {
+      "status": "UNPROVEN",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/prove_eqy.py",
+        "--name",
+        "eqy_state_decode_20261030",
+        "--memory-limit-mb",
+        "8192",
+        "--timeout",
+        "7200",
+        "--partition-timeout",
+        "300"
+      ],
+      "started_utc": "2026-10-30T11:18:52.032114+00:00",
+      "log": "reports/project_completion_20261030/eqy_state_decode_driver.log",
+      "physical_signoff": false,
+      "returncode": null,
+      "finished_utc": "2026-10-30T11:39:47.620227+00:00",
+      "reason": "Supervisor/EQY interrupted to replace timeout recipe; driver exited before final record cleanup"
+    }
+  ],
+  "physical_signoff": false,
+  "finished_utc": "2026-10-30T11:39:47.620227+00:00",
+  "reason": "Supervisor/EQY interrupted to replace timeout recipe; driver exited before final record cleanup"
+}

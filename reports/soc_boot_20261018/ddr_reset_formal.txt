@@ -1,0 +1,1781 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/soc_boot_20261018/ddr_reset_formal.ys' --
+
+1. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv' to AST representation.
+Generating RTLIL representation for module `\npu_ddr_queued_target'.
+Warning: Replacing memory \qm with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89
+Warning: Replacing memory \qd with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89
+Warning: Replacing memory \qe with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88
+Warning: Replacing memory \qi with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88
+Warning: Replacing memory \ql with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88
+Warning: Replacing memory \qa with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88
+Warning: Replacing memory \wm with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86
+Warning: Replacing memory \wd with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86
+Warning: Replacing memory \pe with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:77
+Warning: Replacing memory \pi with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:77
+Warning: Replacing memory \pm with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:77
+Warning: Replacing memory \pd with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:77
+Warning: Replacing memory \pa with list of registers. See /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:77
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv' to AST representation.
+Generating RTLIL representation for module `\npu_target_reset_supervisor'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv' to AST representation.
+Generating RTLIL representation for module `\ddr_reset_proof'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \ddr_reset_proof
+Used module:     \npu_ddr_queued_target
+Used module:     \npu_target_reset_supervisor
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \ddr_reset_proof
+Used module:     \npu_ddr_queued_target
+Used module:     \npu_target_reset_supervisor
+Removed 0 unused modules.
+Module ddr_reset_proof directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633 in module npu_target_reset_supervisor.
+Removed 1 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630 in module npu_ddr_queued_target.
+Marked 1 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630 in module npu_ddr_queued_target.
+Removed 6 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212 in module npu_ddr_queued_target.
+Marked 52 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212 in module npu_ddr_queued_target.
+Removed 4 dead cases from process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152 in module npu_ddr_queued_target.
+Marked 11 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152 in module npu_ddr_queued_target.
+Marked 2 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76 in module npu_ddr_queued_target.
+Removed a total of 11 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 106 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$677'.
+  Set init value: \iso = 1'0
+Found init rule in `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$676'.
+  Set init value: \rst = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+Found async reset \rst_ni in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+Found async reset \rst_ni in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~88 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$677'.
+Creating decoders for process `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$676'.
+Creating decoders for process `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:7$653'.
+     1/4: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:12$667_EN
+     2/4: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:11$661_EN
+     3/4: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:10$655_EN
+     4/4: $0\iso[0:0]
+Creating decoders for process `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+     1/4: $0\clean_q[0:0]
+     2/4: $0\hold_q[2:0]
+     3/4: $0\reset_done_o[0:0]
+     4/4: $0\reset_o[0:0]
+Creating decoders for process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630'.
+     1/1: $1$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:57$11_DATA[7:0]$632
+Creating decoders for process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+     1/428: $0\plast[2:0] [2]
+     2/428: $0\plast[2:0] [1]
+     3/428: $0\pv[2:0] [1]
+     4/428: $4$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_DATA[31:0]$591
+     5/428: $4$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_DATA[3:0]$590
+     6/428: $4$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_DATA[7:0]$589
+     7/428: $4$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_DATA[63:0]$586
+     8/428: $4$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_DATA[47:0]$581
+     9/428: $0\pv[2:0] [2]
+    10/428: $0\plast[2:0] [0]
+    11/428: $3$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_ADDR[1:0]$579
+    12/428: $3$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_DATA[31:0]$578
+    13/428: $3$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_ADDR[1:0]$577
+    14/428: $3$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_DATA[3:0]$576
+    15/428: $3$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_ADDR[1:0]$575
+    16/428: $3$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_DATA[7:0]$574
+    17/428: $3$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_ADDR[5:0]$573
+    18/428: $3$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_DATA[63:0]$572
+    19/428: $3$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_ADDR[5:0]$571
+    20/428: $3$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_DATA[47:0]$570
+    21/428: $3$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_ADDR[1:0]$569
+    22/428: $2$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA[7:0]$566
+    23/428: $2$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_ADDR[1:0]$565
+    24/428: $2$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_DATA[31:0]$564
+    25/428: $2$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_ADDR[1:0]$563
+    26/428: $2$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_DATA[3:0]$562
+    27/428: $2$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_ADDR[1:0]$561
+    28/428: $2$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_DATA[7:0]$560
+    29/428: $2$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_ADDR[5:0]$559
+    30/428: $2$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_DATA[63:0]$558
+    31/428: $2$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_ADDR[5:0]$557
+    32/428: $2$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_DATA[47:0]$556
+    33/428: $2$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_ADDR[1:0]$555
+    34/428: $4$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA[7:0]$592
+    35/428: $0\pv[2:0] [0]
+    36/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_ADDR[5:0]$484
+    37/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_DATA[7:0]$485
+    38/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_ADDR[5:0]$482
+    39/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_DATA[63:0]$483
+    40/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_ADDR[5:0]$480
+    41/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_DATA[7:0]$481
+    42/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_ADDR[5:0]$478
+    43/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_DATA[63:0]$479
+    44/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_ADDR[5:0]$476
+    45/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_DATA[7:0]$477
+    46/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_ADDR[5:0]$474
+    47/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_DATA[63:0]$475
+    48/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_ADDR[5:0]$472
+    49/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_DATA[7:0]$473
+    50/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_ADDR[5:0]$470
+    51/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_DATA[63:0]$471
+    52/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_ADDR[5:0]$468
+    53/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_DATA[7:0]$469
+    54/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_ADDR[5:0]$466
+    55/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_DATA[63:0]$467
+    56/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_ADDR[5:0]$464
+    57/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_DATA[7:0]$465
+    58/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_ADDR[5:0]$462
+    59/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_DATA[63:0]$463
+    60/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_ADDR[5:0]$460
+    61/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_DATA[7:0]$461
+    62/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_ADDR[5:0]$458
+    63/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_DATA[63:0]$459
+    64/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_ADDR[5:0]$456
+    65/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_DATA[7:0]$457
+    66/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_ADDR[5:0]$454
+    67/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_DATA[63:0]$455
+    68/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_ADDR[5:0]$452
+    69/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_DATA[7:0]$453
+    70/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_ADDR[5:0]$450
+    71/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_DATA[63:0]$451
+    72/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_ADDR[5:0]$448
+    73/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_DATA[7:0]$449
+    74/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_ADDR[5:0]$446
+    75/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_DATA[63:0]$447
+    76/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_ADDR[5:0]$444
+    77/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_DATA[7:0]$445
+    78/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_ADDR[5:0]$442
+    79/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_DATA[63:0]$443
+    80/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_ADDR[5:0]$440
+    81/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_DATA[7:0]$441
+    82/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_ADDR[5:0]$438
+    83/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_DATA[63:0]$439
+    84/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_ADDR[5:0]$436
+    85/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_DATA[7:0]$437
+    86/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_ADDR[5:0]$434
+    87/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_DATA[63:0]$435
+    88/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_ADDR[5:0]$432
+    89/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_DATA[7:0]$433
+    90/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_ADDR[5:0]$430
+    91/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_DATA[63:0]$431
+    92/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_ADDR[5:0]$428
+    93/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_DATA[7:0]$429
+    94/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_ADDR[5:0]$426
+    95/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_DATA[63:0]$427
+    96/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_ADDR[5:0]$424
+    97/428: $2$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_DATA[7:0]$425
+    98/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_ADDR[5:0]$422
+    99/428: $2$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_DATA[63:0]$423
+   100/428: $2$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_ADDR[1:0]$420
+   101/428: $2$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_DATA[31:0]$421
+   102/428: $2$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_ADDR[1:0]$418
+   103/428: $2$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_DATA[3:0]$419
+   104/428: $2$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_ADDR[1:0]$416
+   105/428: $2$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_DATA[7:0]$417
+   106/428: $2$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_ADDR[1:0]$414
+   107/428: $2$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_DATA[47:0]$415
+   108/428: $2$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_ADDR[3:0]$410
+   109/428: $2$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_DATA[7:0]$411
+   110/428: $2$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_ADDR[3:0]$408
+   111/428: $2$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_DATA[63:0]$409
+   112/428: $1$fordecl_block$9.j[31:0]$307
+   113/428: $1$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA[7:0]$395
+   114/428: $1$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_ADDR[1:0]$394
+   115/428: $1$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_DATA[31:0]$393
+   116/428: $1$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_ADDR[1:0]$392
+   117/428: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_DATA[3:0]$391
+   118/428: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_ADDR[1:0]$390
+   119/428: $1$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_DATA[7:0]$389
+   120/428: $1$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_ADDR[5:0]$388
+   121/428: $1$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_DATA[63:0]$387
+   122/428: $1$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_ADDR[5:0]$386
+   123/428: $1$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_DATA[47:0]$385
+   124/428: $1$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_ADDR[1:0]$384
+   125/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_DATA[7:0]$383
+   126/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_ADDR[5:0]$382
+   127/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_DATA[63:0]$381
+   128/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_ADDR[5:0]$380
+   129/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_DATA[7:0]$379
+   130/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_ADDR[5:0]$378
+   131/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_DATA[63:0]$377
+   132/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_ADDR[5:0]$376
+   133/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_DATA[7:0]$375
+   134/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_ADDR[5:0]$374
+   135/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_DATA[63:0]$373
+   136/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_ADDR[5:0]$372
+   137/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_DATA[7:0]$371
+   138/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_ADDR[5:0]$370
+   139/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_DATA[63:0]$369
+   140/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_ADDR[5:0]$368
+   141/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_DATA[7:0]$367
+   142/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_ADDR[5:0]$366
+   143/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_DATA[63:0]$365
+   144/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_ADDR[5:0]$364
+   145/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_DATA[7:0]$363
+   146/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_ADDR[5:0]$362
+   147/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_DATA[63:0]$361
+   148/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_ADDR[5:0]$360
+   149/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_DATA[7:0]$359
+   150/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_ADDR[5:0]$358
+   151/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_DATA[63:0]$357
+   152/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_ADDR[5:0]$356
+   153/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_DATA[7:0]$355
+   154/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_ADDR[5:0]$354
+   155/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_DATA[63:0]$353
+   156/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_ADDR[5:0]$352
+   157/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_DATA[7:0]$351
+   158/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_ADDR[5:0]$350
+   159/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_DATA[63:0]$349
+   160/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_ADDR[5:0]$348
+   161/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_DATA[7:0]$347
+   162/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_ADDR[5:0]$346
+   163/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_DATA[63:0]$345
+   164/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_ADDR[5:0]$344
+   165/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_DATA[7:0]$343
+   166/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_ADDR[5:0]$342
+   167/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_DATA[63:0]$341
+   168/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_ADDR[5:0]$340
+   169/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_DATA[7:0]$339
+   170/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_ADDR[5:0]$338
+   171/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_DATA[63:0]$337
+   172/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_ADDR[5:0]$336
+   173/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_DATA[7:0]$335
+   174/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_ADDR[5:0]$334
+   175/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_DATA[63:0]$333
+   176/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_ADDR[5:0]$332
+   177/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_DATA[7:0]$331
+   178/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_ADDR[5:0]$330
+   179/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_DATA[63:0]$329
+   180/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_ADDR[5:0]$328
+   181/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_DATA[7:0]$327
+   182/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_ADDR[5:0]$326
+   183/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_DATA[63:0]$325
+   184/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_ADDR[5:0]$324
+   185/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_DATA[7:0]$323
+   186/428: $1$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_ADDR[5:0]$322
+   187/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_DATA[63:0]$321
+   188/428: $1$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_ADDR[5:0]$320
+   189/428: $1$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_DATA[31:0]$319
+   190/428: $1$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_ADDR[1:0]$318
+   191/428: $1$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_DATA[3:0]$317
+   192/428: $1$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_ADDR[1:0]$316
+   193/428: $1$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_DATA[7:0]$315
+   194/428: $1$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_ADDR[1:0]$314
+   195/428: $1$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_DATA[47:0]$313
+   196/428: $1$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_ADDR[1:0]$312
+   197/428: $1$fordecl_block$7.j[31:0]$306
+   198/428: $1$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_DATA[7:0]$311
+   199/428: $1$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_ADDR[3:0]$310
+   200/428: $1$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_DATA[63:0]$309
+   201/428: $1$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_ADDR[3:0]$308
+   202/428: $0\reset_seen[0:0]
+   203/428: $1$fordecl_block$5.j[31:0]$305
+   204/428: $0\qm[63][7:0]
+   205/428: $0\qm[62][7:0]
+   206/428: $0\qm[61][7:0]
+   207/428: $0\qm[60][7:0]
+   208/428: $0\qm[59][7:0]
+   209/428: $0\qm[58][7:0]
+   210/428: $0\qm[57][7:0]
+   211/428: $0\qm[56][7:0]
+   212/428: $0\qm[55][7:0]
+   213/428: $0\qm[54][7:0]
+   214/428: $0\qm[53][7:0]
+   215/428: $0\qm[52][7:0]
+   216/428: $0\qm[51][7:0]
+   217/428: $0\qm[50][7:0]
+   218/428: $0\qm[49][7:0]
+   219/428: $0\qm[48][7:0]
+   220/428: $0\qm[47][7:0]
+   221/428: $0\qm[46][7:0]
+   222/428: $0\qm[45][7:0]
+   223/428: $0\qm[44][7:0]
+   224/428: $0\qm[43][7:0]
+   225/428: $0\qm[42][7:0]
+   226/428: $0\qm[41][7:0]
+   227/428: $0\qm[40][7:0]
+   228/428: $0\qm[39][7:0]
+   229/428: $0\qm[38][7:0]
+   230/428: $0\qm[37][7:0]
+   231/428: $0\qm[36][7:0]
+   232/428: $0\qm[35][7:0]
+   233/428: $0\qm[34][7:0]
+   234/428: $0\qm[33][7:0]
+   235/428: $0\qm[32][7:0]
+   236/428: $0\qm[31][7:0]
+   237/428: $0\qm[30][7:0]
+   238/428: $0\qm[29][7:0]
+   239/428: $0\qm[28][7:0]
+   240/428: $0\qm[27][7:0]
+   241/428: $0\qm[26][7:0]
+   242/428: $0\qm[25][7:0]
+   243/428: $0\qm[24][7:0]
+   244/428: $0\qm[23][7:0]
+   245/428: $0\qm[22][7:0]
+   246/428: $0\qm[21][7:0]
+   247/428: $0\qm[20][7:0]
+   248/428: $0\qm[19][7:0]
+   249/428: $0\qm[18][7:0]
+   250/428: $0\qm[17][7:0]
+   251/428: $0\qm[16][7:0]
+   252/428: $0\qm[15][7:0]
+   253/428: $0\qm[14][7:0]
+   254/428: $0\qm[13][7:0]
+   255/428: $0\qm[12][7:0]
+   256/428: $0\qm[11][7:0]
+   257/428: $0\qm[10][7:0]
+   258/428: $0\qm[9][7:0]
+   259/428: $0\qm[8][7:0]
+   260/428: $0\qm[7][7:0]
+   261/428: $0\qm[6][7:0]
+   262/428: $0\qm[5][7:0]
+   263/428: $0\qm[4][7:0]
+   264/428: $0\qm[3][7:0]
+   265/428: $0\qm[2][7:0]
+   266/428: $0\qm[1][7:0]
+   267/428: $0\qm[0][7:0]
+   268/428: $0\qd[63][63:0]
+   269/428: $0\qd[62][63:0]
+   270/428: $0\qd[61][63:0]
+   271/428: $0\qd[60][63:0]
+   272/428: $0\qd[59][63:0]
+   273/428: $0\qd[58][63:0]
+   274/428: $0\qd[57][63:0]
+   275/428: $0\qd[56][63:0]
+   276/428: $0\qd[55][63:0]
+   277/428: $0\qd[54][63:0]
+   278/428: $0\qd[53][63:0]
+   279/428: $0\qd[52][63:0]
+   280/428: $0\qd[51][63:0]
+   281/428: $0\qd[50][63:0]
+   282/428: $0\qd[49][63:0]
+   283/428: $0\qd[48][63:0]
+   284/428: $0\qd[47][63:0]
+   285/428: $0\qd[46][63:0]
+   286/428: $0\qd[45][63:0]
+   287/428: $0\qd[44][63:0]
+   288/428: $0\qd[43][63:0]
+   289/428: $0\qd[42][63:0]
+   290/428: $0\qd[41][63:0]
+   291/428: $0\qd[40][63:0]
+   292/428: $0\qd[39][63:0]
+   293/428: $0\qd[38][63:0]
+   294/428: $0\qd[37][63:0]
+   295/428: $0\qd[36][63:0]
+   296/428: $0\qd[35][63:0]
+   297/428: $0\qd[34][63:0]
+   298/428: $0\qd[33][63:0]
+   299/428: $0\qd[32][63:0]
+   300/428: $0\qd[31][63:0]
+   301/428: $0\qd[30][63:0]
+   302/428: $0\qd[29][63:0]
+   303/428: $0\qd[28][63:0]
+   304/428: $0\qd[27][63:0]
+   305/428: $0\qd[26][63:0]
+   306/428: $0\qd[25][63:0]
+   307/428: $0\qd[24][63:0]
+   308/428: $0\qd[23][63:0]
+   309/428: $0\qd[22][63:0]
+   310/428: $0\qd[21][63:0]
+   311/428: $0\qd[20][63:0]
+   312/428: $0\qd[19][63:0]
+   313/428: $0\qd[18][63:0]
+   314/428: $0\qd[17][63:0]
+   315/428: $0\qd[16][63:0]
+   316/428: $0\qd[15][63:0]
+   317/428: $0\qd[14][63:0]
+   318/428: $0\qd[13][63:0]
+   319/428: $0\qd[12][63:0]
+   320/428: $0\qd[11][63:0]
+   321/428: $0\qd[10][63:0]
+   322/428: $0\qd[9][63:0]
+   323/428: $0\qd[8][63:0]
+   324/428: $0\qd[7][63:0]
+   325/428: $0\qd[6][63:0]
+   326/428: $0\qd[5][63:0]
+   327/428: $0\qd[4][63:0]
+   328/428: $0\qd[3][63:0]
+   329/428: $0\qd[2][63:0]
+   330/428: $0\qd[1][63:0]
+   331/428: $0\qd[0][63:0]
+   332/428: $0\qe[3][31:0]
+   333/428: $0\qe[2][31:0]
+   334/428: $0\qe[1][31:0]
+   335/428: $0\qe[0][31:0]
+   336/428: $0\qi[3][3:0]
+   337/428: $0\qi[2][3:0]
+   338/428: $0\qi[1][3:0]
+   339/428: $0\qi[0][3:0]
+   340/428: $0\ql[3][7:0]
+   341/428: $0\ql[2][7:0]
+   342/428: $0\ql[1][7:0]
+   343/428: $0\ql[0][7:0]
+   344/428: $0\qa[3][47:0]
+   345/428: $0\qa[2][47:0]
+   346/428: $0\qa[1][47:0]
+   347/428: $0\qa[0][47:0]
+   348/428: $0\wm[15][7:0]
+   349/428: $0\wm[14][7:0]
+   350/428: $0\wm[13][7:0]
+   351/428: $0\wm[12][7:0]
+   352/428: $0\wm[11][7:0]
+   353/428: $0\wm[10][7:0]
+   354/428: $0\wm[9][7:0]
+   355/428: $0\wm[8][7:0]
+   356/428: $0\wm[7][7:0]
+   357/428: $0\wm[6][7:0]
+   358/428: $0\wm[5][7:0]
+   359/428: $0\wm[4][7:0]
+   360/428: $0\wm[3][7:0]
+   361/428: $0\wm[2][7:0]
+   362/428: $0\wm[1][7:0]
+   363/428: $0\wm[0][7:0]
+   364/428: $0\wd[15][63:0]
+   365/428: $0\wd[14][63:0]
+   366/428: $0\wd[13][63:0]
+   367/428: $0\wd[12][63:0]
+   368/428: $0\wd[11][63:0]
+   369/428: $0\wd[10][63:0]
+   370/428: $0\wd[9][63:0]
+   371/428: $0\wd[8][63:0]
+   372/428: $0\wd[7][63:0]
+   373/428: $0\wd[6][63:0]
+   374/428: $0\wd[5][63:0]
+   375/428: $0\wd[4][63:0]
+   376/428: $0\wd[3][63:0]
+   377/428: $0\wd[2][63:0]
+   378/428: $0\wd[1][63:0]
+   379/428: $0\wd[0][63:0]
+   380/428: $0\pe[2][31:0]
+   381/428: $0\pe[1][31:0]
+   382/428: $0\pe[0][31:0]
+   383/428: $0\pi[2][3:0]
+   384/428: $0\pi[1][3:0]
+   385/428: $0\pi[0][3:0]
+   386/428: $0\pm[2][7:0]
+   387/428: $0\pm[1][7:0]
+   388/428: $0\pm[0][7:0]
+   389/428: $0\pd[2][63:0]
+   390/428: $0\pd[1][63:0]
+   391/428: $0\pd[0][63:0]
+   392/428: $0\pa[2][47:0]
+   393/428: $0\pa[1][47:0]
+   394/428: $0\pa[0][47:0]
+   395/428: $0\ri[3:0]
+   396/428: $0\rc[8:0]
+   397/428: $0\rl[7:0]
+   398/428: $0\ra[47:0]
+   399/428: $0\read_cancel[0:0]
+   400/428: $0\read_hung[0:0]
+   401/428: $0\reading[0:0]
+   402/428: $0\ar_epoch[31:0]
+   403/428: $0\rep[31:0]
+   404/428: $0\bep[31:0]
+   405/428: $0\generation[31:0]
+   406/428: $3$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA[7:0]$580
+   407/428: $2$fordecl_block$7.j[31:0]$413
+   408/428: $0\beat[4:0]
+   409/428: $0\used[2:0]
+   410/428: $0\rp[1:0]
+   411/428: $0\wp[1:0]
+   412/428: $0\wc[4:0]
+   413/428: $0\ai[3:0]
+   414/428: $0\al[7:0]
+   415/428: $0\aa[47:0]
+   416/428: $0\have_aw[0:0]
+   417/428: $0\rdata_q[63:0]
+   418/428: $0\rid_q[3:0]
+   419/428: $0\bid_q[3:0]
+   420/428: $0\rresp_q[1:0]
+   421/428: $0\bresp_q[1:0]
+   422/428: $0\rlast_q[0:0]
+   423/428: $0\rvalid_q[0:0]
+   424/428: $0\bvalid_q[0:0]
+   425/428: $0\cancelled_beats_o[31:0]
+   426/428: $0\retired_bytes_o[31:0]
+   427/428: $0\reset_count_o[31:0]
+   428/428: $0\dropped_replays_o[31:0]
+Creating decoders for process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+     1/11: $7\npu_idle_o[0:0]
+     2/11: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$15_DATA[3:0]$208
+     3/11: $6\npu_idle_o[0:0]
+     4/11: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$14_DATA[3:0]$202
+     5/11: $5\npu_idle_o[0:0]
+     6/11: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$13_DATA[3:0]$196
+     7/11: $4\npu_idle_o[0:0]
+     8/11: $1$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$12_DATA[3:0]$190
+     9/11: $3\npu_idle_o[0:0]
+    10/11: $2\npu_idle_o[0:0]
+    11/11: $1\npu_idle_o[0:0]
+Creating decoders for process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+     1/3: $0\inject_epoch[31:0]
+     2/3: $0\inject_b[0:0]
+     3/3: $0\inject_r[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:57$11_DATA' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630'.
+No latch inferred for signal `\npu_ddr_queued_target.\npu_idle_o' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$fordecl_block$1.j' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$fordecl_block$3.j' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$12_ADDR' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$12_DATA' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$13_ADDR' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$13_DATA' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$14_ADDR' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$14_DATA' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$15_ADDR' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+No latch inferred for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$15_DATA' from process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ddr_reset_proof.\rst' using process `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:7$653'.
+  created $dff cell `$procdff$70996' with positive edge clock.
+Creating register for signal `\ddr_reset_proof.\iso' using process `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:7$653'.
+  created $dff cell `$procdff$70997' with positive edge clock.
+Creating register for signal `\npu_target_reset_supervisor.\reset_o' using process `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+  created $adff cell `$procdff$71002' with positive edge clock and positive level reset.
+Creating register for signal `\npu_target_reset_supervisor.\reset_done_o' using process `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+  created $adff cell `$procdff$71007' with positive edge clock and positive level reset.
+Creating register for signal `\npu_target_reset_supervisor.\hold_q' using process `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+  created $adff cell `$procdff$71012' with positive edge clock and positive level reset.
+Creating register for signal `\npu_target_reset_supervisor.\clean_q' using process `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+  created $adff cell `$procdff$71017' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\dropped_replays_o' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71022' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\reset_count_o' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71027' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\retired_bytes_o' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71032' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\cancelled_beats_o' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71037' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\bvalid_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71042' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rvalid_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71047' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rlast_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71052' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\bresp_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71057' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rresp_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71062' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\bid_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71067' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rid_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71072' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rdata_q' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71077' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\have_aw' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71082' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\aa' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71087' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\al' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71092' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\ai' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71097' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\wc' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71102' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\wp' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71107' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rp' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71112' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\used' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71117' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\beat' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71122' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pv' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71127' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\plast' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71132' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\generation' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71137' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\reset_seen' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71142' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\bep' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71147' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rep' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71152' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\ar_epoch' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71157' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\reading' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71162' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\read_hung' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71167' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\read_cancel' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71172' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\ra' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71177' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rl' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71182' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\rc' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71187' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\ri' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71192' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$fordecl_block$5.j' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71197' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$fordecl_block$7.j' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71204' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.$fordecl_block$9.j' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71211' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\pa[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71216' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pa[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71221' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pa[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71226' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pd[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71231' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pd[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71236' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pd[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71241' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pm[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71246' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pm[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71251' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pm[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71256' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pi[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71261' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pi[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71266' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pi[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71271' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pe[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71276' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pe[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71281' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\pe[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$71286' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\wd[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71293' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71300' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71307' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71314' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[4]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71321' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[5]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71328' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[6]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71335' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[7]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71342' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[8]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71349' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[9]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71356' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[10]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71363' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[11]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71370' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[12]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71377' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[13]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71384' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[14]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71391' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wd[15]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71398' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71405' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71412' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71419' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71426' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[4]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71433' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[5]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71440' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[6]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71447' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[7]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71454' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[8]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71461' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[9]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71468' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[10]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71475' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[11]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71482' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[12]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71489' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[13]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71496' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[14]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71503' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\wm[15]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71510' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qa[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71517' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qa[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71524' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qa[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71531' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qa[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71538' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\ql[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71545' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\ql[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71552' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\ql[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71559' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\ql[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71566' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qi[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71573' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qi[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71580' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qi[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71587' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qi[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71594' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qe[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71601' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qe[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71608' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qe[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71615' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qe[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71622' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71629' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71636' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71643' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71650' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[4]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71657' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[5]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71664' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[6]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71671' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[7]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71678' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[8]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71685' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[9]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71692' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[10]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71699' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[11]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71706' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[12]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71713' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[13]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71720' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[14]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71727' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[15]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71734' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[16]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71741' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[17]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71748' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[18]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71755' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[19]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71762' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[20]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71769' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[21]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71776' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[22]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71783' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[23]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71790' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[24]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71797' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[25]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71804' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[26]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71811' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[27]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71818' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[28]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71825' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[29]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71832' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[30]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71839' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[31]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71846' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[32]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71853' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[33]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71860' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[34]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71867' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[35]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71874' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[36]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71881' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[37]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71888' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[38]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71895' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[39]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71902' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[40]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71909' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[41]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71916' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[42]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71923' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[43]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71930' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[44]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71937' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[45]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71944' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[46]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71951' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[47]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71958' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[48]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71965' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[49]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71972' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[50]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71979' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[51]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71986' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[52]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$71993' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[53]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72000' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[54]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72007' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[55]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72014' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[56]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72021' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[57]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72028' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[58]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72035' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[59]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72042' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[60]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72049' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[61]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72056' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[62]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72063' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qd[63]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72070' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[0]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72077' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[1]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72084' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[2]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72091' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[3]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72098' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[4]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72105' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[5]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72112' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[6]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72119' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[7]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72126' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[8]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72133' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[9]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72140' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[10]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72147' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[11]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72154' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[12]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72161' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[13]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72168' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[14]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72175' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[15]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72182' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[16]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72189' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[17]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72196' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[18]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72203' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[19]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72210' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[20]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72217' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[21]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72224' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[22]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72231' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[23]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72238' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[24]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72245' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[25]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72252' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[26]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72259' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[27]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72266' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[28]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72273' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[29]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72280' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[30]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72287' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[31]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72294' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[32]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72301' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[33]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72308' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[34]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72315' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[35]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72322' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[36]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72329' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[37]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72336' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[38]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72343' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[39]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72350' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[40]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72357' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[41]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72364' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[42]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72371' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[43]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72378' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[44]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72385' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[45]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72392' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[46]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72399' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[47]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72406' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[48]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72413' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[49]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72420' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[50]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72427' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[51]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72434' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[52]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72441' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[53]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72448' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[54]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72455' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[55]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72462' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[56]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72469' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[57]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72476' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[58]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72483' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[59]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72490' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[60]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72497' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[61]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72504' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[62]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72511' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.\qm[63]' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $dff cell `$procdff$72518' with positive edge clock.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72523' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\wd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$16_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72528' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72533' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\wm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$17_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72538' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72543' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$18_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72548' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72553' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$19_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72558' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72563' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$20_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72568' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72573' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$21_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72578' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72583' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$22_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72588' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72593' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$23_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72598' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72603' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$24_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72608' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72613' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$25_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72618' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72623' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$26_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72628' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72633' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$27_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72638' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72643' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$28_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72648' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72653' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$29_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72658' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72663' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$30_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72668' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72673' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$31_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72678' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72683' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$32_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72688' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72693' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$33_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72698' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72703' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$34_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72708' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72713' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$35_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72718' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72723' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$36_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72728' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72733' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$37_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72738' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72743' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$38_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72748' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72753' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$39_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72758' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72763' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$40_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72768' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72773' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$41_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72778' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72783' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$42_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72788' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72793' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$43_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72798' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72803' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$44_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72808' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72813' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$45_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72818' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72823' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$46_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72828' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72833' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$47_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72838' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72843' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$48_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72848' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72853' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$49_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72858' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72863' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$50_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72868' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72873' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$51_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72878' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72883' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$52_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72888' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72893' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_wr$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:89$53_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72898' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72903' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qa$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$54_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72908' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72913' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qd$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$55_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72918' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72923' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qm$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$56_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72928' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72933' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qi$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$57_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72938' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72943' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\qe$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$58_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72948' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_ADDR' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72953' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+  created $adff cell `$procdff$72958' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\inject_r' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+  created $adff cell `$procdff$72963' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\inject_b' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+  created $adff cell `$procdff$72968' with positive edge clock and positive level reset.
+Creating register for signal `\npu_ddr_queued_target.\inject_epoch' using process `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+  created $adff cell `$procdff$72973' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$677'.
+Removing empty process `ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:6$676'.
+Found and cleaned up 2 empty switches in `\ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:7$653'.
+Removing empty process `ddr_reset_proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/ddr_reset_proof.sv:7$653'.
+Found and cleaned up 4 empty switches in `\npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+Removing empty process `npu_target_reset_supervisor.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:5$633'.
+Found and cleaned up 1 empty switch in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630'.
+Removing empty process `npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$630'.
+Found and cleaned up 66 empty switches in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+Removing empty process `npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:71$212'.
+Found and cleaned up 11 empty switches in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+Removing empty process `npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:0$152'.
+Found and cleaned up 4 empty switches in `\npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+Removing empty process `npu_ddr_queued_target.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:32$76'.
+Cleaned up 88 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+Optimizing module npu_target_reset_supervisor.
+<suppressed ~14 debug messages>
+Optimizing module npu_ddr_queued_target.
+<suppressed ~697 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module npu_target_reset_supervisor.
+Deleting now unused module npu_ddr_queued_target.
+<suppressed ~2 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+<suppressed ~34 debug messages>
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+Removed 5479 unused cells and 6850 unused wires.
+<suppressed ~5676 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module ddr_reset_proof...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+<suppressed ~153 debug messages>
+Removed a total of 51 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\target.$procmux$728.
+    dead port 2/2 on $mux $flatten\target.$procmux$730.
+    dead port 2/2 on $mux $flatten\target.$procmux$739.
+    dead port 2/2 on $mux $flatten\target.$procmux$741.
+Removed 4 multiplexer ports.
+<suppressed ~66 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+Removed 0 unused cells and 58 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+4.8.14. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$mod$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$189 ($mod).
+Removed top 29 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$mod$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$195 ($mod).
+Removed top 29 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$mod$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$201 ($mod).
+Removed top 29 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$mod$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$207 ($mod).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\supervisor.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:10$641 ($sub).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\supervisor.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:10$641 ($sub).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70969_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70961_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70953_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70945_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70868_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$70255_CMP0 ($eq).
+Removed top 3 bits (of 8) from mux cell ddr_reset_proof.$flatten\target.$procmux$1015 ($mux).
+Removed top 3 bits (of 8) from mux cell ddr_reset_proof.$flatten\target.$procmux$1013 ($mux).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$procmux$1011_CMP0 ($eq).
+Removed top 3 bits (of 8) from mux cell ddr_reset_proof.$flatten\target.$procmux$1008 ($pmux).
+Removed top 1 bits (of 9) from port B of cell ddr_reset_proof.$flatten\target.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:109$612 ($eq).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:109$611 ($add).
+Removed top 23 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:109$611 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$595 ($add).
+Removed top 27 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$595 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$594 ($add).
+Removed top 30 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$594 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:92$554 ($sub).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:92$554 ($sub).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:92$553 ($add).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:92$553 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:90$552 ($add).
+Removed top 30 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:90$552 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$412 ($add).
+Removed top 27 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$412 ($add).
+Removed top 1 bits (of 9) from port B of cell ddr_reset_proof.$flatten\target.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:82$402 ($gt).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:81$399 ($add).
+Removed top 30 bits (of 32) from port A of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$209 ($lt).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$206 ($add).
+Removed top 30 bits (of 32) from port A of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$203 ($lt).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$200 ($add).
+Removed top 31 bits (of 32) from port A of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$197 ($lt).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$194 ($add).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$194 ($add).
+Removed top 31 bits (of 32) from port A of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$191 ($lt).
+Removed top 1 bits (of 2) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$188 ($add).
+Removed top 29 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$188 ($add).
+Removed top 27 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:58$127 ($lt).
+Removed top 29 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$120 ($lt).
+Removed top 4 bits (of 9) from port A of cell ddr_reset_proof.$flatten\target.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$118 ($eq).
+Removed top 1 bits (of 9) from port A of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$117 ($add).
+Removed top 31 bits (of 32) from port B of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$117 ($add).
+Removed top 23 bits (of 32) from port Y of cell ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$117 ($add).
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\supervisor.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:10$641_Y.
+Removed top 3 bits (of 8) from wire ddr_reset_proof.$flatten\target.$0$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:57$11_DATA[7:0]$631.
+Removed top 3 bits (of 8) from wire ddr_reset_proof.$flatten\target.$4$mem2reg_rd$\ql$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:95$59_DATA[7:0]$592.
+Removed top 23 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:109$611_Y.
+Removed top 23 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:56$117_Y.
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$188_Y.
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$194_Y.
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$200_Y.
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:69$206_Y.
+Removed top 27 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:86$412_Y.
+Removed top 30 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:90$552_Y.
+Removed top 29 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:92$553_Y.
+Removed top 30 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$594_Y.
+Removed top 27 bits (of 32) from wire ddr_reset_proof.$flatten\target.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:96$595_Y.
+Removed top 3 bits (of 8) from wire ddr_reset_proof.$flatten\target.$procmux$1013_Y.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Printing statistics.
+
+=== ddr_reset_proof ===
+
+   Number of wires:                382
+   Number of wire bits:           2746
+   Number of public wires:         112
+   Number of public wire bits:    1013
+   Number of ports:                  1
+   Number of port bits:              1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                349
+     $add                           12
+     $adff                          36
+     $anyseq                         7
+     $check                          3
+     $dff                           14
+     $eq                            36
+     $gt                             1
+     $logic_and                     54
+     $logic_not                     33
+     $logic_or                      10
+     $lt                             6
+     $mod                            4
+     $mux                          117
+     $ne                             2
+     $pmux                           8
+     $reduce_bool                    2
+     $scopeinfo                      2
+     $sub                            2
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module ddr_reset_proof...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+Replacing ddr_reset_proof.$flatten\supervisor.$procdff$71002 ($adff): ARST=\rst, D=$flatten\supervisor.$0\reset_o[0:0], Q=\supervisor.reset_o
+Replacing ddr_reset_proof.$flatten\supervisor.$procdff$71007 ($adff): ARST=\rst, D=$flatten\supervisor.$0\reset_done_o[0:0], Q=\supervisor.reset_done_o
+Replacing ddr_reset_proof.$flatten\supervisor.$procdff$71012 ($adff): ARST=\rst, D=$flatten\supervisor.$0\hold_q[2:0], Q=\supervisor.hold_q
+Replacing ddr_reset_proof.$flatten\supervisor.$procdff$71017 ($adff): ARST=\rst, D=$flatten\supervisor.$0\clean_q[0:0], Q=\supervisor.clean_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71027 ($adff): ARST=\rst, D=$flatten\target.$0\reset_count_o[31:0], Q=\target.reset_count_o
+Replacing ddr_reset_proof.$flatten\target.$procdff$71042 ($adff): ARST=\rst, D=$flatten\target.$0\bvalid_q[0:0], Q=\target.bvalid_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71047 ($adff): ARST=\rst, D=$flatten\target.$0\rvalid_q[0:0], Q=\target.rvalid_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71052 ($adff): ARST=\rst, D=$flatten\target.$0\rlast_q[0:0], Q=\target.rlast_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71067 ($adff): ARST=\rst, D=$flatten\target.$0\bid_q[3:0], Q=\target.bid_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71072 ($adff): ARST=\rst, D=$flatten\target.$0\rid_q[3:0], Q=\target.rid_q
+Replacing ddr_reset_proof.$flatten\target.$procdff$71082 ($adff): ARST=\rst, D=$flatten\target.$0\have_aw[0:0], Q=\target.have_aw
+Replacing ddr_reset_proof.$flatten\target.$procdff$71092 ($adff): ARST=\rst, D=$flatten\target.$0\al[7:0], Q=\target.al
+Replacing ddr_reset_proof.$flatten\target.$procdff$71097 ($adff): ARST=\rst, D=$flatten\target.$0\ai[3:0], Q=\target.ai
+Replacing ddr_reset_proof.$flatten\target.$procdff$71102 ($adff): ARST=\rst, D=$flatten\target.$0\wc[4:0], Q=\target.wc
+Replacing ddr_reset_proof.$flatten\target.$procdff$71107 ($adff): ARST=\rst, D=$flatten\target.$0\wp[1:0], Q=\target.wp
+Replacing ddr_reset_proof.$flatten\target.$procdff$71112 ($adff): ARST=\rst, D=$flatten\target.$0\rp[1:0], Q=\target.rp
+Replacing ddr_reset_proof.$flatten\target.$procdff$71117 ($adff): ARST=\rst, D=$flatten\target.$0\used[2:0], Q=\target.used
+Replacing ddr_reset_proof.$flatten\target.$procdff$71122 ($adff): ARST=\rst, D=$flatten\target.$0\beat[4:0], Q=\target.beat
+Replacing ddr_reset_proof.$flatten\target.$procdff$71127 ($adff): ARST=\rst, D=$flatten\target.$0\pv[2:0], Q=\target.pv
+Replacing ddr_reset_proof.$flatten\target.$procdff$71132 ($adff): ARST=\rst, D=$flatten\target.$0\plast[2:0], Q=\target.plast
+Replacing ddr_reset_proof.$flatten\target.$procdff$71137 ($adff): ARST=\rst, D=$flatten\target.$0\generation[31:0], Q=\target.generation
+Replacing ddr_reset_proof.$flatten\target.$procdff$71142 ($adff): ARST=\rst, D=\supervisor.reset_o, Q=\target.reset_seen
+Replacing ddr_reset_proof.$flatten\target.$procdff$71162 ($adff): ARST=\rst, D=$flatten\target.$0\reading[0:0], Q=\target.reading
+Replacing ddr_reset_proof.$flatten\target.$procdff$71167 ($adff): ARST=\rst, D=$flatten\target.$0\read_hung[0:0], Q=\target.read_hung
+Replacing ddr_reset_proof.$flatten\target.$procdff$71182 ($adff): ARST=\rst, D=$flatten\target.$0\rl[7:0], Q=\target.rl
+Replacing ddr_reset_proof.$flatten\target.$procdff$71187 ($adff): ARST=\rst, D=$flatten\target.$0\rc[8:0], Q=\target.rc
+Replacing ddr_reset_proof.$flatten\target.$procdff$71192 ($adff): ARST=\rst, D=$flatten\target.$0\ri[3:0], Q=\target.ri
+Replacing ddr_reset_proof.$flatten\target.$procdff$71261 ($adff): ARST=\rst, D=$flatten\target.$0\pi[0][3:0], Q=\target.pi[0]
+Replacing ddr_reset_proof.$flatten\target.$procdff$71266 ($adff): ARST=\rst, D=$flatten\target.$0\pi[1][3:0], Q=\target.pi[1]
+Replacing ddr_reset_proof.$flatten\target.$procdff$71271 ($adff): ARST=\rst, D=$flatten\target.$0\pi[2][3:0], Q=\target.pi[2]
+Replacing ddr_reset_proof.$flatten\target.$procdff$71276 ($adff): ARST=\rst, D=$flatten\target.$0\pe[0][31:0], Q=\target.pe[0]
+Replacing ddr_reset_proof.$flatten\target.$procdff$71281 ($adff): ARST=\rst, D=$flatten\target.$0\pe[1][31:0], Q=\target.pe[1]
+Replacing ddr_reset_proof.$flatten\target.$procdff$71286 ($adff): ARST=\rst, D=$flatten\target.$0\pe[2][31:0], Q=\target.pe[2]
+Replacing ddr_reset_proof.$flatten\target.$procdff$72963 ($adff): ARST=\rst, D=$flatten\target.$0\inject_r[0:0], Q=\target.inject_r
+Replacing ddr_reset_proof.$flatten\target.$procdff$72968 ($adff): ARST=\rst, D=$flatten\target.$0\inject_b[0:0], Q=\target.inject_b
+Replacing ddr_reset_proof.$flatten\target.$procdff$72973 ($adff): ARST=\rst, D=\target.inject_epoch, Q=\target.inject_epoch
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+<suppressed ~9 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~100 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$70997 ($dff) from module ddr_reset_proof (D = 1'1, Q = \iso).
+Adding EN signal on $flatten\target.$procdff$71622 ($dff) from module ddr_reset_proof (D = $flatten\target.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$487_Y, Q = \target.qe[3]).
+Adding EN signal on $flatten\target.$procdff$71615 ($dff) from module ddr_reset_proof (D = $flatten\target.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$487_Y, Q = \target.qe[2]).
+Adding EN signal on $flatten\target.$procdff$71608 ($dff) from module ddr_reset_proof (D = $flatten\target.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$487_Y, Q = \target.qe[1]).
+Adding EN signal on $flatten\target.$procdff$71601 ($dff) from module ddr_reset_proof (D = $flatten\target.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_ddr_queued_target.sv:88$487_Y, Q = \target.qe[0]).
+Adding EN signal on $flatten\target.$procdff$71594 ($dff) from module ddr_reset_proof (D = \target.ai, Q = \target.qi[3]).
+Adding EN signal on $flatten\target.$procdff$71587 ($dff) from module ddr_reset_proof (D = \target.ai, Q = \target.qi[2]).
+Adding EN signal on $flatten\target.$procdff$71580 ($dff) from module ddr_reset_proof (D = \target.ai, Q = \target.qi[1]).
+Adding EN signal on $flatten\target.$procdff$71573 ($dff) from module ddr_reset_proof (D = \target.ai, Q = \target.qi[0]).
+Adding EN signal on $flatten\target.$procdff$71566 ($dff) from module ddr_reset_proof (D = \target.al, Q = \target.ql[3]).
+Adding EN signal on $flatten\target.$procdff$71559 ($dff) from module ddr_reset_proof (D = \target.al, Q = \target.ql[2]).
+Adding EN signal on $flatten\target.$procdff$71552 ($dff) from module ddr_reset_proof (D = \target.al, Q = \target.ql[1]).
+Adding EN signal on $flatten\target.$procdff$71545 ($dff) from module ddr_reset_proof (D = \target.al, Q = \target.ql[0]).
+Adding SRST signal on $flatten\target.$procdff$72968 ($sdff) from module ddr_reset_proof (D = \target.inject_b, Q = $auto$async2sync.cc:228:execute$73077, rval = 1'0).
+Adding SRST signal on $flatten\supervisor.$procdff$71002 ($sdff) from module ddr_reset_proof (D = $flatten\supervisor.$procmux$703_Y, Q = $auto$async2sync.cc:228:execute$73009, rval = 1'0).
+Adding SRST signal on $flatten\supervisor.$procdff$71007 ($sdff) from module ddr_reset_proof (D = $flatten\supervisor.$procmux$697_Y, Q = $auto$async2sync.cc:228:execute$73011, rval = 1'0).
+Adding SRST signal on $flatten\supervisor.$procdff$71012 ($sdff) from module ddr_reset_proof (D = $flatten\supervisor.$procmux$692_Y [2], Q = $auto$async2sync.cc:228:execute$73013 [2], rval = 1'0).
+Adding SRST signal on $flatten\supervisor.$procdff$71012 ($sdff) from module ddr_reset_proof (D = $flatten\supervisor.$procmux$689_Y [1:0], Q = $auto$async2sync.cc:228:execute$73013 [1:0], rval = 2'00).
+Adding SRST signal on $flatten\supervisor.$procdff$71017 ($sdff) from module ddr_reset_proof (D = $flatten\supervisor.$logic_and$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/soc_boot/npu_target_reset_supervisor.sv:11$644_Y, Q = $auto$async2sync.cc:228:execute$73015, rval = 1'0).
+Adding SRST signal on $flatten\target.$procdff$71082 ($sdff) from module ddr_reset_proof (D = $flatten\target.$procmux$70894_Y, Q = $auto$async2sync.cc:228:execute$73029, rval = 1'0).
+Adding SRST signal on $flatten\target.$procdff$71092 ($sdff) from module ddr_reset_proof (D = \target.al [7:4], Q = $auto$async2sync.cc:228:execute$73031 [7:4], rval = 4'0000).
+Adding SRST signal on $flatten\target.$procdff$71097 ($sdff) from module ddr_reset_proof (D = \target.ai [2:0], Q = $auto$async2sync.cc:228:execute$73033 [2:0], rval = 3'000).
+Adding SRST signal on $flatten\target.$procdff$71102 ($sdff) from module ddr_reset_proof (D = $flatten\target.$procmux$70883_Y, Q = $auto$async2sync.cc:228:execute$73035, rval = 5'00000).
+Adding SRST signal on $flatten\target.$procdff$71137 ($sdff) from module ddr_reset_proof (D = \target.generation [31:1], Q = $auto$async2sync.cc:228:execute$73049 [31:1], rval = 31'0000000000000000000000000000000).
+Adding SRST signal on $flatten\target.$procdff$71182 ($sdff) from module ddr_reset_proof (D = \target.rl [7:4], Q = $auto$async2sync.cc:228:execute$73057 [7:4], rval = 4'0000).
+Adding SRST signal on $flatten\target.$procdff$71192 ($sdff) from module ddr_reset_proof (D = \target.ri [2:0], Q = $auto$async2sync.cc:228:execute$73061 [2:0], rval = 3'000).
+Adding SRST signal on $flatten\target.$procdff$72963 ($sdff) from module ddr_reset_proof (D = \target.inject_r, Q = $auto$async2sync.cc:228:execute$73075, rval = 1'0).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+Removed 54 unused cells and 68 unused wires.
+<suppressed ~56 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+<suppressed ~87 debug messages>
+Removed a total of 29 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+6.23. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ddr_reset_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ddr_reset_proof.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ddr_reset_proof'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ddr_reset_proof..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ddr_reset_proof.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$73003 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$72995 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$73001 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$73007 = 1'1
+Import set-constraint from init attribute: \iso = 1'0
+Import set-constraint from init attribute: \rst = 1'0
+Final init constraint equation: { $auto$async2sync.cc:228:execute$73079 $auto$async2sync.cc:228:execute$73073 $auto$async2sync.cc:228:execute$73071 $auto$async2sync.cc:228:execute$73069 $auto$async2sync.cc:228:execute$73067 $auto$async2sync.cc:228:execute$73065 $auto$async2sync.cc:228:execute$73063 $auto$async2sync.cc:228:execute$73059 $auto$async2sync.cc:228:execute$73055 $auto$async2sync.cc:228:execute$73053 $auto$async2sync.cc:228:execute$73051 $auto$async2sync.cc:228:execute$73047 $auto$async2sync.cc:228:execute$73045 $auto$async2sync.cc:228:execute$73043 $auto$async2sync.cc:228:execute$73041 $auto$async2sync.cc:228:execute$73039 $auto$async2sync.cc:228:execute$73037 $auto$async2sync.cc:228:execute$73027 $auto$async2sync.cc:228:execute$73025 $auto$async2sync.cc:228:execute$73023 $auto$async2sync.cc:228:execute$73021 $auto$async2sync.cc:228:execute$73019 $auto$async2sync.cc:228:execute$73017 $auto$async2sync.cc:228:execute$73075 $auto$async2sync.cc:228:execute$73061 $auto$async2sync.cc:228:execute$73057 [3:0] $auto$async2sync.cc:228:execute$73057 [7:4] $auto$async2sync.cc:228:execute$73049 [0] $auto$async2sync.cc:228:execute$73049 [31:1] $auto$async2sync.cc:228:execute$73035 $auto$async2sync.cc:228:execute$73033 $auto$async2sync.cc:228:execute$73031 [3:0] $auto$async2sync.cc:228:execute$73031 [7:4] $auto$async2sync.cc:228:execute$73029 $auto$async2sync.cc:228:execute$73015 $auto$async2sync.cc:228:execute$73013 [1:0] $auto$async2sync.cc:228:execute$73013 [2] $auto$async2sync.cc:228:execute$73011 $auto$async2sync.cc:228:execute$73009 $auto$async2sync.cc:228:execute$73077 \target.ql[0] \target.ql[1] \target.ql[2] \target.ql[3] \target.qi[0] \target.qi[1] \target.qi[2] \target.qi[3] \target.qe[0] \target.qe[1] \target.qe[2] \target.qe[3] \rst \iso $auto$async2sync.cc:110:execute$73007 $auto$async2sync.cc:110:execute$73001 $auto$async2sync.cc:110:execute$72995 $auto$async2sync.cc:101:execute$73003 } = 465'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$72995 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73001 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73007 when $auto$async2sync.cc:101:execute$73003.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$72995 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73001 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73007 when $auto$async2sync.cc:101:execute$73003.
+
+[base case 1] Solving problem with 29011 variables and 78680 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$72995 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73001 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73007 when $auto$async2sync.cc:101:execute$73003.
+
+[induction step 1] Solving problem with 17892 variables and 47644 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                               Dec       Hex                                 Bin
+  ---- ------------------------------------------------- ----------- --------- -----------------------------------
+  init $auto$async2sync.cc:101:execute$73003                       0         0                                   0
+  init $auto$async2sync.cc:110:execute$72995                       0         0                                   0
+  init $auto$async2sync.cc:110:execute$73001                       0         0                                   0
+  init $auto$async2sync.cc:110:execute$73007                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73009                       1         1                                   1
+  init $auto$async2sync.cc:228:execute$73011                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73013 [1:0]                 0         0                                  00
+  init $auto$async2sync.cc:228:execute$73013 [2]                   0         0                                   0
+  init $auto$async2sync.cc:228:execute$73015                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73017                       0         0    00000000000000000000000000000000
+  init $auto$async2sync.cc:228:execute$73019                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73021                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73023                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73025                       0         0                                0000
+  init $auto$async2sync.cc:228:execute$73027                       0         0                                0000
+  init $auto$async2sync.cc:228:execute$73029                       1         1                                   1
+  init $auto$async2sync.cc:228:execute$73031 [3:0]                 0         0                                0000
+  init $auto$async2sync.cc:228:execute$73031 [7:4]                 0         0                                0000
+  init $auto$async2sync.cc:228:execute$73033                       8         8                                1000
+  init $auto$async2sync.cc:228:execute$73035                       0         0                               00000
+  init $auto$async2sync.cc:228:execute$73037                       0         0                                  00
+  init $auto$async2sync.cc:228:execute$73039                       0         0                                  00
+  init $auto$async2sync.cc:228:execute$73041                       0         0                                 000
+  init $auto$async2sync.cc:228:execute$73043                       0         0                               00000
+  init $auto$async2sync.cc:228:execute$73045                       2         2                                 010
+  init $auto$async2sync.cc:228:execute$73047                       4         4                                 100
+  init $auto$async2sync.cc:228:execute$73049 [0]                   0         0                                   0
+  init $auto$async2sync.cc:228:execute$73049 [31:1]                0         0     0000000000000000000000000000000
+  init $auto$async2sync.cc:228:execute$73051                       1         1                                   1
+  init $auto$async2sync.cc:228:execute$73053                       1         1                                   1
+  init $auto$async2sync.cc:228:execute$73055                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73057 [3:0]                 0         0                                0000
+  init $auto$async2sync.cc:228:execute$73057 [7:4]                 0         0                                0000
+  init $auto$async2sync.cc:228:execute$73059                     511       1ff                           111111111
+  init $auto$async2sync.cc:228:execute$73061                       0         0                                0000
+  init $auto$async2sync.cc:228:execute$73063                       0         0                                0000
+  init $auto$async2sync.cc:228:execute$73065                       8         8                                1000
+  init $auto$async2sync.cc:228:execute$73067                       8         8                                1000
+  init $auto$async2sync.cc:228:execute$73069                       0         0    00000000000000000000000000000000
+  init $auto$async2sync.cc:228:execute$73071                      -1  ffffffff    11111111111111111111111111111111
+  init $auto$async2sync.cc:228:execute$73073                       0         0    00000000000000000000000000000000
+  init $auto$async2sync.cc:228:execute$73075                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73077                       0         0                                   0
+  init $auto$async2sync.cc:228:execute$73079                       0         0    00000000000000000000000000000000
+  init \iso                                                        0         0                                   0
+  init \rst                                                        1         1                                   1
+  init \target.qe[0]                                               0         0    00000000000000000000000000000000
+  init \target.qe[1]                                               0         0    00000000000000000000000000000000
+  init \target.qe[2]                                               0         0    00000000000000000000000000000000
+  init \target.qe[3]                                               0         0    00000000000000000000000000000000
+  init \target.qi[0]                                               0         0                                0000
+  init \target.qi[1]                                               0         0                                0000
+  init \target.qi[2]                                               0         0                                0000
+  init \target.qi[3]                                               0         0                                0000
+  init \target.ql[0]                                              22        16                            00010110
+  init \target.ql[1]                                               0         0                            00000000
+  init \target.ql[2]                                               0         0                            00000000
+  init \target.ql[3]                                               0         0                            00000000
+
+** Trying induction with length 2 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$72995 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73001 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73007 when $auto$async2sync.cc:101:execute$73003.
+
+[base case 2] Solving problem with 40603 variables and 111139 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 352 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:110:execute$72995 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73001 when $auto$async2sync.cc:101:execute$73003.
+Import proof for assert: $auto$async2sync.cc:110:execute$73007 when $auto$async2sync.cc:101:execute$73003.
+
+[induction step 2] Solving problem with 30880 variables and 84755 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

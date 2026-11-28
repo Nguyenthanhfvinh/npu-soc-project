@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "native_environment": "WSL/Linux",
+  "verification_record": "p3/02_quantized_mlp_cnn/reports/verification.json",
+  "verification_sha256": "0a68c4fb4c872a29d891bfae1a68edb7b3adb41f5626926101aa364d217b74be",
+  "baseline_status": "PASS",
+  "historical_windows_status": "BLOCKED_APPLICATION_CONTROL",
+  "unit_tests_per_mode": 43,
+  "synthetic_networks_per_mode": 5,
+  "gemm_jobs_per_mode": 10,
+  "intermediate_comparisons_per_mode": 56,
+  "optimization_modes": [
+    0,
+    1
+  ],
+  "skip_count": 0,
+  "physical_signoff": false,
+  "trained_accuracy_scope": "separate p3/04_trained_workloads record",
+  "verification_started_utc": "2026-10-30T01:37:58.846022+00:00",
+  "verification_finished_utc": "2026-10-30T01:42:30.369156+00:00"
+}

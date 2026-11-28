@@ -1,0 +1,11 @@
+synthesis source/artifact integrity PASS
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/prove_eqy.py", line 158, in <module>
+    raise SystemExit(main(parser.parse_args()))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/prove_eqy.py", line 129, in main
+    require(row['returncode']==0 and (work/'PASS').is_file(),'EQY did not prove every required partition')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/common.py", line 26, in require
+    raise ValueError(message)
+ValueError: EQY did not prove every required partition

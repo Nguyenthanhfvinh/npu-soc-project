@@ -1,0 +1,39 @@
+test_action_read_from_ddr (test_axi_dma.TestActionAdapter.test_action_read_from_ddr) ... ok
+test_mutate_all_fields (test_axi_dma.TestActionAdapter.test_mutate_all_fields) ... ok
+test_write_checked_stage (test_axi_dma.TestActionAdapter.test_write_checked_stage) ... ok
+test_abort_read_inflight (test_axi_dma.TestAxiReadWrite.test_abort_read_inflight) ... ok
+test_abort_read_wait_ar (test_axi_dma.TestAxiReadWrite.test_abort_read_wait_ar) ... ok
+test_abort_write_midburst (test_axi_dma.TestAxiReadWrite.test_abort_write_midburst) ... ok
+test_bresp_stalled_payload (test_axi_dma.TestAxiReadWrite.test_bresp_stalled_payload) ... ok
+test_illegal_rlast (test_axi_dma.TestAxiReadWrite.test_illegal_rlast) ... ok
+test_memory_overlap (test_axi_dma.TestAxiReadWrite.test_memory_overlap) ... ok
+test_multi_region_burst_page (test_axi_dma.TestAxiReadWrite.test_multi_region_burst_page) ... ok
+test_mutated_address_fail_scoreboard (test_axi_dma.TestAxiReadWrite.test_mutated_address_fail_scoreboard) ... ok
+test_r_payload_held_valid (test_axi_dma.TestAxiReadWrite.test_r_payload_held_valid) ... ok
+test_read_error_drain_burst (test_axi_dma.TestAxiReadWrite.test_read_error_drain_burst) ... ok
+test_read_no_stall (test_axi_dma.TestAxiReadWrite.test_read_no_stall) ... ok
+test_read_stalls_stable (test_axi_dma.TestAxiReadWrite.test_read_stalls_stable) ... ok
+test_read_unmapped (test_axi_dma.TestAxiReadWrite.test_read_unmapped) ... ok
+test_stage_invalid (test_axi_dma.TestAxiReadWrite.test_stage_invalid) ... ok
+test_tampered_trace_detected (test_axi_dma.TestAxiReadWrite.test_tampered_trace_detected) ... ok
+test_timeout_not_success (test_axi_dma.TestAxiReadWrite.test_timeout_not_success) ... ok
+test_write_await_bresp (test_axi_dma.TestAxiReadWrite.test_write_await_bresp) ... ok
+test_write_error_after_data (test_axi_dma.TestAxiReadWrite.test_write_error_after_data) ... ok
+test_write_no_stall (test_axi_dma.TestAxiReadWrite.test_write_no_stall) ... ok
+test_write_readonly (test_axi_dma.TestAxiReadWrite.test_write_readonly) ... ok
+test_write_stall (test_axi_dma.TestAxiReadWrite.test_write_stall) ... ok
+test_85_output_tiles_packed_addresses (test_axi_dma.TestCNNStageTransfers.test_85_output_tiles_packed_addresses) ... ok
+test_exact_page (test_axi_dma.TestLegalize.test_exact_page) ... ok
+test_invalid_alignment (test_axi_dma.TestLegalize.test_invalid_alignment) ... ok
+test_invalid_types (test_axi_dma.TestLegalize.test_invalid_types) ... ok
+test_page_split (test_axi_dma.TestLegalize.test_page_split) ... ok
+test_regular_a (test_axi_dma.TestLegalize.test_regular_a) ... ok
+test_regular_c (test_axi_dma.TestLegalize.test_regular_c) ... ok
+test_abort_waiting_bresp (test_axi_dma.TestProtocolMutation.test_abort_waiting_bresp) ... ok
+test_early_wlast_detected (test_axi_dma.TestProtocolMutation.test_early_wlast_detected) ... ok
+test_premature_b_detected (test_axi_dma.TestProtocolMutation.test_premature_b_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.044s
+
+OK

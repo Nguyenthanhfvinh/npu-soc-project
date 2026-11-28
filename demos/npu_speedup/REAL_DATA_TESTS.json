@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-18T17:33:16.285562+00:00",
+  "finished_utc": "2026-11-18T17:33:18.524686+00:00",
+  "tests_run": 2,
+  "returncode": 0,
+  "scope": "Reject forged MNIST image and trained weights even after their artifact hashes are updated",
+  "sources_sha256": {
+    "demos/npu_speedup/test_real_data.py": "2ea2b2a8397b7938562d16fa3187a2d7b4688db9c0ec10717a751832cdaff285",
+    "demos/npu_speedup/check_results.py": "a515d647b1f2f78230e7370743fdb530794b85f6b639f3c8ba5854fff5bd4fde"
+  },
+  "log_sha256": "42ab546e8548c41d5290ae6657943a9687f5d2956a9b8f39af519ba5d10906a3"
+}

@@ -1,0 +1,3 @@
+CPU RTL PASS: actual CVA6/Cheshire, 20 vectors, 7 HAL rejections, 2 forced target resets, 200 trained networks/400 GEMM jobs per mode, normal/-O; zero skips. VCU118 timing is a separate Vivado implementation gate.
+
+STDERR:

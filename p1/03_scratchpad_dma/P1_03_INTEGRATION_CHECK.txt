@@ -1,0 +1,18 @@
+Project integration verification: 2026-10-15
+Python: 3.12.10
+
+Installed R1 model:
+  python scratchpad_dma_reference.py                 29/29 PASS
+  python -O scratchpad_dma_reference.py              29/29 PASS
+  python test_against_p102.py                        32/32 shapes PASS
+
+Corrected parent README synchronizer:
+  python test_sync_parent_readmes.py                  9/9 PASS
+  python -O test_sync_parent_readmes.py               9/9 PASS
+  CLI updated root README.md and p1/README.md.
+  Parent backups match the original files byte-for-byte.
+
+The numerical/DMA model is unchanged from the reviewed R1 source.
+Original workspace R0 files are retained in archive/R0/.
+Source manifest verified before import: 19 entries.
+AXI RTL, CSR/IRQ, reset/recovery and hardware timing remain unverified.

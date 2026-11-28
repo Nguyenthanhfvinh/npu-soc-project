@@ -1,0 +1,20 @@
+{
+  "status": "UNPROVEN",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/prove_eqy.py",
+    "--name",
+    "eqy_state_20261030",
+    "--memory-limit-mb",
+    "3072",
+    "--timeout",
+    "3600"
+  ],
+  "started_utc": "2026-10-30T06:18:34.171731+00:00",
+  "log": "reports/project_completion_20261030/eqy_state_driver.log",
+  "memory_limit_mb": 3072,
+  "physical_signoff": false,
+  "returncode": 1,
+  "finished_utc": "2026-10-30T06:22:37.404275+00:00"
+}

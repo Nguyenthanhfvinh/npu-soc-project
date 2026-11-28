@@ -1,0 +1,335 @@
+$ /usr/bin/verilator_bin --lint-only -Wall --top-module zedboard_npu_subsys_v +define+SYNTHESIS ../../../fpga/zedboard/rtl/m_cnn_postproc.sv ../../../fpga/zedboard/rtl/m_csr_sync_fifo.sv ../../../fpga/zedboard/rtl/m_zed_ctrl_csr.sv ../../../fpga/zedboard/rtl/npu_array.sv ../../../fpga/zedboard/rtl/npu_axi_dma.sv ../../../fpga/zedboard/rtl/npu_axi_isolation.sv ../../../fpga/zedboard/rtl/npu_collector.sv ../../../fpga/zedboard/rtl/npu_compute.sv ../../../fpga/zedboard/rtl/npu_controller.sv ../../../fpga/zedboard/rtl/npu_csr.sv ../../../fpga/zedboard/rtl/npu_isolation_guard.sv ../../../fpga/zedboard/rtl/npu_pe.sv ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv ../../../fpga/zedboard/rtl/npu_scratchpad.sv ../../../fpga/zedboard/rtl/npu_skew.sv ../../../fpga/zedboard/rtl/npu_sram_macro.sv ../../../fpga/zedboard/rtl/npu_top.sv ../../../fpga/zedboard/rtl/zedboard_axil_bridge.sv ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv ../../../fpga/zedboard/rtl/zedboard_npu_subsys_v.v
+(cwd /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1)
+
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:4: Cell pin connected by name with empty reference: 'arsize_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |    ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.032
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:16: Cell pin connected by name with empty reference: 'awsize_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |                ^~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:28: Cell pin connected by name with empty reference: 'arburst_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |                            ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:41: Cell pin connected by name with empty reference: 'awburst_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |                                         ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:54: Cell pin connected by name with empty reference: 'arid_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |                                                      ^~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:119:64: Cell pin connected by name with empty reference: 'awid_o'
+  119 |   .arsize_o(),.awsize_o(),.arburst_o(),.awburst_o(),.arid_o(),.awid_o(),
+      |                                                                ^~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:120:4: Cell pin connected by name with empty reference: 'mon_stage_valid_o'
+  120 |   .mon_stage_valid_o(),.mon_stage_accept_o(),.mon_kind_o(),.mon_tile_o(),.mon_chunk_o(),
+      |    ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:120:25: Cell pin connected by name with empty reference: 'mon_stage_accept_o'
+  120 |   .mon_stage_valid_o(),.mon_stage_accept_o(),.mon_kind_o(),.mon_tile_o(),.mon_chunk_o(),
+      |                         ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:120:47: Cell pin connected by name with empty reference: 'mon_kind_o'
+  120 |   .mon_stage_valid_o(),.mon_stage_accept_o(),.mon_kind_o(),.mon_tile_o(),.mon_chunk_o(),
+      |                                               ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:120:61: Cell pin connected by name with empty reference: 'mon_tile_o'
+  120 |   .mon_stage_valid_o(),.mon_stage_accept_o(),.mon_kind_o(),.mon_tile_o(),.mon_chunk_o(),
+      |                                                             ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:120:75: Cell pin connected by name with empty reference: 'mon_chunk_o'
+  120 |   .mon_stage_valid_o(),.mon_stage_accept_o(),.mon_kind_o(),.mon_tile_o(),.mon_chunk_o(),
+      |                                                                           ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:4: Cell pin connected by name with empty reference: 'mon_index_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |    ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:19: Cell pin connected by name with empty reference: 'mon_job_id_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |                   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:35: Cell pin connected by name with empty reference: 'mon_addr_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |                                   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:49: Cell pin connected by name with empty reference: 'mon_bytes_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |                                                 ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:64: Cell pin connected by name with empty reference: 'mon_rows_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |                                                                ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:121:78: Cell pin connected by name with empty reference: 'mon_cols_o'
+  121 |   .mon_index_o(),.mon_job_id_o(),.mon_addr_o(),.mon_bytes_o(),.mon_rows_o(),.mon_cols_o(),
+      |                                                                              ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:122:4: Cell pin connected by name with empty reference: 'mon_valid_k_o'
+  122 |   .mon_valid_k_o(),.mon_clear_o(),.mon_last_k_o(),.mon_last_tile_o(),.mon_protocol_fault_o(),
+      |    ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:122:21: Cell pin connected by name with empty reference: 'mon_clear_o'
+  122 |   .mon_valid_k_o(),.mon_clear_o(),.mon_last_k_o(),.mon_last_tile_o(),.mon_protocol_fault_o(),
+      |                     ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:122:36: Cell pin connected by name with empty reference: 'mon_last_k_o'
+  122 |   .mon_valid_k_o(),.mon_clear_o(),.mon_last_k_o(),.mon_last_tile_o(),.mon_protocol_fault_o(),
+      |                                    ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:122:52: Cell pin connected by name with empty reference: 'mon_last_tile_o'
+  122 |   .mon_valid_k_o(),.mon_clear_o(),.mon_last_k_o(),.mon_last_tile_o(),.mon_protocol_fault_o(),
+      |                                                    ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:122:71: Cell pin connected by name with empty reference: 'mon_protocol_fault_o'
+  122 |   .mon_valid_k_o(),.mon_clear_o(),.mon_last_k_o(),.mon_last_tile_o(),.mon_protocol_fault_o(),
+      |                                                                       ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:123:4: Cell pin connected by name with empty reference: 'mon_irqstatus_o'
+  123 |   .mon_irqstatus_o(),.mon_irqmask_o(),.mon_reject_o());
+      |    ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:123:23: Cell pin connected by name with empty reference: 'mon_irqmask_o'
+  123 |   .mon_irqstatus_o(),.mon_irqmask_o(),.mon_reject_o());
+      |                       ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:123:40: Cell pin connected by name with empty reference: 'mon_reject_o'
+  123 |   .mon_irqstatus_o(),.mon_irqmask_o(),.mon_reject_o());
+      |                                        ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_top.sv:60:48: Cell pin connected by name with empty reference: 'ready_o'
+   60 |   .wdata_i(csr_wdata_i),.wstrb_i(csr_wstrb_i),.ready_o(),.error_o(npu_error),.rdata_o(npu_rdata),
+      |                                                ^~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/npu_top.sv:78:26: Cell pin connected by name with empty reference: 'hold_o'
+   78 |   .owner_o(mon_owner_o),.hold_o(),.stage_advance_o(stage_advance),.job_done_o(job_done),.job_error_o(job_error),
+      |                          ^~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:191:4: Cell pin connected by name with empty reference: 'arregion_o'
+  191 |   .arregion_o       (),
+      |    ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:192:4: Cell pin connected by name with empty reference: 'awregion_o'
+  192 |   .awregion_o       (),
+      |    ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:195:4: Cell pin connected by name with empty reference: 'aruser_o'
+  195 |   .aruser_o         (),
+      |    ^~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:196:4: Cell pin connected by name with empty reference: 'awuser_o'
+  196 |   .awuser_o         (),
+      |    ^~~~~~~~
+%Warning-PINCONNECTEMPTY: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:197:4: Cell pin connected by name with empty reference: 'wuser_o'
+  197 |   .wuser_o          (),
+      |    ^~~~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_array.sv:12:13: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                  : ... Suggest assign a label with 'begin : gen_<label_name>'
+   12 |    if(c==0) begin assign ax=a_i[r*8+:8];assign avx=av_i[r];end
+      |             ^~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_array.sv:13:9: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                 : ... Suggest assign a label with 'begin : gen_<label_name>'
+   13 |    else begin assign ax=ap[(r*8+c-1)*8+:8];assign avx=av[r*8+c-1];end
+      |         ^~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_array.sv:14:13: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                  : ... Suggest assign a label with 'begin : gen_<label_name>'
+   14 |    if(r==0) begin assign bx=b_i[c*8+:8];assign bvx=bv_i[c];end
+      |             ^~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_array.sv:15:9: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                 : ... Suggest assign a label with 'begin : gen_<label_name>'
+   15 |    else begin assign bx=bp[((r-1)*8+c)*8+:8];assign bvx=bv[(r-1)*8+c];end
+      |         ^~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_skew.sv:7:15: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                : ... Suggest assign a label with 'begin : gen_<label_name>'
+    7 |   if(lane==0) begin assign data_o[7:0]=data_i[7:0];assign valid_o[0]=valid_i && lanes_i>0;end
+      |               ^~~~~
+%Warning-GENUNNAMED: ../../../fpga/zedboard/rtl/npu_skew.sv:8:8: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                               : ... Suggest assign a label with 'begin : gen_<label_name>'
+    8 |   else begin
+      |        ^~~~~
+%Warning-WIDTHEXPAND: ../../../fpga/zedboard/rtl/npu_axi_dma.sv:93:43: Operator COND expects 7 bits on the Conditional True, but Conditional True's VARREF 'w_iss_q' generates 5 bits.
+                                                                     : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.dma'
+   93 |  assign c_addr_o=5'(word_base_q + (pipe_q ? w_iss_q : w_count_q));
+      |                                           ^
+%Warning-WIDTHEXPAND: ../../../fpga/zedboard/rtl/npu_axi_dma.sv:93:43: Operator COND expects 7 bits on the Conditional False, but Conditional False's VARREF 'w_count_q' generates 5 bits.
+                                                                     : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.dma'
+   93 |  assign c_addr_o=5'(word_base_q + (pipe_q ? w_iss_q : w_count_q));
+      |                                           ^
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:84:15: Bits of signal are not used: 'csr_addr'[63:48]
+                                                                              : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+   84 |  logic [63:0] csr_addr;
+      |               ^~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:98:13: Bits of signal are not used: 'ctrl_bresp'[0]
+                                                                              : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+   98 |  wire [1:0] ctrl_bresp, ctrl_rresp;
+      |             ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:98:25: Bits of signal are not used: 'ctrl_rresp'[0]
+                                                                              : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+   98 |  wire [1:0] ctrl_bresp, ctrl_rresp;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:113:14: Bits of signal are not used: 'wrap_araddr'[47:32]
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  113 |  wire [47:0] wrap_araddr, wrap_awaddr;
+      |              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:113:27: Bits of signal are not used: 'wrap_awaddr'[47:32]
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  113 |  wire [47:0] wrap_araddr, wrap_awaddr;
+      |                           ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:24: Signal is not used: 'error_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                        ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:33: Signal is not used: 'epoch_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                                 ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:42: Signal is not used: 'sup_r_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                                          ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:51: Signal is not used: 'sup_b_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                                                   ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:60: Signal is not used: 'act_idx_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                                                            ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:114:71: Signal is not used: 'act_cnt_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  114 |  wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+      |                                                                       ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:115:14: Signal is not used: 'iso_req_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  115 |  wire        iso_req_w, iso_ack_w, rec_ack_w, owner_w, fault_w, bnd_idle_w;
+      |              ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:115:25: Signal is not used: 'iso_ack_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  115 |  wire        iso_req_w, iso_ack_w, rec_ack_w, owner_w, fault_w, bnd_idle_w;
+      |                         ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/zedboard_npu_subsys.sv:115:47: Signal is not used: 'owner_w'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl'
+  115 |  wire        iso_req_w, iso_ack_w, rec_ack_w, owner_w, fault_w, bnd_idle_w;
+      |                                               ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/m_zed_ctrl_csr.sv:59:35: Signal is not used: 'i_axi_awprot'
+                                                                         : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_zed_ctrl'
+   59 |   input  wire  [2:0]              i_axi_awprot,
+      |                                   ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/m_zed_ctrl_csr.sv:70:35: Signal is not used: 'i_axi_arprot'
+                                                                         : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_zed_ctrl'
+   70 |   input  wire  [2:0]              i_axi_arprot,
+      |                                   ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/m_zed_ctrl_csr.sv:89:16: Bits of signal are not used: 'reg_wdata'[31:5]
+                                                                         : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_zed_ctrl'
+   89 |   logic [31:0] reg_wdata;
+      |                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/m_zed_ctrl_csr.sv:91:16: Bits of signal are not used: 'w_wmask'[31:5]
+                                                                         : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_zed_ctrl'
+   91 |   logic [31:0] w_wmask;
+      |                ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:24:20: Signal is not used: 'ddr_commit_addr_i'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper'
+   24 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:24:56: Signal is not used: 'ddr_commit_epoch_i'
+                                                                               : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper'
+   24 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                                                        ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_axi_isolation.sv:12:20: Bits of signal are not used: 'u_araddr_i'[63:48]
+                                                                            : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.boundary'
+   12 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_axi_isolation.sv:12:31: Bits of signal are not used: 'u_awaddr_i'[63:48]
+                                                                            : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.boundary'
+   12 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                               ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_axi_isolation.sv:13:48: Signal is not used: 'u_wlast_i'
+                                                                            : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.boundary'
+   13 |  input wire u_arvalid_i,u_awvalid_i,u_wvalid_i,u_wlast_i,u_rready_i,u_bready_i,
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:29:28: Signal is not used: 'csr_idle'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   29 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce,csr_a_bcast,csr_cnn_int8;
+      |                            ^~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:29:37: Signal is not used: 'csr_busy'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   29 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce,csr_a_bcast,csr_cnn_int8;
+      |                                     ^~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:29:46: Signal is not used: 'csr_quiesce'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   29 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce,csr_a_bcast,csr_cnn_int8;
+      |                                              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:37:93: Signal is not used: 'col_words'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   37 |  wire [2047:0] accumulators;wire col_we;wire [4:0] col_addr;wire [63:0] col_data;wire [5:0] col_words;
+      |                                                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:38:7: Signal is not used: 'ar_owned'
+                                                                 : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   38 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |       ^~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:38:16: Signal is not used: 'aw_owned'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   38 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                ^~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:38:25: Signal is not used: 'wlast_seen'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   38 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:38:36: Signal is not used: 'final_b'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   38 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                    ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:38:44: Signal is not used: 'burst_complete'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   38 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                            ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:39:23: Signal is not used: 'bg_busy'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   39 |  wire wr_bank,rd_bank,bg_busy,bg_advance;
+      |                       ^~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:39:31: Signal is not used: 'bg_advance'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   39 |  wire wr_bank,rd_bank,bg_busy,bg_advance;
+      |                               ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:42:51: Signal is not used: 'iso_epoch'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   42 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                   ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:42:61: Signal is not used: 'iso_reads'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   42 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:42:71: Signal is not used: 'iso_writes'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   42 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                                       ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:45:14: Signal is not used: 'a_valid_q'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   45 |  logic [1:0] a_valid_q,b_valid_q;logic c_valid_q;logic [31:0] computed_q;
+      |              ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:45:24: Signal is not used: 'b_valid_q'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   45 |  logic [1:0] a_valid_q,b_valid_q;logic c_valid_q;logic [31:0] computed_q;
+      |                        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:45:40: Signal is not used: 'c_valid_q'
+                                                                  : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   45 |  logic [1:0] a_valid_q,b_valid_q;logic c_valid_q;logic [31:0] computed_q;
+      |                                        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_top.sv:46:7: Signal is not used: 'start_bank'
+                                                                 : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core'
+   46 |  wire start_bank=ENABLE_PINGPONG && mon_chunk_o[0];
+      |       ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_axi_dma.sv:52:58: Bits of signal are not used: 'addr'[63:12,2:0]
+                                                                      : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.dma'
+   52 |  function automatic [4:0] burst_beats(input logic [63:0] addr,input logic [9:0] bytes);
+      |                                                          ^~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_axi_dma.sv:52:81: Bits of signal are not used: 'bytes'[2:0]
+                                                                      : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.dma'
+   52 |  function automatic [4:0] burst_beats(input logic [63:0] addr,input logic [9:0] bytes);
+      |                                                                                 ^~~~~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_array.sv:8:15: Bits of signal are not used: 'ap'[511:504,447:440,383:376,319:312,255:248,191:184,127:120,63:56]
+                                                                   : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.compute.array'
+    8 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |               ^~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_array.sv:8:18: Bits of signal are not used: 'bp'[511:448]
+                                                                   : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.compute.array'
+    8 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                  ^~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_array.sv:8:33: Bits of signal are not used: 'av'[63,55,47,39,31,23,15,7]
+                                                                   : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.compute.array'
+    8 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                 ^~
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/npu_array.sv:8:36: Bits of signal are not used: 'bv'[63:56]
+                                                                   : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.compute.array'
+    8 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                    ^~
+%Warning-UNUSEDPARAM: ../../../fpga/zedboard/rtl/npu_sram_macro.sv:2:71: Parameter is not used: 'TECH'
+                                                                       : ... note: In instance 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core.b_ram.macro_ram'
+    2 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |                                                                       ^~~~
+%Warning-SYNCASYNCNET: ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:37:7: Signal flopped as both synchronous and async: 'zedboard_npu_subsys_v.u_impl.u_npu_wrapper.core_reset_n'
+                       ../../../fpga/zedboard/rtl/npu_platform_wrapper.sv:54:7: ... Location of async usage
+   54 |   if(!core_reset_n) begin
+      |       ^~~~~~~~~~~~
+                       ../../../fpga/zedboard/rtl/npu_sram_macro.sv:10:6: ... Location of sync usage
+   10 |   if(rce_i && re_i) read_q<=memory[raddr_i];
+      |      ^~~~~
+%Error: Exiting due to 89 warning(s)
+
+exit code 1

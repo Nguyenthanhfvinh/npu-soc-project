@@ -1,0 +1,268 @@
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:77:3: Cell pin connected by name with empty reference: 'arsize_o'
+   77 |  .arsize_o(),
+      |   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.032
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:78:3: Cell pin connected by name with empty reference: 'awsize_o'
+   78 |  .awsize_o(),
+      |   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:79:3: Cell pin connected by name with empty reference: 'arburst_o'
+   79 |  .arburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:80:3: Cell pin connected by name with empty reference: 'awburst_o'
+   80 |  .awburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:81:3: Cell pin connected by name with empty reference: 'arid_o'
+   81 |  .arid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:82:3: Cell pin connected by name with empty reference: 'awid_o'
+   82 |  .awid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:83:3: Cell pin connected by name with empty reference: 'mon_stage_valid_o'
+   83 |  .mon_stage_valid_o(),
+      |   ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:84:3: Cell pin connected by name with empty reference: 'mon_stage_accept_o'
+   84 |  .mon_stage_accept_o(),
+      |   ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:85:3: Cell pin connected by name with empty reference: 'mon_kind_o'
+   85 |  .mon_kind_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:86:3: Cell pin connected by name with empty reference: 'mon_tile_o'
+   86 |  .mon_tile_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:87:3: Cell pin connected by name with empty reference: 'mon_chunk_o'
+   87 |  .mon_chunk_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:88:3: Cell pin connected by name with empty reference: 'mon_index_o'
+   88 |  .mon_index_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:89:3: Cell pin connected by name with empty reference: 'mon_job_id_o'
+   89 |  .mon_job_id_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:90:3: Cell pin connected by name with empty reference: 'mon_addr_o'
+   90 |  .mon_addr_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:91:3: Cell pin connected by name with empty reference: 'mon_bytes_o'
+   91 |  .mon_bytes_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:92:3: Cell pin connected by name with empty reference: 'mon_rows_o'
+   92 |  .mon_rows_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:93:3: Cell pin connected by name with empty reference: 'mon_cols_o'
+   93 |  .mon_cols_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:94:3: Cell pin connected by name with empty reference: 'mon_valid_k_o'
+   94 |  .mon_valid_k_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:95:3: Cell pin connected by name with empty reference: 'mon_clear_o'
+   95 |  .mon_clear_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:96:3: Cell pin connected by name with empty reference: 'mon_last_k_o'
+   96 |  .mon_last_k_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:97:3: Cell pin connected by name with empty reference: 'mon_last_tile_o'
+   97 |  .mon_last_tile_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:98:3: Cell pin connected by name with empty reference: 'mon_protocol_fault_o'
+   98 |  .mon_protocol_fault_o(),
+      |   ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:99:3: Cell pin connected by name with empty reference: 'mon_job_done_o'
+   99 |  .mon_job_done_o(),
+      |   ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:100:3: Cell pin connected by name with empty reference: 'mon_irqstatus_o'
+  100 |  .mon_irqstatus_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:101:3: Cell pin connected by name with empty reference: 'mon_irqmask_o'
+  101 |  .mon_irqmask_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:102:3: Cell pin connected by name with empty reference: 'mon_reject_o'
+  102 |  .mon_reject_o());
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:6: Cell pin connected by name with empty reference: 'CASDOUTA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:18: Cell pin connected by name with empty reference: 'CASDOUTB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                  ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:30: Cell pin connected by name with empty reference: 'CASDOUTPA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                              ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:43: Cell pin connected by name with empty reference: 'CASDOUTPB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                           ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:56: Cell pin connected by name with empty reference: 'CASOUTDBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                        ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:73: Cell pin connected by name with empty reference: 'CASOUTSBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                                         ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:6: Cell pin connected by name with empty reference: 'DBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |      ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:17: Cell pin connected by name with empty reference: 'SBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                 ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:28: Cell pin connected by name with empty reference: 'DOUTPADOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                            ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:43: Cell pin connected by name with empty reference: 'DOUTPBDOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                           ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:58: Cell pin connected by name with empty reference: 'ECCPARITY'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                          ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:71: Cell pin connected by name with empty reference: 'RDADDRECC'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                                       ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:42:48: Cell pin connected by name with empty reference: 'ready_o'
+   42 |   .wdata_i(csr_wdata_i),.wstrb_i(csr_wstrb_i),.ready_o(),.error_o(npu_error),.rdata_o(npu_rdata),
+      |                                                ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:57:26: Cell pin connected by name with empty reference: 'hold_o'
+   57 |   .owner_o(mon_owner_o),.hold_o(),.stage_advance_o(stage_advance),.job_done_o(job_done),.job_error_o(job_error),
+      |                          ^~~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:10:13: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   10 |    if(c==0) begin assign ax=a_i[r*8+:8];assign avx=av_i[r];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:11:9: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   11 |    else begin assign ax=ap[(r*8+c-1)*8+:8];assign avx=av[r*8+c-1];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:12:13: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   12 |    if(r==0) begin assign bx=b_i[c*8+:8];assign bvx=bv_i[c];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:13:9: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   13 |    else begin assign bx=bp[((r-1)*8+c)*8+:8];assign bvx=bv[(r-1)*8+c];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:7:15: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                          : ... Suggest assign a label with 'begin : gen_<label_name>'
+    7 |   if(lane==0) begin assign data_o[7:0]=data_i[7:0];assign valid_o[0]=valid_i && lanes_i>0;end
+      |               ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:8:8: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                         : ... Suggest assign a label with 'begin : gen_<label_name>'
+    8 |   else begin
+      |        ^~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:16:20: Signal is not used: 'ddr_commit_addr_i'
+                                                                                                         : ... note: In instance 'npu_asic_top.implementation'
+   16 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                    ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:16:56: Signal is not used: 'ddr_commit_epoch_i'
+                                                                                                         : ... note: In instance 'npu_asic_top.implementation'
+   16 |  input wire [47:0] ddr_commit_addr_i,input wire [31:0] ddr_commit_epoch_i,
+      |                                                        ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:29:22: Signal is not used: 'read_pending'
+                                                                                                         : ... note: In instance 'npu_asic_top.implementation'
+   29 |  wire boundary_clean,read_pending,write_pending;
+      |                      ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:29:35: Signal is not used: 'write_pending'
+                                                                                                         : ... note: In instance 'npu_asic_top.implementation'
+   29 |  wire boundary_clean,read_pending,write_pending;
+      |                                   ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:6:20: Bits of signal are not used: 'u_araddr_i'[63:48]
+                                                                                                     : ... note: In instance 'npu_asic_top.implementation.boundary'
+    6 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:6:31: Bits of signal are not used: 'u_awaddr_i'[63:48]
+                                                                                                     : ... note: In instance 'npu_asic_top.implementation.boundary'
+    6 |  input wire [63:0] u_araddr_i,u_awaddr_i,input wire [7:0] u_arlen_i,u_awlen_i,
+      |                               ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:7:48: Signal is not used: 'u_wlast_i'
+                                                                                                     : ... note: In instance 'npu_asic_top.implementation.boundary'
+    7 |  input wire u_arvalid_i,u_awvalid_i,u_wvalid_i,u_wlast_i,u_rready_i,u_bready_i,
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:28: Signal is not used: 'csr_idle'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                            ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:37: Signal is not used: 'csr_busy'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                                     ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:22:46: Signal is not used: 'csr_quiesce'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   22 |  wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce;
+      |                                              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:26:39: Signal is not used: 'comp_active'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   26 |  wire comp_start,comp_ready,comp_done,comp_active,col_start,col_ready,col_done;
+      |                                       ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:30:93: Signal is not used: 'col_words'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   30 |  wire [2047:0] accumulators;wire col_we;wire [4:0] col_addr;wire [63:0] col_data;wire [5:0] col_words;
+      |                                                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:7: Signal is not used: 'ar_owned'
+                                                                                           : ... note: In instance 'npu_asic_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |       ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:16: Signal is not used: 'aw_owned'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                ^~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:25: Signal is not used: 'wlast_seen'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:36: Signal is not used: 'final_b'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                    ^~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:31:44: Signal is not used: 'burst_complete'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   31 |  wire ar_owned,aw_owned,wlast_seen,final_b,burst_complete;
+      |                                            ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:51: Signal is not used: 'iso_epoch'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                   ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:61: Signal is not used: 'iso_reads'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:32:71: Signal is not used: 'iso_writes'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   32 |  wire iso_error,iso_recover;wire [31:0] iso_rdata,iso_epoch,iso_reads,iso_writes;
+      |                                                                       ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:8: Signal is not used: 'a_valid_q'
+                                                                                           : ... note: In instance 'npu_asic_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:18: Signal is not used: 'b_valid_q'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |                  ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:35:28: Signal is not used: 'c_valid_q'
+                                                                                            : ... note: In instance 'npu_asic_top.implementation.core'
+   35 |  logic a_valid_q,b_valid_q,c_valid_q;logic [31:0] computed_q;
+      |                            ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:24:58: Bits of signal are not used: 'addr'[63:12]
+                                                                                                : ... note: In instance 'npu_asic_top.implementation.core.dma'
+   24 |  function automatic [4:0] burst_beats(input logic [63:0] addr,input logic [9:0] bytes);
+      |                                                          ^~~~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:15: Bits of signal are not used: 'ap'[511:504,447:440,383:376,319:312,255:248,191:184,127:120,63:56]
+                                                                                             : ... note: In instance 'npu_asic_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |               ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:18: Bits of signal are not used: 'bp'[511:448]
+                                                                                             : ... note: In instance 'npu_asic_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                  ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:33: Bits of signal are not used: 'av'[63,55,47,39,31,23,15,7]
+                                                                                             : ... note: In instance 'npu_asic_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                 ^~
+%Warning-UNUSEDSIGNAL: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:6:36: Bits of signal are not used: 'bv'[63:56]
+                                                                                             : ... note: In instance 'npu_asic_top.implementation.core.compute.array'
+    6 |  wire [511:0] ap,bp;wire [63:0] av,bv;
+      |                                    ^~
+%Warning-SYNCASYNCNET: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:5:13: Signal flopped as both synchronous and async: 'npu_asic_top.implementation.core.c_ram.__Vcellinp__macro_ram__rce_i'
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv:11:7: ... Location of async usage
+   11 |   if(!rst_ni) begin rvalid_o<=0;visible_q<=0;end
+      |       ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:27:7: ... Location of sync usage
+   27 |    if(rce_i && re_i) read_q<=memory[raddr_i];
+      |       ^~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.599 MB sources in 18 modules, into 0.837 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.187 s (elab=0.016, cvt=0.074, bld=0.000); cpu 0.106 s on 1 threads; alloced 17.203 MB

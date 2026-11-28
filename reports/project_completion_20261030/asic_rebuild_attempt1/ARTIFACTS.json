@@ -1,0 +1,11 @@
+{
+  "scope": "Fresh P&R attempt stopped by actual RSZ-0060 buffer-count limit while pursuing 50 ps typical hold margin",
+  "sha256": {
+    "asic/physical.py": "f05c53c685f0a681d05c9a50c0da1922c1b38b3f60021244786926fa761ddf0e",
+    "asic/reports/physical.json": "887d09963b3204ea14cb55f09028fb4611987d8502f4f34cd4b89bd764471677",
+    "asic/reports/physical.log": "ae8bbe4c1ef2b34945b5dc06e97d91f7f2fc429143ffed6c0de0e2c2eb8b8b38",
+    "asic/build/physical.tcl": "d52f67ff9af1b816a6f9cebf1932e9c0a6ef2335af808cb5499ad65b4e403fbf",
+    "reports/project_completion_20261030/ASIC_REBUILD_EXECUTION.json": "262786c066e8c54ce8d2c67cd1b563ddd7d385c4d45a76ef466ec0002ec2dfe3",
+    "reports/project_completion_20261030/ASIC_REBUILD_STATE.json": "6369c11eae2dd2be8456a2dbe075d8009c8d0807cdc5684ed7674b2b2cbb53b7"
+  }
+}

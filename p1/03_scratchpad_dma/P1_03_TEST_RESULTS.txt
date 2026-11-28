@@ -1,0 +1,40 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P103', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/03_scratchpad_dma/reports/P103_normal.json']
+Started UTC: 2026-10-18T10:55:27.316339+00:00
+Finished UTC: 2026-10-18T10:55:27.494345+00:00
+Return code: 0
+test_17x19_k21 (cleanup_P103.P103Tests.test_17x19_k21) ... ok
+test_1x10_k1352 (cleanup_P103.P103Tests.test_1x10_k1352) ... ok
+test_1x1_k1 (cleanup_P103.P103Tests.test_1x1_k1) ... ok
+test_8x8_k64 (cleanup_P103.P103Tests.test_8x8_k64) ... ok
+test_alignment_padding_signed (cleanup_P103.P103Tests.test_alignment_padding_signed) ... ok
+test_burst_four_k_boundary (cleanup_P103.P103Tests.test_burst_four_k_boundary) ... ok
+test_burst_unaligned_reject (cleanup_P103.P103Tests.test_burst_unaligned_reject) ... ok
+test_bursts_16_beat_cap (cleanup_P103.P103Tests.test_bursts_16_beat_cap) ... ok
+test_canonical_packed_padding_accept (cleanup_P103.P103Tests.test_canonical_packed_padding_accept) ... ok
+test_detect_c_write_overlap_second_tile (cleanup_P103.P103Tests.test_detect_c_write_overlap_second_tile) ... ok
+test_detect_wrong_second_tile_read_a (cleanup_P103.P103Tests.test_detect_wrong_second_tile_read_a) ... ok
+test_detect_wrong_second_tile_read_b (cleanup_P103.P103Tests.test_detect_wrong_second_tile_read_b) ... ok
+test_extreme_k4096 (cleanup_P103.P103Tests.test_extreme_k4096) ... ok
+test_masked_memory_execution_dirty_k_padding (cleanup_P103.P103Tests.test_masked_memory_execution_dirty_k_padding) ... ok
+test_no_write_to_input_or_weight_memory (cleanup_P103.P103Tests.test_no_write_to_input_or_weight_memory) ... ok
+test_packed_c_padding_vs_logical_output (cleanup_P103.P103Tests.test_packed_c_padding_vs_logical_output) ... ok
+test_packing_traffic_1x10 (cleanup_P103.P103Tests.test_packing_traffic_1x10) ... ok
+test_random_small_1 (cleanup_P103.P103Tests.test_random_small_1) ... ok
+test_random_small_2 (cleanup_P103.P103Tests.test_random_small_2) ... ok
+test_reject_bad_shapes_and_k (cleanup_P103.P103Tests.test_reject_bad_shapes_and_k) ... ok
+test_reject_corrupt_packed_outputs (cleanup_P103.P103Tests.test_reject_corrupt_packed_outputs) ... ok
+test_reject_ddr_alignment (cleanup_P103.P103Tests.test_reject_ddr_alignment) ... ok
+test_reject_ddr_overlap (cleanup_P103.P103Tests.test_reject_ddr_overlap) ... ok
+test_reject_float_bool_out_of_range (cleanup_P103.P103Tests.test_reject_float_bool_out_of_range) ... ok
+test_reject_missing_and_reordered_transfer (cleanup_P103.P103Tests.test_reject_missing_and_reordered_transfer) ... ok
+test_scoreboard_multitile_1x10_k1352 (cleanup_P103.P103Tests.test_scoreboard_multitile_1x10_k1352) ... ok
+test_transfer_plan_order_and_layout (cleanup_P103.P103Tests.test_transfer_plan_order_and_layout) ... ok
+test_valid_mask_k_tail_dirty_padding (cleanup_P103.P103Tests.test_valid_mask_k_tail_dirty_padding) ... ok
+test_valid_mask_m_n_tail_dirty_padding (cleanup_P103.P103Tests.test_valid_mask_m_n_tail_dirty_padding) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.042s
+
+OK
+
+STDERR:

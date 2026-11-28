@@ -1,0 +1,5 @@
+80100000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/npu_0.params.bin
+80101000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/a.bin
+80180000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/b.bin
+80200000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/golden.bin
+80600000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/b_packed.bin

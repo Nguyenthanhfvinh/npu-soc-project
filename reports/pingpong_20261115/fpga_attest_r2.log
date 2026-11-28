@@ -1,0 +1,3 @@
+QUEUE CUT FUNCTIONAL PASS: {'status': 'PASS', 'cycles': 50035, 'full_cut_checks': 9341, 'peek_checks': 13991, 'exists_checks': 49988} ; full queue waits one clock for a free input slot; no full-SoC equivalence claimed
+QUEUE CUT FULL SOC RTL PASS: 223 boots, 200 networks, 2300 tensor comparisons per mode; board OPEN
+closure_queue_locality_r2_verified_20261116 PASS_CONSTRAINED_TIMING WNS 0.066 TNS 0.0 coverage {'no_clock': 0, 'constant_clock': 0, 'pulse_width_clock': 0, 'unconstrained_internal_endpoints': 0, 'no_input_delay': 1, 'no_output_delay': 1, 'multiple_clock': 0, 'generated_clocks': 0, 'loops': 0, 'partial_input_delay': 1, 'partial_output_delay': 0, 'latch_loops': 0}

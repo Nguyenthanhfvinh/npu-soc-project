@@ -1,0 +1,1 @@
+P4 PASS: actual RTL (ping-pong schedule) + 13 SVA obligation groups, controller lockstep vs R1, 20 golden vectors/21 CSR cases, nine directed groups normal/-O, generic Yosys synthesis; physical sign-off OPEN

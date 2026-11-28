@@ -1,0 +1,3 @@
+VALIDATION FOLLOWUP PASS normal/-O: directed buffer/address/allowlist boundaries, 4 seeds x 10000 jobs; actual post-change RTL/HAL/CPU regressions match current RTL, zero skips
+
+STDERR:

@@ -1,0 +1,91 @@
+{
+  "status": "UNPROVEN",
+  "started_utc": "2026-11-01T04:41:30.499348+00:00",
+  "physical_signoff": false,
+  "scope": "64-bit address arithmetic identities only; not full CSR equivalence or timing acceptance",
+  "inputs": {
+    "reports/project_completion_20261030/check_parallel_csr_math_20261101.py": "f0d90b84b1b7ed28cd16bab7a464caf6e12957716b904ee7883ca0188c61d36c",
+    "asic/build/parallel_csr_20261101/PREPARATION.json": "fdf8d9f1603d03c0e7105c12525d52a1b064a143405082cf988ee3956699db0e",
+    "asic/build/parallel_csr_20261101/strict_lemmas.sv": "934b7e97a99f3eaede54cbdbbacf465af14a3877d091ff4117c24c322070a17a",
+    "/usr/bin/yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "reports/project_completion_20261030/prepare_parallel_csr_20261101.py": "907e6ecc89ae5d0aa6fd98862fb1827e4b29cd1a8135c5884274e6cd1cd3d43f",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61"
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/overflow_eq.ys"
+      ],
+      "started_utc": "2026-11-01T04:41:30.719163+00:00",
+      "log": "asic/build/parallel_csr_20261101/overflow_eq.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:41:30.946814+00:00",
+      "log_sha256": "9fef09133fde06b220739f1aad34eea169f4b40a7608aac1cfe0ffd3908356c8"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/fit_eq.ys"
+      ],
+      "started_utc": "2026-11-01T04:41:30.959955+00:00",
+      "log": "asic/build/parallel_csr_20261101/fit_eq.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:41:31.634070+00:00",
+      "log_sha256": "e7fdb0d748d009c322e255e7a4a018765075f5467aac4f016a6f835df3b54cea"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/overlap_eq.ys"
+      ],
+      "started_utc": "2026-11-01T04:41:31.650708+00:00",
+      "log": "asic/build/parallel_csr_20261101/overlap_eq.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T04:41:33.128246+00:00",
+      "log_sha256": "23c3b1ee940305aad6119222b29c86e1679bfeb51d6bd8d5df28930c7fcbb3ee"
+    },
+    {
+      "command": [
+        "/usr/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/bad_overlap_eq.ys"
+      ],
+      "started_utc": "2026-11-01T04:41:33.141650+00:00",
+      "log": "asic/build/parallel_csr_20261101/bad_overlap_eq.log",
+      "returncode": 1,
+      "finished_utc": "2026-11-01T04:41:33.311484+00:00",
+      "log_sha256": "83c9b06398f5dd52552129b895d7d1d1a8e44c86635a454d19197e4a5711766f"
+    }
+  ],
+  "artifacts": {
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.log": "83c9b06398f5dd52552129b895d7d1d1a8e44c86635a454d19197e4a5711766f",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.vcd": "3b72fb2c38c763c7a0971db8363b4cab09c2dcc690581b54e5400a3ed435e00d",
+    "asic/build/parallel_csr_20261101/bad_overlap_eq.ys": "cd690793bb782d6e87db97b8132b3b31db8a3401a4a3054b86142176eca73b38",
+    "asic/build/parallel_csr_20261101/fit_eq.log": "e7fdb0d748d009c322e255e7a4a018765075f5467aac4f016a6f835df3b54cea",
+    "asic/build/parallel_csr_20261101/fit_eq.ys": "aed6799161ef334a1be0d44410321159c9f6b54e73b4a09ef5f8ceaeff8b2b87",
+    "asic/build/parallel_csr_20261101/lemmas.sv": "f73d5d04a1fb08f0b2e7389c04af89a6a08c80ce64963ed40312e61e99816d61",
+    "asic/build/parallel_csr_20261101/npu_csr.sv": "0bd5929b2175d28cae38d0e3a909b702463f24909475fde2adc2f95a9aca7dcf",
+    "asic/build/parallel_csr_20261101/overflow_eq.log": "9fef09133fde06b220739f1aad34eea169f4b40a7608aac1cfe0ffd3908356c8",
+    "asic/build/parallel_csr_20261101/overflow_eq.ys": "762e92f5c4f8dc666e56c3fe1a0471d002be4d60a5065b93304ff7ec89c6c79f",
+    "asic/build/parallel_csr_20261101/overlap_eq.log": "23c3b1ee940305aad6119222b29c86e1679bfeb51d6bd8d5df28930c7fcbb3ee",
+    "asic/build/parallel_csr_20261101/overlap_eq.ys": "d6616cfff625e2be0a1752c649d87c8b1ff74b4ce52cc9b47d89030386a2ba4d",
+    "asic/build/parallel_csr_20261101/PREPARATION.json": "fdf8d9f1603d03c0e7105c12525d52a1b064a143405082cf988ee3956699db0e",
+    "asic/build/parallel_csr_20261101/strict_lemmas.sv": "934b7e97a99f3eaede54cbdbbacf465af14a3877d091ff4117c24c322070a17a"
+  },
+  "error": "Adjacency mutation was not rejected with a native counterexample",
+  "finished_utc": "2026-11-01T04:41:33.319481+00:00"
+}

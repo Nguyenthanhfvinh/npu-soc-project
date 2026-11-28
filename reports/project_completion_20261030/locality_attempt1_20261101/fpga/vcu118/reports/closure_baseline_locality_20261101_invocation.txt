@@ -1,0 +1,595 @@
+['/mnt/c/Windows/System32/cmd.exe', '/c', 'C:\\Xilinx\\2025.1\\Vivado\\bin\\vivado.bat', '-mode', 'batch', '-source', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/baseline_locality.tcl', '-log', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.log', '-journal', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_baseline_locality_20261101.jou', '-tclargs', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/vivado/npu_vcu118.runs/impl_1/npu_cheshire_vcu118_top_opt.dcp', 'closure_baseline_locality_20261101', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/npu_vcu118_closure_queue_resume_explore_20261030.dcp']
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Sun Nov  1 09:40:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/baseline_locality.tcl
+# set root [lindex $argv 0]
+# set checkpoint [lindex $argv 1]
+# set name [lindex $argv 2]
+# set reference [lindex $argv 3]
+# if {![regexp {^closure_[a-z0-9_]+$} $name]} {error "Invalid locality stage"}
+# set_param general.maxThreads 4
+# open_checkpoint $reference
+Command: open_checkpoint D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/npu_vcu118_closure_queue_resume_explore_20261030.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 340.145 ; gain = 6.523
+INFO: [Device 21-403] Loading part xcvu9p-flga2104-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2122.207 ; gain = 18.203
+INFO: [Netlist 29-17] Analyzing 14668 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-550] Could not create 'DRIVE' constraint because net 'i_dram_wrapper/i_dram/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/cal_RESET_n[0]' is not directly connected to top level port. 'DRIVE' is ignored for synthesis but preserved for implementation.
+WARNING: [Constraints 18-550] Could not create 'SLEW' constraint because net 'i_dram_wrapper/i_dram/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/cal_RESET_n[0]' is not directly connected to top level port. 'SLEW' is ignored for synthesis but preserved for implementation.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.388 . Memory (MB): peak = 2835.953 ; gain = 30.176
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.367 . Memory (MB): peak = 3778.422 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 3778.422 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 3976.980 ; gain = 198.559
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3976.980 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:07 ; elapsed = 00:00:03 . Memory (MB): peak = 4163.656 ; gain = 186.676
+Read Physdb Files: Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 4163.656 ; gain = 385.234
+Restored from archive | CPU: 16.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 4163.656 ; gain = 385.234
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.099 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 365 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 3 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 34 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 5 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  IOBUFDS => IOBUFDS (DIFFINBUF, IBUFCTRL, INV, OBUFT(x2)): 8 instances
+  IOBUFE3 => IOBUFE3 (IBUFCTRL, INBUF, OBUFT_DCIEN): 72 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 31 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUF(x2)): 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 204 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.1 (64-bit) build 6140274
+open_checkpoint: Time (s): cpu = 00:01:13 ; elapsed = 00:01:11 . Memory (MB): peak = 4163.656 ; gain = 3837.016
+# if {[get_property PART [current_design]] ne "xcvu9p-flga2104-2L-e"} {error "Wrong reference part"}
+# set rams [get_cells -hier -filter {NAME =~ i_dram_wrapper/i_dram/inst/u_ddr4_mem_intfc/u_ddr_ui/u_ddr_ui_wr_data/* && REF_NAME == RAMD32}]
+# if {![llength $rams]} {error "No reference MIG write-buffer RAM"}
+# set counts [dict create]
+# foreach ram $rams {
+#     set regions [get_clock_regions -of_objects [get_sites -of_objects $ram]]
+#     if {[llength $regions]!=1} {error "Ambiguous reference RAM region"}
+#     dict incr counts [get_property NAME [lindex $regions 0]]
+# }
+# set ui_regions [dict keys $counts]
+# set f [open "$root/reports/${name}_ui_locality.txt" w]
+# puts $f "Physical reference only: $reference"
+# puts $f "MIG write-buffer clock regions=$counts"
+# puts $f "All observed regions are available to the UI spill placement"
+# close $f
+# close_design
+# open_checkpoint $checkpoint
+Command: open_checkpoint D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/vivado/npu_vcu118.runs/impl_1/npu_cheshire_vcu118_top_opt.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 16180 Unisim elements for replacement
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[0]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[10]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[11]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[12]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[13]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[14]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[15]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[16]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[17]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[18]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[19]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[1]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[20]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[21]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[22]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[23]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[24]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[25]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[26]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[27]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[28]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[29]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[2]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[30]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[31]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[32]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[33]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[34]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[35]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[36]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[37]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[38]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[39]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[3]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[40]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[41]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[42]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[43]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[44]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[45]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[46]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[47]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[48]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[49]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[4]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[50]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[51]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[52]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[53]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[54]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[55]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[56]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[57]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[58]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[59]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[5]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[60]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[61]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[62]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[63]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[6]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[7]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[8]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+CRITICAL WARNING: [Netlist 29-358] Reg 'i_cheshire_soc/gen_cva6_cores[0].i_core_cva6/controller_i/rst_addr_q_reg[9]' of type 'FDCPE' cannot be timed accurately. Hardware behavior may be unpredictable. Use check_timing command for more information.
+Resolution: Recode your design, so that you do not depend on both asynchronous set and reset for your desired functionality.
+Convert at least one of them to synchronous signal, or get rid of at least one of those.
+Often, the use of "initial" value will help you get rid of one of the asynchronous set/reset signals.
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-550] Could not create 'DRIVE' constraint because net 'i_dram_wrapper/i_dram/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/cal_RESET_n[0]' is not directly connected to top level port. 'DRIVE' is ignored for synthesis but preserved for implementation.
+WARNING: [Constraints 18-550] Could not create 'SLEW' constraint because net 'i_dram_wrapper/i_dram/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/cal_RESET_n[0]' is not directly connected to top level port. 'SLEW' is ignored for synthesis but preserved for implementation.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.413 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.038 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.082 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Restored from archive | CPU: 0.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.084 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.094 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 434 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 3 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 39 instances
+  FDCPE => FDCPE (FDCE, FDPE, LDCE, LUT3, VCC): 64 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 5 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  IOBUFDS => IOBUFDS (DIFFINBUF, IBUFCTRL, INV, OBUFT(x2)): 8 instances
+  IOBUFE3 => IOBUFE3 (IBUFCTRL, INBUF, OBUFT_DCIEN): 72 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 31 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUF(x2)): 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 204 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.1 (64-bit) build 6140274
+open_checkpoint: Time (s): cpu = 00:00:40 ; elapsed = 00:00:44 . Memory (MB): peak = 4163.656 ; gain = 0.000
+# if {[get_property PART [current_design]] ne "xcvu9p-flga2104-2L-e"} {error "Wrong baseline part"}
+# set queue [get_cells -quiet {i_cheshire_soc/gen_llc_atomics.i_llc_atomics/i_axi_riscv_atomics_wrap/i_atomics/i_lrsc/i_b_status_queue}]
+# if {[llength $queue]!=1} {error "Missing original queue"}
+# if {[string tolower [get_property CUT_OUP_POP_INP_GNT $queue]] ni {0 false 1'b0}} {error "Requires original CUT=0 RTL"}
+# set generated "$root/build/$name/generated"
+# source "$generated/reset_normalize.tcl"
+## proc eco_one {objects label} {
+##     if {[llength $objects] != 1} {error "Expected exactly one $label: $objects"}
+##     return [lindex $objects 0]
+## }
+## proc eco_bit {value} {
+##     switch -nocase -- $value {
+##         0 - false - "1'b0" {return 0}
+##         1 - true - "1'b1" {return 1}
+##         default {error "Unknown polarity/INIT: $value"}
+##     }
+## }
+## proc eco_pin {cell pin} {
+##     return [eco_one [get_pins -of_objects $cell -filter "REF_PIN_NAME == $pin"] "$cell/$pin"]
+## }
+## proc eco_segments {cell pin} {
+##     return [lsort [get_nets -segments -of_objects [eco_pin $cell $pin]]]
+## }
+## proc eco_constant {cell pin} {
+##     set drivers [get_pins -leaf -of_objects [eco_segments $cell $pin] -filter {DIRECTION == OUT}]
+##     if {![llength $drivers]} {return -1}
+##     set values {}
+##     foreach driver $drivers {
+##         set ref [get_property REF_NAME [get_cells -of_objects $driver]]
+##         if {$ref eq "GND"} {lappend values 0} elseif {$ref eq "VCC"} {lappend values 1} else {return -1}
+##     }
+##     set values [lsort -unique $values]
+##     if {[llength $values]!=1} {return -1}
+##     return [lindex $values 0]
+## }
+## set macros [get_cells -hier -filter {REF_NAME == FDCPE}]
+## if {[llength $macros] > 64} {error "Expected precisely 64 FDCPE reset-vector macros"}
+## set audit [open "$root/reports/${name}_reset_eco.txt" w]
+## set plans {}
+## foreach macro $macros {
+##     set macro_name [get_property NAME $macro]
+##     if {![regexp {^i_cheshire_soc/gen_cva6_cores\[0\]\.i_core_cva6/controller_i/rst_addr_q_reg\[[0-9]+\]$} $macro_name]} {
+##         error "Unexpected FDCPE outside the proven reset-vector scope: $macro"
+##     }
+##     set f1 [eco_one [get_cells -quiet "$macro_name/F1"] F1]
+##     set f2 [eco_one [get_cells -quiet "$macro_name/F2"] F2]
+##     set latch [eco_one [get_cells -quiet "$macro_name/L7"] L7]
+##     set lut [eco_one [get_cells -quiet "$macro_name/L3"] L3]
+##     if {[get_property REF_NAME $f1] ne "FDCE" || [get_property REF_NAME $f2] ne "FDPE" ||
+##         [get_property REF_NAME $latch] ne "LDCE" || [get_property REF_NAME $lut] ne "LUT3" ||
+##         [string tolower [get_property INIT $lut]] ne "8'hca"} {error "Unexpected FDCPE decomposition"}
+##     foreach pin {C CE D} {
+##         if {[eco_segments $f1 $pin] ne [eco_segments $f2 $pin] ||
+##             [eco_segments $f1 $pin] ne [eco_segments $macro $pin]} {error "Macro input mapping differs: $macro/$pin"}
+##     }
+##     if {[eco_bit [get_property INIT $f1]] != [eco_bit [get_property INIT $f2]] ||
+##         [eco_bit [get_property IS_C_INVERTED $f1]] != [eco_bit [get_property IS_C_INVERTED $f2]]} {
+##         error "Internal INIT/clock polarity mismatch"
+##     }
+##     set clr [eco_constant $macro CLR]
+##     set pre [eco_constant $macro PRE]
+##     if {$pre >= 0 && $pre == [eco_bit [get_property IS_PRE_INVERTED $f2]]} {
+##         set selected $f1
+##         set reference FDCE
+##         set async CLR
+##         set inactive PRE
+##         set inactive_value $pre
+##     } elseif {$clr >= 0 && $clr == [eco_bit [get_property IS_CLR_INVERTED $f1]]} {
+##         set selected $f2
+##         set reference FDPE
+##         set async PRE
+##         set inactive CLR
+##         set inactive_value $clr
+##     } else {error "No constant-inactive async input for $macro"}
+##     set nets [dict create]
+##     foreach pin [list C CE D Q $async] {
+##         dict set nets $pin [get_property NAME [eco_one [get_nets -of_objects [eco_pin $macro $pin]] "$macro/$pin net"]]
+##     }
+##     set props [dict create]
+##     foreach prop [list INIT IS_C_INVERTED IS_${async}_INVERTED] {
+##         dict set props $prop [get_property $prop $selected]
+##     }
+##     set loc [get_property LOC $selected]
+##     set bel [get_property BEL $selected]
+##     lappend plans [dict create name $macro_name reference $reference nets $nets props $props loc $loc bel $bel]
+##     puts $audit "$macro_name -> $reference; inactive $inactive=$inactive_value; properties $props; nets $nets; placement $loc/$bel"
+## }
+## foreach plan $plans {
+##     set cell_name [dict get $plan name]
+##     remove_cell [get_cells $cell_name]
+##     create_cell -reference [dict get $plan reference] $cell_name
+##     set cell [eco_one [get_cells $cell_name] replacement]
+##     dict for {prop value} [dict get $plan props] {set_property $prop $value $cell}
+##     dict for {pin net_name} [dict get $plan nets] {
+##         connect_net -net [eco_one [get_nets $net_name] preserved_net] -objects [eco_pin $cell $pin]
+##     }
+##     dict for {pin net_name} [dict get $plan nets] {
+##         if {[get_property NAME [get_nets -of_objects [eco_pin $cell $pin]]] ne $net_name} {
+##             error "Replacement connectivity verification failed"
+##         }
+##     }
+## }
+## close $audit
+## if {[llength [get_cells -hier -quiet -filter {REF_NAME == FDCPE}]] != 0} {error "FDCPE remains"}
+# set normalized_resets [llength $macros]
+# if {[llength [get_cells -hier -quiet -filter {IS_BLACKBOX == 1 && IS_PRIMITIVE == 0}]]} {error "Unresolved blackboxes"}
+# if {[llength [get_cells -hier -quiet -filter {REF_NAME == FDCPE}]]} {error "Unnormalized reset macros"}
+# if {[llength [get_cells -hier -filter {NAME =~ i_npu_attach/* && REF_NAME == RAMB36E2}]]!=3} {error "Expected three NPU RAMs"}
+# if {abs([get_property PERIOD [get_clocks clk_100_clkwiz]]-10.0)>0.001} {error "SoC target changed"}
+# source "$generated/qualify_dma_cdc.tcl"
+## proc npu_require_one {objects description} {
+##   if {[llength $objects] != 1} {error "Expected one $description, found [llength $objects]"}
+##   return [lindex $objects 0]
+## }
+## proc npu_gray_pointer_cells {instance pointer} {
+##   set cells [get_cells -hier -quiet -filter "NAME =~ ${instance}/${pointer}_q_reg*"]
+##   if {[llength $cells] < 2} {error "Missing Gray pointer registers under $instance"}
+##   return $cells
+## }
+## proc npu_first_sync_cells {instance} {
+##   set cells [get_cells -hier -quiet -filter "NAME =~ ${instance}/*i_sync/reg_q_reg*"]
+##   set first {}
+##   foreach cell $cells {
+##     if {[regexp {reg_q_reg\[0\]$} [get_property NAME $cell]]} {lappend first $cell}
+##   }
+##   if {[llength $first] < 2} {error "Missing first-stage synchronizers under $instance"}
+##   return $first
+## }
+## proc npu_qualify_gray_bus {launch capture description stream} {
+##   if {[llength $launch] != [llength $capture]} {error "Gray bus width mismatch: $description"}
+##   set launch_c [get_pins -of_objects $launch -filter {REF_PIN_NAME == C}]
+##   set capture_c [get_pins -of_objects $capture -filter {REF_PIN_NAME == C}]
+##   set a [npu_require_one [get_clocks -of_objects $launch_c] "$description launch clock"]
+##   set b [npu_require_one [get_clocks -of_objects $capture_c] "$description capture clock"]
+##   if {$a eq $b} {error "Not a clock crossing: $description"}
+##   set periods [lsort -real [list [get_property PERIOD $a] [get_property PERIOD $b]]]
+##   if {[lindex $periods 0] < 3.0 || abs([lindex $periods 1]-10.0)>0.001} {
+##     error "Unexpected SoC/MIG periods for $description: $periods"
+##   }
+##   foreach cell $capture {
+##     if {![get_property ASYNC_REG $cell]} {error "Missing ASYNC_REG: $cell"}
+##   }
+##   set from [get_pins -of_objects $launch -filter {REF_PIN_NAME == Q}]
+##   set to [get_pins -of_objects $capture -filter {REF_PIN_NAME == D}]
+##   if {[llength $from] != [llength $launch] || [llength $to] != [llength $capture]} {
+##     error "Incomplete Gray pointer pin set: $description"
+##   }
+##   set_bus_skew 3.0 -from $launch -to $capture
+##   puts $stream "$description width=[llength $from] launch=$a capture=$b bound_ns=3.0"
+##   puts $stream "FROM $from"
+##   puts $stream "TO $to"
+## }
+## set cdc_root i_dram_wrapper/gen_cdc.i_axi_cdc_mig
+## set cdc_audit [open "$root/reports/${name}_bus_constraints.txt" w]
+## foreach channel {aw w b ar r} {
+##   set src [npu_require_one [get_cells -hier -quiet -filter "NAME =~ ${cdc_root}/*/i_cdc_fifo_gray_src_${channel}"] "$channel CDC source"]
+##   set dst [npu_require_one [get_cells -hier -quiet -filter "NAME =~ ${cdc_root}/*/i_cdc_fifo_gray_dst_${channel}"] "$channel CDC destination"]
+##   npu_qualify_gray_bus [npu_gray_pointer_cells $src wptr] [npu_first_sync_cells $dst] "$channel.write_pointer" $cdc_audit
+##   npu_qualify_gray_bus [npu_gray_pointer_cells $dst rptr] [npu_first_sync_cells $src] "$channel.read_pointer" $cdc_audit
+## }
+## close $cdc_audit
+# set cva6 [get_cells -hier -quiet -filter {NAME =~ i_cheshire_soc/gen_cva6* && REF_NAME == cva6}]
+# if {[llength $cva6]!=1} {error "Expected one CVA6 hierarchy"}
+# set compact [create_pblock ${name}_cva6]
+# foreach x {1 2 3} {
+#     foreach y {6 7 8} {
+#         set region [get_clock_regions -quiet X${x}Y${y}]
+#         if {[llength $region]!=1} {error "Missing CVA6 clock region X${x}Y${y}"}
+#         resize_pblock $compact -add "CLOCKREGION_X${x}Y${y}:CLOCKREGION_X${x}Y${y}"
+#     }
+# }
+# add_cells_to_pblock $compact $cva6
+# set_property IS_SOFT false $compact
+# set spill [get_cells -quiet {i_dram_wrapper/gen_cdc.i_axi_cdc_mig/i_axi_cdc_dst/i_cdc_fifo_gray_dst_w/i_spill_register/spill_register_flushable_i}]
+# if {[llength $spill]!=1} {error "Missing exact UI W spill"}
+# set locality [create_pblock ${name}_ui_spill]
+# foreach region $ui_regions {
+#     regsub {^CLOCKREGION_} $region {} region
+#     if {![regexp {^X[0-9]+Y[0-9]+$} $region]} {error "Unknown UI clock region"}
+#     resize_pblock $locality -add "CLOCKREGION_${region}:CLOCKREGION_${region}"
+# }
+# add_cells_to_pblock $locality $spill
+INFO: [Vivado 12-3520] Assignment of 'spill_register_flushable_i' to a pblock 'closure_baseline_locality_20261101_ui_spill' means that all children of 'i_spill_register' are in the pblock. Changing the pblock assignment to 'i_spill_register'.
+# set_property IS_SOFT false $locality
+# set f [open "$root/reports/${name}_normalized_acceptance.json" w]
+# puts $f "{\"status\":\"PASS_BASELINE_CHECKPOINT\",\"soc_period_ns\":10.0,\"npu_ramb36e2\":3,\"unresolved_blackboxes\":0,\"queue_cut\":0,\"fdcpe_macros\":0,\"reset_macros_reduced\":$normalized_resets,\"cva6_regions\":9,\"ui_regions\":[llength $ui_regions]}"
+# close $f
+# write_checkpoint -force "$root/build/${name}_normalized.dcp"
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.051 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.155 . Memory (MB): peak = 4163.656 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.502 . Memory (MB): peak = 4163.656 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/closure_baseline_locality_20261101_normalized.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:21 ; elapsed = 00:00:14 . Memory (MB): peak = 4163.656 ; gain = 0.000
+# report_utilization -pblocks [list $compact $locality] -file "$root/reports/${name}_pblocks_before_place.txt"
+ERROR: [Common 17-69] Command failed: '-pblocks' can take only one pblock as argument
+INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 09:43:21 2026...

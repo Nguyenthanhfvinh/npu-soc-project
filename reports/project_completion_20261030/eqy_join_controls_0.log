@@ -1,0 +1,9 @@
+test_accepts_equivalent_reencoded_state (test_eqy_controls.EqyControls.test_accepts_equivalent_reencoded_state) ... ok
+test_rejects_combinational_inversion_with_trace (test_eqy_controls.EqyControls.test_rejects_combinational_inversion_with_trace) ... ok
+test_rejects_corrupted_next_state_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_next_state_with_trace) ... ok
+test_rejects_corrupted_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_reset_with_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.833s
+
+OK

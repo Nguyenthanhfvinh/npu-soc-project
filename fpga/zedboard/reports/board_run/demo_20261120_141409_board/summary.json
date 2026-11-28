@@ -1,0 +1,32 @@
+{
+  "backend": "board",
+  "mode": "builtin",
+  "images": 100,
+  "flags": 7,
+  "npu_path": "turbo",
+  "pl_clock_mhz": 100.0,
+  "wall_s": 0.71,
+  "timing_note": null,
+  "mlp": {
+    "images": 100,
+    "accuracy": 0.99,
+    "correct": 99,
+    "bit_exact_vs_cpu": 100,
+    "avg_npu_path_us": 663.3807306633807,
+    "avg_cpu_us": 1518.5991615185992,
+    "avg_pl_cycles": 60519.82,
+    "avg_pl_us": 605.1982,
+    "speedup_end_to_end": 2.289181900113378
+  },
+  "cnn": {
+    "images": 100,
+    "accuracy": 0.97,
+    "correct": 97,
+    "bit_exact_vs_cpu": 100,
+    "avg_npu_path_us": 984.748890984749,
+    "avg_cpu_us": 934.4761209344761,
+    "avg_pl_cycles": 63143.81,
+    "avg_pl_us": 631.4381,
+    "speedup_end_to_end": 0.9489486400944305
+  }
+}

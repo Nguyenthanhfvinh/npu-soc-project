@@ -1,0 +1,34 @@
+{
+  "status": "COMPLETED_ACTUAL_RUNS",
+  "started_utc": "2026-11-01T02:44:19.038988+00:00",
+  "executions": [
+    {
+      "command": [
+        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\project_completion_20261030\\run_local_r1_20261101.py",
+        "fpga"
+      ],
+      "started_utc": "2026-11-01T03:07:19.131750+00:00",
+      "returncode": 1,
+      "finished_utc": "2026-11-01T05:06:42.085589+00:00"
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--cd",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit",
+        "--",
+        "python3",
+        "-B",
+        "reports/project_completion_20261030/try_slow_mapping_20261101.py"
+      ],
+      "started_utc": "2026-11-01T05:06:42.087373+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-11-01T05:07:35.605579+00:00"
+    }
+  ],
+  "finished_utc": "2026-11-01T05:07:35.605579+00:00"
+}

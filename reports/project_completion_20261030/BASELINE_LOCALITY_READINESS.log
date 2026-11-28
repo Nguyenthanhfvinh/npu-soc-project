@@ -1,0 +1,16 @@
+RESET MACRO EQUIVALENCE PASS: AMD models, 32 variants, directed/random simulation and temporal induction; no netlist ECO applied
+{
+  "status": "SOURCE_READY_NOT_PLACED",
+  "baseline_checkpoint_sha256": "0d337e031123314666a731c9a884ee5a9191ca9b8be0f2d1837187dfec9c16e7",
+  "locality_reference_sha256": "d774eb8e2dad57e823778e13a13e5ba6653351a53712a79f9f307f340cf720ef",
+  "queue_cut_applied": false,
+  "no_rtl_changes": true,
+  "inherited_tooling_changes": [
+    {
+      "path": "fpga/vcu118/scripts/prepare.py",
+      "historical_sha256": "fb66fdefafb9ef83b84e2f4b220c05d0181de7011a27091fac3e9d56beba7132",
+      "current_sha256": "02432860afb1f11517bae4b1b7d9f9176bf33262c952c8b40573585e9ea95554",
+      "effect": "Generator-only reset exceptions; absent from preserved generated XDC/checkpoint"
+    }
+  ]
+}

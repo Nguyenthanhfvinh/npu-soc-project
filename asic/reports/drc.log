@@ -1,0 +1,1448 @@
+["/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_native/root/usr/lib/klayout/klayout", "-b", "-rd", "in_gds=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_top.gds", "-rd", "report_file=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/npu_asic_drc_flat.lyrdb", "-r", "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45_flat.lydrc"]
+"polygons" in: FreePDK45_flat.lydrc:42
+    Polygons (raw): 401784 (flat)  210 (hierarchical)
+    Elapsed: 0.010s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:43
+    Polygons (raw): 325593 (flat)  94 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:44
+    Polygons (raw): 325593 (flat)  94 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:45
+    Polygons (raw): 325593 (flat)  94 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:46
+    Polygons (raw): 325593 (flat)  94 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:47
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:48
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:49
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:50
+    Polygons (raw): 769583 (flat)  424 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:51
+    Polygons (raw): 3605416 (flat)  2732 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:52
+    Polygons (raw): 1972384 (flat)  1252 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:53
+    Polygons (raw): 626097 (flat)  12 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:54
+    Polygons (raw): 1778731 (flat)  679728 (hierarchical)
+    Elapsed: 0.010s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:55
+    Polygons (raw): 701223 (flat)  11 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:56
+    Polygons (raw): 1021424 (flat)  397918 (hierarchical)
+    Elapsed: 0.000s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:57
+    Polygons (raw): 150599 (flat)  11 (hierarchical)
+    Elapsed: 0.010s  Memory: 737.00M
+"polygons" in: FreePDK45_flat.lydrc:58
+    Polygons (raw): 60222 (flat)  14225 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:59
+    Polygons (raw): 30726 (flat)  26 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:60
+    Polygons (raw): 18473 (flat)  5610 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:61
+    Polygons (raw): 24477 (flat)  26 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:62
+    Polygons (raw): 6611 (flat)  2401 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:63
+    Polygons (raw): 22354 (flat)  62 (hierarchical)
+    Elapsed: 0.010s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:64
+    Polygons (raw): 982 (flat)  64 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:65
+    Polygons (raw): 16 (flat)  1 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:66
+    Polygons (raw): 24 (flat)  9 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:67
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:68
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:69
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+"polygons" in: FreePDK45_flat.lydrc:70
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 738.00M
+FEOL checks
+"or" in: FreePDK45_flat.lydrc:91
+    Polygons (raw): 1 (flat)  1 (hierarchical)
+    Elapsed: 3.540s  Memory: 783.00M
+"&" in: FreePDK45_flat.lydrc:92
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 3.150s  Memory: 783.00M
+"output" in: FreePDK45_flat.lydrc:92
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 783.00M
+"space" in: FreePDK45_flat.lydrc:94
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 6.530s  Memory: 873.00M
+"output" in: FreePDK45_flat.lydrc:94
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 873.00M
+"space" in: FreePDK45_flat.lydrc:95
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 6.600s  Memory: 876.00M
+"output" in: FreePDK45_flat.lydrc:95
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 877.00M
+"separation" in: FreePDK45_flat.lydrc:96
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"output" in: FreePDK45_flat.lydrc:96
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"-" in: FreePDK45_flat.lydrc:97
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"output" in: FreePDK45_flat.lydrc:97
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"-" in: FreePDK45_flat.lydrc:98
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"output" in: FreePDK45_flat.lydrc:98
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 877.00M
+"&" in: FreePDK45_flat.lydrc:101
+    Polygons (raw): 1941492 (flat)  1941492 (hierarchical)
+    Elapsed: 12.380s  Memory: 1045.00M
+"width" in: FreePDK45_flat.lydrc:102
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 7.030s  Memory: 1074.00M
+"output" in: FreePDK45_flat.lydrc:102
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 1074.00M
+"enclosing" in: FreePDK45_flat.lydrc:110
+    Edge pairs: 3882984 (flat)  3882984 (hierarchical)
+    Elapsed: 22.210s  Memory: 1838.00M
+"polygons" in: FreePDK45_flat.lydrc:110
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.850s  Memory: 1838.00M
+"without_area" in: FreePDK45_flat.lydrc:110
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 1705.00M
+"output" in: FreePDK45_flat.lydrc:110
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 1705.00M
+"-" in: FreePDK45_flat.lydrc:111
+    Polygons (raw): 2711075 (flat)  2711075 (hierarchical)
+    Elapsed: 11.880s  Memory: 1705.00M
+"separation" in: FreePDK45_flat.lydrc:111
+    Edge pairs: 3882984 (flat)  3882984 (hierarchical)
+    Elapsed: 29.780s  Memory: 2461.00M
+"polygons" in: FreePDK45_flat.lydrc:111
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.250s  Memory: 2461.00M
+"without_area" in: FreePDK45_flat.lydrc:111
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:111
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2327.00M
+"space" in: FreePDK45_flat.lydrc:112
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 19.710s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:112
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"width" in: FreePDK45_flat.lydrc:115
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:115
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2327.00M
+"space" in: FreePDK45_flat.lydrc:116
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.580s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:116
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"enclosing" in: FreePDK45_flat.lydrc:117
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 3.790s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:117
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"-" in: FreePDK45_flat.lydrc:118
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.510s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:118
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"or" in: FreePDK45_flat.lydrc:121
+    Polygons (raw): 1 (flat)  1 (hierarchical)
+    Elapsed: 3.260s  Memory: 2327.00M
+"separation" in: FreePDK45_flat.lydrc:122
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 5.810s  Memory: 2327.00M
+"polygons" in: FreePDK45_flat.lydrc:122
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2327.00M
+"without_area" in: FreePDK45_flat.lydrc:122
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2327.00M
+"output" in: FreePDK45_flat.lydrc:122
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2327.00M
+"separation" in: FreePDK45_flat.lydrc:123
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 24.830s  Memory: 2992.00M
+"polygons" in: FreePDK45_flat.lydrc:123
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2992.00M
+"without_area" in: FreePDK45_flat.lydrc:123
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2992.00M
+"output" in: FreePDK45_flat.lydrc:123
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2992.00M
+"width" in: FreePDK45_flat.lydrc:124
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2992.00M
+"output" in: FreePDK45_flat.lydrc:124
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2992.00M
+"space" in: FreePDK45_flat.lydrc:125
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2992.00M
+"output" in: FreePDK45_flat.lydrc:125
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2992.00M
+"&" in: FreePDK45_flat.lydrc:126
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 3.050s  Memory: 2992.00M
+"output" in: FreePDK45_flat.lydrc:126
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2992.00M
+"width" in: FreePDK45_flat.lydrc:129
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 11.940s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:129
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2936.00M
+"space" in: FreePDK45_flat.lydrc:130
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 10.050s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:130
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+"or" in: FreePDK45_flat.lydrc:131
+    Polygons (raw): 62070 (flat)  62070 (hierarchical)
+    Elapsed: 35.300s  Memory: 3474.00M
+"or" in: FreePDK45_flat.lydrc:131
+    Polygons (raw): 52 (flat)  52 (hierarchical)
+    Elapsed: 33.900s  Memory: 3473.00M
+"-" in: FreePDK45_flat.lydrc:131
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 22.510s  Memory: 3004.00M
+"output" in: FreePDK45_flat.lydrc:131
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2936.00M
+"enclosing" in: FreePDK45_flat.lydrc:132
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 20.070s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:132
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+"enclosing" in: FreePDK45_flat.lydrc:133
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 20.730s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:133
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+"separation" in: FreePDK45_flat.lydrc:134
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 37.590s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:134
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+BEOL checks
+"width" in: FreePDK45_flat.lydrc:143
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 17.610s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:143
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+"space" in: FreePDK45_flat.lydrc:144
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 175.430s  Memory: 2936.00M
+"output" in: FreePDK45_flat.lydrc:144
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2936.00M
+"enclosing" in: FreePDK45_flat.lydrc:145
+    Edge pairs: 6701466 (flat)  6701466 (hierarchical)
+    Elapsed: 115.200s  Memory: 3234.00M
+"second_edges" in: FreePDK45_flat.lydrc:145
+    Edges: 6701466 (flat)  6701466 (hierarchical)
+    Elapsed: 1.570s  Memory: 3234.00M
+"width" in: FreePDK45_flat.lydrc:146
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 3.700s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:147
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:147
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:147
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"enclosing" in: FreePDK45_flat.lydrc:148
+    Edge pairs: 654915 (flat)  654915 (hierarchical)
+    Elapsed: 11.460s  Memory: 3106.00M
+"second_edges" in: FreePDK45_flat.lydrc:148
+    Edges: 654915 (flat)  654915 (hierarchical)
+    Elapsed: 0.130s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:149
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.310s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:150
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:150
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:150
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 479610 (flat)  479610 (hierarchical)
+    Elapsed: 11.120s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 479610 (flat)  479610 (hierarchical)
+    Elapsed: 1.220s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 411 (flat)  411 (hierarchical)
+    Elapsed: 3.680s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 411 (flat)  411 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:152
+    Edges: 2319270 (flat)  2319270 (hierarchical)
+    Elapsed: 0.160s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:152
+    Edges: 367711 (flat)  367711 (hierarchical)
+    Elapsed: 1.600s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:152
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.230s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:152
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:153
+    Edges: 1644 (flat)  1644 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:153
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:153
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:153
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:154
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:154
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:154
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:154
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:155
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:155
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:155
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:155
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:156
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:156
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:156
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:156
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:159
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 2.730s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:159
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:160
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.570s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:160
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:161
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 14.220s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:161
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:162
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 11.090s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:162
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:165
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 9.670s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:165
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:166
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 27.620s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:166
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"enclosing" in: FreePDK45_flat.lydrc:167
+    Edge pairs: 934827 (flat)  934827 (hierarchical)
+    Elapsed: 7.190s  Memory: 3106.00M
+"second_edges" in: FreePDK45_flat.lydrc:167
+    Edges: 934827 (flat)  934827 (hierarchical)
+    Elapsed: 0.190s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:168
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.430s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:169
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:169
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:169
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"enclosing" in: FreePDK45_flat.lydrc:170
+    Edge pairs: 1139254 (flat)  1139254 (hierarchical)
+    Elapsed: 8.480s  Memory: 3106.00M
+"second_edges" in: FreePDK45_flat.lydrc:170
+    Edges: 1139254 (flat)  1139254 (hierarchical)
+    Elapsed: 0.230s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:171
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.520s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:172
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:172
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:172
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 13865 (flat)  13865 (hierarchical)
+    Elapsed: 2.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 13865 (flat)  13865 (hierarchical)
+    Elapsed: 0.040s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:174
+    Edges: 55464 (flat)  55464 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:174
+    Edges: 25376 (flat)  25376 (hierarchical)
+    Elapsed: 0.030s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:174
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:174
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:175
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:175
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:175
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:175
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:176
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:176
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:176
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:176
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:177
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:177
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:177
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:177
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:178
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:178
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:178
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:178
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:181
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 2.280s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:181
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:182
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.520s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:182
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:183
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 11.100s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:183
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:184
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 5.220s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:184
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:187
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 3.770s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:187
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:188
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 12.430s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:188
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"enclosing" in: FreePDK45_flat.lydrc:189
+    Edge pairs: 1138619 (flat)  1138619 (hierarchical)
+    Elapsed: 8.430s  Memory: 3106.00M
+"second_edges" in: FreePDK45_flat.lydrc:189
+    Edges: 1138619 (flat)  1138619 (hierarchical)
+    Elapsed: 0.280s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:190
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.610s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:191
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:191
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:191
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"enclosing" in: FreePDK45_flat.lydrc:192
+    Edge pairs: 47035 (flat)  47035 (hierarchical)
+    Elapsed: 1.300s  Memory: 3106.00M
+"second_edges" in: FreePDK45_flat.lydrc:192
+    Edges: 47035 (flat)  47035 (hierarchical)
+    Elapsed: 0.030s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:193
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"polygons" in: FreePDK45_flat.lydrc:194
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"interacting" in: FreePDK45_flat.lydrc:194
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:194
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 12767 (flat)  12767 (hierarchical)
+    Elapsed: 1.070s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 12767 (flat)  12767 (hierarchical)
+    Elapsed: 0.040s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:196
+    Edges: 51070 (flat)  51070 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:196
+    Edges: 25368 (flat)  25368 (hierarchical)
+    Elapsed: 0.040s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:196
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:196
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:197
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:197
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:197
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:197
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:198
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:198
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:198
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:198
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:199
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:199
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:199
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:199
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:200
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:200
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:200
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:200
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:203
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.840s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:203
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:204
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.450s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:204
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:205
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 3.570s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:205
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:206
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.290s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:206
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:209
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.750s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:209
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:210
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.990s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:210
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.050s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 42 (flat)  42 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:212
+    Edges: 168 (flat)  168 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:212
+    Edges: 168 (flat)  168 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:212
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:212
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:213
+    Edges: 168 (flat)  168 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:213
+    Edges: 84 (flat)  84 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:213
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:213
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:214
+    Edges: 168 (flat)  168 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:214
+    Edges: 84 (flat)  84 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:214
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:214
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:217
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.520s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:217
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:218
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.190s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:218
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:219
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.030s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:219
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:220
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.800s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:220
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:223
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.550s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:223
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:224
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.220s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:224
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 882 (flat)  882 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:226
+    Edges: 3528 (flat)  3528 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:226
+    Edges: 3528 (flat)  3528 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:226
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:226
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:227
+    Edges: 3528 (flat)  3528 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:227
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:227
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:227
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:228
+    Edges: 3528 (flat)  3528 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:228
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:228
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:228
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:231
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.340s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:231
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:232
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:232
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:233
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.520s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:233
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:234
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.510s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:234
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:237
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.300s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:237
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:238
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.140s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:238
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 886 (flat)  886 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:240
+    Edges: 3544 (flat)  3544 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:240
+    Edges: 3544 (flat)  3544 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:240
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:240
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:241
+    Edges: 3544 (flat)  3544 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:241
+    Edges: 16 (flat)  16 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:241
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:241
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:242
+    Edges: 3544 (flat)  3544 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:242
+    Edges: 8 (flat)  8 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:242
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:242
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:245
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.300s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:245
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:246
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:246
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:247
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.660s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:247
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:248
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.490s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:248
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:251
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.290s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:251
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:252
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:252
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 46 (flat)  46 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:254
+    Edges: 184 (flat)  184 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:254
+    Edges: 100 (flat)  100 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:254
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:254
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:255
+    Edges: 184 (flat)  184 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:255
+    Edges: 92 (flat)  92 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:255
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:255
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:256
+    Edges: 184 (flat)  184 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:256
+    Edges: 92 (flat)  92 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:256
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:256
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:259
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.280s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:259
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:260
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:260
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:261
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.460s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:261
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:262
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.460s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:262
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:265
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.280s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:265
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:266
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:266
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:268
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:268
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:268
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:268
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:269
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:269
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:269
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:269
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:270
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:270
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:270
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:270
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:273
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:273
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:274
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:274
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:275
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:275
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:276
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:276
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:279
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:279
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:280
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:280
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:282
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:282
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:282
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:282
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:283
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:283
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:283
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:283
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:284
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:284
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:284
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:284
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:287
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:287
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:288
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:288
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:289
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:289
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"-" in: FreePDK45_flat.lydrc:290
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:290
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"width" in: FreePDK45_flat.lydrc:293
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:293
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:294
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:294
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"sized" in: FreePDK45_flat.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:296
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:296
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:296
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:296
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:297
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:297
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:297
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:297
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 3106.00M
+"edges" in: FreePDK45_flat.lydrc:298
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"with_length" in: FreePDK45_flat.lydrc:298
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"space" in: FreePDK45_flat.lydrc:298
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+"output" in: FreePDK45_flat.lydrc:298
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3106.00M
+Off-grid checks
+ANTENNA checks
+"-" in: FreePDK45_flat.lydrc:349
+    Polygons (raw): 202626 (flat)  202626 (hierarchical)
+    Elapsed: 3.750s  Memory: 3204.00M
+"&" in: FreePDK45_flat.lydrc:349
+    Polygons (raw): 202626 (flat)  202626 (hierarchical)
+    Elapsed: 2.130s  Memory: 3204.00M
+"antenna_check" in: FreePDK45_flat.lydrc:352
+    Elapsed: 111.560s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:352
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.840s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:352
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:353
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.800s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:353
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:354
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.830s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:354
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:355
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.800s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:355
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:356
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.880s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:356
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:357
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.920s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:357
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:358
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.890s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:358
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:359
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.880s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:359
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:360
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.910s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:360
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+"antenna_check" in: FreePDK45_flat.lydrc:361
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.880s  Memory: 4350.00M
+"output" in: FreePDK45_flat.lydrc:361
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 4350.00M
+Writing report database: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/npu_asic_drc_flat.lyrdb ..
+Total elapsed: 999.500s  Memory: 3873.00M
+
+STDERR:

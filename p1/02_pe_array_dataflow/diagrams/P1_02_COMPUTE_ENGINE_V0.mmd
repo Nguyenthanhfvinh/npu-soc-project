@@ -1,0 +1,11 @@
+%% P1-02 V0, R1: PE-array logical diagram; sequential drained K chunks
+flowchart TB
+    A["A Tile Buffer - signed INT8"] --> FEED["Feeder / Skew / Lane Valid"]
+    B["B Tile Buffer - signed INT8"] --> FEED
+    FEED --> MESH["8 x 8 Registered Systolic PE Mesh"]
+    MESH --- ACC["64 INT32 Accumulators (one per PE)"]
+    ACC --> COLLECT["Output Collector"]
+    COLLECT --> OUT["INT32 Output Buffer"]
+    CTRL["Compute/Tile Controller"] -.-> FEED
+    CTRL -.-> MESH
+    CTRL -.-> COLLECT

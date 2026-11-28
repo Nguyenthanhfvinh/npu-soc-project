@@ -1,0 +1,23 @@
+test_17x19_k21 (__main__.P103Tests.test_17x19_k21) ... ok
+test_1x10_k1352 (__main__.P103Tests.test_1x10_k1352) ... ok
+test_1x1_k1 (__main__.P103Tests.test_1x1_k1) ... ok
+test_8x8_k64 (__main__.P103Tests.test_8x8_k64) ... ok
+test_alignment_padding_signed (__main__.P103Tests.test_alignment_padding_signed) ... ok
+test_burst_four_k_boundary (__main__.P103Tests.test_burst_four_k_boundary) ... ok
+test_burst_unaligned_reject (__main__.P103Tests.test_burst_unaligned_reject) ... ok
+test_bursts_16_beat_cap (__main__.P103Tests.test_bursts_16_beat_cap) ... ok
+test_extreme_k4096 (__main__.P103Tests.test_extreme_k4096) ... ok
+test_packing_traffic_1x10 (__main__.P103Tests.test_packing_traffic_1x10) ... ok
+test_random_small_1 (__main__.P103Tests.test_random_small_1) ... ok
+test_random_small_2 (__main__.P103Tests.test_random_small_2) ... ok
+test_reject_bad_shapes_and_k (__main__.P103Tests.test_reject_bad_shapes_and_k) ... ok
+test_reject_corrupt_packed_outputs (__main__.P103Tests.test_reject_corrupt_packed_outputs) ... ok
+test_reject_ddr_alignment (__main__.P103Tests.test_reject_ddr_alignment) ... ok
+test_reject_ddr_overlap (__main__.P103Tests.test_reject_ddr_overlap) ... ok
+test_reject_float_bool_out_of_range (__main__.P103Tests.test_reject_float_bool_out_of_range) ... ok
+test_transfer_plan_order_and_layout (__main__.P103Tests.test_transfer_plan_order_and_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.068s
+
+OK

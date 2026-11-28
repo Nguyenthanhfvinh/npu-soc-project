@@ -1,0 +1,13 @@
+Python: 3.12.10
+Run from root: python -B p2/04_controller_fsm_reset/test_against_p103.py -v
+
+test_32_deterministic_shapes (__main__.CrossCheckP103.test_32_deterministic_shapes) ... ok
+test_conv (__main__.CrossCheckP103.test_conv) ... ok
+test_fc (__main__.CrossCheckP103.test_fc) ... ok
+test_k_max (__main__.CrossCheckP103.test_k_max) ... ok
+test_tails (__main__.CrossCheckP103.test_tails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK

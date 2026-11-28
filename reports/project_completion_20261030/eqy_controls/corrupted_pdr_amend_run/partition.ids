@@ -1,0 +1,6 @@
+amend tiny clk
+amend tiny d
+amend tiny o
+amend tiny q0
+amend tiny q1
+amend tiny rst_n

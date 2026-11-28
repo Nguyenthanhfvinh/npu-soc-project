@@ -1,0 +1,12 @@
+test_accepts_identical_sequential_logic (test_equivalence_controls.EquivalenceControls.test_accepts_identical_sequential_logic) ... ok
+test_rejects_inverted_next_state (test_equivalence_controls.EquivalenceControls.test_rejects_inverted_next_state) ... ok
+test_detects_edit_even_with_restored_mtime (test_evidence_hash_cache.EvidenceHashCacheTests.test_detects_edit_even_with_restored_mtime) ... ok
+test_refuses_file_changing_during_hash (test_evidence_hash_cache.EvidenceHashCacheTests.test_refuses_file_changing_during_hash) ... ok
+test_rehashes_edited_file (test_evidence_hash_cache.EvidenceHashCacheTests.test_rehashes_edited_file) ... ok
+test_reuses_unchanged_file_without_rehashing (test_evidence_hash_cache.EvidenceHashCacheTests.test_reuses_unchanged_file_without_rehashing) ... ok
+test_pruned_inventory_matches_original_for_every_stage (test_evidence_hash_cache.SourceInventoryTests.test_pruned_inventory_matches_original_for_every_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK

@@ -1,0 +1,43 @@
+{
+  "status": "DRC_VIOLATIONS",
+  "started_utc": "2026-10-29T06:39:32.217264+00:00",
+  "inputs": {
+    "asic/check_drc.py": "fccb81be9792c9748416456ecae4f7aba9456a05aa1fa5a5c3cf6397624e6df6",
+    "asic/streamout.py": "42ef93e38717a937e0c3fb71754a16dee88ca9426b83530783dce8eff8a2fc3e",
+    "asic/reports/streamout.json": "2f1ad6d4ccc6a0fab0b8023c119c2413e995de44b26fe934a7eacfb3c99b6701",
+    "asic/build/npu_asic_top.gds": "da26d3ac71f5b7c3d5b5a5a2383b078a893b39e180eb3a58db7194e6b2ddc46d",
+    "asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45_flat.lydrc": "cb5377d9935fafb544caa9ffc37e788b1a4127d301fd52c0572dfd694d941ae4"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_native/root/usr/lib/klayout/klayout",
+        "-b",
+        "-rd",
+        "in_gds=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_top.gds",
+        "-rd",
+        "report_file=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/npu_asic_drc_flat.lyrdb",
+        "-r",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45_flat.lydrc"
+      ],
+      "started_utc": "2026-10-29T06:39:32.236619+00:00",
+      "finished_utc": "2026-10-29T06:50:34.400376+00:00",
+      "returncode": 0,
+      "log": "asic/reports/drc.log",
+      "sha256": "f78d1995533898ed99b5174ce296c7f3474c70a16ab0f8371b397c29e6b7e15b"
+    }
+  ],
+  "artifacts": {
+    "asic/reports/npu_asic_drc_flat.lyrdb": "3f076814a63219d1c7b9baa7aa0ea017289620c3c0e4996a4233c7190deff512"
+  },
+  "physical_signoff": false,
+  "execution_mode": "flat full-chip geometry; rule body copied from pinned FreePDK45 deck",
+  "timeout_seconds": 14400,
+  "marker_count": 3,
+  "markers_by_category": {
+    "METAL5_ANTENNA": 2,
+    "METAL6_ANTENNA": 1
+  },
+  "scope": "FreePDK45 educational DRC rules in flat full-chip evaluation; configured FEOL/BEOL/grid/antenna groups; not foundry-approved sign-off",
+  "finished_utc": "2026-10-29T06:50:34.867716+00:00"
+}

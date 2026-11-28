@@ -1,0 +1,1 @@
+['riscv64-unknown-elf-objcopy', '-O', 'binary', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit2_repeat1/firmware.elf', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit2_repeat1/firmware.bin']

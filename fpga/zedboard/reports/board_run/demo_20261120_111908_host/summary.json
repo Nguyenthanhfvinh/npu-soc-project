@@ -1,0 +1,32 @@
+{
+  "backend": "host-emulation",
+  "mode": "mnist",
+  "images": 10000,
+  "flags": 7,
+  "npu_path": "turbo",
+  "pl_clock_mhz": 100.0,
+  "wall_s": 2.85,
+  "timing_note": "host emulation: times are PC clock, not board",
+  "mlp": {
+    "images": 10000,
+    "accuracy": 0.9745,
+    "correct": 9745,
+    "bit_exact_vs_cpu": 10000,
+    "avg_npu_path_us": 73.74195067374195,
+    "avg_cpu_us": 12.127555812127556,
+    "avg_pl_cycles": 26380.0,
+    "avg_pl_us": 263.8,
+    "speedup_end_to_end": 0.16445938439822066
+  },
+  "cnn": {
+    "images": 10000,
+    "accuracy": 0.9759,
+    "correct": 9759,
+    "bit_exact_vs_cpu": 10000,
+    "avg_npu_path_us": 63.97817976397818,
+    "avg_cpu_us": 29.12724032912724,
+    "avg_pl_cycles": 30588.0,
+    "avg_pl_us": 305.88,
+    "speedup_end_to_end": 0.45526834987460574
+  }
+}

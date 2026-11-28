@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-10-29T04:09:31.951170+00:00",
+  "inputs": {
+    "asic/streamout.py": "42ef93e38717a937e0c3fb71754a16dee88ca9426b83530783dce8eff8a2fc3e",
+    "asic/layout_stream.py": "fedccc6dc57ef7e22a5c1e538d8d11ffcc206c20e2f073fd7e593cda110e4054",
+    "asic/common.py": "b9f283104b370a3126df4d3ebea7ce5f30b2467df019fab3bc94b6bc0bc70ffd",
+    "asic/reports/physical.json": "a812067d7cfee776d9f98fcb6bba576e84382220e334a226afce8478595845e6",
+    "asic/build/routed.def": "ba8d517c25e02c5cb9072ede3517cefd674c5c1b93c8954574cfd0b4982fcc35",
+    "asic/toolchain/layout_assets/provenance.json": "f7add6cc9ae72628912337d88a57c61d65708db0485df2d92df4bfaaed07adc6",
+    "asic/toolchain/layout_assets/platforms/nangate45/FreePDK45.lyt": "45382e7c1ad2c3727fec79fc0249dceff8ce8fab8ef815017ad5de3350a87a12",
+    "asic/toolchain/layout_assets/platforms/nangate45/gds/NangateOpenCellLibrary.gds": "7fdbd7f4e46283fdd9b9a369e1cae1a7f6f742c8e75cfe943c17f451626fe8e8",
+    "asic/platform/nangate45/lef/NangateOpenCellLibrary.tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "asic/platform/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "asic/toolchain/python_layout/provenance.json": "414c74e944208e1b1c08e6d3a4b81a3f5b6d6fb548aa4ea6075514afd935c907",
+    "asic/toolchain/python_layout/klayout/__init__.py": "78f6a792f453595366be7ca36171739e2a33811a4bc75284c311a291df59e702",
+    "asic/toolchain/python_layout/klayout/db/__init__.py": "e679349e6d3eaae23cb718eb654188e2ed3e48c1d7870fb8e4673fd2c937df4c",
+    "asic/toolchain/python_layout/klayout/db/pcell_declaration_helper.py": "d54f799bfabb9e241ce2ec9c0b3b0f68c0dbcb699294278966777767f966d736",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_cif_dbpi.cpython-314-x86_64-linux-gnu.so": "591f6774aa61bf7be8d179f4eca20ed3c15b8a471915226bf8d2d12ad65d18d8",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_dxf_dbpi.cpython-314-x86_64-linux-gnu.so": "f8ebec517849504e8aafc25df3d2bc08d05615f361a86666d8143239f75be9ae",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_gds2_dbpi.cpython-314-x86_64-linux-gnu.so": "956a4ce46736c9cba52e9fadc09c7ddc1ccddee7bde5e086de2b11364764013f",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_lefdef_dbpi.cpython-314-x86_64-linux-gnu.so": "70fd4749d656a55970631fb80313dd177d47eee7cc463b2416119a60acdf46f0",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_lstream_dbpi.cpython-314-x86_64-linux-gnu.so": "dc7cb3120273494ac81ab04118dae1314c1dc080e3b5b1a7f797b41515672be1",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_magic_dbpi.cpython-314-x86_64-linux-gnu.so": "c10af16ad8b5d9fa6ce16c6b2ef9e8ecf14c613aca41c1ffccac40992cbf3fdc",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_maly_dbpi.cpython-314-x86_64-linux-gnu.so": "ce27f3135361f808e64a485859e18af838c93be007121bbb9cb4dd808d790d7a",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_net_tracer_dbpi.cpython-314-x86_64-linux-gnu.so": "6c92ff573afaa074a6719364abe24e55076f0be559be701624a96cbf19223779",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_oasis_dbpi.cpython-314-x86_64-linux-gnu.so": "60389ad875a448c39664f07b6dd3f1892e21996caa122149658e1531a5802ff6",
+    "asic/toolchain/python_layout/klayout/db_plugins/lib_pcb_dbpi.cpython-314-x86_64-linux-gnu.so": "383b038da40f580048c7d9f0cca8381fcf0700629f7faf22e508c1c812667226",
+    "asic/toolchain/python_layout/klayout/dbcore.cpython-314-x86_64-linux-gnu.so": "086e6f84408033522a087e6081df22c0bedda3c31d11ede5b2e3af101480bafe",
+    "asic/toolchain/python_layout/klayout/lay/__init__.py": "736bec328cde73aec8138630880a9e27bc8d64aac8a1705ffb009ffa7967e9d7",
+    "asic/toolchain/python_layout/klayout/laycore.cpython-314-x86_64-linux-gnu.so": "84689b9418efe1a6adb84178f4964779a8e5647aaff4d5e93c0b051266e635c5",
+    "asic/toolchain/python_layout/klayout/lib/__init__.py": "347a4f9486661ac8aa11201f4ebb9082da8d0bdd4a6981d6a103240a2d600893",
+    "asic/toolchain/python_layout/klayout/lib_ant.cpython-314-x86_64-linux-gnu.so": "5b32308b041d57d3ab7678424df8c1cd01630a12c2d898a917f994bfd51cb556",
+    "asic/toolchain/python_layout/klayout/lib_db.cpython-314-x86_64-linux-gnu.so": "c0bb24bd43c894c3a7bb6c71eab9c729ef860c4538215c104b4d38c49702a68e",
+    "asic/toolchain/python_layout/klayout/lib_edt.cpython-314-x86_64-linux-gnu.so": "127061c41d2894f861178c30fb311edc8c9e7732f00ff2e6d4f1a341d511aca1",
+    "asic/toolchain/python_layout/klayout/lib_gsi.cpython-314-x86_64-linux-gnu.so": "1abdd80765e40bf7949a967337f57561f9ae79794a8f465db0f9887d987f7f61",
+    "asic/toolchain/python_layout/klayout/lib_img.cpython-314-x86_64-linux-gnu.so": "1e221b330f3de11c67aa99c94c7f4e611b25710329aa333ea5de999c79d4cca8",
+    "asic/toolchain/python_layout/klayout/lib_laybasic.cpython-314-x86_64-linux-gnu.so": "3d01d17ec78f3f90f31ff2c3b4610b81bf3dbfcc5cab4762f222c2f0a1032687",
+    "asic/toolchain/python_layout/klayout/lib_layview.cpython-314-x86_64-linux-gnu.so": "ca3a7bd541e5a6462ce66bb6f873fb13fdc5bd97e853e6f992af89280a544207",
+    "asic/toolchain/python_layout/klayout/lib_lib.cpython-314-x86_64-linux-gnu.so": "3d71b9111173833a0b77bf59c80a09c47d7552deabf056ad5c33b786e71046aa",
+    "asic/toolchain/python_layout/klayout/lib_lym.cpython-314-x86_64-linux-gnu.so": "336606c9061ab512df0e9f7734f7e10c4667c6e703f3acf69e43247f39693ea2",
+    "asic/toolchain/python_layout/klayout/lib_pex.cpython-314-x86_64-linux-gnu.so": "e9b0d9492709e32a2b3c119215d976c00aa14d6a1f5e2ea170d39f7c7c1ee2de",
+    "asic/toolchain/python_layout/klayout/lib_pya.cpython-314-x86_64-linux-gnu.so": "90657cfc0619f90bb82413bf16275029f426fd01e8d4c04fb825853eae94dd9d",
+    "asic/toolchain/python_layout/klayout/lib_rba.cpython-314-x86_64-linux-gnu.so": "2bfb95c684df40ab2975cb56300ccc99e9bc716a8387141131aa25fe69accb06",
+    "asic/toolchain/python_layout/klayout/lib_rdb.cpython-314-x86_64-linux-gnu.so": "e12eb57f4dea0cb99fb23515b8fa3ba77348bd0ff6d4d88de2a38e3ffcfb55f7",
+    "asic/toolchain/python_layout/klayout/lib_tl.cpython-314-x86_64-linux-gnu.so": "874cccd48ef5b67c9b85ea5b29aaebc466e9ee8dad290260b37d4094f338e059",
+    "asic/toolchain/python_layout/klayout/libcore.cpython-314-x86_64-linux-gnu.so": "22d37fe8e20d2eb567f89e6edcb9802c21ab9bdc9f3e9feb57f2f0d8b1709778",
+    "asic/toolchain/python_layout/klayout/pex/__init__.py": "19b05341df1c5e7fa74263a08edf34b7574f8d26b7b2151b115e419a14fb4e1c",
+    "asic/toolchain/python_layout/klayout/pexcore.cpython-314-x86_64-linux-gnu.so": "5e6da807e4f3648762ca024dbc71533b2eeff4eaa05e050d375c3a58787b4199",
+    "asic/toolchain/python_layout/klayout/pya/__init__.py": "c21eae01b980f76b05d212af427d5e14ea7f7d258b2a8c449894f0c00156f935",
+    "asic/toolchain/python_layout/klayout/pyacore.cpython-314-x86_64-linux-gnu.so": "4598a1579b6f26195680d20f19808e1be3e0127fa992d53f4c671a074f163a93",
+    "asic/toolchain/python_layout/klayout/rdb/__init__.py": "fffd948fe8710cb2a61b84659d8fa634777f3177c8f8333728384e4407ec44c7",
+    "asic/toolchain/python_layout/klayout/rdbcore.cpython-314-x86_64-linux-gnu.so": "81650ae1e549110aaeb50a65464f3065620bc35c6b57a03715d8f2fae566bd8b",
+    "asic/toolchain/python_layout/klayout/tl/__init__.py": "c8b3e0bc7b042e66ffab1d9bab20ec6a7a09a8da1561ea149ea26efe2f4ef339",
+    "asic/toolchain/python_layout/klayout/tlcore.cpython-314-x86_64-linux-gnu.so": "41abbd79b1e7c4bb801ab68c3a5d7037b39e0c696438bcf0e369165e92411c9d"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/layout_stream.py"
+      ],
+      "started_utc": "2026-10-29T04:09:31.957304+00:00",
+      "finished_utc": "2026-10-29T04:09:43.469611+00:00",
+      "returncode": 0,
+      "log": "asic/reports/streamout.log",
+      "sha256": "174ba95ecc0b1c9c10e44a476cb0c6a20813b5bbcbc8482a1b22fd3971b0d739"
+    }
+  ],
+  "artifacts": {
+    "asic/build/npu_asic_top.gds": "da26d3ac71f5b7c3d5b5a5a2383b078a893b39e180eb3a58db7194e6b2ddc46d",
+    "asic/reports/stream_metrics.json": "b56ee3d566c9f1eddff53312041823c2ebebebf4e258ec33e4c4545b439a8f2b"
+  },
+  "physical_signoff": false,
+  "klayout_version": "0.30.12",
+  "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "metrics": {
+    "top": "npu_asic_top",
+    "cells": 110,
+    "bbox_um": [
+      0.0,
+      0.0,
+      754.01,
+      754.14
+    ],
+    "empty_cells": [],
+    "orphan_cells": [],
+    "scope": "Routed DEF plus real Nangate45 cell GDS; stream/readback integrity only, no DRC/LVS"
+  },
+  "finished_utc": "2026-10-29T04:09:44.729084+00:00"
+}

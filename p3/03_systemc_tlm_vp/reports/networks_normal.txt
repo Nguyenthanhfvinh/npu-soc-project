@@ -1,0 +1,6 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/network_driver.py', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/reports/networks_normal.json']
+Return code: 0
+Started UTC: 2026-11-22T09:08:07.453118+00:00
+PASS: 5 SystemC/host-C11 networks, 10 actual SystemC GEMM jobs, 56 intermediate comparisons
+
+STDERR:

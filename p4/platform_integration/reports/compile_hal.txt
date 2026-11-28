@@ -1,0 +1,2 @@
+['gcc', '-std=c11', '-O2', '-fPIC', '-Wall', '-Wextra', '-Werror', '-I/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/01_register_abi_interfaces/include', '-c', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/platform/cheshire_v0/npu_hal.c', '-o', '/home/vinh/npu-tests/platform-build-final/npu_hal.o']
+

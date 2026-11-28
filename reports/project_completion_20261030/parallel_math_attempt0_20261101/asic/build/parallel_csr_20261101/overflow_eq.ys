@@ -1,0 +1,5 @@
+read_verilog -sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/strict_lemmas.sv
+prep -top lemma
+flatten
+opt
+sat -verify -prove overflow_eq 1 -show-inputs -show-outputs -dump_vcd /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/parallel_csr_20261101/overflow_eq.vcd

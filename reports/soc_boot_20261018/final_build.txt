@@ -1,0 +1,2 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/soc_milestone/build_boot.py']
+Actual RV64 firmware + CVA6/Cheshire simulator built /home/vinh/npu-tests/cheshire-boot-build/npu_cheshire

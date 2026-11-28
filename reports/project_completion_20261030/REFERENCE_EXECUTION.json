@@ -1,0 +1,39 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "p3/02_quantized_mlp_cnn/run_verification.py",
+      "--run"
+    ],
+    "started_utc": "2026-10-30T01:37:58.682108+00:00",
+    "finished_utc": "2026-10-30T01:43:25.342035+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/reference_0.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "p3/03_systemc_tlm_vp/run_verification.py",
+      "--run"
+    ],
+    "started_utc": "2026-10-30T01:43:25.344638+00:00",
+    "finished_utc": "2026-10-30T01:46:56.170631+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/reference_1.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "p3/03_systemc_tlm_vp/run_verification.py",
+      "--run"
+    ],
+    "started_utc": "2026-10-30T01:49:56.923908+00:00",
+    "finished_utc": "2026-10-30T01:52:30.439983+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/reference_final.log",
+    "reason": "Revalidate VP after binding delivery status to the actually rerun P3-02 record"
+  }
+]

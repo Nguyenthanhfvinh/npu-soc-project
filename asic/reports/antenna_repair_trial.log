@@ -1,0 +1,72 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0019] Found 2795 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 123
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0004] Blockages: 0
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical      1417691       1384858          2.32%
+metal3     Horizontal    1933215       1917738          0.80%
+metal4     Vertical       902167        817762          9.36%
+metal5     Horizontal     902167        897165          0.55%
+metal6     Vertical       902167        886449          1.74%
+metal7     Horizontal     257762        221593          14.03%
+metal8     Vertical       257762        256686          0.42%
+metal9     Horizontal     128881        127806          0.83%
+metal10    Vertical       128881        127806          0.83%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 717785
+[INFO GRT-0198] Via related Steiner nodes: 16455
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 901401
+[INFO GRT-0112] Final usage 3D: 3547048
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+metal1               0             0            0.00%             0 /  0 /  0
+metal2         1384858        365003           26.36%             0 /  0 /  0
+metal3         1917738        403161           21.02%             0 /  0 /  0
+metal4          817762         34970            4.28%             0 /  0 /  0
+metal5          897165         21469            2.39%             0 /  0 /  0
+metal6          886449         18012            2.03%             0 /  0 /  0
+metal7          221593           152            0.07%             0 /  0 /  0
+metal8          256686            78            0.03%             0 /  0 /  0
+metal9          127806             0            0.00%             0 /  0 /  0
+metal10         127806             0            0.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          6637863        842845           12.70%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 2464686 um
+[INFO GRT-0014] Routed nets: 111396
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[ERROR GRT-0244] Diode ANTENNA_X1/A ANTENNADIFFAREA is zero.
+Error: antenna_repair_trial.tcl, 12 GRT-0244

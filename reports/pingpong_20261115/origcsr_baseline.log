@@ -1,0 +1,8 @@
+b7575535489943fd56662b5e5298b57f1df0e92be1d3ec7d2530620b3d834652  /home/vinh/npu-baseline-origcsr/root/p4/rtl/npu_csr.sv
+c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9  /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv
+copy verified: 633 files identical, CSR replaced
+=== 2026-11-16T04:37:18Z build
+Actual RV64 firmware + CVA6/Cheshire simulator built /home/vinh/npu-baseline-origcsr/home/npu-tests/cheshire-boot-build/npu_cheshire
+=== 2026-11-16T04:39:20Z corpus normal + -O
+=== 2026-11-16T05:55:44Z done normal=0 optimized=0
+BASELINE_DONE

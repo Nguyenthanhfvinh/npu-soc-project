@@ -1,0 +1,34 @@
+Command: ['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py', '--worker', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/reports/debug_ubsan_unit_optimized.json']
+Return code: 0
+Started UTC: 2026-10-18T11:14:32.699578+00:00
+test_01_all_25_reset_registers (test_platform.PlatformTests.test_01_all_25_reset_registers) ... ok
+test_02_all_partial_strobes_rejected_without_side_effect (test_platform.PlatformTests.test_02_all_partial_strobes_rejected_without_side_effect) ... ok
+test_03_ro_reserved_decode_and_malformed_tlm (test_platform.PlatformTests.test_03_ro_reserved_decode_and_malformed_tlm) ... ok
+test_04_nonzero_csr_base_and_annotated_incoming_delay (test_platform.PlatformTests.test_04_nonzero_csr_base_and_annotated_incoming_delay) ... ok
+test_05_actual_csr_matches_installed_reference_requests (test_platform.PlatformTests.test_05_actual_csr_matches_installed_reference_requests) ... ok
+test_06_all_21_request_checkpoints_and_exact_action_cap (test_platform.PlatformTests.test_06_all_21_request_checkpoints_and_exact_action_cap) ... ok
+test_07_all_20_gemm_vectors_actual_packed_output (test_platform.PlatformTests.test_07_all_20_gemm_vectors_actual_packed_output) ... ok
+test_08_page_edges_latency_and_ce_stalls_preserve_data (test_platform.PlatformTests.test_08_page_edges_latency_and_ce_stalls_preserve_data) ... ok
+test_09_busy_start_snapshot_and_config_ownership (test_platform.PlatformTests.test_09_busy_start_snapshot_and_config_ownership) ... ok
+test_10_final_response_precedes_done_and_irq (test_platform.PlatformTests.test_10_final_response_precedes_done_and_irq) ... ok
+test_11_w1c_same_completion_is_set_dominant (test_platform.PlatformTests.test_11_w1c_same_completion_is_set_dominant) ... ok
+test_12_preedge_status_and_start_reject_at_completion (test_platform.PlatformTests.test_12_preedge_status_and_start_reject_at_completion) ... ok
+test_13_irq_mask_pending_ack_and_second_job (test_platform.PlatformTests.test_13_irq_mask_pending_ack_and_second_job) ... ok
+test_14_read_fault_discards_stage_and_no_compute (test_platform.PlatformTests.test_14_read_fault_discards_stage_and_no_compute) ... ok
+test_15_write_fault_leaves_partial_c_invalid (test_platform.PlatformTests.test_15_write_fault_leaves_partial_c_invalid) ... ok
+test_16_soft_reset_retains_unaccepted_offer (test_platform.PlatformTests.test_16_soft_reset_retains_unaccepted_offer) ... ok
+test_17_soft_reset_during_reads_drains_one_burst (test_platform.PlatformTests.test_17_soft_reset_during_reads_drains_one_burst) ... ok
+test_18_ce_held_compute_reset_retains_owner (test_platform.PlatformTests.test_18_ce_held_compute_reset_retains_owner) ... ok
+test_19_reset_collector_or_write_blocks_following_stage (test_platform.PlatformTests.test_19_reset_collector_or_write_blocks_following_stage) ... ok
+test_20_untrusted_completion_holds_owner_no_rearm (test_platform.PlatformTests.test_20_untrusted_completion_holds_owner_no_rearm) ... ok
+test_21_memory_payload_geometry_rejected_independently (test_platform.PlatformTests.test_21_memory_payload_geometry_rejected_independently) ... ok
+test_22_memory_permissions_and_unmapped_transaction_error (test_platform.PlatformTests.test_22_memory_permissions_and_unmapped_transaction_error) ... ok
+test_23_soft_reset_dominates_final_completion (test_platform.PlatformTests.test_23_soft_reset_dominates_final_completion) ... ok
+test_24_four_pinned_ledgers_and_actual_output (test_platform.PlatformTests.test_24_four_pinned_ledgers_and_actual_output) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.170s
+
+OK
+
+STDERR:

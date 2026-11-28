@@ -1,0 +1,1 @@
+{"scope":"standalone NPU wrapper out-of-context; not full Cheshire","part":"xcvu9p-flga2104-2L-e","clock_ns":10.0,"setup_slack_ns":1.209,"hold_slack_ns":0.028,"lut_cells_by_prefix":15376,"ff":6045,"dsp":7,"ramb36":3,"drc_errors":0}

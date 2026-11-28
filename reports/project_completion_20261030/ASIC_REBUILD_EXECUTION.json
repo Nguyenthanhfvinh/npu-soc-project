@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED_ON_NONZERO",
+  "started_utc": "2026-10-30T04:48:26.074230+00:00",
+  "scope": "Fresh RTL-mapped-netlist to route/GDS/DRC and same-RC PVT verification; no foundry sign-off",
+  "executions": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/physical.py",
+        "--route"
+      ],
+      "started_utc": "2026-10-30T04:48:26.076190+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_0_physical.log",
+      "returncode": 1,
+      "finished_utc": "2026-10-30T05:11:14.134209+00:00",
+      "log_sha256": "089129fb82d24fa4199143ba5c165db63e059ce05a1be2fd36f2ae5d0d250cf6"
+    }
+  ],
+  "finished_utc": "2026-10-30T05:11:14.138845+00:00"
+}

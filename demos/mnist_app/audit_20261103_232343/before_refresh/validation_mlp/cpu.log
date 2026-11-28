@@ -1,0 +1,4 @@
+['/home/vinh/npu-tests/cheshire-boot-build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/runs/validation_mlp/firmware.bin', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/runs/validation_mlp/cpu.maps.txt', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/runs/validation_mlp/cpu.json', '0']
+progress cycles=10000 pc=80000366 read=80113fa8 data=10cff81cea0d03f2 status=10 instructions=1775 writes=152
+progress cycles=100000 pc=80000356 read=8011bde8 data=8fd1ce601fbdce7 status=10 instructions=67816 writes=152
+progress cycles=1000000 pc=80000356 read=8011e0f8 data=e4051b0411f811eb status=10 instructions=776016 writes=544

@@ -1,0 +1,3 @@
+tiny tiny.q0 xbits : q0[0]
+tiny tiny.q1 xbits : q1[0]
+tiny tiny.o xbits : o[0]

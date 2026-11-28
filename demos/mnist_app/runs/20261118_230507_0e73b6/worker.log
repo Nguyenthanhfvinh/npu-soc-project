@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 236, in <module>
+    execute(json.loads(args.request.read_text(encoding='utf-8')),args.out)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 83, in execute
+    bound_simulator,manifest,manifest_sha=verified_simulator()
+                                          ~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/simulator_binding.py", line 22, in verified_simulator
+    raise ValueError('RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.')
+ValueError: RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.

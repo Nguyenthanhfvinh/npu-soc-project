@@ -1,0 +1,22 @@
+{
+  "suite": "P204_X",
+  "optimization": 1,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "tests_run": 5,
+  "test_ids": [
+    "test_against_p103.CrossCheckP103.test_32_deterministic_shapes",
+    "test_against_p103.CrossCheckP103.test_conv",
+    "test_against_p103.CrossCheckP103.test_fc",
+    "test_against_p103.CrossCheckP103.test_k_max",
+    "test_against_p103.CrossCheckP103.test_tails"
+  ],
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "successful": true,
+  "skip_count": 0,
+  "started_utc": "2026-10-18T11:06:56.880325+00:00",
+  "finished_utc": "2026-10-18T11:06:56.929888+00:00"
+}

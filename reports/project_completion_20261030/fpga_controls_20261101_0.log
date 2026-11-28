@@ -1,0 +1,52 @@
+test_accepts_original_baseline_and_failed_timing_locality_reference (test_baseline_locality.BaselineLocalityControls.test_accepts_original_baseline_and_failed_timing_locality_reference) ... ok
+test_rejects_changed_reference_output (test_baseline_locality.BaselineLocalityControls.test_rejects_changed_reference_output) ... ok
+test_rejects_modified_baseline_checkpoint (test_baseline_locality.BaselineLocalityControls.test_rejects_modified_baseline_checkpoint) ... ok
+test_rejects_pending_functional_gate (test_baseline_locality.BaselineLocalityControls.test_rejects_pending_functional_gate) ... ok
+test_rejects_queue_cut_as_baseline (test_baseline_locality.BaselineLocalityControls.test_rejects_queue_cut_as_baseline) ... ok
+test_rejects_reference_path_traversal (test_baseline_locality.BaselineLocalityControls.test_rejects_reference_path_traversal) ... ok
+test_rejects_unsealed_reference (test_baseline_locality.BaselineLocalityControls.test_rejects_unsealed_reference) ... ok
+test_changed_ancestor_calibration_firmware_is_rejected (test_bitstream_selection.BitstreamSelection.test_changed_ancestor_calibration_firmware_is_rejected) ... ok
+test_closure_candidate_can_be_exported_after_legacy_failure (test_bitstream_selection.BitstreamSelection.test_closure_candidate_can_be_exported_after_legacy_failure) ... ok
+test_debug_only_skew_report_cannot_pass (test_bitstream_selection.BitstreamSelection.test_debug_only_skew_report_cannot_pass) ... ok
+test_descendant_inherits_pending_soc_validation (test_bitstream_selection.BitstreamSelection.test_descendant_inherits_pending_soc_validation) ... ok
+test_explicit_failed_candidate_cannot_fall_back_silently (test_bitstream_selection.BitstreamSelection.test_explicit_failed_candidate_cannot_fall_back_silently) ... ok
+test_failed_latest_attempt_does_not_hide_previous_pass (test_bitstream_selection.BitstreamSelection.test_failed_latest_attempt_does_not_hide_previous_pass) ... ok
+test_full_rtl_build_cannot_borrow_unrelated_calibration_firmware (test_bitstream_selection.BitstreamSelection.test_full_rtl_build_cannot_borrow_unrelated_calibration_firmware) ... ok
+test_positive_slack_with_unclocked_logic_cannot_be_exported (test_bitstream_selection.BitstreamSelection.test_positive_slack_with_unclocked_logic_cannot_be_exported) ... ok
+test_timing_pass_does_not_replace_full_soc_validation (test_bitstream_selection.BitstreamSelection.test_timing_pass_does_not_replace_full_soc_validation) ... ok
+test_actual_signed_skew_and_all_constraints (test_bus_skew.BusSkewReportTests.test_actual_signed_skew_and_all_constraints) ... ok
+test_actual_violation_rejected (test_bus_skew.BusSkewReportTests.test_actual_violation_rejected) ... ok
+test_duplicate_constraint_rejected (test_bus_skew.BusSkewReportTests.test_duplicate_constraint_rejected) ... ok
+test_inconsistent_slack_rejected (test_bus_skew.BusSkewReportTests.test_inconsistent_slack_rejected) ... ok
+test_old_debug_only_report (test_bus_skew.BusSkewReportTests.test_old_debug_only_report) ... ok
+test_truncated_details_rejected (test_bus_skew.BusSkewReportTests.test_truncated_details_rejected) ... ok
+test_attempt_name_cannot_escape_workspace (test_closure.ClosureRegression.test_attempt_name_cannot_escape_workspace) ... ok
+test_best_candidate_includes_refine (test_closure.ClosureRegression.test_best_candidate_includes_refine) ... ok
+test_generator_drift_is_audited_and_does_not_apply_exceptions (test_closure.ClosureRegression.test_generator_drift_is_audited_and_does_not_apply_exceptions) ... ok
+test_unknown_source_drift_is_rejected (test_closure.ClosureRegression.test_unknown_source_drift_is_rejected) ... ok
+test_unrecognized_generator_change_is_rejected (test_closure.ClosureRegression.test_unrecognized_generator_change_is_rejected) ... ok
+test_changed_or_unpinned_calibration_elf_is_rejected (test_queue_continue.QueueContinuation.test_changed_or_unpinned_calibration_elf_is_rejected) ... ok
+test_changed_overlay_is_rejected (test_queue_continue.QueueContinuation.test_changed_overlay_is_rejected) ... ok
+test_changed_routed_checkpoint_is_rejected (test_queue_continue.QueueContinuation.test_changed_routed_checkpoint_is_rejected) ... ok
+test_each_operation_selects_its_exact_sealed_checkpoint (test_queue_continue.QueueContinuation.test_each_operation_selects_its_exact_sealed_checkpoint) ... ok
+test_generated_firmware_must_match_its_own_sealed_output (test_queue_continue.QueueContinuation.test_generated_firmware_must_match_its_own_sealed_output) ... ok
+test_invalid_stage_is_rejected_before_parent_lookup (test_queue_continue.QueueContinuation.test_invalid_stage_is_rejected_before_parent_lookup) ... ok
+test_matching_firmware_output_cannot_hide_a_conflicting_input_hash (test_queue_continue.QueueContinuation.test_matching_firmware_output_cannot_hide_a_conflicting_input_hash) ... ok
+test_missing_or_changed_physopt_cannot_use_the_routed_sibling (test_queue_continue.QueueContinuation.test_missing_or_changed_physopt_cannot_use_the_routed_sibling) ... ok
+test_only_pending_cut_candidate_is_eligible (test_queue_continue.QueueContinuation.test_only_pending_cut_candidate_is_eligible) ... ok
+test_unsealed_parent_error_is_propagated (test_queue_continue.QueueContinuation.test_unsealed_parent_error_is_propagated) ... ok
+test_accepts_only_sealed_physopt_and_keeps_parent_failed (test_resume_physopt.ResumePhysoptTests.test_accepts_only_sealed_physopt_and_keeps_parent_failed) ... ok
+test_rejects_changed_log (test_resume_physopt.ResumePhysoptTests.test_rejects_changed_log) ... ok
+test_rejects_changed_normalized_ancestor (test_resume_physopt.ResumePhysoptTests.test_rejects_changed_normalized_ancestor) ... ok
+test_rejects_changed_or_unsealed_checkpoint (test_resume_physopt.ResumePhysoptTests.test_rejects_changed_or_unsealed_checkpoint) ... ok
+test_rejects_cleared_cpu_gate (test_resume_physopt.ResumePhysoptTests.test_rejects_cleared_cpu_gate) ... ok
+test_rejects_conflicting_calibration_hash (test_resume_physopt.ResumePhysoptTests.test_rejects_conflicting_calibration_hash) ... ok
+test_rejects_missing_execution (test_resume_physopt.ResumePhysoptTests.test_rejects_missing_execution) ... ok
+test_rejects_missing_user_stop (test_resume_physopt.ResumePhysoptTests.test_rejects_missing_user_stop) ... ok
+test_rejects_path_injection (test_resume_physopt.ResumePhysoptTests.test_rejects_path_injection) ... ok
+test_rejects_sibling_progress (test_resume_physopt.ResumePhysoptTests.test_rejects_sibling_progress) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.150s
+
+OK

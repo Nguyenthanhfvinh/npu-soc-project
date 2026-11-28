@@ -1,0 +1,112 @@
+{
+  "format": "npu-v0-golden-v1",
+  "id": "mixed_signed",
+  "description": "Hand checkpoint: [[-52,12,78],[100,3,-186]]",
+  "job": {
+    "m": 2,
+    "n": 3,
+    "k": 3,
+    "a_base": "0x0000000000100000",
+    "b_base": "0x0000000000400000",
+    "c_base": "0x0000000000700000"
+  },
+  "job_id": 1,
+  "address_bits": 64,
+  "dma_regions": [
+    [
+      "0x0000000000100000",
+      "0x0000000000100200"
+    ],
+    [
+      "0x0000000000400000",
+      "0x0000000000400200"
+    ],
+    [
+      "0x0000000000700000",
+      "0x0000000000700100"
+    ]
+  ],
+  "padding_byte": 0,
+  "seed": null,
+  "a": [
+    [
+      1,
+      -2,
+      3
+    ],
+    [
+      -4,
+      5,
+      -6
+    ]
+  ],
+  "b": [
+    [
+      7,
+      -8,
+      9
+    ],
+    [
+      10,
+      11,
+      -12
+    ],
+    [
+      -13,
+      14,
+      15
+    ]
+  ],
+  "expected_c": [
+    [
+      -52,
+      12,
+      78
+    ],
+    [
+      100,
+      3,
+      -186
+    ]
+  ],
+  "sizes": {
+    "m_tiles": 1,
+    "n_tiles": 1,
+    "k_chunks": 1,
+    "output_tiles": 1,
+    "a_bytes": 512,
+    "b_bytes": 512,
+    "c_bytes": 256,
+    "action_count": 5
+  },
+  "files": {
+    "a_rowmajor_i8.bin": {
+      "bytes": 6,
+      "sha256": "c31653b48c8bc653b299fc143612491493af6b309300303eb8661b85857677be"
+    },
+    "b_rowmajor_i8.bin": {
+      "bytes": 9,
+      "sha256": "8b3937fb50174390dabcec702e8eb63a3c28ce982d67fbba277974370b69d708"
+    },
+    "c_rowmajor_i32.bin": {
+      "bytes": 24,
+      "sha256": "084b0a6d5560174ff9231076d394d7c169b2cc64d9b97a145ef7ad506d4f1129"
+    },
+    "a_packed.bin": {
+      "bytes": 512,
+      "sha256": "58c491fb9e97405b53f7582566286d8dd945d6babb48865eff8aaefd4c1d2b64"
+    },
+    "b_packed.bin": {
+      "bytes": 512,
+      "sha256": "9fc365287a09a0ae623074921853b899205fdf3bba6320994f3c6a2cf75479f0"
+    },
+    "c_packed.bin": {
+      "bytes": 256,
+      "sha256": "bce158c4d83321d7914025f7aab6d42dab9f87095093a8d4d4ad3fbb2683ea20"
+    },
+    "actions.json": {
+      "bytes": 3399,
+      "sha256": "71da375fdd37c79e20625f8ca02304ca308d3eb6dd1977e8a453f246e4a1d2b4"
+    }
+  }
+}

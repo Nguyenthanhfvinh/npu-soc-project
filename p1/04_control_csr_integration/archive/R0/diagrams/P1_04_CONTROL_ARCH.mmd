@@ -1,0 +1,20 @@
+flowchart TB
+    CPU["CVA6 CPU / Bare-metal Driver"]
+    R["Regbus 32-bit CSR Target"]
+    RF["Register File - CTRL, STATUS, A/B/C, M/N/K"]
+    V["Request Validator"]
+    FSM["Command Controller FSM - Single Job"]
+    D["NPU DMA - READ_A / READ_B / WRITE_C"]
+    COMP["8x8 PE Array - COMPUTE + DRAIN"]
+    OUT["Output Collector - 256B packed INT32"]
+    IRQ["Sticky DONE/ERROR and IRQ Mask"]
+    PLIC["Cheshire external IRQ / PLIC"]
+    CPU <-->|MMIO| R
+    R <--> RF
+    RF --> V --> FSM
+    FSM <-->|Stage completion / errors| D
+    FSM <-->|Stage completion| COMP
+    FSM <-->|Stage completion| OUT
+    FSM --> RF
+    FSM --> IRQ --> PLIC
+    PLIC --> CPU

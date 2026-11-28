@@ -1,0 +1,32 @@
+{
+  "suite": "P105",
+  "optimization": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "tests_run": 15,
+  "test_ids": [
+    "test_cross_stage.CrossStageTests.test_all_workloads_against_three_versions",
+    "test_cross_stage.CrossStageTests.test_burst_4k_boundary_caveat",
+    "test_cross_stage.CrossStageTests.test_controller_limits_and_action_cap_boundaries",
+    "test_cross_stage.CrossStageTests.test_controller_rejects_too_many_actions",
+    "test_performance.PerformanceBudgetTests.test_accounting_identities",
+    "test_performance.PerformanceBudgetTests.test_clock_calculation",
+    "test_performance.PerformanceBudgetTests.test_conv_golden",
+    "test_performance.PerformanceBudgetTests.test_fc_golden",
+    "test_performance.PerformanceBudgetTests.test_invalid_inputs",
+    "test_performance.PerformanceBudgetTests.test_invalid_report_clock_does_not_create_directory",
+    "test_performance.PerformanceBudgetTests.test_other_workloads",
+    "test_performance.PerformanceBudgetTests.test_report_reproducible",
+    "test_performance.PerformanceBudgetTests.test_selected_mlp_and_cnn_layer_budgets",
+    "test_performance.PerformanceBudgetTests.test_shape_command_cap",
+    "test_performance.PerformanceBudgetTests.test_tracked_reports_match_current_model"
+  ],
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "successful": true,
+  "skip_count": 0,
+  "started_utc": "2026-10-18T11:06:44.503348+00:00",
+  "finished_utc": "2026-10-18T11:06:44.549026+00:00"
+}

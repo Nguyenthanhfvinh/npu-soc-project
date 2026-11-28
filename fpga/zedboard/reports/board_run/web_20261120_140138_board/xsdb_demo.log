@@ -1,0 +1,8 @@
+INFO connecting to hw_server
+INFO programming PL bitstream
+INFO downloading D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sw/build/zedboard_npu_demo.elf
+DEMO_READY fw=0x00010000 pl_clk_hz=100000000 max_images=2048
+DONE status=0 processed=1 batch_us=4746 npu_rc=0
+DONE status=0 processed=1 batch_us=4723 npu_rc=0
+DONE status=0 processed=1 batch_us=4714 npu_rc=0
+DONE status=0 processed=1 batch_us=4721 npu_rc=0

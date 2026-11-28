@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-16T05:56:59.652593+00:00",
+  "finished_utc": "2026-11-16T05:57:04.332660+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "inputs": {
+    "tools/csr_width/lockstep.cpp": "abf0d626976f5261d428ace59160a019c807a2794d4d6534675bfcd6e45e4cbe",
+    "tools/csr_width/validation_random.cpp": "9635a61fe739e36aa75518575162cb69ccff36b50ff32b5cadc8e6638cc92bef",
+    "tools/csr_width/validate_followup.py": "75737a8b5e0d6c7b2901de51be358bdace5954381d40139c328d93e35c7c4ba8",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "tools/csr_width/reference/npu_csr_original.sv": "b7575535489943fd56662b5e5298b57f1df0e92be1d3ec7d2530620b3d834652",
+    "reports/csr_width_20261021/npu_csr_before.sv": "27b47e6f9011915647101489e587030382d593c523b87f11707ee101a7f0018e",
+    "reports/csr_width_20261021/csr_width_miter.sv": "061e76ad8c92d3f966f4593b086fc857383159dd56ecf93d2b5a153ab3361161",
+    "reports/csr_width_20261021/followup/csr_validation_miter.sv": "f5392565e7b50238a60d770bc60b7b741ed910c128018d0226ebbfcc7a8c0c04"
+  },
+  "commands": [
+    {
+      "command": [
+        "verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "-Wno-fatal",
+        "--top-module",
+        "csr_width_miter",
+        "--Mdir",
+        "/home/vinh/npu-tests/csr-validation-followup-build",
+        "-o",
+        "validation_followup",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/npu_csr_before.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/followup/csr_validation_miter.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/validation_random.cpp",
+        "-CFLAGS",
+        "-std=c++17 -O2",
+        "-j",
+        "2"
+      ],
+      "started_utc": "2026-11-16T05:56:59.675085+00:00",
+      "finished_utc": "2026-11-16T05:57:03.596539+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/followup/build.txt",
+      "log_sha256": "2473d90f792f89ef0281a99b374ece6b6db6715ffa7c5be213996c539035961f"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/validate_followup.py",
+        "--worker",
+        "/home/vinh/npu-tests/csr-validation-followup-build/validation_followup",
+        "--out",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/followup/normal.json"
+      ],
+      "started_utc": "2026-11-16T05:57:03.608073+00:00",
+      "finished_utc": "2026-11-16T05:57:03.852348+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/followup/normal.txt",
+      "log_sha256": "ac4fd1e3bc78f9bf895ecd16c97834280d93f2b588c1e8695e11142ce1d67bfc",
+      "optimization": 0,
+      "result": "reports/csr_width_20261021/followup/normal.json",
+      "result_sha256": "81c4e7d1c235506bef0fe047b9e7bcfd1db55c26b48f5988ca88a98503c64bf2"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-O",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/validate_followup.py",
+        "--worker",
+        "/home/vinh/npu-tests/csr-validation-followup-build/validation_followup",
+        "--out",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/followup/optimized.json"
+      ],
+      "started_utc": "2026-11-16T05:57:03.857492+00:00",
+      "finished_utc": "2026-11-16T05:57:04.272430+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/followup/optimized.txt",
+      "log_sha256": "88cc6e426fd387e36f20ca3bbf4e8e8ea61d25b6d9c73c5c7682456fd2bc0801",
+      "optimization": 1,
+      "result": "reports/csr_width_20261021/followup/optimized.json",
+      "result_sha256": "0677b248e31641ed195ffd32991967d3fd0cae31df48b919a957b95ca8cf86a7"
+    }
+  ],
+  "binary_sha256": "d9fcd4b90d123a999750ba9e611a71937baeca8b166b36f344269c48f63e19d1",
+  "regressions": {
+    "RTL": {
+      "path": "p4/reports/verification.json",
+      "sha256": "61b16f0b7215e0ce3547dc547425f0d07ea3e2cd208f46da504deb0b1e547acb",
+      "started_utc": "2026-11-15T09:39:22.856807+00:00",
+      "finished_utc": "2026-11-15T09:40:32.133778+00:00"
+    },
+    "HAL_RTL": {
+      "path": "p4/platform_integration/reports/verification.json",
+      "sha256": "d4901272fd16530be918952475c8657350d0d6a567558af5fe8712b8d95fd6d5",
+      "started_utc": "2026-11-15T09:40:34.338612+00:00",
+      "finished_utc": "2026-11-15T09:43:42.651947+00:00"
+    },
+    "CPU_RTL": {
+      "path": "reports/soc_boot_20261018/verification.json",
+      "sha256": "f6e6955c30d2de234a503c9bf8ea214855e3c4e6d42378a4d3f7b1c750ca7c41",
+      "started_utc": "2026-11-15T09:43:54.715602+00:00",
+      "finished_utc": "2026-11-15T11:09:37.126296+00:00"
+    }
+  },
+  "baseline_record_sha256": "0cb5d363f600e4f6cfe3bc05724876405b8f6be4688d6df7441fb8bd03f37058",
+  "composed_proof_sha256": "ccd660112353a95d21edf8fccba9140255d6b5fcdb0d8dad91d7673dc5171747",
+  "report_sha256": "076f8d3cf0d60b8140d3ff3f9a21b017611282843fa835d0df14019f482a3904",
+  "skip_count": 0,
+  "scope": "Additional actual old/new RTL boundary and four-seed validation replay; regression records are prior actual post-RTL-change runs"
+}

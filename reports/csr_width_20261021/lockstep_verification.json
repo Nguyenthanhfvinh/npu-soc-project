@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-10-21T16:52:13.329281+00:00",
+  "finished_utc": "2026-10-21T16:52:20.115960+00:00",
+  "inputs": {
+    "tools/csr_width/reference/npu_csr_original.sv": "b7575535489943fd56662b5e5298b57f1df0e92be1d3ec7d2530620b3d834652",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "tools/csr_width/lockstep.cpp": "abf0d626976f5261d428ace59160a019c807a2794d4d6534675bfcd6e45e4cbe",
+    "tools/csr_width/verify.py": "7f887af74f33deb6069deaf98f7ec4d815a150cf3c99d49370c613d3412727a3"
+  },
+  "commands": [
+    {
+      "command": [
+        "verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "-Wno-fatal",
+        "--top-module",
+        "csr_width_miter",
+        "--Mdir",
+        "/home/vinh/npu-tests/csr-width-build",
+        "-o",
+        "csr_lockstep",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/npu_csr_before.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/csr_width_miter.sv",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/lockstep.cpp",
+        "-CFLAGS",
+        "-std=c++17 -O2",
+        "-j",
+        "2"
+      ],
+      "started_utc": "2026-10-21T16:52:13.348658+00:00",
+      "finished_utc": "2026-10-21T16:52:17.345745+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/lockstep_build.txt",
+      "log_sha256": "f23e639b872e403d4899bcae0f61da1facd0330ae0ce7034729d3d793db42dd7"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/verify.py",
+        "--worker",
+        "/home/vinh/npu-tests/csr-width-build/csr_lockstep",
+        "--out",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/lockstep_normal.json"
+      ],
+      "started_utc": "2026-10-21T16:52:17.349809+00:00",
+      "finished_utc": "2026-10-21T16:52:18.675343+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/lockstep_normal.txt",
+      "log_sha256": "9753236bc964b6e1f52da725e98a0fcb492228dd7cbb51ded6e8e23e649d80c8",
+      "result": "reports/csr_width_20261021/lockstep_normal.json",
+      "result_sha256": "55e9d83897ea8e364b7abc4be6a7b06d1c20e8cab527038645348be037c1f983",
+      "optimization": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-O",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/verify.py",
+        "--worker",
+        "/home/vinh/npu-tests/csr-width-build/csr_lockstep",
+        "--out",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/lockstep_optimized.json"
+      ],
+      "started_utc": "2026-10-21T16:52:18.682494+00:00",
+      "finished_utc": "2026-10-21T16:52:20.104827+00:00",
+      "returncode": 0,
+      "log": "reports/csr_width_20261021/lockstep_optimized.txt",
+      "log_sha256": "62252abbe289b6670d10b00396ba2deee53f780492c9bb08f2f1dfeeb5d3b0d8",
+      "result": "reports/csr_width_20261021/lockstep_optimized.json",
+      "result_sha256": "7433e0a81b7da17e5ba91429130a436737e5ebb0ff287cf8aea9b738cb4fbb37",
+      "optimization": 1
+    }
+  ],
+  "binary_sha256": "54446e395f920ea8b313152983e3651e4c8083de4e8998c00d06ad8a272e3c97",
+  "skip_count": 0,
+  "scope": "Exact before/after CSR outputs pre-edge and post-edge; independent directed validation and same-edge START/snapshot checks; finite lockstep, not exhaustive sequential formal"
+}

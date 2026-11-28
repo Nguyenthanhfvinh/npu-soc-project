@@ -1,0 +1,99 @@
+﻿==> verilator --cc --exe --build --assert --coverage -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --top-module npu_top --Mdir /tmp/zb_reg_6hk_pp1i/p4 -o npu_rtl /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_pe.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_array.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_skew.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_compute.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_collector.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_csr.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_controller.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_dma.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_isolation_guard.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/assertions/npu_assertions.sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/sim/simulator.cpp -CFLAGS -std=c++17 -j 4
+wsl :  %Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_pe.sv:4:8: Timescale 
+missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+At line:2 char:1
++ wsl -e env PYTHONDONTWRITEBYTECODE=1 ZB_SIM_OUT=reports/cnn_int8_post ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( %Warning-TIMES...-2023 3.14.2.3):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    4 | module npu_pe (
+      |        ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.032
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this 
+message.
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_array.sv:2:8: Timescale 
+missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    2 | module npu_array (
+      |        ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_skew.sv:1:8: Timescale 
+missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_skew (
+      |        ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_compute.sv:6:8: Timescale 
+missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | module npu_compute (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv:2:8: 
+Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    2 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv:1:8: 
+Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_scratchpad #(parameter integer WORDS=64,parameter integer AW=$clog2(WORDS),parameter integer 
+TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10:8: ... 
+Location of module with timescale
+   10 | module m_cnn_postproc (
+      |        ^~~~~~~~~~~~~~
+%Error: Exiting due to 6 warning(s)
+
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sim/run_regression.py", line 182, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sim/run_regression.py", line 92, in main
+    run_cmd([
+    ~~~~~~~^^
+        "verilator", "--cc", "--exe", "--build", "--assert", "--coverage",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        "-CFLAGS", "-std=c++17", "-j", "4",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/sim/run_regression.py", line 36, in run_cmd
+    r.check_returncode()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['verilator', '--cc', '--exe', '--build', '--assert', '--coverage', 
+'-Wno-WIDTHEXPAND', '-Wno-WIDTHTRUNC', '--top-module', 'npu_top', '--Mdir', '/tmp/zb_reg_6hk_pp1i/p4', '-o', 
+'npu_rtl', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_pe.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_array.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_skew.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_compute.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_collector.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_csr.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_controller.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_dma.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_isolation_guard.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/assertions/npu_assertions.sv', 
+'/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/sim/simulator.cpp', '-CFLAGS', '-std=c++17', '-j', '4']' returned 
+non-zero exit status 1.

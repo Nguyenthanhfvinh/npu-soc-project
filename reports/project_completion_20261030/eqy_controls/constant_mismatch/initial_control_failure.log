@@ -1,0 +1,78 @@
+test_amends_combinational_outputs_but_preserves_registered_outputs (test_eqy_boundaries.BoundaryTests.test_amends_combinational_outputs_but_preserves_registered_outputs) ... ok
+test_binds_only_overlapping_top_outputs (test_eqy_boundaries.BoundaryTests.test_binds_only_overlapping_top_outputs) ... ok
+test_does_not_classify_unknown_literal_as_a_state_decode (test_eqy_boundaries.BoundaryTests.test_does_not_classify_unknown_literal_as_a_state_decode) ... ok
+test_does_not_expand_a_primary_input_transaction_cone (test_eqy_boundaries.BoundaryTests.test_does_not_expand_a_primary_input_transaction_cone) ... ok
+test_excludes_reencoded_combinational_alias (test_eqy_boundaries.BoundaryTests.test_excludes_reencoded_combinational_alias) ... ok
+test_never_cuts_a_top_output_state_alias_again (test_eqy_boundaries.BoundaryTests.test_never_cuts_a_top_output_state_alias_again) ... ok
+test_regex_escapes_array_identifiers_and_disables_other_matches (test_eqy_boundaries.BoundaryTests.test_regex_escapes_array_identifiers_and_disables_other_matches) ... ok
+test_rejects_missing_top_output (test_eqy_boundaries.BoundaryTests.test_rejects_missing_top_output) ... ok
+test_selects_only_common_state_and_all_ports (test_eqy_boundaries.BoundaryTests.test_selects_only_common_state_and_all_ports) ... ok
+test_accepts_equivalent_reencoded_state (test_eqy_controls.EqyControls.test_accepts_equivalent_reencoded_state) ... ok
+test_accepts_matching_constant_output (test_eqy_controls.EqyControls.test_accepts_matching_constant_output) ... ok
+test_accepts_separately_proved_array_words (test_eqy_controls.EqyControls.test_accepts_separately_proved_array_words) ... ok
+test_amended_partitions_reject_corrupted_recoding (test_eqy_controls.EqyControls.test_amended_partitions_reject_corrupted_recoding) ... ok
+test_preserves_aliased_outputs_and_nested_reset (test_eqy_controls.EqyControls.test_preserves_aliased_outputs_and_nested_reset) ... ok
+test_rejects_combinational_inversion_with_trace (test_eqy_controls.EqyControls.test_rejects_combinational_inversion_with_trace) ... ok
+test_rejects_corrupted_array_word_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_array_word_with_trace) ... ok
+test_rejects_corrupted_constant_output_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_constant_output_with_trace) ... FAIL
+test_rejects_corrupted_nested_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_nested_reset_with_trace) ... ok
+test_rejects_corrupted_next_state_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_next_state_with_trace) ... ok
+test_rejects_corrupted_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_reset_with_trace) ... ok
+test_state_boundaries_preserve_correlated_recoding (test_eqy_controls.EqyControls.test_state_boundaries_preserve_correlated_recoding) ... ok
+
+======================================================================
+FAIL: test_rejects_corrupted_constant_output_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_constant_output_with_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/tests/test_eqy_controls.py", line 68, in test_rejects_corrupted_constant_output_with_trace
+    self.check_model('module gold(output o);assign o=0;endmodule\n'
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'module gate(output o);assign o=1;endmodule\n',False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/tests/test_eqy_controls.py", line 40, in check_model
+    self.assertEqual(result.returncode,2,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gold: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/gold.log /tmp/tmpdl5wdrzs/proof/gold.ys"
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gold: finished (returncode=0)
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gate: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/gate.log /tmp/tmpdl5wdrzs/proof/gate.ys"
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gate: finished (returncode=0)
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] combine: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/combine.log /tmp/tmpdl5wdrzs/proof/combine.ys"
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] combine: finished (returncode=0)
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] Warning: Cannot find first entity in /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/.
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] partition: starting process "cd /tmp/tmpdl5wdrzs/proof; yosys -ql partition.log partition.ys"
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] partition: finished (returncode=0)
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: starting process "make -j1 -C /tmp/tmpdl5wdrzs/proof -f strategies.mk"
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: make: Entering directory '/tmp/tmpdl5wdrzs/proof'
+EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: Running strategy 'pdr' on 'tiny.o'..
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: Traceback (most recent call last):
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/sby", line 552, in <module>
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: taskloop.run()
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 592, in run
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: proc.poll()
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 171, in poll
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: self.poll(True)
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^^^^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 252, in poll
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: self.handle_exit(returncode)
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 141, in handle_exit
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: callback(retcode)
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~^^^^^^^^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_sim.py", line 56, in exit_callback
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: with open(f"{task.workdir}/engine_{engine_idx}/{trace_name}.json") as summary:
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: FileNotFoundError: [Errno 2] No such file or directory: 'tiny.o/engine_0/trace.json'
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: Execution of strategy 'pdr' on partition 'tiny.o' encountered an error.
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: More details can be found in '/tmp/tmpdl5wdrzs/proof/strategies/tiny.o/pdr/tiny.o/logfile.txt'.
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: make: *** [strategies.mk:5: strategies/tiny.o/pdr/status] Error 1
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: make: Leaving directory '/tmp/tmpdl5wdrzs/proof'
+EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: finished (returncode=2)
+ERROR: A problem occurred during equivalence check.
+
+
+----------------------------------------------------------------------
+Ran 21 tests in 17.015s
+
+FAILED (failures=1)

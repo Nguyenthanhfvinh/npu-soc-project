@@ -1,0 +1,21 @@
+{
+  "status": "UNPROVEN",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/prove_equivalence.py",
+    "--timeout",
+    "1800",
+    "--memory-limit-mb",
+    "2048",
+    "--batch-size",
+    "32"
+  ],
+  "started_utc": "2026-10-30T04:57:49.714949+00:00",
+  "log": "reports/project_completion_20261030/asic_per_point_driver.log",
+  "memory_limit_mb": 2048,
+  "attempt": "per_point_complete_cone_direct_sat_and_overlapping_induction",
+  "initial_state_equivalence_proven": false,
+  "returncode": 1,
+  "finished_utc": "2026-10-30T04:59:43.408423+00:00"
+}

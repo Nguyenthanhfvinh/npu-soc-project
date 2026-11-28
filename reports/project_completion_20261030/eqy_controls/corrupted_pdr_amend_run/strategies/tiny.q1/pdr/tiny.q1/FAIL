@@ -1,0 +1,5 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+engine_0 (abc pdr) returned FAIL
+counterexample trace: engine_0/trace.vcd
+  failed assertion miter._witness_.assert_flatten___po_q1__assert__assert________________partitions_tiny_q1_sv_76_41 at ../../../../../partitions/tiny.q1.sv:76.37-76.49 in step 2

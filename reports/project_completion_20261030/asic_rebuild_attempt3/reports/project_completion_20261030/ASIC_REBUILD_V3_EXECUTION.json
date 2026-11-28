@@ -1,0 +1,23 @@
+{
+  "status": "STOPPED_ON_NONZERO",
+  "started_utc": "2026-10-30T05:23:14.698763+00:00",
+  "executions": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/physical.py",
+        "--route"
+      ],
+      "started_utc": "2026-10-30T05:23:14.700595+00:00",
+      "log": "reports/project_completion_20261030/asic_rebuild_v3_0_physical.log",
+      "returncode": 1,
+      "finished_utc": "2026-10-30T08:48:26.185262+00:00",
+      "log_sha256": "06d39f1d044b5de24e9304c5ab34a1f5ea78945b387d9b696593c441a667eac7"
+    }
+  ],
+  "physical_signoff": false,
+  "driver_sha256": "d5995586f559a6a92bcab6fa6d70b2ea84d33d78bd2ce92181546f0bf2645580",
+  "scope": "Actual fresh P&R and extracted/GDS/DRC/PVT educational checks",
+  "finished_utc": "2026-10-30T08:48:26.224538+00:00"
+}

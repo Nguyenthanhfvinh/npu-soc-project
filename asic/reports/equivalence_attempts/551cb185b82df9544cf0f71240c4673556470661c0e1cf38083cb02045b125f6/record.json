@@ -1,0 +1,51 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-10-30T02:58:42.806558+00:00",
+  "inputs": {
+    "asic/prove_equivalence.py": "ea6239fba97a2801d34558cd9591fac60cedb59ad44fb4821d08daaf4dbd53e3",
+    "asic/common.py": "b9f283104b370a3126df4d3ebea7ce5f30b2467df019fab3bc94b6bc0bc70ffd",
+    "asic/summarize.py": "5e00dd0e5bd8d1feb2fa1647b6e9ac041b8e1d969c37327ab93550eaed5b6839",
+    "asic/platform/nangate45/lib/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "asic/build/npu_asic_mapped.v": "f1b0e587406a01362088755b19290386e4f285f05b7ed23a564a50c2b8dcc361",
+    "asic/reports/synthesis.json": "7c76ac03f4b17dd9762950a75e55c640b5d3dbca2cb6f59daa6d3787633ba4dc",
+    "p4/rtl/npu_array.sv": "23f2793d91b9e68a19e3c9815b2b1b5692e52e9d25ccdd6bf49a54281576d8c1",
+    "p4/rtl/npu_axi_dma.sv": "3128805cc9ba2f4b8678b57d277b061b02f1409142abb4ad704ad3b1410446d6",
+    "p4/rtl/npu_axi_isolation.sv": "cbade8a96012ce04918b3dda76c39fc0541718c37e8f52d6120cd074f7847eda",
+    "p4/rtl/npu_collector.sv": "f209716651722b3482ac4311bcfb4321888f9629e155b7a68cfdaed0217f05fc",
+    "p4/rtl/npu_compute.sv": "c4a132a3767d19f1981eadb548406e5ae4da888386b36f65e634ff89a69aa9fa",
+    "p4/rtl/npu_controller.sv": "e7178bd659683bca4619558ef4157bcbf89c64e3b59484670cd8f60589e124fb",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "p4/rtl/npu_ddr_commit_fence.sv": "9ac71f90d4f5b2ede9a621be23cf6100270763fef1ee9011179cd5664c6231e0",
+    "p4/rtl/npu_isolation_guard.sv": "dcb40c45faa491b54d7f7fb6875ece692a18adb851596f8f75020fe4648f9d67",
+    "p4/rtl/npu_pe.sv": "632335284591279dc119221a68ce970483cc8a56e1407d52541c199b5e04c26f",
+    "p4/rtl/npu_platform_wrapper.sv": "5cd18ef1b0da2884c8dd713d249f935cfc5484ffaabdb7bb57220505889c3067",
+    "p4/rtl/npu_scratchpad.sv": "50820722ae3e0b67ec0155a772c433070bbe12ab3d88efcb251f650a24f78c8a",
+    "p4/rtl/npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "p4/rtl/npu_sram_macro.sv": "247afb2d2116d59f5965ba69023b71fee0d7d4b6426aeda55b2fb2caf0941eec",
+    "p4/rtl/npu_top.sv": "91effe6cf6a0eb98e97f03b1f5e9749cfdf8fd1946cd99ac8c90dc697ed5da55",
+    "asic/rtl/npu_asic_top.sv": "54cf7dbd7a71c1915831c3143e0877347524b6aab1097e4e0a43a9a66b171961"
+  },
+  "scope": "Yosys matched-point temporal induction after async2sync on both sides; functional synthesis mapping under aligned state, not physical ECO/scan or timing sign-off",
+  "assumptions": [
+    "Corresponding matched state/output points are aligned for 1 cycle(s); this proof does not establish initial/reset synchronization"
+  ],
+  "initial_state_equivalence_proven": false,
+  "physical_signoff": false,
+  "artifacts": {
+    "asic/build/equivalence/prove.ys": "0d01e3fc64129f897c504f524ae7383cbb005b3fa8d36722daf001f488cf2396",
+    "asic/reports/equivalence.log": "d5ac83ba6bb17b45d0a6e10fbe87cdd410bef1c1be54d02a9d0d1f110512e210"
+  },
+  "yosys_binary_sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+  "yosys_version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "command": [
+    "/usr/bin/yosys",
+    "-Q",
+    "-T",
+    "-s",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/equivalence/prove.ys"
+  ],
+  "memory_limit_mb": 6144,
+  "returncode": -6,
+  "error": "Unproved synthesis equivalence; inspect equivalence.log",
+  "finished_utc": "2026-10-30T03:01:12.551973+00:00"
+}

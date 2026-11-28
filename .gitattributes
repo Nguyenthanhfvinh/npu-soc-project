@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.bit binary
+*.xsa binary
+*.elf binary
+*.bin binary
+*.pdf binary
+*.docx binary
+*.png binary
+*.gds binary

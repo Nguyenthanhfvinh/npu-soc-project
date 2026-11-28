@@ -1,0 +1,43 @@
+{
+  "status": "PASS_LOCAL_MNIST_APP",
+  "validated_utc": "2026-11-03T16:07:58.331272+00:00",
+  "test_count": 8,
+  "test_returncode": 0,
+  "test_log_sha256": "4c222d45e2f14a956e874a1c7bf8b630a56457523fb7f9efddf1c13bafad9015",
+  "sources_sha256": {
+    "MO_APP_MNIST.cmd": "0c9a45a74f69458db24c2def25feafd7dbea0e260568673890108348057e03e9",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\app.py": "7c347822e106b7c3ab02c51608f1fbc0cda7c1b9b382ea628689f620f7292030",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\capture_preview.py": "d49ec161d55debba99c41e9922bfe84c2584f19d1b335ca6f538ef5c33cac96c",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\firmware.c": "8e21d6dd7534e10907bc17967d0386ce8e9df99dfbd0efcd3af096f490ea6d42",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\model.py": "c6c3139e64fc50674dd38aaf382f3263d9efc46832af6aef8fa2374f38600572",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\preprocess.py": "5ff7f24400904071664c70dc3748274743c308802db91612a311e6c25619c07b",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\README.md": "bcfe072ae33813b0862ebe309b2543f6c10db404304556ed7d82b3f01a93019a",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\rtl_backend.py": "0b245c15f923971d161d33bc3e11e5abef1c44de7f7b154d390486e6545ae98f",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\run.cmd": "51033dafe43199dfa261bd4b8d791a46e691edd52ba113805339d414e7143654",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\test_app.py": "e9eb51a0a403804f70c2a40ba5e81a8d235cd7fe72ba97e98091a37f75e7ce29",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\verify_interactive.py": "09503e69a53fad6f77bedb139333cc0a8cef0b2f96f7254a4f524bcd2b1a3488",
+    "NPU_SoC_P0_Starter_Kit\\demos\\mnist_app\\verify_package.py": "844e2aa98a55988ce4ee43a34978a12fd231f60054cd3d7cf56a1efb33a13448"
+  },
+  "interactive_sha256": "0fd7a45cc77048faf94e9ca8f714e8d3779821f843e68d25acc7e2a50558c5eb",
+  "measured_runs": [
+    {
+      "file": "runs\\validation_mlp\\result.json",
+      "sha256": "9e9eb30285d77e519d55358da710f103297693f4200f6acb5d7f500caacad134",
+      "model": "mlp",
+      "speedup": 2.1388159878721686
+    },
+    {
+      "file": "runs\\validation_cnn\\result.json",
+      "sha256": "8772b450f176ee9c667ce6a1d455995f44bfb9df5dfaac58d03ebab3ef0d27fc",
+      "model": "cnn",
+      "speedup": 1.132713232006252
+    },
+    {
+      "file": "runs\\20261103_230045_98812a\\result.json",
+      "sha256": "4bb173d40309e867a65e2e575e35152cee88230f8e0a9d00ca9932fde02c4156",
+      "model": "mlp",
+      "speedup": 2.1384538293724753
+    }
+  ],
+  "scope": "Windows desktop app and actual baseline CVA6/NPU RTL network inference; not FPGA board execution"
+}

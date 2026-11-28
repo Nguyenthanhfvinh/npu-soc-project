@@ -1,0 +1,22 @@
+﻿{
+    "result":  "FAIL",
+    "xsdb_exit_code":  0,
+    "started_local":  "20261120_162041",
+    "duration_s":  13.7,
+    "uart_port":  "COM6",
+    "pl_clock_mhz":  100,
+    "fclk0_divisors":  [
+                           5,
+                           2
+                       ],
+    "clock_override":  false,
+    "firmware":  "selftest",
+    "host":  "THINKBOOK",
+    "artifacts_sha256":  {
+                             "fpga/zedboard/sw/build/zedboard_selftest_symbols.tcl":  "ff127fc730f951496aba45a6aeea4edd99b947f450ed040002b142db11a28eec",
+                             "fpga/zedboard/reports/soc_100mhz/zedboard_soc_wrapper.bit":  "17d73d1938a72bd7627d4c10e49ce72fe1eb861ffdec5b7ce7dc6672f0edb04b",
+                             "fpga/zedboard/sw/program_selftest.tcl":  "d2e6d5394a171e1c50c9ba5c1f7a52b1cd2de7b75a43d18bdfa3bf7d6106af99",
+                             "fpga/zedboard/reports/soc_100mhz/zedboard_soc_wrapper.xsa":  "24ce17e545ad3e1ba63687ffbabb0df3a5f81d3ce4a108643a77d44d2a8992f7",
+                             "fpga/zedboard/sw/build/zedboard_npu_selftest.elf":  "bc9acd845dbc6c5df9259f6bb75f2b61bf29d62da519c2075ccc1679377e94da"
+                         }
+}

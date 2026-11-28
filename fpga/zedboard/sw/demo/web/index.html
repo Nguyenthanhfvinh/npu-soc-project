@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZedBoard NPU Demo</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#dde2e8;
+  --accent:#2563eb; --ok:#15803d; --bad:#b91c1c; --bar:#94a3b8; --bar-top:#2563eb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1216; --panel:#171b21; --ink:#e6e9ee; --muted:#9aa5b4; --line:#2a313b;
+    --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; --bar:#475569; --bar-top:#60a5fa;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+header h1{font-size:18px;margin:0}
+#status{color:var(--muted);font-size:13px}
+#status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px}
+#status.on .dot{background:var(--ok)} #status.err .dot{background:var(--bad)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+#pad{width:100%;max-width:280px;aspect-ratio:1;display:block;margin:0 auto;background:#000;border-radius:8px;touch-action:none;cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:7px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,input[type=range]{font:inherit}
+.nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.nets{grid-template-columns:minmax(0,1fr)}}
+.net .pred{display:flex;align-items:center;gap:12px}
+.net .digit{font-size:56px;font-weight:700;line-height:1;min-width:44px;text-align:center}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;display:inline-block}
+.badge.ok{color:var(--ok)} .badge.bad{color:var(--bad)}
+.bars{margin-top:10px;display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:14px minmax(0,1fr) 64px;gap:6px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.bar .track{height:12px;background:color-mix(in srgb,var(--bar) 20%,transparent);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--bar);border-radius:3px}
+.bar.top .fill{background:var(--bar-top)} .bar.top{font-weight:600}
+.bar .v{text-align:right;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left;color:var(--muted);font-weight:400}
+.side{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+#pre{width:112px;height:112px;image-rendering:pixelated;background:#000;border-radius:6px;border:1px solid var(--line)}
+.muted{color:var(--muted);font-size:13px}
+#hist{display:flex;flex-wrap:wrap;gap:6px}
+#hist figure{margin:0;text-align:center;font-size:11px}
+#hist img{width:42px;height:42px;image-rendering:pixelated;border-radius:4px;display:block;border:2px solid transparent}
+#hist .ok img{border-color:var(--ok)} #hist .bad img{border-color:var(--bad)}
+#err{color:var(--bad);font-size:13px;min-height:1.2em;margin-top:8px}
+.stack{display:grid;gap:16px;min-width:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>ZedBoard NPU: vẽ chữ số → suy luận qua JTAG</h1>
+  <span id="status"><span class="dot"></span><span id="stxt">đang kết nối…</span></span>
+</header>
+<main>
+  <section class="panel">
+    <h2>Vẽ một chữ số (0–9)</h2>
+    <canvas id="pad" width="280" height="280"></canvas>
+    <div class="row">
+      <button id="run" class="primary">Chạy trên NPU</button>
+      <button id="clear">Xoá</button>
+    </div>
+    <div class="row">
+      <label>Nét <input id="brush" type="range" min="12" max="34" value="22"></label>
+      <label><input id="auto" type="checkbox" checked> Tự chạy khi nhấc bút</label>
+    </div>
+    <div class="row">
+      <label>Đáp án (tuỳ chọn)
+        <select id="label"><option value="">–</option></select>
+      </label>
+    </div>
+    <div id="err"></div>
+    <p class="muted">Viết to, giữa khung. Số 1 chỉ một nét thẳng, số 7 không gạch ngang (kiểu MNIST).</p>
+  </section>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>Kết quả trên board</h2>
+      <div class="nets">
+        <div class="net" id="mlp"><div class="muted">MLP 784→100→10</div>
+          <div class="pred"><span class="digit">–</span><span class="be"></span></div><div class="bars"></div></div>
+        <div class="net" id="cnn"><div class="muted">CNN Conv3x8→Pool→FC10</div>
+          <div class="pred"><span class="digit">–</span><span class="be"></span></div><div class="bars"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Thời gian (ảnh này)</h2>
+      <div class="side">
+        <div><img id="pre" alt="ảnh 28×28 NPU nhận"><div class="muted">28×28 gửi xuống</div></div>
+        <div style="flex:1;min-width:220px">
+          <table>
+            <thead><tr><th></th><th>MLP</th><th>CNN</th></tr></thead>
+            <tbody id="tim"></tbody>
+          </table>
+          <p class="muted" id="rt"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Lịch sử phiên <span id="acc" class="muted"></span></h2>
+      <div id="hist"><span class="muted">Chưa có ảnh nào.</span></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const pad = $('#pad'), ctx = pad.getContext('2d');
+let drawing = false, last = null, busy = false, dirty = false, timer = null, hist = [];
+for (let d = 0; d < 10; d++) $('#label').add(new Option(d, d));
+
+function clearPad(){ ctx.fillStyle = '#000'; ctx.fillRect(0, 0, pad.width, pad.height); dirty = false; }
+clearPad();
+function pos(e){ const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; }
+function stroke(a, b){
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = +$('#brush').value; ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+}
+pad.addEventListener('pointerdown', e => { drawing = true; pad.setPointerCapture(e.pointerId); last = pos(e); stroke(last, last); dirty = true; clearTimeout(timer); });
+pad.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); stroke(last, p); last = p; });
+const up = () => { if (!drawing) return; drawing = false; if ($('#auto').checked) { clearTimeout(timer); timer = setTimeout(run, 450); } };
+pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+$('#clear').onclick = () => { clearPad(); $('#err').textContent = ''; };
+$('#run').onclick = run;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'Enter') run();
+  if (e.key === 'Escape' || e.key === 'Delete') clearPad();
+  if (/^[0-9]$/.test(e.key)) $('#label').value = e.key;
+});
+
+async function status(){
+  try {
+    const s = await (await fetch('/api/status')).json();
+    $('#status').className = 'on';
+    $('#stxt').textContent = `${s.backend === 'board' ? 'ZedBoard qua JTAG' : 'mô phỏng host (không phải board)'} · PL ${s.pl_mhz.toFixed(1)} MHz · ${s.path}`;
+  } catch { $('#status').className = 'err'; $('#stxt').textContent = 'mất kết nối server'; }
+}
+status();
+
+function renderNet(id, n){
+  const el = $('#' + id);
+  el.querySelector('.digit').textContent = n.pred;
+  el.querySelector('.be').innerHTML = n.bit_exact
+    ? '<span class="badge ok">bit-exact với CPU</span>'
+    : `<span class="badge bad">lệch CPU (CPU=${n.cpu_pred})</span>`;
+  const lg = n.logits, mx = Math.max(...lg), mn = Math.min(...lg), span = Math.max(1, mx - mn);
+  el.querySelector('.bars').innerHTML = lg.map((v, d) =>
+    `<div class="bar${d === n.pred ? ' top' : ''}"><span>${d}</span><span class="track"><span class="fill" style="width:${(4 + 96 * (v - mn) / span).toFixed(1)}%"></span></span><span class="v">${v}</span></div>`).join('');
+}
+const fmt = v => v == null ? '–' : v.toLocaleString('vi-VN');
+function renderTiming(r){
+  const m = r.mlp, c = r.cnn;
+  const rows = [
+    ['NPU (toàn đường đi)', `${fmt(m.npu_us)} µs`, `${fmt(c.npu_us)} µs`],
+    ['  trong đó PL', `${fmt(m.pl_us)} µs`, `${fmt(c.pl_us)} µs`],
+    ['PL cycles', fmt(m.pl_cycles), fmt(c.pl_cycles)],
+    ['CPU A9 (tham chiếu)', `${fmt(m.cpu_us)} µs`, `${fmt(c.cpu_us)} µs`],
+    ['Speedup', `${m.speedup}×`, `${c.speedup}×`],
+  ];
+  $('#tim').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  $('#rt').textContent = `Ảnh #${r.n} · khứ hồi PC ↔ board qua JTAG: ${fmt(r.roundtrip_ms)} ms (phần lớn là JTAG, không phải NPU).`;
+}
+function renderHist(){
+  const labeled = hist.filter(h => h.label != null);
+  if (labeled.length) {
+    const okM = labeled.filter(h => h.mlp.pred === h.label).length, okC = labeled.filter(h => h.cnn.pred === h.label).length;
+    $('#acc').textContent = `· có đáp án ${labeled.length}: MLP ${okM}/${labeled.length}, CNN ${okC}/${labeled.length}`;
+  }
+  $('#hist').innerHTML = hist.slice(-40).reverse().map(h => {
+    const cls = h.label == null ? '' : (h.mlp.pred === h.label && h.cnn.pred === h.label ? 'ok' : 'bad');
+    return `<figure class="${cls}" title="#${h.n} đáp án ${h.label ?? '–'}"><img src="data:image/png;base64,${h.pre_png}" alt=""><figcaption>${h.mlp.pred}/${h.cnn.pred}</figcaption></figure>`;
+  }).join('');
+}
+
+async function run(){
+  if (busy || !dirty) return;
+  busy = true; $('#run').disabled = true; $('#run').textContent = 'Đang chạy…'; $('#err').textContent = '';
+  try {
+    const lab = $('#label').value;
+    const resp = await fetch('/api/infer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: pad.toDataURL('image/png'), label: lab === '' ? null : +lab }) });
+    const r = await resp.json();
+    if (!resp.ok) throw new Error(r.error || resp.status);
+    renderNet('mlp', r.mlp); renderNet('cnn', r.cnn); renderTiming(r);
+    $('#pre').src = 'data:image/png;base64,' + r.pre_png;
+    hist.push(r); renderHist(); $('#label').value = '';
+  } catch (e) {
+    $('#err').textContent = 'Lỗi: ' + e.message;
+  } finally {
+    busy = false; $('#run').disabled = false; $('#run').textContent = 'Chạy trên NPU';
+  }
+}
+</script>
+</body>
+</html>

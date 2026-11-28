@@ -1,0 +1,8 @@
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v
+prep -top gold
+rename gold tiny
+async2sync
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_sby_run/gold.il

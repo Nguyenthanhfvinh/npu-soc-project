@@ -1,0 +1,59 @@
+{
+  "status": "PASS_DEMO",
+  "started_utc": "2026-11-03T16:37:28.683690+00:00",
+  "finished_utc": "2026-11-03T16:37:30.853471+00:00",
+  "scope": "Measured GEMM comparison on prebuilt CVA6/Cheshire RTL and fresh production NPU Questa replay; not full FPGA or board qualification",
+  "measured_results_sha256": "e46b4a20de173c76ce4d809d7143bac7b9ca1cd649ad19b218b6384c0fb84777",
+  "inputs_sha256": {
+    "demos\\npu_speedup\\benchmark.c": "e383fdca8dbb96dc025a90489454b59aea40138cf6fec95b31c8ca0a39a4c49a",
+    "demos\\npu_speedup\\check_results.py": "ee9b0366114911c3c6d4e91baa0d33e166597cbecc1d4379b090d729b823dd5c",
+    "demos\\npu_speedup\\questa.do": "c9df28adc58417a88d96cbd1b3dd0720512b6b331e341ba2019a74c1a6e9d928",
+    "demos\\npu_speedup\\questa_tb.sv": "333b39cabbbf6a630b62f8b5343ac1d5d70bf32009f7985e8112d8c8d3b84f1a",
+    "demos\\npu_speedup\\run.cmd": "b25f4777daf374a451cb85e127f76fe586862704ba52172340a8c0350cf6524e",
+    "demos\\npu_speedup\\run_benchmark.py": "d801e49b885745ac2e100d753934aa884e88a369d335da6c323baea6b57c692e",
+    "demos\\npu_speedup\\verify_setup.py": "e9e3cab5224a8ec34e4ae1539a01973e4918e54983690ad2a9979ab7c9a30811",
+    "demos\\npu_speedup\\waves.do": "e4344570c2c894c5645ae0762d2025314a66be148a695acaa299c1dde4afedd0",
+    "p3\\01_golden_model_vectors\\golden_reference.py": "0b08add5d78e5b4cef1049a45d1dc50548d235b5884e89c43fb8a52d41415e6f",
+    "p4\\assertions\\npu_assertions.sv": "7836bb16c85e395bfb527badfad851a58d92bc8fe8b7a17c827483ddf547c2e5",
+    "p4\\rtl\\npu_array.sv": "23f2793d91b9e68a19e3c9815b2b1b5692e52e9d25ccdd6bf49a54281576d8c1",
+    "p4\\rtl\\npu_axi_dma.sv": "3128805cc9ba2f4b8678b57d277b061b02f1409142abb4ad704ad3b1410446d6",
+    "p4\\rtl\\npu_axi_isolation.sv": "cbade8a96012ce04918b3dda76c39fc0541718c37e8f52d6120cd074f7847eda",
+    "p4\\rtl\\npu_collector.sv": "f209716651722b3482ac4311bcfb4321888f9629e155b7a68cfdaed0217f05fc",
+    "p4\\rtl\\npu_compute.sv": "c4a132a3767d19f1981eadb548406e5ae4da888386b36f65e634ff89a69aa9fa",
+    "p4\\rtl\\npu_controller.sv": "e7178bd659683bca4619558ef4157bcbf89c64e3b59484670cd8f60589e124fb",
+    "p4\\rtl\\npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "p4\\rtl\\npu_ddr_commit_fence.sv": "9ac71f90d4f5b2ede9a621be23cf6100270763fef1ee9011179cd5664c6231e0",
+    "p4\\rtl\\npu_isolation_guard.sv": "dcb40c45faa491b54d7f7fb6875ece692a18adb851596f8f75020fe4648f9d67",
+    "p4\\rtl\\npu_pe.sv": "632335284591279dc119221a68ce970483cc8a56e1407d52541c199b5e04c26f",
+    "p4\\rtl\\npu_platform_wrapper.sv": "5cd18ef1b0da2884c8dd713d249f935cfc5484ffaabdb7bb57220505889c3067",
+    "p4\\rtl\\npu_scratchpad.sv": "50820722ae3e0b67ec0155a772c433070bbe12ab3d88efcb251f650a24f78c8a",
+    "p4\\rtl\\npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "p4\\rtl\\npu_sram_macro.sv": "247afb2d2116d59f5965ba69023b71fee0d7d4b6426aeda55b2fb2caf0941eec",
+    "p4\\rtl\\npu_top.sv": "91effe6cf6a0eb98e97f03b1f5e9749cfdf8fd1946cd99ac8c90dc697ed5da55",
+    "platform\\cheshire_v0\\firmware\\cheshire_npu.ld": "1792387dc2b7440aab9a6b56d63872e69c3567739b219713c81576bc1c7dcea1",
+    "platform\\cheshire_v0\\firmware\\crt0.S": "71cef0b75e0c0f527ad30c8325f6dd2ac8d71efd427fa9859754c650b8dfebd9",
+    "platform\\cheshire_v0\\npu_hal.c": "e2a4f8806ee2ff163fd77e7f29b9d875342709ed20dfd83181dbfb91e6aa6823",
+    "platform\\cheshire_v0\\npu_hal.h": "51d77b743785c15b304f00a17537cbcb0aa14eee7e58338d990f759529da0dea"
+  },
+  "questa": {
+    "command": [
+      "C:\\questasim64_10.7c\\win64\\vsim.exe",
+      "-c",
+      "-do",
+      "questa.do"
+    ],
+    "returncode": 0,
+    "log_sha256": "06b16dd51ee2451123dba4eda11078e5f1c65e53dac21e6ed0db61dd990462d2",
+    "waveform_sha256": "3059d8bb1e0bcf0179c80aee3b7dd699fe5c24f7fe0d56e9e7fa8bd15e79a3a0",
+    "sva_failures": 0,
+    "wave_signal_paths_checked": true,
+    "clock_ns": 10,
+    "shape": [
+      8,
+      8,
+      64
+    ],
+    "outputs_compared": 64
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}

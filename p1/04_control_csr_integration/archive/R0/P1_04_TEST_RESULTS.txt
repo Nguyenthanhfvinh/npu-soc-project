@@ -1,0 +1,30 @@
+test_64_bit_address_config (__main__.ControllerTests.test_64_bit_address_config) ... ok
+test_address_overflow (__main__.ControllerTests.test_address_overflow) ... ok
+test_axi_read_error (__main__.ControllerTests.test_axi_read_error) ... ok
+test_axi_write_error (__main__.ControllerTests.test_axi_write_error) ... ok
+test_bad_align (__main__.ControllerTests.test_bad_align) ... ok
+test_collector_error (__main__.ControllerTests.test_collector_error) ... ok
+test_error_ack_rearm (__main__.ControllerTests.test_error_ack_rearm) ... ok
+test_fault_bad_dimensions (__main__.ControllerTests.test_fault_bad_dimensions) ... ok
+test_hard_reset_id_and_defaults (__main__.ControllerTests.test_hard_reset_id_and_defaults) ... ok
+test_illegal_mmio_and_readonly (__main__.ControllerTests.test_illegal_mmio_and_readonly) ... ok
+test_invalid_value_types (__main__.ControllerTests.test_invalid_value_types) ... ok
+test_irq_mask_and_w1c (__main__.ControllerTests.test_irq_mask_and_w1c) ... ok
+test_job_plan_shape_matches_p103 (__main__.ControllerTests.test_job_plan_shape_matches_p103) ... ok
+test_max_k (__main__.ControllerTests.test_max_k) ... ok
+test_mn_upper_limit (__main__.ControllerTests.test_mn_upper_limit) ... ok
+test_no_irq_on_busy_reject (__main__.ControllerTests.test_no_irq_on_busy_reject) ... ok
+test_no_second_start_while_busy (__main__.ControllerTests.test_no_second_start_while_busy) ... ok
+test_no_start_before_ack (__main__.ControllerTests.test_no_start_before_ack) ... ok
+test_out_of_order_event_rejected (__main__.ControllerTests.test_out_of_order_event_rejected) ... ok
+test_overlap (__main__.ControllerTests.test_overlap) ... ok
+test_soft_reset_busy_waits_active_operation (__main__.ControllerTests.test_soft_reset_busy_waits_active_operation) ... ok
+test_soft_reset_during_write_waits_bresp (__main__.ControllerTests.test_soft_reset_during_write_waits_bresp) ... ok
+test_soft_reset_idle_clears_registers (__main__.ControllerTests.test_soft_reset_idle_clears_registers) ... ok
+test_success_requires_last_bresp (__main__.ControllerTests.test_success_requires_last_bresp) ... ok
+test_write_config_while_busy_rejected (__main__.ControllerTests.test_write_config_while_busy_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.003s
+
+OK

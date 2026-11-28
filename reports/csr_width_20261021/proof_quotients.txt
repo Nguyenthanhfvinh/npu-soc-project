@@ -1,0 +1,451 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.ys' --
+
+1. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv' to AST representation.
+Generating RTLIL representation for module `\proof'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \proof
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \proof
+Removed 0 unused modules.
+Module proof directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 6 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:0$29'.
+Creating decoders for process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+     1/3: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$25_EN
+     2/3: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$18_EN
+     3/3: $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$11_EN
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\proof.\cfg_q[6]' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:0$29'.
+No latch inferred for signal `\proof.\cfg_q[7]' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:0$29'.
+No latch inferred for signal `\proof.\cfg_q[8]' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:0$29'.
+No latch inferred for signal `\proof.\m_tiles' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+No latch inferred for signal `\proof.\n_tiles' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+No latch inferred for signal `\proof.\chunks' from process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:0$29'.
+Found and cleaned up 3 empty switches in `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+Removing empty process `proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:4$1'.
+Cleaned up 3 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~3 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing FUTURE pass.
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~7 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module proof...
+Found and reported 0 problems.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+2.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.8.8. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:5$3 ($add).
+Removed top 5 bits (of 6) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:6$5 ($add).
+Removed top 6 bits (of 7) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:7$7 ($add).
+Removed top 31 bits (of 32) from port B of cell proof.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$8 ($ge).
+Removed top 21 bits (of 32) from port B of cell proof.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$9 ($le).
+Removed top 32 bits (of 64) from port A of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12 ($add).
+Removed top 29 bits (of 32) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12 ($add).
+Removed top 31 bits (of 64) from port Y of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12 ($add).
+Removed top 53 bits (of 61) from port A of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$14 ($eq).
+Removed top 31 bits (of 61) from port B of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$14 ($eq).
+Removed top 31 bits (of 32) from port B of cell proof.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$15 ($ge).
+Removed top 23 bits (of 32) from port B of cell proof.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$16 ($le).
+Removed top 32 bits (of 64) from port A of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19 ($add).
+Removed top 29 bits (of 32) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19 ($add).
+Removed top 31 bits (of 64) from port Y of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19 ($add).
+Removed top 55 bits (of 61) from port A of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$21 ($eq).
+Removed top 31 bits (of 61) from port B of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$21 ($eq).
+Removed top 31 bits (of 32) from port B of cell proof.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$22 ($ge).
+Removed top 19 bits (of 32) from port B of cell proof.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$23 ($le).
+Removed top 32 bits (of 64) from port A of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26 ($add).
+Removed top 26 bits (of 32) from port B of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26 ($add).
+Removed top 31 bits (of 64) from port Y of cell proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26 ($add).
+Removed top 51 bits (of 58) from port A of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$28 ($eq).
+Removed top 31 bits (of 58) from port B of cell proof.$eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$28 ($eq).
+Removed top 31 bits (of 64) from wire proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26_Y.
+Removed top 31 bits (of 64) from wire proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12_Y.
+Removed top 31 bits (of 64) from wire proof.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19_Y.
+Removed top 7 bits (of 8) from wire proof.$reduce_or$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:5$2_Y.
+Removed top 6 bits (of 7) from wire proof.$reduce_or$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:7$6_Y.
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+2.12.4. Finished fast OPT passes.
+
+2.13. Printing statistics.
+
+=== proof ===
+
+   Number of wires:                 30
+   Number of wire bits:            348
+   Number of public wires:           9
+   Number of public wire bits:     213
+   Number of ports:                  3
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 27
+     $add                            6
+     $check                          3
+     $eq                             3
+     $ge                             3
+     $le                             3
+     $logic_and                      3
+     $mux                            3
+     $reduce_or                      3
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module proof...
+Found and reported 0 problems.
+
+3. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module proof:
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26 ($add).
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:5$3 ($add).
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:6$5 ($add).
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:7$7 ($add).
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12 ($add).
+  creating $macc model for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19 ($add).
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19.
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12.
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:7$7.
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:6$5.
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:5$3.
+  creating $alu model for $macc $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26.
+  creating $alu model for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$22 ($ge): new $alu
+  creating $alu model for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$8 ($ge): new $alu
+  creating $alu model for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$15 ($ge): new $alu
+  creating $alu model for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$23 ($le): new $alu
+  creating $alu model for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$9 ($le): new $alu
+  creating $alu model for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$16 ($le): new $alu
+  creating $alu cell for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$16: $auto$alumacc.cc:495:replace_alu$62
+  creating $alu cell for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$9: $auto$alumacc.cc:495:replace_alu$71
+  creating $alu cell for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$23: $auto$alumacc.cc:495:replace_alu$80
+  creating $alu cell for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$15: $auto$alumacc.cc:495:replace_alu$89
+  creating $alu cell for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$8: $auto$alumacc.cc:495:replace_alu$102
+  creating $alu cell for $ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$22: $auto$alumacc.cc:495:replace_alu$115
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$26: $auto$alumacc.cc:495:replace_alu$128
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:5$3: $auto$alumacc.cc:495:replace_alu$131
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:6$5: $auto$alumacc.cc:495:replace_alu$134
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:7$7: $auto$alumacc.cc:495:replace_alu$137
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$12: $auto$alumacc.cc:495:replace_alu$140
+  creating $alu cell for $add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$19: $auto$alumacc.cc:495:replace_alu$143
+  created 12 $alu and 0 $macc cells.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~6 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_SHARE pass.
+
+4.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 6 unused cells and 45 unused wires.
+<suppressed ~7 debug messages>
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+4.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+4.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.14. Executing OPT_SHARE pass.
+
+4.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+4.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+4.18. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from wire proof.$auto$wreduce.cc:514:run$39.
+Removed top 6 bits (of 7) from wire proof.$auto$wreduce.cc:514:run$40.
+Removed top 5 bits (of 6) from wire proof.$reduce_or$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:6$4_Y.
+
+6. Executing TECHMAP pass (map to technology primitives).
+
+6.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$c9511eeb847f2aa95252b1013477609463f67ee0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$f3a037d188b4e47ee41450ed55d3ecb1fbaa42ae\_90_alu for cells of type $alu.
+Using template $paramod$c04af8dbf0e5d1d69bbccb2c7bd8a93fc9ef54dc\_90_alu for cells of type $alu.
+Using template $paramod$d8458b3c47920e79a4e96c2be935e3ae586a4c76\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$336b1fb79b1d6be5a93bb9daed6b253aadd9b6ea\_90_alu for cells of type $alu.
+Using template $paramod$1ebdcfa7a549e63ebfde65522ea75cf619b2cf80\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2606 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~1392 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+<suppressed ~1644 debug messages>
+Removed a total of 548 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_SHARE pass.
+
+7.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 406 unused cells and 1145 unused wires.
+<suppressed ~407 debug messages>
+
+7.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+7.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+7.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+7.14. Executing OPT_SHARE pass.
+
+7.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+7.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+7.18. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 870 cells to SAT database.
+Import proof for assert: $eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$28_Y when $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:10$25_EN.
+Import proof for assert: $eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$14_Y when $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:8$11_EN.
+Import proof for assert: $eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$21_Y when $assert$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_quotients.sv:9$18_EN.
+Import show expression: \k
+Import show expression: \m
+Import show expression: \n
+
+Solving problem with 4581 variables and 11721 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

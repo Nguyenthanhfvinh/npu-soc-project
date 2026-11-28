@@ -1,0 +1,1 @@
+{"scope":"standalone NPU wrapper out-of-context; not full Cheshire","part":"xc7z020clg484-1","clock_ns":25.0,"setup_slack_ns":-0.213,"hold_slack_ns":0.082,"lut_cells_by_prefix":15463,"ff":6042,"dsp":9,"ramb36":3,"drc_errors":0}

@@ -1,0 +1,23 @@
+﻿revision: V0-migrated
+numeric:
+  input: signed_int8
+  weights: signed_int8
+  output: raw_signed_int32
+  zero_point: 0
+  fused_output: false
+compute:
+  array_rows: 8
+  array_cols: 8
+  k_tile: 64
+limits:
+  m: 1024
+  n: 256
+  k: 4096
+  actions: 65536
+  action_formula: ceil(M/8)*ceil(N/8)*(3*ceil(K/64)+2)
+scratchpad_bytes: {a: 512, b: 512, c: 256}
+cpu_only: [bias, requantization, relu, im2col, pooling, argmax]
+workloads:
+  mlp: [784, 100, 10]
+  cnn: NHWC_28x28x1_Conv3valid8_ReLU_Pool2_FC10
+abi: '1.0'

@@ -1,0 +1,4 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py', '--check']
+TRAINED PASS: MNIST 100 examples/model, three exact backends, normal/-O, zero skips
+
+STDERR:

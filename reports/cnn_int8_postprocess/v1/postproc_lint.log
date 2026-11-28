@@ -1,0 +1,12 @@
+$ /usr/bin/verilator_bin --lint-only -Wall --top-module m_cnn_postproc ../../../fpga/zedboard/rtl/m_cnn_postproc.sv
+(cwd /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1)
+
+%Warning-UNUSEDSIGNAL: ../../../fpga/zedboard/rtl/m_cnn_postproc.sv:50:18: Bits of signal are not used: 'reg_prod'[37:0]
+                                                                         : ... note: In instance 'm_cnn_postproc'
+   50 |     logic [46:0] reg_prod;
+      |                  ^~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.032
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)
+
+exit code 1

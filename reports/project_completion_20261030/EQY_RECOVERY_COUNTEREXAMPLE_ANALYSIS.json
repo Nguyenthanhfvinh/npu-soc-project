@@ -1,0 +1,62 @@
+{
+  "status": "UNREALIZABLE_PARTITION_INPUT_RELATION",
+  "partition": "npu_asic_top.implementation.boundary.aw_have",
+  "frames": [
+    {
+      "time": 0,
+      "values": {
+        "__pi_recovery_ack_o": "0",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    },
+    {
+      "time": 5,
+      "values": {
+        "__pi_recovery_ack_o": "0",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    },
+    {
+      "time": 10,
+      "values": {
+        "__pi_recovery_ack_o": "1",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    },
+    {
+      "time": 15,
+      "values": {
+        "__pi_recovery_ack_o": "1",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    },
+    {
+      "time": 20,
+      "values": {
+        "__pi_recovery_ack_o": "0",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    },
+    {
+      "time": 25,
+      "values": {
+        "__pi_recovery_ack_o": "0",
+        "__pi_isolation_ack_o": "0",
+        "__pi_isolate_req_o": "0"
+      }
+    }
+  ],
+  "relation": "recovery_ack_o = isolation_ack_i && recover_i; isolation_ack_i is connected to isolation_ack_o",
+  "observation": "At time 10 recovery_ack_o=1 and isolation_ack_o=0; cannot occur under the RTL combinational definition",
+  "conclusion": "Does not establish a DUT counterexample. Keep recovery output definition inside consumer proof cones.",
+  "files": {
+    "asic/build/equivalence_eqy/eqy_preprocessed_20261030/strategies/npu_asic_top.implementation.boundary.aw_have/pdr/npu_asic_top.implementation.boundary.aw_have/engine_0/trace.vcd": "96da4dd785f940b42e216dc2adff1974ef604b364bd21cdb0d3efa73c688718d",
+    "p4/rtl/npu_controller.sv": "e7178bd659683bca4619558ef4157bcbf89c64e3b59484670cd8f60589e124fb",
+    "p4/rtl/npu_top.sv": "91effe6cf6a0eb98e97f03b1f5e9749cfdf8fd1946cd99ac8c90dc697ed5da55"
+  }
+}

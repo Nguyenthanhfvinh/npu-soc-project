@@ -1,0 +1,46 @@
+{
+  "status": "PASS_TRIAL_ONLY",
+  "started_utc": "2026-10-29T07:41:02.588413+00:00",
+  "inputs": {
+    "routed_odb": "276bbfb34b8d87e2eae6860adeb2773a1d6e02621ba9e8158873023925ebb7a6",
+    "physical_record": "a812067d7cfee776d9f98fcb6bba576e84382220e334a226afce8478595845e6",
+    "tech_lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "macro_lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "antenna_cell_gds": "7fdbd7f4e46283fdd9b9a369e1cae1a7f6f742c8e75cfe943c17f451626fe8e8",
+    "sdc": "f65e04ebaa740cf76986f2cead50882021e3c6abdad26d381e6f3eeca29b80bc",
+    "setrc_tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+    "openroad": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+    "driver": "5784f8c8fa0b33f35e6b7acbce704b9fdd4bdc2fc79029bed3d8976d25a8d812"
+  },
+  "scope": "Isolated incremental trial from accepted routed.odb; adds real ANTENNA_X1 cells to clk_i/rvalid_i only; never overwrites baseline",
+  "inserted_diodes": {
+    "clk_i": 24,
+    "rvalid_i": 2
+  },
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/antenna_diode_incremental_trial.tcl"
+      ],
+      "started_utc": "2026-10-29T07:41:02.588444+00:00",
+      "finished_utc": "2026-10-29T07:50:14.303005+00:00",
+      "returncode": 0,
+      "log": "asic/reports/antenna_diode_incremental_trial.log",
+      "sha256": "c3efa1c3bf9e2cd89a44004cec96ea86ea9b114970cf83c5a5caf935d39c3362"
+    }
+  ],
+  "artifacts": {
+    "asic/reports/antenna_diode_incremental_trial.py": "5784f8c8fa0b33f35e6b7acbce704b9fdd4bdc2fc79029bed3d8976d25a8d812",
+    "asic/build/antenna_diode_incremental_trial.tcl": "e42da8e4cc5cc89167654cc4d0e78e59491608d547ffd69f47b1867a399b5625",
+    "asic/reports/antenna_diode_incremental_trial.log": "c3efa1c3bf9e2cd89a44004cec96ea86ea9b114970cf83c5a5caf935d39c3362",
+    "asic/reports/antenna_diode_incremental_route_drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asic/build/antenna_diode_incremental.odb": "2d8997a8e950725b603023227bf6dd76fe6b12bbf3fb59d5990623af5ca1571d",
+    "asic/build/antenna_diode_incremental.def": "6b9b3e30136ea44188416cb31529795deeaf9797675526c2c442e2b2042fe30f",
+    "asic/build/antenna_diode_incremental.guide": "0ef201f13e48675e8d1f3c205ae0ba8c3733905be9a14b36ac4ea0a1b9ca3d61"
+  },
+  "antenna_instance_count": 26,
+  "router_violation_count": 0,
+  "finished_utc": "2026-10-29T07:50:15.394117+00:00"
+}

@@ -1,0 +1,4 @@
+# [tiny] final-gold-match /^o$/
+tiny o o
+# [tiny] gold-nomatch *
+# [*] gold-match *

@@ -1,0 +1,7 @@
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/corrupted.v
+prep -top gate
+rename gate tiny
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/corrupted_no_async_run/gate.il

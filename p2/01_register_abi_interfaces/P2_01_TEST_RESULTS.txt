@@ -1,0 +1,36 @@
+Python: 3.12.10
+Command: python -m unittest discover -s tests -v
+
+test_c11_header_compiles_and_mmio_helpers_work_on_host_array (test_contract.ContractTests.test_c11_header_compiles_and_mmio_helpers_work_on_host_array) ... ok
+test_exact_action_cap_and_counter_representability (test_contract.ContractTests.test_exact_action_cap_and_counter_representability) ... ok
+test_fault_and_soft_reset_reuse_installed_ddr_bridge (test_contract.ContractTests.test_fault_and_soft_reset_reuse_installed_ddr_bridge) ... ok
+test_generated_bytes_and_cli_check (test_contract.ContractTests.test_generated_bytes_and_cli_check) ... ok
+test_installed_p103_ddr_and_cnn_with_p2_controller (test_contract.ContractTests.test_installed_p103_ddr_and_cnn_with_p2_controller) ... ok
+test_retained_p104_offsets_limits_and_error_codes (test_contract.ContractTests.test_retained_p104_offsets_limits_and_error_codes) ... ok
+test_stage_payload_rejects_corrupted_action (test_contract.ContractTests.test_stage_payload_rejects_corrupted_action) ... ok
+test_stage_payload_tail_masks_and_accumulator_clear (test_contract.ContractTests.test_stage_payload_tail_masks_and_accumulator_clear) ... ok
+test_all_reset_values (test_csr.CSRTests.test_all_reset_values) ... ok
+test_bus_error_does_not_suppress_completion (test_csr.CSRTests.test_bus_error_does_not_suppress_completion) ... ok
+test_decode_no_alias_and_ro_writes_have_no_effect (test_csr.CSRTests.test_decode_no_alias_and_ro_writes_have_no_effect) ... ok
+test_dma_regions_validate_full_span_and_address_width (test_csr.CSRTests.test_dma_regions_validate_full_span_and_address_width) ... ok
+test_every_partial_strobe_rejected_without_side_effect (test_csr.CSRTests.test_every_partial_strobe_rejected_without_side_effect) ... ok
+test_idle_bus_ignores_payload_and_valid_held_reaccepts (test_csr.CSRTests.test_idle_bus_ignores_payload_and_valid_held_reaccepts) ... ok
+test_invalid_start_is_bus_success_and_error_event (test_csr.CSRTests.test_invalid_start_is_bus_success_and_error_event) ... ok
+test_irq_enable_same_edge_as_error (test_csr.CSRTests.test_irq_enable_same_edge_as_error) ... ok
+test_job_count_wraps_uint32 (test_csr.CSRTests.test_job_count_wraps_uint32) ... ok
+test_malformed_simulation_input_does_not_mutate (test_csr.CSRTests.test_malformed_simulation_input_does_not_mutate) ... ok
+test_nonzero_csr_base_and_bad_platform_parameters (test_csr.CSRTests.test_nonzero_csr_base_and_bad_platform_parameters) ... ok
+test_read_response_is_pre_edge (test_csr.CSRTests.test_read_response_is_pre_edge) ... ok
+test_reserved_bits_and_combined_commands (test_csr.CSRTests.test_reserved_bits_and_combined_commands) ... ok
+test_reset_overrides_request_and_completion (test_csr.CSRTests.test_reset_overrides_request_and_completion) ... ok
+test_snapshot_and_busy_or_terminal_configuration_rejection (test_csr.CSRTests.test_snapshot_and_busy_or_terminal_configuration_rejection) ... ok
+test_soft_reset_waits_and_suppresses_final_done (test_csr.CSRTests.test_soft_reset_waits_and_suppresses_final_done) ... ok
+test_start_same_edge_as_final_completion_sees_busy (test_csr.CSRTests.test_start_same_edge_as_final_completion_sees_busy) ... ok
+test_success_irq_ack_and_second_job (test_csr.CSRTests.test_success_irq_ack_and_second_job) ... ok
+test_w1c_simultaneous_done_is_set_dominant (test_csr.CSRTests.test_w1c_simultaneous_done_is_set_dominant) ... ok
+test_w1c_simultaneous_error_is_set_dominant (test_csr.CSRTests.test_w1c_simultaneous_error_is_set_dominant) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.126s
+
+OK

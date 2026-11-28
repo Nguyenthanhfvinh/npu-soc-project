@@ -1,0 +1,314 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "zedboard_soc_npu_subsys_0_0",
+    "cell_name": "npu_subsys_0",
+    "component_reference": "xilinx.com:module_ref:zedboard_npu_subsys_v:1.0",
+    "ip_revision": "1",
+    "gen_directory": "../../../../../../zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_npu_subsys_0_0",
+    "parameters": {
+      "component_parameters": {
+        "CLK_FREQ_HZ": [ { "value": "100000000", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "DMA_ADDR_BITS": [ { "value": "\"0100000\"", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
+        "DMA_FIRST": [ { "value": "0x0000000010000000", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
+        "DMA_LAST": [ { "value": "0x0000000010FFFFFF", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
+        "Component_Name": [ { "value": "zedboard_soc_npu_subsys_0_0", "resolve_type": "user", "usage": "all" } ]
+      },
+      "model_parameters": {
+        "CLK_FREQ_HZ": [ { "value": "100000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "DMA_ADDR_BITS": [ { "value": "\"0100000\"", "resolve_type": "generated", "format": "bitString", "usage": "all" } ],
+        "DMA_FIRST": [ { "value": "0x0000000010000000", "resolve_type": "generated", "format": "bitString", "usage": "all" } ],
+        "DMA_LAST": [ { "value": "0x0000000010FFFFFF", "resolve_type": "generated", "format": "bitString", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "zynq" } ],
+        "BASE_BOARD_PART": [ { "value": "" } ],
+        "BOARD_CONNECTIONS": [ { "value": "" } ],
+        "DEVICE": [ { "value": "xc7z020" } ],
+        "PACKAGE": [ { "value": "clg484" } ],
+        "PREFHDL": [ { "value": "VERILOG" } ],
+        "SILICON_REVISION": [ { "value": "" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
+        "SPEEDGRADE": [ { "value": "-1" } ],
+        "STATIC_POWER": [ { "value": "" } ],
+        "TEMPERATURE_GRADE": [ { "value": "" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "1" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_npu_subsys_0_0" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2025.1" } ],
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "aclk": [ { "direction": "in" } ],
+        "aresetn": [ { "direction": "in" } ],
+        "s_axil_awaddr": [ { "direction": "in", "size_left": "15", "size_right": "0", "driver_value": "0" } ],
+        "s_axil_awprot": [ { "direction": "in", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
+        "s_axil_awvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "s_axil_awready": [ { "direction": "out" } ],
+        "s_axil_wdata": [ { "direction": "in", "size_left": "31", "size_right": "0", "driver_value": "0" } ],
+        "s_axil_wstrb": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "1" } ],
+        "s_axil_wvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "s_axil_wready": [ { "direction": "out" } ],
+        "s_axil_bresp": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "s_axil_bvalid": [ { "direction": "out" } ],
+        "s_axil_bready": [ { "direction": "in", "driver_value": "0" } ],
+        "s_axil_araddr": [ { "direction": "in", "size_left": "15", "size_right": "0", "driver_value": "0" } ],
+        "s_axil_arprot": [ { "direction": "in", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
+        "s_axil_arvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "s_axil_arready": [ { "direction": "out" } ],
+        "s_axil_rdata": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "s_axil_rresp": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "s_axil_rvalid": [ { "direction": "out" } ],
+        "s_axil_rready": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_awid": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "m_axi_dma_awaddr": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "m_axi_dma_awlen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "m_axi_dma_awsize": [ { "direction": "out", "size_left": "2", "size_right": "0" } ],
+        "m_axi_dma_awburst": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "m_axi_dma_awlock": [ { "direction": "out" } ],
+        "m_axi_dma_awcache": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "m_axi_dma_awprot": [ { "direction": "out", "size_left": "2", "size_right": "0" } ],
+        "m_axi_dma_awqos": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "m_axi_dma_awvalid": [ { "direction": "out" } ],
+        "m_axi_dma_awready": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_wdata": [ { "direction": "out", "size_left": "63", "size_right": "0" } ],
+        "m_axi_dma_wstrb": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "m_axi_dma_wlast": [ { "direction": "out" } ],
+        "m_axi_dma_wvalid": [ { "direction": "out" } ],
+        "m_axi_dma_wready": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_bid": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
+        "m_axi_dma_bresp": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
+        "m_axi_dma_bvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_bready": [ { "direction": "out" } ],
+        "m_axi_dma_arid": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "m_axi_dma_araddr": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "m_axi_dma_arlen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "m_axi_dma_arsize": [ { "direction": "out", "size_left": "2", "size_right": "0" } ],
+        "m_axi_dma_arburst": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "m_axi_dma_arlock": [ { "direction": "out" } ],
+        "m_axi_dma_arcache": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "m_axi_dma_arprot": [ { "direction": "out", "size_left": "2", "size_right": "0" } ],
+        "m_axi_dma_arqos": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "m_axi_dma_arvalid": [ { "direction": "out" } ],
+        "m_axi_dma_arready": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_rid": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
+        "m_axi_dma_rdata": [ { "direction": "in", "size_left": "63", "size_right": "0", "driver_value": "0" } ],
+        "m_axi_dma_rresp": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
+        "m_axi_dma_rlast": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_rvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "m_axi_dma_rready": [ { "direction": "out" } ],
+        "irq_o": [ { "direction": "out" } ],
+        "leds_o": [ { "direction": "out", "size_left": "7", "size_right": "0" } ]
+      },
+      "interfaces": {
+        "aclk": {
+          "vlnv": "xilinx.com:signal:clock:1.0",
+          "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "ASSOCIATED_BUSIF": [ { "value": "s_axil:m_axi_dma", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "ASSOCIATED_RESET": [ { "value": "aresetn", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "FREQ_HZ": [ { "value": "100000000", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "zedboard_soc_processing_system7_0_0_FCLK_CLK0", "value_src": "default_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_PORT": [ { "value": "", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "aclk" } ]
+          }
+        },
+        "aresetn": {
+          "vlnv": "xilinx.com:signal:reset:1.0",
+          "abstraction_type": "xilinx.com:signal:reset_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "POLARITY": [ { "value": "ACTIVE_LOW", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "RST": [ { "physical_name": "aresetn" } ]
+          }
+        },
+        "s_axil": {
+          "vlnv": "xilinx.com:interface:aximm:1.0",
+          "abstraction_type": "xilinx.com:interface:aximm_rtl:1.0",
+          "mode": "slave",
+          "memory_map_ref": "s_axil",
+          "parameters": {
+            "PROTOCOL": [ { "value": "AXI4LITE", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "DATA_WIDTH": [ { "value": "32", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "ADDR_WIDTH": [ { "value": "16", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "FREQ_HZ": [ { "value": "100000000", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "ID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "AWUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "ARUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "WUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "RUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "BUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_BURST": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_LOCK": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_PROT": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_CACHE": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_QOS": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_REGION": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_WSTRB": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_BRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_RRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "SUPPORTS_NARROW_BURST": [ { "value": "0", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_READ_OUTSTANDING": [ { "value": "1", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_WRITE_OUTSTANDING": [ { "value": "1", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "MAX_BURST_LENGTH": [ { "value": "1", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "zedboard_soc_processing_system7_0_0_FCLK_CLK0", "value_src": "default_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_READ_THREADS": [ { "value": "4", "value_src": "constant_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_WRITE_THREADS": [ { "value": "4", "value_src": "constant_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "RUSER_BITS_PER_BYTE": [ { "value": "0", "value_src": "ip_propagated", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "WUSER_BITS_PER_BYTE": [ { "value": "0", "value_src": "ip_propagated", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "AWADDR": [ { "physical_name": "s_axil_awaddr" } ],
+            "AWPROT": [ { "physical_name": "s_axil_awprot" } ],
+            "AWVALID": [ { "physical_name": "s_axil_awvalid" } ],
+            "AWREADY": [ { "physical_name": "s_axil_awready" } ],
+            "WDATA": [ { "physical_name": "s_axil_wdata" } ],
+            "WSTRB": [ { "physical_name": "s_axil_wstrb" } ],
+            "WVALID": [ { "physical_name": "s_axil_wvalid" } ],
+            "WREADY": [ { "physical_name": "s_axil_wready" } ],
+            "BRESP": [ { "physical_name": "s_axil_bresp" } ],
+            "BVALID": [ { "physical_name": "s_axil_bvalid" } ],
+            "BREADY": [ { "physical_name": "s_axil_bready" } ],
+            "ARADDR": [ { "physical_name": "s_axil_araddr" } ],
+            "ARPROT": [ { "physical_name": "s_axil_arprot" } ],
+            "ARVALID": [ { "physical_name": "s_axil_arvalid" } ],
+            "ARREADY": [ { "physical_name": "s_axil_arready" } ],
+            "RDATA": [ { "physical_name": "s_axil_rdata" } ],
+            "RRESP": [ { "physical_name": "s_axil_rresp" } ],
+            "RVALID": [ { "physical_name": "s_axil_rvalid" } ],
+            "RREADY": [ { "physical_name": "s_axil_rready" } ]
+          }
+        },
+        "m_axi_dma": {
+          "vlnv": "xilinx.com:interface:aximm:1.0",
+          "abstraction_type": "xilinx.com:interface:aximm_rtl:1.0",
+          "mode": "master",
+          "address_space_ref": "m_axi_dma",
+          "parameters": {
+            "PROTOCOL": [ { "value": "AXI4", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "DATA_WIDTH": [ { "value": "64", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "ADDR_WIDTH": [ { "value": "32", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "ID_WIDTH": [ { "value": "2", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "MAX_BURST_LENGTH": [ { "value": "16", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "SUPPORTS_NARROW_BURST": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "format": "long", "usage": "all" } ],
+            "FREQ_HZ": [ { "value": "100000000", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "AWUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "ARUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "WUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "RUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "BUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_BURST": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_LOCK": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_PROT": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_CACHE": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_QOS": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_REGION": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_WSTRB": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_BRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "HAS_RRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_READ_OUTSTANDING": [ { "value": "2", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_WRITE_OUTSTANDING": [ { "value": "2", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "zedboard_soc_processing_system7_0_0_FCLK_CLK0", "value_src": "default_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_READ_THREADS": [ { "value": "1", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "NUM_WRITE_THREADS": [ { "value": "1", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "RUSER_BITS_PER_BYTE": [ { "value": "0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "WUSER_BITS_PER_BYTE": [ { "value": "0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "AWID": [ { "physical_name": "m_axi_dma_awid" } ],
+            "AWADDR": [ { "physical_name": "m_axi_dma_awaddr" } ],
+            "AWLEN": [ { "physical_name": "m_axi_dma_awlen" } ],
+            "AWSIZE": [ { "physical_name": "m_axi_dma_awsize" } ],
+            "AWBURST": [ { "physical_name": "m_axi_dma_awburst" } ],
+            "AWLOCK": [ { "physical_name": "m_axi_dma_awlock" } ],
+            "AWCACHE": [ { "physical_name": "m_axi_dma_awcache" } ],
+            "AWPROT": [ { "physical_name": "m_axi_dma_awprot" } ],
+            "AWQOS": [ { "physical_name": "m_axi_dma_awqos" } ],
+            "AWVALID": [ { "physical_name": "m_axi_dma_awvalid" } ],
+            "AWREADY": [ { "physical_name": "m_axi_dma_awready" } ],
+            "WDATA": [ { "physical_name": "m_axi_dma_wdata" } ],
+            "WSTRB": [ { "physical_name": "m_axi_dma_wstrb" } ],
+            "WLAST": [ { "physical_name": "m_axi_dma_wlast" } ],
+            "WVALID": [ { "physical_name": "m_axi_dma_wvalid" } ],
+            "WREADY": [ { "physical_name": "m_axi_dma_wready" } ],
+            "BID": [ { "physical_name": "m_axi_dma_bid" } ],
+            "BRESP": [ { "physical_name": "m_axi_dma_bresp" } ],
+            "BVALID": [ { "physical_name": "m_axi_dma_bvalid" } ],
+            "BREADY": [ { "physical_name": "m_axi_dma_bready" } ],
+            "ARID": [ { "physical_name": "m_axi_dma_arid" } ],
+            "ARADDR": [ { "physical_name": "m_axi_dma_araddr" } ],
+            "ARLEN": [ { "physical_name": "m_axi_dma_arlen" } ],
+            "ARSIZE": [ { "physical_name": "m_axi_dma_arsize" } ],
+            "ARBURST": [ { "physical_name": "m_axi_dma_arburst" } ],
+            "ARLOCK": [ { "physical_name": "m_axi_dma_arlock" } ],
+            "ARCACHE": [ { "physical_name": "m_axi_dma_arcache" } ],
+            "ARPROT": [ { "physical_name": "m_axi_dma_arprot" } ],
+            "ARQOS": [ { "physical_name": "m_axi_dma_arqos" } ],
+            "ARVALID": [ { "physical_name": "m_axi_dma_arvalid" } ],
+            "ARREADY": [ { "physical_name": "m_axi_dma_arready" } ],
+            "RID": [ { "physical_name": "m_axi_dma_rid" } ],
+            "RDATA": [ { "physical_name": "m_axi_dma_rdata" } ],
+            "RRESP": [ { "physical_name": "m_axi_dma_rresp" } ],
+            "RLAST": [ { "physical_name": "m_axi_dma_rlast" } ],
+            "RVALID": [ { "physical_name": "m_axi_dma_rvalid" } ],
+            "RREADY": [ { "physical_name": "m_axi_dma_rready" } ]
+          }
+        },
+        "irq_o": {
+          "vlnv": "xilinx.com:signal:interrupt:1.0",
+          "abstraction_type": "xilinx.com:signal:interrupt_rtl:1.0",
+          "mode": "master",
+          "parameters": {
+            "SENSITIVITY": [ { "value": "LEVEL_HIGH", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "PortWidth": [ { "value": "1", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "INTERRUPT": [ { "physical_name": "irq_o" } ]
+          }
+        }
+      },
+      "address_spaces": {
+        "m_axi_dma": {
+          "range": "0x100000000",
+          "display_name": "m_axi_dma",
+          "width": "64"
+        }
+      },
+      "memory_maps": {
+        "s_axil": {
+          "display_name": "s_axil",
+          "address_blocks": {
+            "reg0": {
+              "base_address": "0x0",
+              "range": "0x10000",
+              "display_name": "reg0",
+              "usage": "register"
+            }
+          }
+        }
+      }
+    }
+  }
+}

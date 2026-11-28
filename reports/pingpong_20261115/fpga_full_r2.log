@@ -1,0 +1,27 @@
+QUEUE CUT FUNCTIONAL PASS: {'status': 'PASS', 'cycles': 50035, 'full_cut_checks': 9341, 'peek_checks': 13991, 'exists_checks': 49988} ; full queue waits one clock for a free input slot; no full-SoC equivalence claimed
+RESET MACRO EQUIVALENCE PASS: AMD models, 32 variants, directed/random simulation and temporal induction; no netlist ECO applied
+Isolated full RTL CUT=1 build: closure_queue_full_r2_20261115 ; IP jobs serialized; 100 MHz unchanged
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_full_queue_build.py", line 102, in <module>
+    run(args) if args.run else check(args.name)
+    ~~~^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/run_full_queue_build.py", line 68, in run
+    run_vivado(HERE/'full_queue_build.tcl',name,[win(HERE),name])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py", line 48, in run_vivado
+    result=subprocess.run(command,cwd=HERE,stdout=f,stderr=subprocess.STDOUT,timeout=timeout)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2179, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2076, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/mnt/c/Windows/System32/cmd.exe', '/c', 'C:\\Xilinx\\2025.1\\Vivado\\bin\\vivado.bat', '-mode', 'batch', '-source', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/full_queue_build.tcl', '-log', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_queue_full_r2_20261115.log', '-journal', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/closure_queue_full_r2_20261115.jou', '-tclargs', 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118', 'closure_queue_full_r2_20261115']' timed out after 14400 seconds

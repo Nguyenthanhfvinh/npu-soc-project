@@ -1,0 +1,4 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/build_native.py', '/home/vinh/npu-tests/platform-build-final']
+/home/vinh/npu-tests/platform-build-final/libnpu_hal_soc.so
+
+STDERR:

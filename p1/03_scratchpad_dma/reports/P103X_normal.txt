@@ -1,0 +1,7 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P103X', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/03_scratchpad_dma/reports/P103X_normal.json']
+Started UTC: 2026-10-18T10:55:27.899687+00:00
+Finished UTC: 2026-10-18T10:55:28.219094+00:00
+Return code: 0
+PASS: 32 independent shapes agree with P1-02 R1 matmul_ref and ideal_systolic_gemm
+
+STDERR:

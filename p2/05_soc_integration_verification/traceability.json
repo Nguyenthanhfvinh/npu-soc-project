@@ -1,0 +1,410 @@
+{
+  "version": "NPU-P2-05-V0-R0",
+  "baseline": "p0/requirements/NPU_SoC_P0_V0_BASELINE.md",
+  "status_policy": "The statuses/test selectors describe the P2 Python suite registry only. OPEN means no registered P2 suite, not absence of later host/RTL evidence. Supplemental evidence is listed separately; full-system requirements stay open until physical gates pass.",
+  "requirements": [
+    {
+      "id": "P0-SYS-001",
+      "statement": "CVA6 can access mapped NPU CSR",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_csr.py",
+          "selector": "CSRTests.test_nonzero_csr_base_and_bad_platform_parameters"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-04"
+      ],
+      "gap": "CSR allocation is selected at 0x03010000 and local RTL/VP decode is tested; actual CVA6/Cheshire bus access remains unverified."
+    },
+    {
+      "id": "P0-SYS-002",
+      "statement": "NPU receives addresses and dimensions atomically at START",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_csr.py",
+          "selector": "CSRTests.test_snapshot_and_busy_or_terminal_configuration_rejection"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-04"
+      ],
+      "gap": "RTL snapshot and 21 request/range checkpoints are tested; full Cheshire bridge ordering and physical protection remain unverified."
+    },
+    {
+      "id": "P0-CMP-001",
+      "statement": "Signed INT8 GEMM produces exact raw INT32",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P202",
+          "file": "p2/02_compute_timing_feeder/tests/test_compute_timing.py",
+          "selector": "TimingTests.test_4096_extreme"
+        },
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_01_fc_live_golden_stage_and_byte_scoreboard"
+        }
+      ],
+      "gates": [
+        "VP-02",
+        "VP-04"
+      ],
+      "gap": "Independent Python, SystemC and actual RTL packed-output replay pass; physical SoC output comparison remains open."
+    },
+    {
+      "id": "P0-CMP-002",
+      "statement": "M/N/K tails are supported through tiling",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_02_cnn_tails_k_boundary_and_zero_c_padding"
+        }
+      ],
+      "gates": [
+        "VP-02",
+        "VP-04"
+      ],
+      "gap": "RTL tail masks/collector pass all 20 golden vectors; primitive SRAM and SoC output validation remain open."
+    },
+    {
+      "id": "P0-CMP-003",
+      "statement": "Unsupported requests fail explicitly",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_csr.py",
+          "selector": "CSRTests.test_invalid_start_is_bus_success_and_error_event"
+        },
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_contract.py",
+          "selector": "ContractTests.test_exact_action_cap_and_counter_representability"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-05"
+      ],
+      "gap": "RTL START errors/range/action cap pass request replay; full interconnect protection and physical recovery remain open."
+    },
+    {
+      "id": "P0-MEM-001",
+      "statement": "Operands and output are transferred through DMA",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_01_fc_live_golden_stage_and_byte_scoreboard"
+        },
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze"
+        }
+      ],
+      "gates": [
+        "VP-03",
+        "VP-04"
+      ],
+      "gap": "Actual local RTL beat-written memory and fixed ID0 are tested; physical Cheshire interconnect/DDR integration remains open."
+    },
+    {
+      "id": "P0-MEM-002",
+      "statement": "CPU observes DMA-completed results",
+      "status": "OPEN",
+      "tests": [],
+      "gates": [
+        "VP-04",
+        "VP-06"
+      ],
+      "gap": "No cache/coherence/visibility test on CVA6. Python memory images are not CPU caches."
+    },
+    {
+      "id": "P0-CTRL-001",
+      "statement": "Status and interrupt semantics are deterministic",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-05",
+        "VP-06"
+      ],
+      "gap": "Local RTL pre-edge/W1C/START races and IRQ mask are tested; real PLIC/handler and physical reset remain open."
+    },
+    {
+      "id": "P0-SW-001",
+      "statement": "Standalone driver submits GEMM without per-element CPU copy",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_contract.py",
+          "selector": "ContractTests.test_c11_header_compiles_and_mmio_helpers_work_on_host_array"
+        }
+      ],
+      "gates": [
+        "VP-04",
+        "VP-06"
+      ],
+      "gap": "C11 npu_hal submit/poll/IRQ/reset/recover is host-tested and RV64 cross-compiled; actual CVA6 runtime execution remains open."
+    },
+    {
+      "id": "P0-AI-001",
+      "statement": "MLP executes correctly end-to-end",
+      "status": "OPEN",
+      "tests": [],
+      "gates": [
+        "VP-07"
+      ],
+      "gap": "Trained MLP whole-graph tensors/logits match golden, Python-live+C11 and SystemC+C11 on 100 held-out MNIST examples; CVA6/SoC inference remains open."
+    },
+    {
+      "id": "P0-AI-002",
+      "statement": "CNN executes using GEMM and CPU fallback",
+      "status": "OPEN",
+      "tests": [],
+      "gates": [
+        "VP-07"
+      ],
+      "gap": "Trained CNN im2col/requant/ReLU/pool/FC tensors match all three host backends on 100 held-out examples; CVA6/SoC inference remains open."
+    },
+    {
+      "id": "P0-VER-001",
+      "statement": "Reference, VP and RTL share a numerical/command contract",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204_X",
+          "file": "p2/04_controller_fsm_reset/test_against_p103.py",
+          "selector": "CrossCheckP103.test_32_deterministic_shapes"
+        },
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_contract.py",
+          "selector": "ContractTests.test_retained_p104_offsets_limits_and_error_codes"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-02",
+        "VP-03"
+      ],
+      "gap": "P0 is V0-aligned; independent golden/SystemC/RTL vector replay exists. Physical platform integration and broader coverage remain open."
+    },
+    {
+      "id": "P0-PERF-001",
+      "statement": "Performance data can be recorded",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P105",
+          "file": "p1/05_performance_has_review/tests/test_performance.py",
+          "selector": "PerformanceBudgetTests.test_tracked_reports_match_current_model"
+        },
+        {
+          "suite": "P203",
+          "file": "p2/03_axi_dma/tests/test_reports.py",
+          "selector": "ReportTests.test_matrix_workload_report_matches_full_installed_execution"
+        }
+      ],
+      "gates": [
+        "VP-08",
+        "VP-09"
+      ],
+      "gap": "Conditional analytical/behavioral ledgers exist; hardware measurement and end-to-end CPU/bus/software costs remain open."
+    },
+    {
+      "id": "P0-PORT-001",
+      "statement": "NPU core avoids hardwired vendor primitives",
+      "status": "OPEN",
+      "tests": [],
+      "gates": [
+        "VP-09"
+      ],
+      "gap": "Vendor-neutral synthesizable RTL and Yosys process/memory/check pass; FPGA primitive mapping/timing and full SoC elaboration remain open."
+    },
+    {
+      "id": "P205-STAGE-001",
+      "statement": "Only accepted stages create engines and stale callbacks cannot retire new work",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze"
+        },
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-05"
+      ],
+      "gap": "Actual RTL offered/owned stages, backpressure/reset and ownership assertions are tested; full interconnect fault schedules remain open."
+    },
+    {
+      "id": "P205-CE-001",
+      "statement": "CE holds RAM, skew, PE forwarding and accumulators together",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P202",
+          "file": "p2/02_compute_timing_feeder/tests/test_edge_contract.py",
+          "selector": "EdgeContractTests.test_ce_freezes_pending_ram_response_skew_pe_and_accumulator"
+        }
+      ],
+      "gates": [
+        "VP-02"
+      ],
+      "gap": "RTL PE/skew/SRAM response/counter CE holds are asserted and tested; mapped memory/clock implementation remains open."
+    },
+    {
+      "id": "P205-AXI-001",
+      "statement": "AW/W independence, payload stability, burst geometry and complete responses",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P203",
+          "file": "p2/03_axi_dma/tests/test_regressions.py",
+          "selector": "RegressionTests.test_slave_waiting_for_wvalid_before_awready_does_not_deadlock"
+        },
+        {
+          "suite": "P203",
+          "file": "p2/03_axi_dma/tests/test_regressions.py",
+          "selector": "RegressionTests.test_cross_page_and_over_16_beats_rejected"
+        },
+        {
+          "suite": "P203",
+          "file": "p2/03_axi_dma/tests/test_regressions.py",
+          "selector": "RegressionTests.test_missing_bresp_rejected_but_explicit_prefix_allowed"
+        }
+      ],
+      "gates": [
+        "VP-03"
+      ],
+      "gap": "Independent model monitor is not full AXI VIP; target/ID/adapter coverage remains open."
+    },
+    {
+      "id": "P205-READ-001",
+      "statement": "Failed reads drain current burst and cannot commit operands or compute",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_04_read_response_fault_drains_no_compute_or_commit"
+        }
+      ],
+      "gates": [
+        "VP-03",
+        "VP-05"
+      ],
+      "gap": "RTL read errors drain current burst, suppress compute/store and preserve buffer validity policy; physical target/fabric behavior remains open."
+    },
+    {
+      "id": "P205-WRITE-001",
+      "statement": "Write faults invalidate partial C and final B is required for DONE",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_05_write_response_fault_partial_c_no_done_or_next_tile"
+        },
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done"
+        }
+      ],
+      "gates": [
+        "VP-03",
+        "VP-05"
+      ],
+      "gap": "No rollback promised; physical write response/CPU invalid-result handling remain open."
+    },
+    {
+      "id": "P205-RESET-001",
+      "statement": "Soft reset retains offered VALID/owner and suppresses future stages",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_06_soft_reset_offered_and_owned_read_drains_once"
+        },
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done"
+        }
+      ],
+      "gates": [
+        "VP-05"
+      ],
+      "gap": "Local RTL retained offers and per-channel/stage reset stalls pass; authentic physical response-domain reset/isolation and unbounded target recovery remain open."
+    },
+    {
+      "id": "P205-HOLD-001",
+      "statement": "FAULT_HOLD cannot be bypassed without verified external isolation",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P204",
+          "file": "p2/04_controller_fsm_reset/test_controller_fsm_live.py",
+          "selector": "TestControllerFSMLive.test_INT_08_malformed_rlast_fault_hold_real_dma_and_recovery_gate"
+        }
+      ],
+      "gates": [
+        "VP-05",
+        "VP-09"
+      ],
+      "gap": "Boolean proof API removed; explicit qualified fabric/reset/suppression handshake is tested in Python/VP/RTL. A real hardware proof producer and no-late-write system evidence remain open."
+    },
+    {
+      "id": "P205-ABI-001",
+      "statement": "Preserve ABI1.0 and avoid undeclared performance CSR extensions",
+      "status": "PYTHON_PARTIAL",
+      "tests": [
+        {
+          "suite": "P201",
+          "file": "p2/01_register_abi_interfaces/tests/test_contract.py",
+          "selector": "ContractTests.test_generated_bytes_and_cli_check"
+        }
+      ],
+      "gates": [
+        "VP-01",
+        "VP-08"
+      ],
+      "gap": "ABI1.0/25-register RTL decode/reset/W1C and generated header are tested; no undeclared core CSR extension. Separate supervisor window has its own protocol; full SoC mapping remains open."
+    }
+  ],
+  "supplemental_evidence": {
+    "P0_alignment": "p0/reference/reports/verification.json",
+    "trained_networks": "p3/04_trained_workloads/reports/verification.json",
+    "SystemC": "p3/03_systemc_tlm_vp/reports/verification.json",
+    "RTL": "p4/reports/verification.json",
+    "HAL_and_platform": "platform/cheshire_v0/reports/verification.json"
+  }
+}

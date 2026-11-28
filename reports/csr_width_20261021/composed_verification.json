@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-10-21T16:52:29.896807+00:00",
+  "finished_utc": "2026-10-21T16:53:03.607305+00:00",
+  "quotients": {
+    "status": "PASS",
+    "started_utc": "2026-10-21T16:52:29.904379+00:00",
+    "finished_utc": "2026-10-21T16:52:30.134578+00:00",
+    "returncode": 0,
+    "log": "reports/csr_width_20261021/proof_quotients.txt",
+    "log_sha256": "184f15f0e0262630d070a9e036bf63a46c85acdd346ff2fbcd288010719c1db9",
+    "harness_sha256": "938fcc13130f769d7cc9623bd1595ad370bf9e8e0e5e94ff57575fbd0ae7c7f4"
+  },
+  "address_priority": {
+    "status": "PASS",
+    "started_utc": "2026-10-21T16:52:30.148311+00:00",
+    "finished_utc": "2026-10-21T16:53:03.584960+00:00",
+    "returncode": 0,
+    "log": "reports/csr_width_20261021/proof_address_priority.txt",
+    "log_sha256": "e77054b96b6f5be85f204d3758d43c37d1e95e311f5e59f213f38708cb7f5cfe",
+    "harness_sha256": "17d7357752d3ec0fea2c61c903440af042df7f98bd4395d3da5f8418a0f991ea"
+  },
+  "invalid_dimensions": {
+    "status": "PASS",
+    "started_utc": "2026-10-21T16:52:20.272180+00:00",
+    "finished_utc": "2026-10-21T16:52:29.781435+00:00",
+    "returncode": 0,
+    "log": "reports/csr_width_20261021/validation_invalid.txt",
+    "log_sha256": "e800af1b80d68734dcf25b9838f47a2399e849cff340f0eb837557c3bb5e82a5",
+    "harness_sha256": "0db0fdaf76338f30af56a78c96b3d9158f6ae7cdd9d5dffe7e11f45ab3567e0d",
+    "scope": "All raw 32-bit invalid dimensions, arbitrary address/allowlist/width"
+  },
+  "arithmetic": {
+    "method": "Exhaustive actual original/narrow RTL over all 128*32*64 tile/chunk triples in both modes",
+    "quotient_coverage": "SAT proof maps every valid raw dimension to its quotient bucket",
+    "record": "reports/csr_width_20261021/lockstep_verification.json",
+    "sha256": "0cb5d363f600e4f6cfe3bc05724876405b8f6be4688d6df7441fb8bd03f37058"
+  },
+  "scope": "Combinational validation equivalence via quotient SAT, exhaustive RTL arithmetic, and address/error SAT. Sequential ABI/latency has finite exact-edge lockstep evidence, not a global sequential formal proof.",
+  "monolithic_attempt": "The initial monolithic in-range SAT timed out after 120 s; it was not counted as PASS.",
+  "inputs": {
+    "tools/csr_width/reference/npu_csr_original.sv": "b7575535489943fd56662b5e5298b57f1df0e92be1d3ec7d2530620b3d834652",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "tools/csr_width/prove_composed.py": "a9cf9a200dbd59df4789dd0520b3d7b21e754b150db1e2fc31e466bb69fa4395",
+    "tools/csr_width/prove.py": "ea80823f5198b0f30d78c4e11aaf9a906328a4113e265bf0fcab42e74b83f35f"
+  }
+}

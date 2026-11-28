@@ -1,0 +1,10 @@
+{
+  "status": "UNPROVEN",
+  "files": {
+    "asic/prove_eqy.py": "5c54b6b2b9577b1776c0ae6890eee34b0792047abbe4a3c316724a16109f9a57",
+    "asic/eqy_boundaries.py": "6d4711d552df9f120909c852337455c5177b3e147f661910f20ab6aa98d1df19",
+    "asic/reports/eqy_equivalence.json": "70038d028774f69ffa08a1094cf32b3eda10f0ae5fd48866824bfbd18f6988ea",
+    "reports/project_completion_20261030/eqy_full_outputs_20261101_state.json": "da47fe077042b803e6487b15230461b115926938feb9706f63c6dfd760ab5124",
+    "reports/project_completion_20261030/EQY_GROUPED_STOP_REASON_20261101.json": "90bc232dfa6481767a359e79037fe02dc8d359b48bbd0a1273920c27647644d7"
+  }
+}

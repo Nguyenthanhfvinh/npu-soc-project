@@ -1,0 +1,26 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p204.py', '--worker', 'live', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/04_controller_fsm_reset/reports/P2_04_LIVE_INT_RESULTS.json']
+test_INT_01_fc_live_golden_stage_and_byte_scoreboard (test_controller_fsm_live.TestControllerFSMLive.test_INT_01_fc_live_golden_stage_and_byte_scoreboard)
+INT-01: FC 1x10x1352, actual full tuple/bytes/counts, no fabricated C. ... ok
+test_INT_02_cnn_tails_k_boundary_and_zero_c_padding (test_controller_fsm_live.TestControllerFSMLive.test_INT_02_cnn_tails_k_boundary_and_zero_c_padding)
+INT-02: full CNN, M/N/K tails and maximum legal K on real engines. ... ok
+test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze (test_controller_fsm_live.TestControllerFSMLive.test_INT_03_stage_stalls_stale_accept_axi_stalls_and_ce_freeze)
+INT-03: acceptance is real, holds/stalls preserve data, no duplicate work. ... ok
+test_INT_04_read_response_fault_drains_no_compute_or_commit (test_controller_fsm_live.TestControllerFSMLive.test_INT_04_read_response_fault_drains_no_compute_or_commit)
+INT-04: real SLVERR/DECERR -> ABI error 5, no failed input commit. ... ok
+test_INT_05_write_response_fault_partial_c_no_done_or_next_tile (test_controller_fsm_live.TestControllerFSMLive.test_INT_05_write_response_fault_partial_c_no_done_or_next_tile)
+INT-05: failed real BRESP leaves partial C invalid and stops later tiles. ... ok
+test_INT_06_soft_reset_offered_and_owned_read_drains_once (test_controller_fsm_live.TestControllerFSMLive.test_INT_06_soft_reset_offered_and_owned_read_drains_once)
+INT-06: hold offered VALID, then abort a real burst; never new compute. ... ok
+test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done (test_controller_fsm_live.TestControllerFSMLive.test_INT_07_soft_reset_write_aw_w_and_final_b_no_ghost_done)
+INT-07: actual W-before-AW, W stalls and final B drain on reset. ... ok
+test_INT_08_malformed_rlast_fault_hold_real_dma_and_recovery_gate (test_controller_fsm_live.TestControllerFSMLive.test_INT_08_malformed_rlast_fault_hold_real_dma_and_recovery_gate)
+INT-08: BAD_RLAST cannot be cleared by callback/W1C/reset alone. ... ok
+test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion (test_controller_fsm_live.TestControllerFSMLive.test_INT_09_epochs_irq_w1c_busy_start_and_unproven_completion)
+INT-09: real MMIO edge races, reject/masks, epochs and no forged DONE. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.046s
+
+OK
+
+STDERR:

@@ -1,0 +1,50 @@
+[
+  {
+    "record": "p2/05_soc_integration_verification/reports/regression.json",
+    "recorded_status": "PASS",
+    "expected_inputs": 162,
+    "changed_or_missing": [
+      {
+        "path": "README.md",
+        "expected": "afbe7648e63af328fc606bb1ecc3ae31e3b2dbf5d4b3307a075042d641c7ef72",
+        "actual": "383f987229825b88c74dacae77fc7af7d03f1afdc9d5b4de7f6730075f87d8e1"
+      }
+    ]
+  },
+  {
+    "record": "p3/01_golden_model_vectors/reports/verification.json",
+    "recorded_status": "PASS",
+    "expected_inputs": 343,
+    "changed_or_missing": [
+      {
+        "path": "README.md",
+        "expected": "afbe7648e63af328fc606bb1ecc3ae31e3b2dbf5d4b3307a075042d641c7ef72",
+        "actual": "383f987229825b88c74dacae77fc7af7d03f1afdc9d5b4de7f6730075f87d8e1"
+      }
+    ]
+  },
+  {
+    "record": "p3/02_quantized_mlp_cnn/reports/verification.json",
+    "recorded_status": "PASS",
+    "expected_inputs": 427,
+    "changed_or_missing": [
+      {
+        "path": "README.md",
+        "expected": "afbe7648e63af328fc606bb1ecc3ae31e3b2dbf5d4b3307a075042d641c7ef72",
+        "actual": "383f987229825b88c74dacae77fc7af7d03f1afdc9d5b4de7f6730075f87d8e1"
+      }
+    ]
+  },
+  {
+    "record": "p3/03_systemc_tlm_vp/reports/verification.json",
+    "recorded_status": "PASS",
+    "expected_inputs": 442,
+    "changed_or_missing": [
+      {
+        "path": "README.md",
+        "expected": "afbe7648e63af328fc606bb1ecc3ae31e3b2dbf5d4b3307a075042d641c7ef72",
+        "actual": "383f987229825b88c74dacae77fc7af7d03f1afdc9d5b4de7f6730075f87d8e1"
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+test_abort_mid_read_no_next_stage (test_controller_fsm.FSMTests.test_abort_mid_read_no_next_stage) ... ok
+test_abort_mid_write_no_ghost_done (test_controller_fsm.FSMTests.test_abort_mid_write_no_ghost_done) ... ok
+test_abort_pending_unaccepted (test_controller_fsm.FSMTests.test_abort_pending_unaccepted) ... ok
+test_action_cap (test_controller_fsm.FSMTests.test_action_cap) ... ok
+test_bad_boolean_ready (test_controller_fsm.FSMTests.test_bad_boolean_ready) ... ok
+test_cnn_676_action_count (test_controller_fsm.FSMTests.test_cnn_676_action_count) ... ok
+test_error_read_clean (test_controller_fsm.FSMTests.test_error_read_clean) ... ok
+test_error_write_clean (test_controller_fsm.FSMTests.test_error_write_clean) ... ok
+test_fail_closed_invalid_completion (test_controller_fsm.FSMTests.test_fail_closed_invalid_completion) ... ok
+test_fault_hold_no_rearm_without_external_proof (test_controller_fsm.FSMTests.test_fault_hold_no_rearm_without_external_proof) ... ok
+test_fault_hold_without_reset_to_error_after_proof (test_controller_fsm.FSMTests.test_fault_hold_without_reset_to_error_after_proof) ... ok
+test_fault_then_soft_reset_waits_proof (test_controller_fsm.FSMTests.test_fault_then_soft_reset_waits_proof) ... ok
+test_full_job (test_controller_fsm.FSMTests.test_full_job) ... ok
+test_immutability_under_backpressure (test_controller_fsm.FSMTests.test_immutability_under_backpressure) ... ok
+test_irq_level_mask (test_controller_fsm.FSMTests.test_irq_level_mask) ... ok
+test_issue_sequence_matches_p103_shape (test_controller_fsm.FSMTests.test_issue_sequence_matches_p103_shape) ... ok
+test_no_done_before_write_b_response (test_controller_fsm.FSMTests.test_no_done_before_write_b_response) ... ok
+test_no_massive_precomputed_actions (test_controller_fsm.FSMTests.test_no_massive_precomputed_actions) ... ok
+test_read_error_never_collects (test_controller_fsm.FSMTests.test_read_error_never_collects) ... ok
+test_soft_reset_terminal (test_controller_fsm.FSMTests.test_soft_reset_terminal) ... ok
+test_stale_token_different_epoch (test_controller_fsm.FSMTests.test_stale_token_different_epoch) ... ok
+test_start_after_done_requires_ack (test_controller_fsm.FSMTests.test_start_after_done_requires_ack) ... ok
+test_start_while_busy_reject (test_controller_fsm.FSMTests.test_start_while_busy_reject) ... ok
+test_validation_bounds (test_controller_fsm.FSMTests.test_validation_bounds) ... ok
+test_wrong_kind_not_consumed (test_controller_fsm.FSMTests.test_wrong_kind_not_consumed) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.002s
+
+OK

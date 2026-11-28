@@ -1,0 +1,36 @@
+{
+  "status": "PASS_TRIAL_ONLY",
+  "started_utc": "2026-10-29T08:28:34.079686+00:00",
+  "inputs": {
+    "route_record": "f76795b54db7070cf3f7e3c6bc60c94f8ce1d9006f8ccf4db04a2cbd44425c8f",
+    "trial_def": "2dbd0444245f6810e28df5470debea4aeb16c6004a1b33bd034eae15b50059e0",
+    "deck": "cb5377d9935fafb544caa9ffc37e788b1a4127d301fd52c0572dfd694d941ae4",
+    "gds_library": "7fdbd7f4e46283fdd9b9a369e1cae1a7f6f742c8e75cfe943c17f451626fe8e8",
+    "technology": "45382e7c1ad2c3727fec79fc0249dceff8ce8fab8ef815017ad5de3350a87a12",
+    "tech_lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "macro_lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "stream_helper": "585cb79781edee03ea092e356f0a8b8bbaad6426a3e23040cb6a2e08cdba7434",
+    "stream_script": "c916e5247aaf5d18bd35da6f8a0952d1425a6fcf72731f37fa4763e390606ae1"
+  },
+  "scope": "Full-chip flat FreePDK45 DRC on isolated streamout with physical ANTENNA_X1 cells; not accepted baseline",
+  "marker_count": 0,
+  "markers_by_category": {},
+  "commands": [
+    {
+      "command": "streamout_trial",
+      "returncode": 0
+    },
+    {
+      "command": "full_chip_flat_drc",
+      "returncode": 0
+    }
+  ],
+  "artifacts": {
+    "asic/reports/antenna_diode_connected_trial.gds": "ea49799f148b96ad9f2445ff10775550bfec3ff5418a5278526049f17e01d14e",
+    "asic/reports/antenna_diode_connected_trial.lyrdb": "83e89fc9e02ee8fa4aeecca9e40ecd269b179a8175171d561e1a8c3896510e80",
+    "asic/reports/antenna_diode_connected_trial_stream_metrics.json": "766ab33825909fdbf8422934513c022735a1b311d371f3884872d8cd7d30aa11",
+    "asic/reports/antenna_diode_connected_trial_stream_drc.log": "21677b66aa0d71972b47a1adb90f1145bc22f90a2cca365d99bdbef591c4e820",
+    "asic/build/antenna_diode_connected_stream.py": "c916e5247aaf5d18bd35da6f8a0952d1425a6fcf72731f37fa4763e390606ae1"
+  },
+  "finished_utc": "2026-10-29T08:28:34.079720+00:00"
+}

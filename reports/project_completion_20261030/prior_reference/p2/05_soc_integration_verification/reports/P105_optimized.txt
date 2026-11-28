@@ -1,0 +1,25 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/05_soc_integration_verification/verify_handoff.py --worker P105
+Return code: 0
+STDOUT:
+test_all_workloads_against_three_versions (test_cross_stage.CrossStageTests.test_all_workloads_against_three_versions) ... ok
+test_burst_4k_boundary_caveat (test_cross_stage.CrossStageTests.test_burst_4k_boundary_caveat) ... ok
+test_controller_limits_and_action_cap_boundaries (test_cross_stage.CrossStageTests.test_controller_limits_and_action_cap_boundaries) ... ok
+test_controller_rejects_too_many_actions (test_cross_stage.CrossStageTests.test_controller_rejects_too_many_actions) ... ok
+test_accounting_identities (test_performance.PerformanceBudgetTests.test_accounting_identities) ... ok
+test_clock_calculation (test_performance.PerformanceBudgetTests.test_clock_calculation) ... ok
+test_conv_golden (test_performance.PerformanceBudgetTests.test_conv_golden) ... ok
+test_fc_golden (test_performance.PerformanceBudgetTests.test_fc_golden) ... ok
+test_invalid_inputs (test_performance.PerformanceBudgetTests.test_invalid_inputs) ... ok
+test_invalid_report_clock_does_not_create_directory (test_performance.PerformanceBudgetTests.test_invalid_report_clock_does_not_create_directory) ... ok
+test_other_workloads (test_performance.PerformanceBudgetTests.test_other_workloads) ... ok
+test_report_reproducible (test_performance.PerformanceBudgetTests.test_report_reproducible) ... ok
+test_selected_mlp_and_cnn_layer_budgets (test_performance.PerformanceBudgetTests.test_selected_mlp_and_cnn_layer_budgets) ... ok
+test_shape_command_cap (test_performance.PerformanceBudgetTests.test_shape_command_cap) ... ok
+test_tracked_reports_match_current_model (test_performance.PerformanceBudgetTests.test_tracked_reports_match_current_model) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.042s
+
+OK
+
+STDERR:

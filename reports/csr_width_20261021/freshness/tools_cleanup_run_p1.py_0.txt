@@ -1,0 +1,4 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--check']
+PASS: P0/P1 structured evidence fresh, normal/-O, zero skips, 9/9 active manifests
+
+STDERR:

@@ -1,0 +1,22 @@
+{
+  "zedboard_npu_demo.elf": {
+    "path": "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\cnn_int8_postprocess\\v1\\firmware\\zedboard_npu_demo.elf",
+    "sha256": "74b999382238e1c0530f0b62a672920bb1d4f841a746b80e6eab8dba2d637db6"
+  },
+  "zedboard_demo_symbols.tcl": {
+    "path": "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\cnn_int8_postprocess\\v1\\firmware\\zedboard_demo_symbols.tcl",
+    "sha256": "3c2667f686936a56914a348e6cabf1eeb0f05bbda35a3b30a2349ef53a6921e0"
+  },
+  "zedboard_soc_wrapper.bit": {
+    "path": "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\cnn_int8_postprocess\\v1\\hardware\\zedboard_soc_wrapper.bit",
+    "sha256": "c76dc5aadfd0482e04d0c5f672028815f8a0ccf3acf2cded4b21f0d93ade8b49"
+  },
+  "zedboard_soc_wrapper.xsa": {
+    "path": "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\cnn_int8_postprocess\\v1\\hardware\\zedboard_soc_wrapper.xsa",
+    "sha256": "86ea373419dfe2e1afafaa4854bf7e663a7a13864c8627c1db46b521e056d4f7"
+  },
+  "ps7_init.tcl": {
+    "path": "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\cnn_int8_postprocess\\v1\\hardware\\zedboard_soc_wrapper.xsa!/ps7_init.tcl",
+    "sha256": "201e974807d65371f57914804803fbeff5f7cf964d129d42e576945e205bdce5"
+  }
+}

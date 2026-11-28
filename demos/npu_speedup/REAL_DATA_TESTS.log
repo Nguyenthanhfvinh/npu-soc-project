@@ -1,0 +1,7 @@
+test_fake_image_with_updated_hash_is_rejected (__main__.RealDataTests.test_fake_image_with_updated_hash_is_rejected) ... ok
+test_fake_weights_with_updated_hash_are_rejected (__main__.RealDataTests.test_fake_weights_with_updated_hash_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.131s
+
+OK

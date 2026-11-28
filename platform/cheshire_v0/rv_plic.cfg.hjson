@@ -1,0 +1,2 @@
+// Override Cheshire's original src=58; external source 58 requires NumSrc>=59.
+{instance_name: "rv_plic", param_values: {src: 64, target: 2, prio: 7, nonstd_regs: 0}}

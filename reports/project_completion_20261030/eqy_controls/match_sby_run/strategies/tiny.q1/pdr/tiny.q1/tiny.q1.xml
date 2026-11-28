@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-10-30T12:08:49" hostname="Thinkbook" package="tiny.q1" id="0" name="default" tests="1" errors="1" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS, FAIL, UNKNOWN, TIMEOUT"/>
+<property name="status" value="ERROR"/>
+</properties>
+<testcase classname="default" name="default" time="0">
+<error type="ERROR"/>
+</testcase>
+<system-out>SBY 12:08:48 [tiny.q1] Removing directory '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_sby_run/strategies/tiny.q1/pdr/tiny.q1'.
+SBY 12:08:48 [tiny.q1] engine_0: abc pdr
+SBY 12:08:48 [tiny.q1] base: starting process &quot;cd tiny.q1/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 12:08:48 [tiny.q1] base: Warning: Unhandled cell __po_q1__assert ($scopeinfo) during maybe-x marking
+SBY 12:08:48 [tiny.q1] base: Warning: Unhandled cell gate ($scopeinfo) during maybe-x marking
+SBY 12:08:48 [tiny.q1] base: Warning: Unhandled cell gold ($scopeinfo) during maybe-x marking
+SBY 12:08:48 [tiny.q1] base: finished (returncode=0)
+SBY 12:08:48 [tiny.q1] prep: starting process &quot;cd tiny.q1/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 12:08:48 [tiny.q1] prep: finished (returncode=0)
+SBY 12:08:48 [tiny.q1] aig: starting process &quot;cd tiny.q1/model; yosys -ql design_aiger.log design_aiger.ys&quot;
+SBY 12:08:49 [tiny.q1] aig: finished (returncode=0)
+SBY 12:08:49 [tiny.q1] engine_0: starting process &quot;cd tiny.q1; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'&quot;
+SBY 12:08:49 [tiny.q1] engine_0: ABC command line: &quot;read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw&quot;.
+SBY 12:08:49 [tiny.q1] engine_0: Warning: The last 2 outputs are interpreted as constraints.
+SBY 12:08:49 [tiny.q1] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 119. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 12:08:49 [tiny.q1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 12:08:49 [tiny.q1] engine_0: 1 : 0 1                                                                 2     2      0.00 sec  T/O =  0  PRV =  0
+SBY 12:08:49 [tiny.q1] engine_0: Block =    2  Oblig =     4  Clause =     1  Call =     6 (sat=66.7%)  Cex =   0  Start =   0
+SBY 12:08:49 [tiny.q1] engine_0: SAT solving =     0.00 sec (  1.01 %)
+SBY 12:08:49 [tiny.q1] engine_0: unsat     =     0.00 sec (  0.01 %)
+SBY 12:08:49 [tiny.q1] engine_0: sat       =     0.00 sec (  1.00 %)
+SBY 12:08:49 [tiny.q1] engine_0: Generalize  =     0.00 sec (  0.53 %)
+SBY 12:08:49 [tiny.q1] engine_0: Push clause =     0.00 sec (  0.00 %)
+SBY 12:08:49 [tiny.q1] engine_0: Ternary sim =     0.00 sec (  0.13 %)
+SBY 12:08:49 [tiny.q1] engine_0: Containment =     0.00 sec (  0.01 %)
+SBY 12:08:49 [tiny.q1] engine_0: CNF compute =     0.00 sec (  0.06 %)
+SBY 12:08:49 [tiny.q1] engine_0: Refinement  =     0.00 sec (  0.03 %)
+SBY 12:08:49 [tiny.q1] engine_0: TOTAL       =     0.01 sec (100.00 %)
+SBY 12:08:49 [tiny.q1] engine_0: Output 0 of miter &quot;model/design_aiger&quot; was asserted in frame 1.  Time =     0.01 sec
+SBY 12:08:49 [tiny.q1] engine_0: finished (returncode=0)
+SBY 12:08:49 [tiny.q1] engine_0: Status returned by engine: FAIL
+SBY 12:08:49 [tiny.q1] smt2: starting process &quot;cd tiny.q1/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 12:08:49 [tiny.q1] smt2: finished (returncode=0)
+SBY 12:08:49 [tiny.q1] engine_0: starting process &quot;cd tiny.q1; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw&quot;
+SBY 12:08:49 [tiny.q1] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 12:08:49 [tiny.q1] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 12:08:49 [tiny.q1] engine_0: Converted 2 time steps.
+SBY 12:08:49 [tiny.q1] engine_0: finished (returncode=0)
+SBY 12:08:49 [tiny.q1] engine_0: starting process &quot;cd tiny.q1; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2&quot;
+SBY 12:08:49 [tiny.q1] engine_0: ##   0:00:00  Solver: yices
+SBY 12:08:49 [tiny.q1] engine_0: ##   0:00:00  SMT Solver 'yices-smt2' not found in path.
+SBY 12:08:49 [tiny.q1] engine_0: finished (returncode=1)
+SBY 12:08:49 [tiny.q1] ERROR: engine_0: Could not determine aigsmt status.
+SBY 12:08:49 [tiny.q1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:08:49 [tiny.q1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:08:49 [tiny.q1] summary: engine_0 (abc pdr) returned FAIL
+SBY 12:08:49 [tiny.q1] summary: engine_0 did not produce any traces
+SBY 12:08:49 [tiny.q1] DONE (ERROR, rc=16)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

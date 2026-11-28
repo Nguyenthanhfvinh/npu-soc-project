@@ -1,0 +1,18 @@
+[gold]
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/corrupted.v
+prep -top gold
+rename gold tiny
+async2sync
+[gate]
+read_verilog /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/corrupted.v
+prep -top gate
+rename gate tiny
+async2sync
+[match *]
+gold-nomatch q0
+gold-nomatch q1
+gate-nomatch q0
+gate-nomatch q1
+[strategy sat]
+use sat
+depth 5

@@ -1,0 +1,459 @@
+{
+  "started_utc": "2026-10-30T01:27:06.474866+00:00",
+  "finished_utc": "2026-10-30T01:31:23.173851+00:00",
+  "scope": "Existing evidence integrity and FPGA tooling tests; no new RTL simulation or implementation",
+  "checks": [
+    {
+      "label": "tools/cleanup/run_p1.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/cleanup/run_p1.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.84,
+      "log": "reports/project_review_20261030/tools_cleanup_run_p1.py_opt_0.log",
+      "tail": "PASS: P0/P1 structured evidence fresh, normal/-O, zero skips, 9/9 active manifests\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/cleanup/run_p1.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "tools/cleanup/run_p1.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.84,
+      "log": "reports/project_review_20261030/tools_cleanup_run_p1.py_opt_1.log",
+      "tail": "PASS: P0/P1 structured evidence fresh, normal/-O, zero skips, 9/9 active manifests\n\nSTDERR:\n"
+    },
+    {
+      "label": "p2/05_soc_integration_verification/verify_handoff.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p2/05_soc_integration_verification/verify_handoff.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 2.64,
+      "log": "reports/project_review_20261030/p2_05_soc_integration_verification_verify_handoff.py_opt_0.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/document fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p2/05_soc_integration_verification/verify_handoff.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p2/05_soc_integration_verification/verify_handoff.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 2.56,
+      "log": "reports/project_review_20261030/p2_05_soc_integration_verification_verify_handoff.py_opt_1.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/document fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p3/01_golden_model_vectors/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p3/01_golden_model_vectors/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 3.04,
+      "log": "reports/project_review_20261030/p3_01_golden_model_vectors_run_verification.py_opt_0.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/vector fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p3/01_golden_model_vectors/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p3/01_golden_model_vectors/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 3.12,
+      "log": "reports/project_review_20261030/p3_01_golden_model_vectors_run_verification.py_opt_1.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/vector fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p3/02_quantized_mlp_cnn/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p3/02_quantized_mlp_cnn/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 4.16,
+      "log": "reports/project_review_20261030/p3_02_quantized_mlp_cnn_run_verification.py_opt_0.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/artifact fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p3/02_quantized_mlp_cnn/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p3/02_quantized_mlp_cnn/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 4.22,
+      "log": "reports/project_review_20261030/p3_02_quantized_mlp_cnn_run_verification.py_opt_1.log",
+      "tail": "\nSTDERR:\nFAIL: Source/spec/artifact fingerprints changed; rerun --run\n"
+    },
+    {
+      "label": "p3/03_systemc_tlm_vp/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p3/03_systemc_tlm_vp/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 1.51,
+      "log": "reports/project_review_20261030/p3_03_systemc_tlm_vp_run_verification.py_opt_0.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 272, in <module>\n    else:check()\n         ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 243, in check\n    require(data['inputs']==inputs(),'VP evidence stale: source/spec/vector/navigation changed')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 25, in require\n    raise ValueError(message)\nValueError: VP evidence stale: source/spec/vector/navigation changed\n"
+    },
+    {
+      "label": "p3/03_systemc_tlm_vp/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p3/03_systemc_tlm_vp/run_verification.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 1.67,
+      "log": "reports/project_review_20261030/p3_03_systemc_tlm_vp_run_verification.py_opt_1.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 272, in <module>\n    else:check()\n         ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 243, in check\n    require(data['inputs']==inputs(),'VP evidence stale: source/spec/vector/navigation changed')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp/run_verification.py\", line 25, in require\n    raise ValueError(message)\nValueError: VP evidence stale: source/spec/vector/navigation changed\n"
+    },
+    {
+      "label": "p3/04_trained_workloads/verify_trained.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p3/04_trained_workloads/verify_trained.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.31,
+      "log": "reports/project_review_20261030/p3_04_trained_workloads_verify_trained.py_opt_0.log",
+      "tail": "TRAINED PASS: MNIST 100 examples/model, three exact backends, normal/-O, zero skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "p3/04_trained_workloads/verify_trained.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p3/04_trained_workloads/verify_trained.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.64,
+      "log": "reports/project_review_20261030/p3_04_trained_workloads_verify_trained.py_opt_1.log",
+      "tail": "TRAINED PASS: MNIST 100 examples/model, three exact backends, normal/-O, zero skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p4/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.06,
+      "log": "reports/project_review_20261030/p4_run_verification.py_opt_0.log",
+      "tail": "P4 PASS: actual RTL + 12 SVA obligation groups, 20 golden vectors/21 CSR cases, nine directed groups normal/-O, generic Yosys synthesis; physical sign-off OPEN\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p4/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.15,
+      "log": "reports/project_review_20261030/p4_run_verification.py_opt_1.log",
+      "tail": "P4 PASS: actual RTL + 12 SVA obligation groups, 20 golden vectors/21 CSR cases, nine directed groups normal/-O, generic Yosys synthesis; physical sign-off OPEN\n\nSTDERR:\n"
+    },
+    {
+      "label": "platform/cheshire_v0/verify_platform.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "platform/cheshire_v0/verify_platform.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.98,
+      "log": "reports/project_review_20261030/platform_cheshire_v0_verify_platform.py_opt_0.log",
+      "tail": "PLATFORM fresh PASS: source pin, host HAL/RV64 object; no CVA6 execution claim\n\nSTDERR:\n"
+    },
+    {
+      "label": "platform/cheshire_v0/verify_platform.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "platform/cheshire_v0/verify_platform.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.92,
+      "log": "reports/project_review_20261030/platform_cheshire_v0_verify_platform.py_opt_1.log",
+      "tail": "PLATFORM fresh PASS: source pin, host HAL/RV64 object; no CVA6 execution claim\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/platform_integration/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p4/platform_integration/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.42,
+      "log": "reports/project_review_20261030/p4_platform_integration_run_verification.py_opt_0.log",
+      "tail": "PLATFORM RTL PASS: 20 vectors, 7 HAL rejections, 2 physical-fence recovery cases, 200 trained networks/400 jobs, normal/-O; 3 RAMB36E2; Yosys 0 errors; 40-clock composed write-isolation proof; no CVA6 boot/DDR silicon/FPGA sign-off\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/platform_integration/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p4/platform_integration/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.36,
+      "log": "reports/project_review_20261030/p4_platform_integration_run_verification.py_opt_1.log",
+      "tail": "PLATFORM RTL PASS: 20 vectors, 7 HAL rejections, 2 physical-fence recovery cases, 200 trained networks/400 jobs, normal/-O; 3 RAMB36E2; Yosys 0 errors; 40-clock composed write-isolation proof; no CVA6 boot/DDR silicon/FPGA sign-off\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/soc_boot/run_verification.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "p4/soc_boot/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.45,
+      "log": "reports/project_review_20261030/p4_soc_boot_run_verification.py_opt_0.log",
+      "tail": "CPU RTL PASS: actual CVA6/Cheshire, 20 vectors, 7 HAL rejections, 2 forced target resets, 200 trained networks/400 GEMM jobs per mode, normal/-O; zero skips. VCU118 timing is a separate Vivado implementation gate.\n\nSTDERR:\n"
+    },
+    {
+      "label": "p4/soc_boot/run_verification.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "p4/soc_boot/run_verification.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.6,
+      "log": "reports/project_review_20261030/p4_soc_boot_run_verification.py_opt_1.log",
+      "tail": "CPU RTL PASS: actual CVA6/Cheshire, 20 vectors, 7 HAL rejections, 2 forced target resets, 200 trained networks/400 GEMM jobs per mode, normal/-O; zero skips. VCU118 timing is a separate Vivado implementation gate.\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/csr_width/verify.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/csr_width/verify.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.14,
+      "log": "reports/project_review_20261030/tools_csr_width_verify.py_opt_0.log",
+      "tail": "CSR lockstep PASS normal/-O: all 262144 legal tile/chunk triples, independent boundary/error oracle, same-edge START/snapshot, 1M arbitrary cycles per mode; no skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/csr_width/verify.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "tools/csr_width/verify.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.27,
+      "log": "reports/project_review_20261030/tools_csr_width_verify.py_opt_1.log",
+      "tail": "CSR lockstep PASS normal/-O: all 262144 legal tile/chunk triples, independent boundary/error oracle, same-edge START/snapshot, 1M arbitrary cycles per mode; no skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/csr_width/validate_followup.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/csr_width/validate_followup.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.23,
+      "log": "reports/project_review_20261030/tools_csr_width_validate_followup.py_opt_0.log",
+      "tail": "VALIDATION FOLLOWUP PASS normal/-O: directed buffer/address/allowlist boundaries, 4 seeds x 10000 jobs; actual post-change RTL/HAL/CPU regressions match current RTL, zero skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/csr_width/validate_followup.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "tools/csr_width/validate_followup.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.36,
+      "log": "reports/project_review_20261030/tools_csr_width_validate_followup.py_opt_1.log",
+      "tail": "VALIDATION FOLLOWUP PASS normal/-O: directed buffer/address/allowlist boundaries, 4 seeds x 10000 jobs; actual post-change RTL/HAL/CPU regressions match current RTL, zero skips\n\nSTDERR:\n"
+    },
+    {
+      "label": "tools/csr_width/publish.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/csr_width/publish.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.35,
+      "log": "reports/project_review_20261030/tools_csr_width_publish.py_opt_0.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py\", line 144, in <module>\n    else:check()\n         ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py\", line 135, in check\n    return check_current()\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/current_delivery.py\", line 114, in check\n    p.soc.check()\n    ~~~~~~~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py\", line 101, in check\n    require(load(fpga['path'])['status']==fpga['status'],'Full FPGA build status differs from its record')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py\", line 23, in require\n    if not ok: raise ValueError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: Full FPGA build status differs from its record\n"
+    },
+    {
+      "label": "tools/csr_width/publish.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "tools/csr_width/publish.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.71,
+      "log": "reports/project_review_20261030/tools_csr_width_publish.py_opt_1.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py\", line 144, in <module>\n    else:check()\n         ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/publish.py\", line 135, in check\n    return check_current()\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/csr_width/current_delivery.py\", line 114, in check\n    p.soc.check()\n    ~~~~~~~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py\", line 101, in check\n    require(load(fpga['path'])['status']==fpga['status'],'Full FPGA build status differs from its record')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/publish_soc_status.py\", line 23, in require\n    if not ok: raise ValueError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: Full FPGA build status differs from its record\n"
+    },
+    {
+      "label": "fpga/vcu118/verify_build.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "fpga/vcu118/verify_build.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.51,
+      "log": "reports/project_review_20261030/fpga_vcu118_verify_build.py_opt_0.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py\", line 252, in <module>\n    record() if args.record else check()\n                                 ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py\", line 210, in check\n    need(set(row.get('unsealed_streams',[]))==live_report_paths(),'Active attempt scope changed')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py\", line 20, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Active attempt scope changed\n"
+    },
+    {
+      "label": "fpga/vcu118/verify_build.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "fpga/vcu118/verify_build.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.65,
+      "log": "reports/project_review_20261030/fpga_vcu118_verify_build.py_opt_1.log",
+      "tail": "\nSTDERR:\nTraceback (most recent call last):\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py\", line 252, in <module>\n    record() if args.record else check()\n                                 ~~~~~^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/verify_build.py\", line 210, in check\n    need(set(row.get('unsealed_streams',[]))==live_report_paths(),'Active attempt scope changed')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/scripts/common.py\", line 20, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Active attempt scope changed\n"
+    },
+    {
+      "label": "fpga/vcu118/run_full_queue_build.py opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "fpga/vcu118/run_full_queue_build.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.64,
+      "log": "reports/project_review_20261030/fpga_vcu118_run_full_queue_build.py_opt_0.log",
+      "tail": "closure_queue_full TIMING_OR_COVERAGE_OPEN WNS -0.394 TNS -695.25 coverage {'no_clock': 0, 'constant_clock': 0, 'pulse_width_clock': 0, 'unconstrained_internal_endpoints': 0, 'no_input_delay': 1, 'no_output_delay': 1, 'multiple_clock': 0, 'generated_clocks': 0, 'loops': 0, 'partial_input_delay': 1, 'partial_output_delay': 0, 'latch_loops': 0}\n\nSTDERR:\n"
+    },
+    {
+      "label": "fpga/vcu118/run_full_queue_build.py opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "fpga/vcu118/run_full_queue_build.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.02,
+      "log": "reports/project_review_20261030/fpga_vcu118_run_full_queue_build.py_opt_1.log",
+      "tail": "closure_queue_full TIMING_OR_COVERAGE_OPEN WNS -0.394 TNS -695.25 coverage {'no_clock': 0, 'constant_clock': 0, 'pulse_width_clock': 0, 'unconstrained_internal_endpoints': 0, 'no_input_delay': 1, 'no_output_delay': 1, 'multiple_clock': 0, 'generated_clocks': 0, 'loops': 0, 'partial_input_delay': 1, 'partial_output_delay': 0, 'latch_loops': 0}\n\nSTDERR:\n"
+    },
+    {
+      "label": "fpga report_parser opt=0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "fpga/vcu118/tests/report_parser",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.43,
+      "log": "reports/project_review_20261030/fpga_report_parser_opt_0.log",
+      "tail": "ed (test_closure.ClosureRegression.test_unknown_source_drift_is_rejected) ... ok\ntest_unrecognized_generator_change_is_rejected (test_closure.ClosureRegression.test_unrecognized_generator_change_is_rejected) ... ok\ntest_changed_or_unpinned_calibration_elf_is_rejected (test_queue_continue.QueueContinuation.test_changed_or_unpinned_calibration_elf_is_rejected) ... ok\ntest_changed_overlay_is_rejected (test_queue_continue.QueueContinuation.test_changed_overlay_is_rejected) ... ok\ntest_changed_routed_checkpoint_is_rejected (test_queue_continue.QueueContinuation.test_changed_routed_checkpoint_is_rejected) ... ok\ntest_each_operation_selects_its_exact_sealed_checkpoint (test_queue_continue.QueueContinuation.test_each_operation_selects_its_exact_sealed_checkpoint) ... ok\ntest_generated_firmware_must_match_its_own_sealed_output (test_queue_continue.QueueContinuation.test_generated_firmware_must_match_its_own_sealed_output) ... ok\ntest_invalid_stage_is_rejected_before_parent_lookup (test_queue_continue.QueueContinuation.test_invalid_stage_is_rejected_before_parent_lookup) ... ok\ntest_matching_firmware_output_cannot_hide_a_conflicting_input_hash (test_queue_continue.QueueContinuation.test_matching_firmware_output_cannot_hide_a_conflicting_input_hash) ... ok\ntest_missing_or_changed_physopt_cannot_use_the_routed_sibling (test_queue_continue.QueueContinuation.test_missing_or_changed_physopt_cannot_use_the_routed_sibling) ... ok\ntest_only_pending_cut_candidate_is_eligible (test_queue_continue.QueueContinuation.test_only_pending_cut_candidate_is_eligible) ... ok\ntest_unsealed_parent_error_is_propagated (test_queue_continue.QueueContinuation.test_unsealed_parent_error_is_propagated) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 0.099s\n\nOK\n"
+    },
+    {
+      "label": "fpga report_parser opt=1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "fpga/vcu118/tests/report_parser",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.83,
+      "log": "reports/project_review_20261030/fpga_report_parser_opt_1.log",
+      "tail": "ed (test_closure.ClosureRegression.test_unknown_source_drift_is_rejected) ... ok\ntest_unrecognized_generator_change_is_rejected (test_closure.ClosureRegression.test_unrecognized_generator_change_is_rejected) ... ok\ntest_changed_or_unpinned_calibration_elf_is_rejected (test_queue_continue.QueueContinuation.test_changed_or_unpinned_calibration_elf_is_rejected) ... ok\ntest_changed_overlay_is_rejected (test_queue_continue.QueueContinuation.test_changed_overlay_is_rejected) ... ok\ntest_changed_routed_checkpoint_is_rejected (test_queue_continue.QueueContinuation.test_changed_routed_checkpoint_is_rejected) ... ok\ntest_each_operation_selects_its_exact_sealed_checkpoint (test_queue_continue.QueueContinuation.test_each_operation_selects_its_exact_sealed_checkpoint) ... ok\ntest_generated_firmware_must_match_its_own_sealed_output (test_queue_continue.QueueContinuation.test_generated_firmware_must_match_its_own_sealed_output) ... ok\ntest_invalid_stage_is_rejected_before_parent_lookup (test_queue_continue.QueueContinuation.test_invalid_stage_is_rejected_before_parent_lookup) ... ok\ntest_matching_firmware_output_cannot_hide_a_conflicting_input_hash (test_queue_continue.QueueContinuation.test_matching_firmware_output_cannot_hide_a_conflicting_input_hash) ... ok\ntest_missing_or_changed_physopt_cannot_use_the_routed_sibling (test_queue_continue.QueueContinuation.test_missing_or_changed_physopt_cannot_use_the_routed_sibling) ... ok\ntest_only_pending_cut_candidate_is_eligible (test_queue_continue.QueueContinuation.test_only_pending_cut_candidate_is_eligible) ... ok\ntest_unsealed_parent_error_is_propagated (test_queue_continue.QueueContinuation.test_unsealed_parent_error_is_propagated) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 0.118s\n\nOK\n"
+    },
+    {
+      "label": "ASIC summary",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "asic/summarize.py"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 232.1,
+      "log": "reports/project_review_20261030/ASIC_summary.log",
+      "tail": "0\",\n      \"finished_utc\": \"2026-10-29T04:07:24.550281+00:00\",\n      \"error\": \"physical source fingerprints are stale\"\n    },\n    \"streamout\": {\n      \"status\": \"STALE\",\n      \"record_sha256\": \"2f1ad6d4ccc6a0fab0b8023c119c2413e995de44b26fe934a7eacfb3c99b6701\",\n      \"started_utc\": \"2026-10-29T04:09:31.951170+00:00\",\n      \"finished_utc\": \"2026-10-29T04:09:44.729084+00:00\",\n      \"error\": \"physical source fingerprints are stale\"\n    },\n    \"postroute_timing\": {\n      \"status\": \"STALE\",\n      \"record_sha256\": \"55ce3b00e5334a4880e85ede90850fc1aa0f6887c6761d5482ede42b86851879\",\n      \"started_utc\": \"2026-10-29T04:09:39.469631+00:00\",\n      \"finished_utc\": \"2026-10-29T04:10:37.843452+00:00\",\n      \"error\": \"physical source fingerprints are stale\"\n    },\n    \"drc\": {\n      \"status\": \"STALE\",\n      \"record_sha256\": \"c91dd0fad2044b9562c7b97a96ed903bdca28ee7879d5ce43a887a2b6c99c78b\",\n      \"started_utc\": \"2026-10-29T06:39:32.217264+00:00\",\n      \"finished_utc\": \"2026-10-29T06:50:34.867716+00:00\",\n      \"error\": \"physical source fingerprints are stale\"\n    },\n    \"constant_endpoints\": {\n      \"status\": \"PASS\",\n      \"record_sha256\": \"c1bcf32d8c3c8d9b86e1b81f878c02e8f2226a5cbe485c5d95b97759b5f45630\",\n      \"reported_endpoints\": 89,\n      \"unresolved\": []\n    }\n  },\n  \"physical_signoff\": false,\n  \"tapeout_ready\": false,\n  \"open_gates\": [\n    \"Foundry PDK and real SRAM decision\",\n    \"RTL-netlist equivalence proof\",\n    \"DFT/ATPG and memory test\",\n    \"Reset/CDC/RDC and constraints review\",\n    \"Extracted multi-corner STA\",\n    \"Sign-off DRC/LVS/antenna/IR/EM\",\n    \"Activity-based workload power\"\n  ],\n  \"rtl_to_gds_execution_complete\": false,\n  \"typical_extracted_timing_met\": false,\n  \"educational_drc_clean\": false,\n  \"router_drc_clean\": false,\n  \"baseline_status\": \"OPEN\"\n}\n\nSTDERR:\n"
+    }
+  ]
+}

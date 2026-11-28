@@ -1,0 +1,22 @@
+{
+  "status": "FAIL",
+  "scope": "P3-01 independent functional oracle/vectors and installed Python/C evidence",
+  "vp_implemented": false,
+  "rtl_signoff": false,
+  "started_utc": "2026-10-18T08:40:00.793414+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "commands": [],
+  "baseline": {
+    "command": [
+      "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
+      "--run"
+    ],
+    "returncode": 1,
+    "log": "p3/01_golden_model_vectors/reports/p205_baseline.txt",
+    "log_sha256": "31019ac7cf57e3ccc6399dca0955fb06bb927104c0959dd244b4511323c04f31"
+  },
+  "error": "P2-05 baseline regression failed",
+  "finished_utc": "2026-10-18T08:40:07.352258+00:00"
+}

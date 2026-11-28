@@ -1,0 +1,43 @@
+{
+  "successful": true,
+  "shape_count": 32,
+  "tests_run": 0,
+  "skip_count": 0,
+  "test_ids": [],
+  "errors": 0,
+  "failures": 0,
+  "suite": "P103X",
+  "optimization": 1,
+  "started_utc": "2026-10-18T10:55:28.512861+00:00",
+  "finished_utc": "2026-10-18T10:55:28.868210+00:00",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "linux",
+  "log": "p1/03_scratchpad_dma/reports/P103X_optimized.txt",
+  "log_sha256": "a3184d73bdd0c1a99e70e728270afe4b67c880b50217c73b4c551a3bd1838603",
+  "command": [
+    "/usr/bin/python3",
+    "-O",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py",
+    "--worker",
+    "P103X",
+    "--out",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/03_scratchpad_dma/reports/P103X_optimized.json"
+  ],
+  "inputs": {
+    "p0/reference/model/npu_reference.py": "d8cd08b2af1500586e60ea56498185af5339afbd89e43a0e264bb9619fd4bfa0",
+    "p0/reference/model/v0_reference.py": "17fa21616759a2e675c40467ebdb5bd331f8a34434cd7bc95bf027e078819d2e",
+    "p0/reference/tests/test_npu_reference.py": "57c55bb0d68ae22cb06ab31fbb841f34adf2756258627988cbd04cb611cb60ca",
+    "p1/02_pe_array_dataflow/systolic_reference.py": "ddd392cc65dd81f64ee186f4e78385fe1baa33cac50ea7a54194605426d8664b",
+    "p1/03_scratchpad_dma/scratchpad_dma_reference.py": "b9bf2b1c288255bdc9aa93d2469dca6323e86435ed4bf4fc47eaa64b38d9a308",
+    "p1/03_scratchpad_dma/sync_parent_readmes.py": "347158b3808c6014dff5e8234515aa7ea8eccf88c345103472ea9602693fbdc2",
+    "p1/03_scratchpad_dma/test_against_p102.py": "0ec2fa6aba1ed3c2b1360f7aec62fbf3dc18e7da8b1ffbbbbcfc92f9dc8a1286",
+    "p1/03_scratchpad_dma/test_sync_parent_readmes.py": "f3a5c7f99ce1e9d074501ece68018a34943869ae19792b7eb090d518b93d472e",
+    "p1/04_control_csr_integration/controller_ddr_integration.py": "cfa6c159159a1530037f8fff0b6a927a79eb4f7218a2f172d0fc8f1ade158c2a",
+    "p1/04_control_csr_integration/controller_reference.py": "526b6b4c84e2e87bcb91facd1165ddfd5a30b86f55492a9ced4bff4527bad164",
+    "p1/04_control_csr_integration/test_against_p103.py": "413c2a4d13fdcc5d8cb0e4b22b75abf199126ecd4d4b67c19d02c6c5b8f503d3",
+    "p1/05_performance_has_review/performance_reference.py": "a6c61cf8e93d7ca3ca4d71f9298c17e08d53cce7ac082740685e890ec82c5823",
+    "p1/05_performance_has_review/tests/test_cross_stage.py": "47e74ebbe3d23f272a47bce00bd5162f2d46f3aa17e13d8f147062f21f3809fa",
+    "p1/05_performance_has_review/tests/test_performance.py": "22182a68e28fc7d40975b6c41f577ab869692c46173947d5616a3cc6b739de08",
+    "tools/cleanup/run_p1.py": "547b192aef7895afd61cc618d5f35724f60e21ca7a1b651c297dc780f8665224"
+  }
+}

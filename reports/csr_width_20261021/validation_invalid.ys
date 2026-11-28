@@ -1,0 +1,9 @@
+read_verilog -formal -sv /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/validation_invalid.sv
+prep -top csr_validation_equiv -flatten
+chformal -lower
+opt -full
+wreduce
+opt -full
+techmap
+opt -full
+sat -set-assumes -prove-asserts -verify -timeout 120 -show-inputs

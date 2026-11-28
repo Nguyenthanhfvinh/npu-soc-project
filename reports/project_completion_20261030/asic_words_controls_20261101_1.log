@@ -1,0 +1,56 @@
+test_accepts_distinct_pvt_with_same_logic (test_corner_models.CornerControls.test_accepts_distinct_pvt_with_same_logic) ... ok
+test_accepts_only_unused_physical_tap_difference (test_corner_models.CornerControls.test_accepts_only_unused_physical_tap_difference) ... ok
+test_ignores_comment_braces_and_decoy_cells (test_corner_models.CornerControls.test_ignores_comment_braces_and_decoy_cells) ... ok
+test_rejects_changed_combinational_function (test_corner_models.CornerControls.test_rejects_changed_combinational_function) ... ok
+test_rejects_changed_sequential_function (test_corner_models.CornerControls.test_rejects_changed_sequential_function) ... ok
+test_rejects_missing_routed_cell (test_corner_models.CornerControls.test_rejects_missing_routed_cell) ... ok
+test_rejects_relabeled_typical_as_fast (test_corner_models.CornerControls.test_rejects_relabeled_typical_as_fast) ... ok
+test_rejects_typical_characterization_change (test_corner_models.CornerControls.test_rejects_typical_characterization_change) ... ok
+test_connected_ground_is_rejected (test_empty_ground_net.EmptyGroundControls.test_connected_ground_is_rejected) ... ok
+test_empty_ground_is_removed (test_empty_ground_net.EmptyGroundControls.test_empty_ground_is_removed) ... ok
+test_ground_with_wire_is_rejected (test_empty_ground_net.EmptyGroundControls.test_ground_with_wire_is_rejected) ... ok
+test_missing_ground_is_a_noop (test_empty_ground_net.EmptyGroundControls.test_missing_ground_is_a_noop) ... ok
+test_signal_net_is_rejected (test_empty_ground_net.EmptyGroundControls.test_signal_net_is_rejected) ... ok
+test_accepts_equivalent_reencoded_state_chain (test_equivalence_controls.EquivalenceControls.test_accepts_equivalent_reencoded_state_chain) ... ok
+test_accepts_identical_sequential_logic (test_equivalence_controls.EquivalenceControls.test_accepts_identical_sequential_logic) ... ok
+test_rejects_corruption_in_reencoded_state_chain (test_equivalence_controls.EquivalenceControls.test_rejects_corruption_in_reencoded_state_chain) ... ok
+test_rejects_corruption_of_the_other_partition (test_equivalence_controls.EquivalenceControls.test_rejects_corruption_of_the_other_partition) ... ok
+test_rejects_empty_or_oversized_partition (test_equivalence_controls.EquivalenceControls.test_rejects_empty_or_oversized_partition) ... ok
+test_rejects_inverted_next_state (test_equivalence_controls.EquivalenceControls.test_rejects_inverted_next_state) ... ok
+test_amends_combinational_outputs_but_preserves_registered_outputs (test_eqy_boundaries.BoundaryTests.test_amends_combinational_outputs_but_preserves_registered_outputs) ... ok
+test_binds_only_overlapping_top_outputs (test_eqy_boundaries.BoundaryTests.test_binds_only_overlapping_top_outputs) ... ok
+test_excludes_reencoded_combinational_alias (test_eqy_boundaries.BoundaryTests.test_excludes_reencoded_combinational_alias) ... ok
+test_keeps_wide_state_if_no_smaller_alias_exists (test_eqy_boundaries.BoundaryTests.test_keeps_wide_state_if_no_smaller_alias_exists) ... ok
+test_never_cuts_a_top_output_state_alias_again (test_eqy_boundaries.BoundaryTests.test_never_cuts_a_top_output_state_alias_again) ... ok
+test_prefers_lane_registers_to_a_wide_bus_alias (test_eqy_boundaries.BoundaryTests.test_prefers_lane_registers_to_a_wide_bus_alias) ... ok
+test_regex_escapes_array_identifiers_and_disables_other_matches (test_eqy_boundaries.BoundaryTests.test_regex_escapes_array_identifiers_and_disables_other_matches) ... ok
+test_rejects_missing_top_output (test_eqy_boundaries.BoundaryTests.test_rejects_missing_top_output) ... ok
+test_retains_primary_input_control_definitions_in_consumers (test_eqy_boundaries.BoundaryTests.test_retains_primary_input_control_definitions_in_consumers) ... ok
+test_retains_unknown_output_definition_and_its_proof_obligation (test_eqy_boundaries.BoundaryTests.test_retains_unknown_output_definition_and_its_proof_obligation) ... ok
+test_selects_only_common_state_and_all_ports (test_eqy_boundaries.BoundaryTests.test_selects_only_common_state_and_all_ports) ... ok
+test_accepts_equivalent_reencoded_state (test_eqy_controls.EqyControls.test_accepts_equivalent_reencoded_state) ... ok
+test_accepts_matching_constant_output (test_eqy_controls.EqyControls.test_accepts_matching_constant_output) ... ok
+test_accepts_separately_proved_array_words (test_eqy_controls.EqyControls.test_accepts_separately_proved_array_words) ... ok
+test_accepts_state_decode_with_registered_gate_alias (test_eqy_controls.EqyControls.test_accepts_state_decode_with_registered_gate_alias) ... ok
+test_amended_partitions_reject_corrupted_recoding (test_eqy_controls.EqyControls.test_amended_partitions_reject_corrupted_recoding) ... ok
+test_preserves_aliased_outputs_and_nested_reset (test_eqy_controls.EqyControls.test_preserves_aliased_outputs_and_nested_reset) ... ok
+test_preserves_input_dependent_control_decode (test_eqy_controls.EqyControls.test_preserves_input_dependent_control_decode) ... ok
+test_rejects_combinational_inversion_with_trace (test_eqy_controls.EqyControls.test_rejects_combinational_inversion_with_trace) ... ok
+test_rejects_corrupted_array_word_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_array_word_with_trace) ... ok
+test_rejects_corrupted_constant_output_with_native_counterexample (test_eqy_controls.EqyControls.test_rejects_corrupted_constant_output_with_native_counterexample) ... ok
+test_rejects_corrupted_input_dependent_decode (test_eqy_controls.EqyControls.test_rejects_corrupted_input_dependent_decode) ... ok
+test_rejects_corrupted_nested_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_nested_reset_with_trace) ... ok
+test_rejects_corrupted_next_state_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_next_state_with_trace) ... ok
+test_rejects_corrupted_registered_gate_alias (test_eqy_controls.EqyControls.test_rejects_corrupted_registered_gate_alias) ... ok
+test_rejects_corrupted_reset_with_trace (test_eqy_controls.EqyControls.test_rejects_corrupted_reset_with_trace) ... ok
+test_state_boundaries_preserve_correlated_recoding (test_eqy_controls.EqyControls.test_state_boundaries_preserve_correlated_recoding) ... ok
+test_detects_edit_even_with_restored_mtime (test_evidence_hash_cache.EvidenceHashCacheTests.test_detects_edit_even_with_restored_mtime) ... ok
+test_refuses_file_changing_during_hash (test_evidence_hash_cache.EvidenceHashCacheTests.test_refuses_file_changing_during_hash) ... ok
+test_rehashes_edited_file (test_evidence_hash_cache.EvidenceHashCacheTests.test_rehashes_edited_file) ... ok
+test_reuses_unchanged_file_without_rehashing (test_evidence_hash_cache.EvidenceHashCacheTests.test_reuses_unchanged_file_without_rehashing) ... ok
+test_pruned_inventory_matches_original_for_every_stage (test_evidence_hash_cache.SourceInventoryTests.test_pruned_inventory_matches_original_for_every_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 24.582s
+
+OK

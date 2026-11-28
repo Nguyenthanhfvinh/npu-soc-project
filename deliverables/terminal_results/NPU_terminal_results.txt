@@ -1,0 +1,55 @@
+﻿NPU terminal results | Saved simulation and board runs, November 2026
+
+1. Questa RTL simulation
+fpga/zedboard/sim/questa/build_run.log
+# SVA_TOTAL=132
+# SVA_FAILS=0
+# XCHECK PASS: 0 X/Z events over 4376 checked cycles
+# End time: 12:55:56 on Nov 19,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+
+2. Vivado post-route timing and bitstream
+fpga/zedboard/reports/soc_100mhz/vivado.log
+INFO: [Route 35-20] Post Routing Timing Summary | WNS=0.533  | TNS=0.000  | WHS=0.035  | THS=0.000  |
+write_bitstream completed successfully
+
+3. ZedBoard self-test
+fpga/zedboard/reports/board_run/selftest_20261120_162450/uart.log
+        IRQs handled: 3 (expect 3)
+  [PASS] one IRQ per job (2 OK + 1 error)
+
+========================================================================
+SELFTEST SUMMARY: 185 passed, 0 failed, 185 total | SLVERR aborts caught: 43 | 6347 ms
+SELFTEST RESULT : PASS
+========================================================================
+
+4. GEMM benchmark on ZedBoard
+fpga/zedboard/reports/board_run/20261120_143908/uart.log
+=== [1] PURE GEMM BENCHMARK (ARM Cortex-A9 i-k-j vs ZedBoard 100 MHz NPU) ===
+NPU v1 = ABI 1.0 DMA | NPU v2 = OPT_DMA_PIPE+OPT_TRIM_K (supported by this bitstream)
+Shape (MxNxK)   | CPU (us) | NPU v1 (us) | v1 PL Cyc | NPU v2 (us) | v2 PL Cyc | v1 Spd  | v2 Spd
+----------------+----------+-------------+-----------+-------------+-----------+---------+--------
+ 16x 16x 64     |      181 |       24.98 |      2498 |       16.75 |      1675 |    7.25x |   10.81x
+ 64x 64x 64     |     3353 |      399.09 |     39909 |      268.54 |     26854 |    8.40x |   12.48x
+128x128x128     |    26215 |     2430.86 |    243086 |     1552.51 |    155251 |   10.78x |   16.88x
+256x256x256     |   253652 |    16408.46 |   1640846 |     9984.19 |    998419 |   15.45x |   25.40x
+
+5. MNIST batch execution
+fpga/zedboard/reports/board_run/demo_20261120_144217_board/xsdb_demo.log
+DEMO_READY fw=0x00010000 pl_clk_hz=100000000 max_images=2048 dma_opts=0xC
+DONE status=0 processed=1000 batch_us=3519789 npu_rc=0
+DONE status=0 processed=1000 batch_us=3521974 npu_rc=0
+DONE status=0 processed=1000 batch_us=3518447 npu_rc=0
+DONE status=0 processed=1000 batch_us=3521588 npu_rc=0
+DONE status=0 processed=1000 batch_us=3522024 npu_rc=0
+DONE status=0 processed=1000 batch_us=3523641 npu_rc=0
+DONE status=0 processed=1000 batch_us=3520609 npu_rc=0
+DONE status=0 processed=1000 batch_us=3522438 npu_rc=0
+DONE status=0 processed=1000 batch_us=3520273 npu_rc=0
+DONE status=0 processed=1000 batch_us=3520206 npu_rc=0
+BYE
+
+MNIST inference on ZedBoard (10,000 images, turbo, 100 MHz)
+Model | Accuracy | Bit-exact vs CPU | CPU us/image | CPU+NPU us/image | Network speedup
+MLP   |   97.45% | 10000/10000 | 1519.86 | 390.75 | 3.89x
+CNN   |   97.59% | 10000/10000 | 904.03 | 654.25 | 1.38x

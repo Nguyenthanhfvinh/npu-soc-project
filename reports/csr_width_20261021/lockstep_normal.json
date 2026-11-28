@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "cycle_checks": 4443455,
+  "directed_jobs": 264881,
+  "accepted_jobs": 136756,
+  "rejected_jobs": 128125,
+  "exhaustive_tile_chunk_triples": 262144,
+  "random_cycles": 1000000,
+  "seed": 1129534001,
+  "assertions_enabled": true,
+  "optimization": 0,
+  "started_utc": "2026-10-21T16:52:17.479669+00:00",
+  "finished_utc": "2026-10-21T16:52:18.661945+00:00",
+  "skip_count": 0
+}

@@ -1,0 +1,87 @@
+rtl source/artifact integrity PASS
+synthesis source/artifact integrity PASS
+gate source/artifact integrity PASS
+{
+  "checked_utc": "2026-10-30T01:31:23.156986+00:00",
+  "scope": "NPU IP educational Nangate45 standard-cell memory baseline",
+  "stages": {
+    "rtl": {
+      "status": "PASS",
+      "record_sha256": "e99161fb49714bdb4087870cfcd46ef5811b2676b380c3e82f16689d0a596c32",
+      "started_utc": "2026-10-29T02:52:54.520369+00:00",
+      "finished_utc": "2026-10-29T02:56:59.151534+00:00"
+    },
+    "synthesis": {
+      "status": "PASS",
+      "record_sha256": "7c76ac03f4b17dd9762950a75e55c640b5d3dbca2cb6f59daa6d3787633ba4dc",
+      "started_utc": "2026-10-29T02:52:54.518245+00:00",
+      "finished_utc": "2026-10-29T02:54:02.466719+00:00",
+      "metrics": {
+        "cell_count": 103413,
+        "cell_area_um2": 186518.934,
+        "memory_implementation": "standard-cell flip-flops and muxes; 1280 bytes logical scratchpad",
+        "corner": "Nangate45 typical",
+        "clock_target_ns": 10.0,
+        "timing_status": "NOT_MEASURED_BY_SYNTHESIS"
+      }
+    },
+    "gate": {
+      "status": "PASS",
+      "record_sha256": "3911698922f2c1a364da83bda7374f786c5b6f4e9c2290f4a1cc25b14999e18f",
+      "started_utc": "2026-10-29T02:54:10.525701+00:00",
+      "finished_utc": "2026-10-29T03:00:49.473131+00:00"
+    },
+    "physical": {
+      "status": "STALE",
+      "record_sha256": "a812067d7cfee776d9f98fcb6bba576e84382220e334a226afce8478595845e6",
+      "started_utc": "2026-10-29T04:05:02.961189+00:00",
+      "finished_utc": "2026-10-29T04:07:24.550281+00:00",
+      "error": "physical source fingerprints are stale"
+    },
+    "streamout": {
+      "status": "STALE",
+      "record_sha256": "2f1ad6d4ccc6a0fab0b8023c119c2413e995de44b26fe934a7eacfb3c99b6701",
+      "started_utc": "2026-10-29T04:09:31.951170+00:00",
+      "finished_utc": "2026-10-29T04:09:44.729084+00:00",
+      "error": "physical source fingerprints are stale"
+    },
+    "postroute_timing": {
+      "status": "STALE",
+      "record_sha256": "55ce3b00e5334a4880e85ede90850fc1aa0f6887c6761d5482ede42b86851879",
+      "started_utc": "2026-10-29T04:09:39.469631+00:00",
+      "finished_utc": "2026-10-29T04:10:37.843452+00:00",
+      "error": "physical source fingerprints are stale"
+    },
+    "drc": {
+      "status": "STALE",
+      "record_sha256": "c91dd0fad2044b9562c7b97a96ed903bdca28ee7879d5ce43a887a2b6c99c78b",
+      "started_utc": "2026-10-29T06:39:32.217264+00:00",
+      "finished_utc": "2026-10-29T06:50:34.867716+00:00",
+      "error": "physical source fingerprints are stale"
+    },
+    "constant_endpoints": {
+      "status": "PASS",
+      "record_sha256": "c1bcf32d8c3c8d9b86e1b81f878c02e8f2226a5cbe485c5d95b97759b5f45630",
+      "reported_endpoints": 89,
+      "unresolved": []
+    }
+  },
+  "physical_signoff": false,
+  "tapeout_ready": false,
+  "open_gates": [
+    "Foundry PDK and real SRAM decision",
+    "RTL-netlist equivalence proof",
+    "DFT/ATPG and memory test",
+    "Reset/CDC/RDC and constraints review",
+    "Extracted multi-corner STA",
+    "Sign-off DRC/LVS/antenna/IR/EM",
+    "Activity-based workload power"
+  ],
+  "rtl_to_gds_execution_complete": false,
+  "typical_extracted_timing_met": false,
+  "educational_drc_clean": false,
+  "router_drc_clean": false,
+  "baseline_status": "OPEN"
+}
+
+STDERR:

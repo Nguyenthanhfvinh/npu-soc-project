@@ -1,0 +1,5 @@
+PROGRESS|Kiểm model INT8 và tạo kết quả chuẩn
+PROGRESS|Biên dịch firmware RISC-V -O2
+PROGRESS|Chạy CPU CVA6 tự tính toàn mạng
+PROGRESS|Chạy CVA6 + NPU tính toàn mạng
+PROGRESS|PASS: CPU và NPU khớp cả 5 tensor; đã đo toàn mạng

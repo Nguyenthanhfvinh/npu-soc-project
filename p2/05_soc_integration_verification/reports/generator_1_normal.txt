@@ -1,0 +1,6 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/03_axi_dma/generate_reports.py --check
+Return code: 0
+STDOUT:
+P2-03 report verified
+
+STDERR:

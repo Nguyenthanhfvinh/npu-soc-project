@@ -1,0 +1,39 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P104', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p1/04_control_csr_integration/reports/P104_normal.json']
+Started UTC: 2026-10-18T10:55:28.902718+00:00
+Finished UTC: 2026-10-18T10:55:29.032295+00:00
+Return code: 0
+test_1024x1x1_accepted (cleanup_P104.ControllerTests.test_1024x1x1_accepted) ... ok
+test_64_bit_address_config (cleanup_P104.ControllerTests.test_64_bit_address_config) ... ok
+test_address_overflow (cleanup_P104.ControllerTests.test_address_overflow) ... ok
+test_axi_read_error (cleanup_P104.ControllerTests.test_axi_read_error) ... ok
+test_axi_write_error (cleanup_P104.ControllerTests.test_axi_write_error) ... ok
+test_bad_align (cleanup_P104.ControllerTests.test_bad_align) ... ok
+test_cnn_convolution_shape_676x8x9 (cleanup_P104.ControllerTests.test_cnn_convolution_shape_676x8x9) ... ok
+test_collector_error (cleanup_P104.ControllerTests.test_collector_error) ... ok
+test_command_plan_safety_cap (cleanup_P104.ControllerTests.test_command_plan_safety_cap) ... ok
+test_error_ack_rearm (cleanup_P104.ControllerTests.test_error_ack_rearm) ... ok
+test_fault_bad_dimensions (cleanup_P104.ControllerTests.test_fault_bad_dimensions) ... ok
+test_hard_reset_id_and_defaults (cleanup_P104.ControllerTests.test_hard_reset_id_and_defaults) ... ok
+test_illegal_mmio_and_readonly (cleanup_P104.ControllerTests.test_illegal_mmio_and_readonly) ... ok
+test_invalid_value_types (cleanup_P104.ControllerTests.test_invalid_value_types) ... ok
+test_irq_mask_and_w1c (cleanup_P104.ControllerTests.test_irq_mask_and_w1c) ... ok
+test_job_plan_shape_matches_p103 (cleanup_P104.ControllerTests.test_job_plan_shape_matches_p103) ... ok
+test_max_k (cleanup_P104.ControllerTests.test_max_k) ... ok
+test_mn_upper_limit (cleanup_P104.ControllerTests.test_mn_upper_limit) ... ok
+test_no_irq_on_busy_reject (cleanup_P104.ControllerTests.test_no_irq_on_busy_reject) ... ok
+test_no_second_start_while_busy (cleanup_P104.ControllerTests.test_no_second_start_while_busy) ... ok
+test_no_start_before_ack (cleanup_P104.ControllerTests.test_no_start_before_ack) ... ok
+test_out_of_order_event_rejected (cleanup_P104.ControllerTests.test_out_of_order_event_rejected) ... ok
+test_overlap (cleanup_P104.ControllerTests.test_overlap) ... ok
+test_soft_reset_busy_waits_active_operation (cleanup_P104.ControllerTests.test_soft_reset_busy_waits_active_operation) ... ok
+test_soft_reset_during_write_waits_bresp (cleanup_P104.ControllerTests.test_soft_reset_during_write_waits_bresp) ... ok
+test_soft_reset_idle_clears_registers (cleanup_P104.ControllerTests.test_soft_reset_idle_clears_registers) ... ok
+test_success_requires_last_bresp (cleanup_P104.ControllerTests.test_success_requires_last_bresp) ... ok
+test_write_config_while_busy_rejected (cleanup_P104.ControllerTests.test_write_config_while_busy_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.003s
+
+OK
+
+STDERR:

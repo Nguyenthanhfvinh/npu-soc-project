@@ -1,0 +1,28 @@
+{
+  "version": "P3-02-V0-R0",
+  "status": "user-approved software profile",
+  "approval": "reviewed profile and synthetic + P3-01 LCG32 selected by user on 2026-10-18",
+  "provenance": "synthetic functional fixtures; no trained model/accuracy claim",
+  "zero_point": 0,
+  "weight_range": [
+    -127,
+    127
+  ],
+  "activation_range": [
+    -128,
+    127
+  ],
+  "bias_abs_max": 1073741824,
+  "rounding": "half_away_from_zero",
+  "scale_mode": "per_tensor",
+  "logits": "biased_int32_no_requant",
+  "argmax_tie": "lowest_index",
+  "prng": {
+    "name": "LCG32",
+    "multiplier": 1664525,
+    "increment": 1013904223,
+    "modulus_bits": 32,
+    "output": "updated_state >> 24"
+  },
+  "pixel_adapter": "validate uint8 then shift right 1; INT8 artifact input is not converted again"
+}

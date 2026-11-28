@@ -1,0 +1,268 @@
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:77:3: Cell pin connected by name with empty reference: 'arsize_o'
+   77 |  .arsize_o(),
+      |   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.032
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:78:3: Cell pin connected by name with empty reference: 'awsize_o'
+   78 |  .awsize_o(),
+      |   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:79:3: Cell pin connected by name with empty reference: 'arburst_o'
+   79 |  .arburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:80:3: Cell pin connected by name with empty reference: 'awburst_o'
+   80 |  .awburst_o(),
+      |   ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:81:3: Cell pin connected by name with empty reference: 'arid_o'
+   81 |  .arid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:82:3: Cell pin connected by name with empty reference: 'awid_o'
+   82 |  .awid_o(),
+      |   ^~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:83:3: Cell pin connected by name with empty reference: 'mon_stage_valid_o'
+   83 |  .mon_stage_valid_o(),
+      |   ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:84:3: Cell pin connected by name with empty reference: 'mon_stage_accept_o'
+   84 |  .mon_stage_accept_o(),
+      |   ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:85:3: Cell pin connected by name with empty reference: 'mon_kind_o'
+   85 |  .mon_kind_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:86:3: Cell pin connected by name with empty reference: 'mon_tile_o'
+   86 |  .mon_tile_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:87:3: Cell pin connected by name with empty reference: 'mon_chunk_o'
+   87 |  .mon_chunk_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:88:3: Cell pin connected by name with empty reference: 'mon_index_o'
+   88 |  .mon_index_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:89:3: Cell pin connected by name with empty reference: 'mon_job_id_o'
+   89 |  .mon_job_id_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:90:3: Cell pin connected by name with empty reference: 'mon_addr_o'
+   90 |  .mon_addr_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:91:3: Cell pin connected by name with empty reference: 'mon_bytes_o'
+   91 |  .mon_bytes_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:92:3: Cell pin connected by name with empty reference: 'mon_rows_o'
+   92 |  .mon_rows_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:93:3: Cell pin connected by name with empty reference: 'mon_cols_o'
+   93 |  .mon_cols_o(),
+      |   ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:94:3: Cell pin connected by name with empty reference: 'mon_valid_k_o'
+   94 |  .mon_valid_k_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:95:3: Cell pin connected by name with empty reference: 'mon_clear_o'
+   95 |  .mon_clear_o(),
+      |   ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:96:3: Cell pin connected by name with empty reference: 'mon_last_k_o'
+   96 |  .mon_last_k_o(),
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:97:3: Cell pin connected by name with empty reference: 'mon_last_tile_o'
+   97 |  .mon_last_tile_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:98:3: Cell pin connected by name with empty reference: 'mon_protocol_fault_o'
+   98 |  .mon_protocol_fault_o(),
+      |   ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:99:3: Cell pin connected by name with empty reference: 'mon_job_done_o'
+   99 |  .mon_job_done_o(),
+      |   ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:100:3: Cell pin connected by name with empty reference: 'mon_irqstatus_o'
+  100 |  .mon_irqstatus_o(),
+      |   ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:101:3: Cell pin connected by name with empty reference: 'mon_irqmask_o'
+  101 |  .mon_irqmask_o(),
+      |   ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:102:3: Cell pin connected by name with empty reference: 'mon_reject_o'
+  102 |  .mon_reject_o());
+      |   ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:6: Cell pin connected by name with empty reference: 'CASDOUTA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:18: Cell pin connected by name with empty reference: 'CASDOUTB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                  ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:30: Cell pin connected by name with empty reference: 'CASDOUTPA'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                              ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:43: Cell pin connected by name with empty reference: 'CASDOUTPB'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                           ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:56: Cell pin connected by name with empty reference: 'CASOUTDBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                        ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:20:73: Cell pin connected by name with empty reference: 'CASOUTSBITERR'
+   20 |     .CASDOUTA(),.CASDOUTB(),.CASDOUTPA(),.CASDOUTPB(),.CASOUTDBITERR(),.CASOUTSBITERR(),
+      |                                                                         ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:6: Cell pin connected by name with empty reference: 'DBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |      ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:17: Cell pin connected by name with empty reference: 'SBITERR'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                 ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:28: Cell pin connected by name with empty reference: 'DOUTPADOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                            ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:43: Cell pin connected by name with empty reference: 'DOUTPBDOUTP'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                           ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:58: Cell pin connected by name with empty reference: 'ECCPARITY'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                          ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:21:71: Cell pin connected by name with empty reference: 'RDADDRECC'
+   21 |     .DBITERR(),.SBITERR(),.DOUTPADOUTP(),.DOUTPBDOUTP(),.ECCPARITY(),.RDADDRECC());
+      |                                                                       ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:42:48: Cell pin connected by name with empty reference: 'ready_o'
+   42 |   .wdata_i(csr_wdata_i),.wstrb_i(csr_wstrb_i),.ready_o(),.error_o(npu_error),.rdata_o(npu_rdata),
+      |                                                ^~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:57:26: Cell pin connected by name with empty reference: 'hold_o'
+   57 |   .owner_o(mon_owner_o),.hold_o(),.stage_advance_o(stage_advance),.job_done_o(job_done),.job_error_o(job_error),
+      |                          ^~~~~~
+%Warning-DECLFILENAME: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: Filename 'RAMB36E2_verilator' does not match MODULE name: 'RAMB36E2'
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_array (
+      |        ^~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_dma.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_axi_dma (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_axi_isolation.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_axi_isolation (
+      |        ^~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_collector.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_collector (
+      |        ^~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_compute.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_compute (
+      |        ^~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_controller.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_controller (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_csr.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_csr #(parameter logic [63:0] BASE=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_ddr_commit_fence.sv:4:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | module npu_ddr_commit_fence (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_isolation_guard.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_isolation_guard #(parameter logic [63:0] BASE=64'h1000) (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_pe.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_pe (
+      |        ^~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_platform_wrapper.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_platform_wrapper #(parameter integer SRAM_TECH=1) (
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_scratchpad.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_scratchpad #(parameter integer WORDS=64,parameter integer AW=$clog2(WORDS),parameter integer TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_skew (
+      |        ^~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_sram_macro.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    3 | module npu_sram_macro #(parameter integer WORDS=64, AW=$clog2(WORDS), TECH=0) (
+      |        ^~~~~~~~~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_top.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BASE=64'h1000,parameter integer SRAM_TECH=0) (
+      |        ^~~~~~~
+                       /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:45:8: ... Location of module with timescale
+   45 | module RAMB36E2 #(
+      |        ^~~~~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:10:13: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   10 |    if(c==0) begin assign ax=a_i[r*8+:8];assign avx=av_i[r];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:11:9: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   11 |    else begin assign ax=ap[(r*8+c-1)*8+:8];assign avx=av[r*8+c-1];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:12:13: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                            : ... Suggest assign a label with 'begin : gen_<label_name>'
+   12 |    if(r==0) begin assign bx=b_i[c*8+:8];assign bvx=bv_i[c];end
+      |             ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_array.sv:13:9: Unnamed generate block 'genblk2' (IEEE 1800-2023 27.6)
+                                                                                           : ... Suggest assign a label with 'begin : gen_<label_name>'
+   13 |    else begin assign bx=bp[((r-1)*8+c)*8+:8];assign bvx=bv[(r-1)*8+c];end
+      |         ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:7:15: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                          : ... Suggest assign a label with 'begin : gen_<label_name>'
+    7 |   if(lane==0) begin assign data_o[7:0]=data_i[7:0];assign valid_o[0]=valid_i && lanes_i>0;end
+      |               ^~~~~
+%Warning-GENUNNAMED: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/rtl/npu_skew.sv:8:8: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)
+                                                                                         : ... Suggest assign a label with 'begin : gen_<label_name>'
+    8 |   else begin
+      |        ^~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1142:10: Declaration of signal hides declaration in upper scope: 'encode'
+ 1142 |    input encode,
+      |          ^~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:960:14: ... Location of original declaration
+  960 |   localparam encode = 1'b1;
+      |              ^~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1227:16: Declaration of signal hides declaration in upper scope: 'error_bit'
+ 1227 |    input [6:0] error_bit,
+      |                ^~~~~~~~~
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1011:13: ... Location of original declaration
+ 1011 |   reg [6:0] error_bit = 7'b0;
+      |             ^~~~~~~~~
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1266:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1266 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Warning-VARHIDDEN: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:1312:9: Declaration of signal hides declaration in upper scope: 'i'
+ 1312 | integer i;
+      |         ^
+                    /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:975:11: ... Location of original declaration
+  975 |   integer i=0;
+      |           ^
+%Error: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/RAMB36E2_verilator.v:595:18: Can't find definition of scope/variable: 'glbl'
+                                                                                                         : ... Suggested alternative: 'glblGSR'
+  595 |   wire glblGSR = glbl.GSR || INIT_MEM;
+      |                  ^~~~
+%Error: Exiting due to 1 error(s)

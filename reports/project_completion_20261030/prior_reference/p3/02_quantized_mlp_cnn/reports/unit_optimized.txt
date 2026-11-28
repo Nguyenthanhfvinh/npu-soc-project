@@ -1,0 +1,55 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/run_verification.py --worker
+Return code: 0
+Started UTC: 2026-10-18T11:09:07.898647+00:00
+Finished UTC: 2026-10-18T11:09:51.898094+00:00
+STDOUT:
+test_all_expected_tensors_match_frozen_golden (test_artifacts.ArtifactTests.test_all_expected_tensors_match_frozen_golden) ... ok
+test_artifact_paths_and_unknown_cases_rejected (test_artifacts.ArtifactTests.test_artifact_paths_and_unknown_cases_rejected) ... ok
+test_corrupt_binary_and_metadata_rejected (test_artifacts.ArtifactTests.test_corrupt_binary_and_metadata_rejected) ... ok
+test_every_artifact_byte_reproduces (test_artifacts.ArtifactTests.test_every_artifact_byte_reproduces) ... ok
+test_fixed_coefficients_and_nondegenerate_distribution (test_artifacts.ArtifactTests.test_fixed_coefficients_and_nondegenerate_distribution) ... ok
+test_float_diagnostic_is_separate_from_integer_acceptance (test_artifacts.ArtifactTests.test_float_diagnostic_is_separate_from_integer_acceptance) ... ok
+test_golden_and_cpu_code_have_separate_dependencies (test_artifacts.ArtifactTests.test_golden_and_cpu_code_have_separate_dependencies) ... ok
+test_host_c11_arrays_compile_and_match_binary_fnv (test_artifacts.ArtifactTests.test_host_c11_arrays_compile_and_match_binary_fnv) ... ok
+test_lcg32_matches_p301_high_byte_stream (test_artifacts.ArtifactTests.test_lcg32_matches_p301_high_byte_stream) ... ok
+test_missing_extra_and_readonly_check_behavior (test_artifacts.ArtifactTests.test_missing_extra_and_readonly_check_behavior) ... ok
+test_mlp_batch13_distinct_rows_and_first_row_consistency (test_artifacts.ArtifactTests.test_mlp_batch13_distinct_rows_and_first_row_consistency) ... ok
+test_parameter_schema_bias_weight_scale_and_input_checks (test_artifacts.ArtifactTests.test_parameter_schema_bias_weight_scale_and_input_checks) ... ok
+test_profile_matches_user_approved_choices (test_artifacts.ArtifactTests.test_profile_matches_user_approved_choices) ... ok
+test_repeat_generation_in_two_owned_temp_directories (test_artifacts.ArtifactTests.test_repeat_generation_in_two_owned_temp_directories) ... ok
+test_strict_json_rejects_floats_and_duplicate_keys (test_artifacts.ArtifactTests.test_strict_json_rejects_floats_and_duplicate_keys) ... ok
+test_actual_packed_c_decode_rejects_nonzero_padding (test_networks.NetworkTests.test_actual_packed_c_decode_rejects_nonzero_padding) ... ok
+test_artifact_int8_input_is_not_pixel_converted_twice (test_networks.NetworkTests.test_artifact_int8_input_is_not_pixel_converted_twice) ... ok
+test_comparator_checks_intermediate_shape_dtype_and_value (test_networks.NetworkTests.test_comparator_checks_intermediate_shape_dtype_and_value) ... ok
+test_cpu_second_layer_input_is_actual_relu_not_expected_injection (test_networks.NetworkTests.test_cpu_second_layer_input_is_actual_relu_not_expected_injection) ... ok
+test_final_logits_are_not_requantized (test_networks.NetworkTests.test_final_logits_are_not_requantized) ... ok
+test_zero_input_zero_bias_network_uses_actual_engines (test_networks.NetworkTests.test_zero_input_zero_bias_network_uses_actual_engines) ... ok
+test_argmax_tie_per_sample_and_int32_extremes (test_operators.OperatorTests.test_argmax_tie_per_sample_and_int32_extremes) ... ok
+test_bias_broadcast_zero_and_signed_bounds (test_operators.OperatorTests.test_bias_broadcast_zero_and_signed_bounds) ... ok
+test_bias_out_of_profile_does_not_wrap (test_operators.OperatorTests.test_bias_out_of_profile_does_not_wrap) ... ok
+test_flatten_cpu_copy_preserves_nhwc_sequence (test_operators.OperatorTests.test_flatten_cpu_copy_preserves_nhwc_sequence) ... ok
+test_im2col_coordinate_order_multichannel_hand_vector (test_operators.OperatorTests.test_im2col_coordinate_order_multichannel_hand_vector) ... ok
+test_im2col_invalid_dimensions_and_data (test_operators.OperatorTests.test_im2col_invalid_dimensions_and_data) ... ok
+test_native_bias_preflight_preserves_output_on_error (test_operators.OperatorTests.test_native_bias_preflight_preserves_output_on_error) ... ok
+test_network_weights_restrict_profile_not_core (test_operators.OperatorTests.test_network_weights_restrict_profile_not_core) ... ok
+test_pixel_adapter_all_uint8_values_and_invalid (test_operators.OperatorTests.test_pixel_adapter_all_uint8_values_and_invalid) ... ok
+test_pool_bad_shape_rejected (test_operators.OperatorTests.test_pool_bad_shape_rejected) ... ok
+test_pool_channel_order_ties_and_all_negative (test_operators.OperatorTests.test_pool_channel_order_ties_and_all_negative) ... ok
+test_product_domain_boundaries_and_invalid_ties (test_operators.OperatorTests.test_product_domain_boundaries_and_invalid_ties) ... ok
+test_profile_raw_extreme_k4096_and_bias (test_operators.OperatorTests.test_profile_raw_extreme_k4096_and_bias) ... ok
+test_real_c_backend_records_native_calls (test_operators.OperatorTests.test_real_c_backend_records_native_calls) ... ok
+test_relu_zero_and_signed_int8 (test_operators.OperatorTests.test_relu_zero_and_signed_int8) ... ok
+test_requant_asymmetric_saturation_thresholds (test_operators.OperatorTests.test_requant_asymmetric_saturation_thresholds) ... ok
+test_requant_invalid_coefficients_and_tensor (test_operators.OperatorTests.test_requant_invalid_coefficients_and_tensor) ... ok
+test_requant_signs_and_coefficient_extremes (test_operators.OperatorTests.test_requant_signs_and_coefficient_extremes) ... ok
+test_round_invalid_shift_and_types (test_operators.OperatorTests.test_round_invalid_shift_and_types) ... ok
+test_round_zero_one_and_signed_ties_all_shift_edges (test_operators.OperatorTests.test_round_zero_one_and_signed_ties_all_shift_edges) ... ok
+test_sat8_all_boundary_neighbors (test_operators.OperatorTests.test_sat8_all_boundary_neighbors) ... ok
+test_weight_mapping_is_not_naive_reshape (test_operators.OperatorTests.test_weight_mapping_is_not_naive_reshape) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 43.057s
+
+OK
+
+STDERR:

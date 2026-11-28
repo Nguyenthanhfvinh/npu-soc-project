@@ -1,0 +1,3 @@
+DIAGNOSTIC ONLY: no agreement/error threshold participates in integer PASS
+
+STDERR:

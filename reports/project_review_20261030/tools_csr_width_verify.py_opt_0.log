@@ -1,0 +1,3 @@
+CSR lockstep PASS normal/-O: all 262144 legal tile/chunk triples, independent boundary/error oracle, same-edge START/snapshot, 1M arbitrary cycles per mode; no skips
+
+STDERR:

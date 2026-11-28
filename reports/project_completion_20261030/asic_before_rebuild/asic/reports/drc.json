@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-10-30T01:46:52.941442+00:00",
+  "inputs": {
+    "asic/check_drc.py": "fccb81be9792c9748416456ecae4f7aba9456a05aa1fa5a5c3cf6397624e6df6",
+    "asic/streamout.py": "42ef93e38717a937e0c3fb71754a16dee88ca9426b83530783dce8eff8a2fc3e",
+    "asic/reports/streamout.json": "f6b5b91955a1d6460ccbf8c1d341e611c056dcc8b325f53a1c8cfd807275068f",
+    "asic/build/npu_asic_top.gds": "64bbb2d4cc9b85664bc883cc4c6603aae70a4b657b96d8f39003e20f8b053320",
+    "asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45_flat.lydrc": "cb5377d9935fafb544caa9ffc37e788b1a4127d301fd52c0572dfd694d941ae4"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_native/root/usr/lib/klayout/klayout",
+        "-b",
+        "-rd",
+        "in_gds=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/npu_asic_top.gds",
+        "-rd",
+        "report_file=/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/npu_asic_drc_flat.lyrdb",
+        "-r",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/layout_assets/platforms/nangate45/drc/FreePDK45_flat.lydrc"
+      ],
+      "started_utc": "2026-10-30T01:46:52.963320+00:00",
+      "finished_utc": "2026-10-30T01:58:44.512082+00:00",
+      "returncode": 0,
+      "log": "asic/reports/drc.log",
+      "sha256": "4a8a4ee6f9b582adbf58f4adc608ee794b80ec7c7434b9e33503c045cfb0c58d"
+    }
+  ],
+  "artifacts": {
+    "asic/reports/npu_asic_drc_flat.lyrdb": "83e89fc9e02ee8fa4aeecca9e40ecd269b179a8175171d561e1a8c3896510e80"
+  },
+  "physical_signoff": false,
+  "execution_mode": "flat full-chip geometry; rule body copied from pinned FreePDK45 deck",
+  "timeout_seconds": 14400,
+  "marker_count": 0,
+  "markers_by_category": {},
+  "scope": "FreePDK45 educational DRC rules in flat full-chip evaluation; configured FEOL/BEOL/grid/antenna groups; not foundry-approved sign-off",
+  "finished_utc": "2026-10-30T01:58:45.174229+00:00"
+}

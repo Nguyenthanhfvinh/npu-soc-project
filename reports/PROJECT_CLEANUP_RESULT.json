@@ -1,0 +1,29 @@
+{
+  "status": "PASS_CLEANUP_VERIFIED",
+  "started_utc": "2026-11-16T16:01:38.7056122Z",
+  "finished_utc": "2026-11-16T16:01:48.5371850Z",
+  "deleted_files": 10239,
+  "deleted_bytes": 5111256726,
+  "deleted_empty_directories": 525,
+  "plan": "reports/PROJECT_CLEANUP_PLAN.json",
+  "scope": "Only preflight-checked unprotected generated files; native PowerShell deletion within workspace.",
+  "verified_utc": "2026-11-16T16:08:38.749326+00:00",
+  "verification": {
+    "protected_files_unchanged": 17165,
+    "deleted_targets_absent": 10239,
+    "documentation_record_hashes": "PASS",
+    "p4_and_ip_package_manifests": "PASS",
+    "has_document_integrity": "PASS",
+    "current_markdown_broken_links": 0,
+    "fpga_r2_checkpoint_lineage": "PASS",
+    "fpga_r2_candidate_cpu_gate": "PASS",
+    "asic_baseline": "PASS_EDUCATIONAL_BASELINE",
+    "asic_eqy": "PASS_EQY_PDR",
+    "asic_eqy_partitions": 648,
+    "asic_pvt": "TIMING_OPEN_THREE_PVT_SAME_RC",
+    "asic_log": "reports/PROJECT_CLEANUP_ASIC_CHECK.log",
+    "asic_log_sha256": "33fd8744233b0f2dcdb34964a88123ec8cc0616961f987185e19ebebcffe57da"
+  },
+  "remaining_project_logical_bytes": 14092906149,
+  "remaining_project_files": 35885
+}

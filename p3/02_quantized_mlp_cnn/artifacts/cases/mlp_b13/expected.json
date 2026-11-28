@@ -1,0 +1,71 @@
+{
+  "input": {
+    "shape": [
+      13,
+      784
+    ],
+    "dtype": "i8"
+  },
+  "fc1.raw": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i32"
+  },
+  "fc1.biased": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i32"
+  },
+  "fc1.rounded": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i32"
+  },
+  "fc1.quant": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i8"
+  },
+  "fc1.relu": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i8"
+  },
+  "fc2.input": {
+    "shape": [
+      13,
+      100
+    ],
+    "dtype": "i8"
+  },
+  "fc2.raw": {
+    "shape": [
+      13,
+      10
+    ],
+    "dtype": "i32"
+  },
+  "fc2.logits": {
+    "shape": [
+      13,
+      10
+    ],
+    "dtype": "i32"
+  },
+  "argmax": {
+    "shape": [
+      13
+    ],
+    "dtype": "i32"
+  }
+}

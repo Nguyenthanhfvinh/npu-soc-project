@@ -1,0 +1,14 @@
+test_rejects_corrupted_csr_offset (test_build_has.DocumentControls.test_rejects_corrupted_csr_offset) ... ok
+test_accepts_unchanged_binding (test_build_has.RenderBindingControls.test_accepts_unchanged_binding) ... ok
+test_accepts_word_page_field_updates (test_build_has.RenderBindingControls.test_accepts_word_page_field_updates) ... ok
+test_check_rejects_changed_render_metadata (test_build_has.RenderBindingControls.test_check_rejects_changed_render_metadata) ... ok
+test_rejects_changed_manuscript (test_build_has.RenderBindingControls.test_rejects_changed_manuscript) ... ok
+test_rejects_changed_pdf (test_build_has.RenderBindingControls.test_rejects_changed_pdf) ... ok
+test_rejects_changed_source (test_build_has.RenderBindingControls.test_rejects_changed_source) ... ok
+test_rejects_changed_word_body_even_with_new_export_hash (test_build_has.RenderBindingControls.test_rejects_changed_word_body_even_with_new_export_hash) ... ok
+test_rejects_pdf_from_other_build (test_build_has.RenderBindingControls.test_rejects_pdf_from_other_build) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.337s
+
+OK

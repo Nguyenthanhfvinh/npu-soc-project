@@ -1,0 +1,51 @@
+/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/yosys-config-local --build src/eqy_combine.so  src/eqy_combine.cc 
+/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/yosys-config-local --build src/eqy_partition.so  src/eqy_partition.cc 
+src/eqy_partition.cc: In member function ‘void {anonymous}::EqyPartitionWorker::write(bool, std::ofstream&)’:
+src/eqy_partition.cc:1949:70: warning: suggest parentheses around comparison in operand of ‘!=’ [-Wparentheses]
+ 1949 |                                 if (chunk.offset == 0 && chunk.width == chunk.wire->width != 1)
+      |                                                          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/vector:68,
+                 from /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/deps/usr/share/yosys/include/kernel/yosys_common.h:26,
+                 from /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/deps/usr/share/yosys/include/kernel/yosys.h:40,
+                 from src/eqy_partition.cc:20:
+In member function ‘std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = Yosys::hashlib::pool<int>::entry_t; _Alloc = std::allocator<Yosys::hashlib::pool<int>::entry_t>]’,
+    inlined from ‘const K& Yosys::hashlib::pool<K, OPS>::const_iterator::operator*() const [with K = int; OPS = Yosys::hashlib::hash_ops<int>]’ at /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/deps/usr/share/yosys/include/kernel/hashlib.h:972:51,
+    inlined from ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’ at src/eqy_partition.cc:1469:50:
+/usr/include/c++/15/bits/stl_vector.h:1283:32: warning: dangling pointer to an unnamed temporary may be used [-Wdangling-pointer=]
+ 1283 |         return *(this->_M_impl._M_start + __n);
+      |                  ~~~~~~~~~~~~~~^~~~~~~~
+src/eqy_partition.cc: In member function ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’:
+src/eqy_partition.cc:1469:70: note: unnamed temporary defined here
+ 1469 |                                 for (int idx : pi_partitions_index.at(bit, {})) {
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+In member function ‘std::vector<_Tp, _Alloc>::size_type std::vector<_Tp, _Alloc>::size() const [with _Tp = Yosys::hashlib::pool<int>::entry_t; _Alloc = std::allocator<Yosys::hashlib::pool<int>::entry_t>]’,
+    inlined from ‘Yosys::hashlib::pool<K, OPS>::const_iterator Yosys::hashlib::pool<K, OPS>::begin() const [with K = int; OPS = Yosys::hashlib::hash_ops<int>]’ at /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/deps/usr/share/yosys/include/kernel/hashlib.h:1176:77,
+    inlined from ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’ at src/eqy_partition.cc:1469:50:
+/usr/include/c++/15/bits/stl_vector.h:1119:67: warning: dangling pointer to an unnamed temporary may be used [-Wdangling-pointer=]
+ 1119 |         ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+      |                                                     ~~~~~~~~~~~~~~^~~~~~~~
+src/eqy_partition.cc: In member function ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’:
+src/eqy_partition.cc:1469:70: note: unnamed temporary defined here
+ 1469 |                                 for (int idx : pi_partitions_index.at(bit, {})) {
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+In member function ‘std::vector<_Tp, _Alloc>::size_type std::vector<_Tp, _Alloc>::size() const [with _Tp = Yosys::hashlib::pool<int>::entry_t; _Alloc = std::allocator<Yosys::hashlib::pool<int>::entry_t>]’,
+    inlined from ‘Yosys::hashlib::pool<K, OPS>::const_iterator Yosys::hashlib::pool<K, OPS>::begin() const [with K = int; OPS = Yosys::hashlib::hash_ops<int>]’ at /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/deps/usr/share/yosys/include/kernel/hashlib.h:1176:77,
+    inlined from ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’ at src/eqy_partition.cc:1469:50:
+/usr/include/c++/15/bits/stl_vector.h:1119:41: warning: dangling pointer to an unnamed temporary may be used [-Wdangling-pointer=]
+ 1119 |         ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+      |                           ~~~~~~~~~~~~~~^~~~~~~~~
+src/eqy_partition.cc: In member function ‘void {anonymous}::EqyPartitionWorker::merge_partitions()’:
+src/eqy_partition.cc:1469:70: note: unnamed temporary defined here
+ 1469 |                                 for (int idx : pi_partitions_index.at(bit, {})) {
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/yosys-config-local --build src/eqy_recode.so  src/eqy_recode.cc 
+mkdir -p /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin
+mkdir -p /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/python3
+mkdir -p /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/plugins
+cp src/eqy_job.py /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/python3/
+cp src/eqy_combine.so /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/plugins/
+cp src/eqy_partition.so /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/plugins/
+cp src/eqy_recode.so /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/share/yosys/plugins/
+sed -e 's|##yosys-sys-path##|sys.path += [os.path.dirname(__file__) + p for p in ["/share/python3", "/../share/yosys/python3"]]|;' \
+	-e "s|##yosys-release-version##|release_version = 'EQY v0.54'|;" < src/eqy.py > /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/eqy
+chmod +x /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/eqy

@@ -1,0 +1,62 @@
+{
+  "baseline_code_lines": 1924,
+  "added_code_lines": 507,
+  "deleted_code_lines": 32,
+  "change_percentage": 28.01,
+  "changed_files": [
+    {
+      "file": "m_cnn_postproc.sv",
+      "status": "new",
+      "added": 64,
+      "deleted": 0
+    },
+    {
+      "file": "m_csr_sync_fifo.sv",
+      "status": "new",
+      "added": 54,
+      "deleted": 0
+    },
+    {
+      "file": "m_zed_ctrl_csr.sv",
+      "status": "new",
+      "added": 310,
+      "deleted": 0
+    },
+    {
+      "file": "npu_collector.sv",
+      "status": "modified",
+      "added": 24,
+      "deleted": 7
+    },
+    {
+      "file": "npu_controller.sv",
+      "status": "modified",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "file": "npu_csr.sv",
+      "status": "modified",
+      "added": 7,
+      "deleted": 4
+    },
+    {
+      "file": "npu_platform_wrapper.sv",
+      "status": "modified",
+      "added": 2,
+      "deleted": 1
+    },
+    {
+      "file": "npu_top.sv",
+      "status": "modified",
+      "added": 5,
+      "deleted": 4
+    },
+    {
+      "file": "zedboard_npu_subsys.sv",
+      "status": "modified",
+      "added": 38,
+      "deleted": 13
+    }
+  ]
+}

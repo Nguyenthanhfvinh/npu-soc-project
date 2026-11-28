@@ -1,0 +1,7 @@
+{
+  "reason": "Grouped 4096-bit RAM timed out after 300 seconds; native 32/64-bit alternative boundaries exist, controls checked; stop current UNPROVEN attempt to let FPGA retry run",
+  "pid": 532,
+  "pgid": 532,
+  "signal": "SIGTERM",
+  "proof_status": "UNPROVEN"
+}

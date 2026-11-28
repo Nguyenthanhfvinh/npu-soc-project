@@ -1,0 +1,20 @@
+{
+  "scope": "Sealed local evidence before authorized continuation on 2026-11-01",
+  "files": {
+    "reports/project_completion_20261030/STATUS.md": "e2e9fe3f34618e400ef35b4dd62830f2ffdbbafa9df9b12a24d4814a96be8574",
+    "fpga/vcu118/reports/EXECUTION_SUMMARY.md": "4e3df43389852a42bc60df6c8260fe6a1089a3abb11b6e4db3ba120319fd6ce3",
+    "reports/csr_width_20261021/verification.json": "cc95b5899ceb445decb80f722fbaf8e8ef6b2e83b1f5e4294bf62123bb14f9e9",
+    "asic/reports/STATUS.json": "912d00012e11e255741d9356a2b64bbab4722f66d44286e5438c061989e70103",
+    "asic/reports/STATUS.md": "b2b266a28dcc9b81750ef158a50f718febd6863ba1568734faa09b16cfe96b0d",
+    "asic/reports/eqy_equivalence.json": "3cea438f62270ad0b0adc9abacb2573967a078831a6c15ac92c649cc642b60fe"
+  },
+  "removed_2026_11_15": {
+    "paths": [
+      "reports/do_an_npu/HAS_BUILD_MANIFEST.json",
+      "reports/do_an_npu/HAS_RENDER_RESULT.json",
+      "reports/do_an_npu/NPU_IP_HAS_v1.0.docx",
+      "reports/do_an_npu/NPU_IP_HAS_v1.0.pdf"
+    ],
+    "reason": "Superseded copies of the HAS build that referenced an external Word template; the current HAS is reports/do_an_npu/."
+  }
+}

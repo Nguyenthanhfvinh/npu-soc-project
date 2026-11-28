@@ -1,0 +1,11 @@
+{
+  "scope": "Three-corner loader rejected unused TAPCELL_X1 present only in ORFS typical; no placement or route executed",
+  "sha256": {
+    "asic/physical.py": "aa5d564ad2793168e3397a265770c3c21b6147753a80feca5b3b5e8b65cde5cf",
+    "asic/reports/physical.json": "19e22ee94d6beb45a26b422cb909cf78786ebb4a54dbad9ab6248e60152473d8",
+    "asic/reports/physical.log": "b6a77a2541c7cb8801539cb0edb1c1f79e5b0cf0282d147a61b80e72a8531277",
+    "asic/build/physical.tcl": "deb1197a543776eb0a0b83d80587aa1c921c46949b81dcb239186efeccaebf27",
+    "reports/project_completion_20261030/ASIC_REBUILD_V2_EXECUTION.json": "cd621a6cd9df25653388f4e884fe8afaf7170123a1ddac80730861cb8221e532",
+    "reports/project_completion_20261030/ASIC_REBUILD_STATE.json": "56c29899e42b0054c8463b1b07064a8a9bcf571a768e0624e2bae0c2ab92edfc"
+  }
+}

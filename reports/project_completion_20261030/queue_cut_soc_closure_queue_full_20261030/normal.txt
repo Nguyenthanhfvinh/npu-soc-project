@@ -1,0 +1,221 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/build/queue_cut_soc/verify_boot_cut.py', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/vcu118/reports/queue_cut_soc/normal.json']
+CVA6 vector above_4g PASS
+CVA6 vector chunk_cancellation PASS
+CVA6 vector cnn_676x8x9 PASS
+CVA6 vector dirty_17x19x65 PASS
+CVA6 vector dirty_1x10x65 PASS
+CVA6 vector fc_1x10x1352 PASS
+CVA6 vector k4096_negative PASS
+CVA6 vector k4096_positive PASS
+CVA6 vector k63 PASS
+CVA6 vector k64 PASS
+CVA6 vector k65_m_tail PASS
+CVA6 vector mixed_signed PASS
+CVA6 vector mn7 PASS
+CVA6 vector mn9 PASS
+CVA6 vector page_edge PASS
+CVA6 vector scalar_negative PASS
+CVA6 vector scalar_positive PASS
+CVA6 vector tail_17x19x65 PASS
+CVA6 vector u64_end PASS
+CVA6 vector zero_output PASS
+CVA6 trained mlp 2 exact
+CVA6 trained mlp 3 exact
+CVA6 trained mlp 0 exact
+CVA6 trained mlp 1 exact
+CVA6 trained mlp 4 exact
+CVA6 trained mlp 5 exact
+CVA6 trained mlp 6 exact
+CVA6 trained mlp 7 exact
+CVA6 trained mlp 8 exact
+CVA6 trained mlp 10 exact
+CVA6 trained mlp 9 exact
+CVA6 trained mlp 11 exact
+CVA6 trained mlp 12 exact
+CVA6 trained mlp 13 exact
+CVA6 trained mlp 15 exact
+CVA6 trained mlp 14 exact
+CVA6 trained mlp 16 exact
+CVA6 trained mlp 17 exact
+CVA6 trained mlp 18 exact
+CVA6 trained mlp 19 exact
+CVA6 trained mlp 20 exact
+CVA6 trained mlp 21 exact
+CVA6 trained mlp 23 exact
+CVA6 trained mlp 22 exact
+CVA6 trained mlp 24 exact
+CVA6 trained mlp 25 exact
+CVA6 trained mlp 26 exact
+CVA6 trained mlp 27 exact
+CVA6 trained mlp 29 exact
+CVA6 trained mlp 28 exact
+CVA6 trained mlp 30 exact
+CVA6 trained mlp 31 exact
+CVA6 trained mlp 33 exact
+CVA6 trained mlp 32 exact
+CVA6 trained mlp 34 exact
+CVA6 trained mlp 35 exact
+CVA6 trained mlp 37 exact
+CVA6 trained mlp 39 exact
+CVA6 trained mlp 36 exact
+CVA6 trained mlp 38 exact
+CVA6 trained mlp 40 exact
+CVA6 trained mlp 41 exact
+CVA6 trained mlp 42 exact
+CVA6 trained mlp 43 exact
+CVA6 trained mlp 44 exact
+CVA6 trained mlp 46 exact
+CVA6 trained mlp 45 exact
+CVA6 trained mlp 47 exact
+CVA6 trained mlp 48 exact
+CVA6 trained mlp 49 exact
+CVA6 trained mlp 50 exact
+CVA6 trained mlp 51 exact
+CVA6 trained mlp 52 exact
+CVA6 trained mlp 54 exact
+CVA6 trained mlp 53 exact
+CVA6 trained mlp 55 exact
+CVA6 trained mlp 56 exact
+CVA6 trained mlp 59 exact
+CVA6 trained mlp 57 exact
+CVA6 trained mlp 58 exact
+CVA6 trained mlp 60 exact
+CVA6 trained mlp 61 exact
+CVA6 trained mlp 62 exact
+CVA6 trained mlp 63 exact
+CVA6 trained mlp 64 exact
+CVA6 trained mlp 65 exact
+CVA6 trained mlp 66 exact
+CVA6 trained mlp 67 exact
+CVA6 trained mlp 69 exact
+CVA6 trained mlp 68 exact
+CVA6 trained mlp 71 exact
+CVA6 trained mlp 70 exact
+CVA6 trained mlp 73 exact
+CVA6 trained mlp 72 exact
+CVA6 trained mlp 74 exact
+CVA6 trained mlp 75 exact
+CVA6 trained mlp 76 exact
+CVA6 trained mlp 77 exact
+CVA6 trained mlp 78 exact
+CVA6 trained mlp 79 exact
+CVA6 trained mlp 80 exact
+CVA6 trained mlp 81 exact
+CVA6 trained mlp 82 exact
+CVA6 trained mlp 83 exact
+CVA6 trained mlp 84 exact
+CVA6 trained mlp 85 exact
+CVA6 trained mlp 86 exact
+CVA6 trained mlp 87 exact
+CVA6 trained mlp 88 exact
+CVA6 trained mlp 89 exact
+CVA6 trained mlp 90 exact
+CVA6 trained mlp 91 exact
+CVA6 trained mlp 92 exact
+CVA6 trained mlp 94 exact
+CVA6 trained mlp 93 exact
+CVA6 trained mlp 95 exact
+CVA6 trained mlp 96 exact
+CVA6 trained mlp 97 exact
+CVA6 trained mlp 98 exact
+CVA6 trained mlp 99 exact
+CVA6 trained cnn 0 exact
+CVA6 trained cnn 3 exact
+CVA6 trained cnn 1 exact
+CVA6 trained cnn 2 exact
+CVA6 trained cnn 5 exact
+CVA6 trained cnn 4 exact
+CVA6 trained cnn 6 exact
+CVA6 trained cnn 7 exact
+CVA6 trained cnn 8 exact
+CVA6 trained cnn 10 exact
+CVA6 trained cnn 9 exact
+CVA6 trained cnn 11 exact
+CVA6 trained cnn 12 exact
+CVA6 trained cnn 13 exact
+CVA6 trained cnn 14 exact
+CVA6 trained cnn 15 exact
+CVA6 trained cnn 16 exact
+CVA6 trained cnn 17 exact
+CVA6 trained cnn 18 exact
+CVA6 trained cnn 19 exact
+CVA6 trained cnn 21 exact
+CVA6 trained cnn 20 exact
+CVA6 trained cnn 22 exact
+CVA6 trained cnn 23 exact
+CVA6 trained cnn 25 exact
+CVA6 trained cnn 26 exact
+CVA6 trained cnn 24 exact
+CVA6 trained cnn 27 exact
+CVA6 trained cnn 30 exact
+CVA6 trained cnn 28 exact
+CVA6 trained cnn 29 exact
+CVA6 trained cnn 31 exact
+CVA6 trained cnn 32 exact
+CVA6 trained cnn 33 exact
+CVA6 trained cnn 34 exact
+CVA6 trained cnn 35 exact
+CVA6 trained cnn 36 exact
+CVA6 trained cnn 38 exact
+CVA6 trained cnn 37 exact
+CVA6 trained cnn 39 exact
+CVA6 trained cnn 40 exact
+CVA6 trained cnn 41 exact
+CVA6 trained cnn 42 exact
+CVA6 trained cnn 43 exact
+CVA6 trained cnn 44 exact
+CVA6 trained cnn 45 exact
+CVA6 trained cnn 46 exact
+CVA6 trained cnn 47 exact
+CVA6 trained cnn 48 exact
+CVA6 trained cnn 49 exact
+CVA6 trained cnn 50 exact
+CVA6 trained cnn 51 exact
+CVA6 trained cnn 52 exact
+CVA6 trained cnn 53 exact
+CVA6 trained cnn 54 exact
+CVA6 trained cnn 55 exact
+CVA6 trained cnn 57 exact
+CVA6 trained cnn 56 exact
+CVA6 trained cnn 58 exact
+CVA6 trained cnn 59 exact
+CVA6 trained cnn 60 exact
+CVA6 trained cnn 61 exact
+CVA6 trained cnn 62 exact
+CVA6 trained cnn 63 exact
+CVA6 trained cnn 64 exact
+CVA6 trained cnn 65 exact
+CVA6 trained cnn 66 exact
+CVA6 trained cnn 67 exact
+CVA6 trained cnn 68 exact
+CVA6 trained cnn 69 exact
+CVA6 trained cnn 70 exact
+CVA6 trained cnn 71 exact
+CVA6 trained cnn 72 exact
+CVA6 trained cnn 73 exact
+CVA6 trained cnn 74 exact
+CVA6 trained cnn 75 exact
+CVA6 trained cnn 76 exact
+CVA6 trained cnn 77 exact
+CVA6 trained cnn 78 exact
+CVA6 trained cnn 79 exact
+CVA6 trained cnn 80 exact
+CVA6 trained cnn 81 exact
+CVA6 trained cnn 82 exact
+CVA6 trained cnn 83 exact
+CVA6 trained cnn 84 exact
+CVA6 trained cnn 85 exact
+CVA6 trained cnn 86 exact
+CVA6 trained cnn 87 exact
+CVA6 trained cnn 88 exact
+CVA6 trained cnn 89 exact
+CVA6 trained cnn 90 exact
+CVA6 trained cnn 91 exact
+CVA6 trained cnn 92 exact
+CVA6 trained cnn 93 exact
+CVA6 trained cnn 94 exact
+CVA6 trained cnn 95 exact
+CVA6 trained cnn 96 exact
+CVA6 trained cnn 98 exact
+CVA6 trained cnn 97 exact
+CVA6 trained cnn 99 exact

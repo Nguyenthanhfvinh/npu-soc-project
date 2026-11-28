@@ -1,0 +1,26 @@
+["/usr/bin/python3", "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/verify_soc.py", "--out", "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/reports/gate_normal.json", "--smoke"]
+HAL RTL vector above_4g PASS
+HAL RTL vector chunk_cancellation PASS
+HAL RTL vector cnn_676x8x9 PASS
+HAL RTL vector dirty_17x19x65 PASS
+HAL RTL vector dirty_1x10x65 PASS
+HAL RTL vector fc_1x10x1352 PASS
+HAL RTL vector k4096_negative PASS
+HAL RTL vector k4096_positive PASS
+HAL RTL vector k63 PASS
+HAL RTL vector k64 PASS
+HAL RTL vector k65_m_tail PASS
+HAL RTL vector mixed_signed PASS
+HAL RTL vector mn7 PASS
+HAL RTL vector mn9 PASS
+HAL RTL vector page_edge PASS
+HAL RTL vector scalar_negative PASS
+HAL RTL vector scalar_positive PASS
+HAL RTL vector tail_17x19x65 PASS
+HAL RTL vector u64_end PASS
+HAL RTL vector zero_output PASS
+HAL RTL recovery 1 PASS
+HAL RTL recovery 2 PASS
+HAL SoC worker PASS
+
+STDERR:

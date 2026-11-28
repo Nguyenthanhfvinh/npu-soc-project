@@ -1,0 +1,15 @@
+{
+  "version": "Yosys sim summary",
+  "generator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "steps": 1,
+  "top": "miter",
+  "assertions": [
+    {
+      "step": 1,
+      "type": "$assert",
+      "path": ["\\_witness_", "\\assert_flatten___po_q1__assert__assert________________partitions_tiny_q1_sv_66_41"],
+      "src": "../../../../../partitions/tiny.q1.sv:66.37-66.49"
+    }
+  ],
+  "display_output": []
+}

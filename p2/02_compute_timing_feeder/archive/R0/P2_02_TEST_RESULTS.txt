@@ -1,0 +1,19 @@
+test_4096_extreme (test_compute_timing.TimingTests.test_4096_extreme) ... ok
+test_bad_stalls (test_compute_timing.TimingTests.test_bad_stalls) ... ok
+test_collector_writes_all_padding_zero (test_compute_timing.TimingTests.test_collector_writes_all_padding_zero) ... ok
+test_dirty_padding_mask (test_compute_timing.TimingTests.test_dirty_padding_mask) ... ok
+test_invalid_data (test_compute_timing.TimingTests.test_invalid_data) ... ok
+test_invalid_ram_and_chunk (test_compute_timing.TimingTests.test_invalid_ram_and_chunk) ... ok
+test_k_edges (test_compute_timing.TimingTests.test_k_edges) ... ok
+test_keep_acc_across_chunks (test_compute_timing.TimingTests.test_keep_acc_across_chunks) ... ok
+test_mn_tails (test_compute_timing.TimingTests.test_mn_tails) ... ok
+test_perf_formula_and_stall_count (test_compute_timing.TimingTests.test_perf_formula_and_stall_count) ... ok
+test_signed_mac_single (test_compute_timing.TimingTests.test_signed_mac_single) ... ok
+test_stalls_hold_pipeline (test_compute_timing.TimingTests.test_stalls_hold_pipeline) ... ok
+test_sync_ram_latency_and_busy (test_compute_timing.TimingTests.test_sync_ram_latency_and_busy) ... ok
+test_two_independent_ports (test_compute_timing.TimingTests.test_two_independent_ports) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.210s
+
+OK

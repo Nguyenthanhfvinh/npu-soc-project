@@ -1,0 +1,41 @@
+{
+  "status": "FAIL_VIVADO",
+  "started_utc": "2026-11-15T10:33:16.444734+00:00",
+  "finished_utc": "2026-11-15T10:38:43.993365+00:00",
+  "command": [
+    "/mnt/c/Windows/System32/cmd.exe",
+    "/c",
+    "C:\\Xilinx\\2025.1\\Vivado\\bin\\vivado.bat",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\pingpong_20261115\\vivado_r3\\implement.tcl",
+    "-log",
+    "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\pingpong_20261115\\vivado_r3\\vivado.log",
+    "-journal",
+    "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\pingpong_20261115\\vivado_r3\\vivado.jou"
+  ],
+  "returncode": 5,
+  "input_fingerprints": {
+    "p4/rtl/npu_array.sv": "23f2793d91b9e68a19e3c9815b2b1b5692e52e9d25ccdd6bf49a54281576d8c1",
+    "p4/rtl/npu_axi_dma.sv": "3128805cc9ba2f4b8678b57d277b061b02f1409142abb4ad704ad3b1410446d6",
+    "p4/rtl/npu_axi_isolation.sv": "cbade8a96012ce04918b3dda76c39fc0541718c37e8f52d6120cd074f7847eda",
+    "p4/rtl/npu_collector.sv": "f209716651722b3482ac4311bcfb4321888f9629e155b7a68cfdaed0217f05fc",
+    "p4/rtl/npu_compute.sv": "c4a132a3767d19f1981eadb548406e5ae4da888386b36f65e634ff89a69aa9fa",
+    "p4/rtl/npu_controller.sv": "7a32692ec739c1b4cb058d27844ffe5985115d44b1954c572d95b741eb5ceb91",
+    "p4/rtl/npu_csr.sv": "c7a25fab466eac015304e20d22b1ad2204b59b07967709f468b80cd8749eb6a9",
+    "p4/rtl/npu_ddr_commit_fence.sv": "9ac71f90d4f5b2ede9a621be23cf6100270763fef1ee9011179cd5664c6231e0",
+    "p4/rtl/npu_isolation_guard.sv": "dcb40c45faa491b54d7f7fb6875ece692a18adb851596f8f75020fe4648f9d67",
+    "p4/rtl/npu_pe.sv": "632335284591279dc119221a68ce970483cc8a56e1407d52541c199b5e04c26f",
+    "p4/rtl/npu_platform_wrapper.sv": "5cd18ef1b0da2884c8dd713d249f935cfc5484ffaabdb7bb57220505889c3067",
+    "p4/rtl/npu_scratchpad.sv": "50820722ae3e0b67ec0155a772c433070bbe12ab3d88efcb251f650a24f78c8a",
+    "p4/rtl/npu_skew.sv": "1fee6d47a301492ca45b3f57046b02dbb7f732bafdbdac8a32cbbb1871acab1f",
+    "p4/rtl/npu_sram_macro.sv": "247afb2d2116d59f5965ba69023b71fee0d7d4b6426aeda55b2fb2caf0941eec",
+    "p4/rtl/npu_top.sv": "5fbcc04e6e299f154e4492137f0b5fb86257792ac7ad20884a3532fef595f263",
+    "reports/pingpong_20261115/vivado_r3/implement.tcl": "c117ab7b59767f6a5077c68d27f8503aecfb88a80a6f660784c8f06035314958",
+    "reports/pingpong_20261115/vivado_r3/constraints.xdc": "cc4f9d489006a8fb3a172f6706fe93a6e2a8602ab1e884c54c48324d72706b33",
+    "reports/pingpong_20261115/vivado_r3/run_implementation.py": "ed7327cf5b0fc772a227d0391a1ffdc97b3b5919e13af3c5832a9e8d8d110ee9"
+  },
+  "scope": "Standalone npu_platform_wrapper out-of-context, 100 MHz; no full-SoC or board sign-off",
+  "log_sha256": "601334cc30efe01e55c04abf260af0567dee739ff98fa6a604f359009969cda2"
+}

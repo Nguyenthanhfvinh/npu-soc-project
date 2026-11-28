@@ -1,0 +1,8 @@
+{
+  "repository": "Xilinx/XilinxUnisimLibrary",
+  "revision": "1c8e05fd1e9a79ceb8b996a0996674122eed086f",
+  "url": "https://raw.githubusercontent.com/Xilinx/XilinxUnisimLibrary/1c8e05fd1e9a79ceb8b996a0996674122eed086f/verilog/src/unisims/RAMB36E2.v",
+  "sha256": "491c2ebfa4ee3e75eff863afac7d89de016ff61743f19bff99199ca3ec96647f",
+  "license": "Apache-2.0",
+  "simulation": "actual vendor UNISIM source; no custom RAMB model"
+}

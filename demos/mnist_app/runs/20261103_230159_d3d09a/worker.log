@@ -1,0 +1,15 @@
+PROGRESS|Kiểm model INT8 và tạo kết quả chuẩn
+PROGRESS|Biên dịch firmware RISC-V -O2
+Traceback (most recent call last):
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 190, in <module>
+    execute(json.loads(args.request.read_text(encoding='utf-8')),args.out)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 116, in execute
+    build(out,cancel)
+    ~~~~~^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 73, in build
+    command(['riscv64-unknown-elf-objcopy','-O','binary',out/'firmware.elf',out/'firmware.bin'],out/'objcopy.log',cancel,30)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 58, in command
+    raise RuntimeError('Đã hủy phép đo.' if cancel.exists() else 'Mô phỏng vượt thời gian chờ; xem '+str(log))
+RuntimeError: Đã hủy phép đo.

@@ -1,0 +1,4 @@
+['/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/audit_20261118_234140/baseline_mlp/firmware.bin', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/audit_20261118_234140/poison_golden/npu.maps.txt', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/audit_20261118_234140/poison_golden/npu.json', '0']
+progress cycles=10000 pc=800001ac read=80101188 data=0 status=10 instructions=3414 writes=3360
+progress cycles=100000 pc=80000208 read=804000c8 data=0 status=10 instructions=19412 writes=26984
+RV64 firmware failed/watchdog; signature=3134193677 pc=2147483926

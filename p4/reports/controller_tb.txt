@@ -1,0 +1,20 @@
+['/tmp/npu_p4_vgvoavfq/ctrl/npu_controller_tb']
+job    8x   8x  64 stall=0: S=5  R1=301 cycles  ping-pong=301 cycles (-0.0%)
+job    8x   8x  64 stall=1: S=5  R1=341 cycles  ping-pong=341 cycles (-0.0%)
+job   17x  19x  65 stall=0: S=72  R1=3987 cycles  ping-pong=3267 cycles (-18.1%)
+job   17x  19x  65 stall=1: S=72  R1=4414 cycles  ping-pong=3335 cycles (-24.4%)
+job    1x 100x 784 stall=0: S=533  R1=35269 cycles  ping-pong=22789 cycles (-35.4%)
+job    1x 100x 784 stall=1: S=533  R1=41632 cycles  ping-pong=22990 cycles (-44.8%)
+job   16x  16x 256 stall=0: S=56  R1=3664 cycles  ping-pong=2704 cycles (-26.2%)
+job   16x  16x 256 stall=1: S=56  R1=4295 cycles  ping-pong=2861 cycles (-33.4%)
+job    9x   3x 300 stall=0: S=34  R1=2202 cycles  ping-pong=1562 cycles (-29.1%)
+job    9x   3x 300 stall=1: S=34  R1=2577 cycles  ping-pong=1620 cycles (-37.1%)
+job    8x  16x 128 stall=0: S=16  R1=1012 cycles  ping-pong=852 cycles (-15.8%)
+job    8x  16x 128 stall=1: S=16  R1=1170 cycles  ping-pong=930 cycles (-20.5%)
+PASS npu_controller_tb: lockstep R1==PP0, bank tags, retire-after-drain, abort offers, latency
+- /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/tb/npu_controller_tb.sv:387: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 552us; walltime 0.054 s; speed 10.076 ms/s
+- Verilator: cpu 0.055 s on 1 threads; alloced 137 MB
+
+STDERR:

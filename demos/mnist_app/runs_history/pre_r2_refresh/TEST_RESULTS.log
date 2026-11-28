@@ -1,0 +1,15 @@
+test_blank_is_not_a_digit (__main__.DrawingTests.test_blank_is_not_a_digit) ... ok
+test_ground_truth_label_is_not_used_for_prediction (__main__.DrawingTests.test_ground_truth_label_is_not_used_for_prediction) ... ok
+test_sample_binding_and_drawn_seven (__main__.DrawingTests.test_sample_binding_and_drawn_seven) ... ok
+test_translation_normalizes_to_same_tensor (__main__.DrawingTests.test_translation_normalizes_to_same_tensor) ... ok
+test_both_networks_have_actual_cpu_and_npu_evidence (__main__.EvidenceTests.test_both_networks_have_actual_cpu_and_npu_evidence) ... ok
+test_modified_cycle_summary_is_rejected (__main__.EvidenceTests.test_modified_cycle_summary_is_rejected) ... ok
+test_semantic_tampering_and_omitted_evidence_are_rejected (__main__.EvidenceTests.test_semantic_tampering_and_omitted_evidence_are_rejected) ... ok
+test_import_white_background_png_and_export (__main__.GuiTests.test_import_white_background_png_and_export) ... ok
+test_model_change_and_clear_do_not_keep_old_timings (__main__.GuiTests.test_model_change_and_clear_do_not_keep_old_timings) ... ok
+test_startup_shows_real_cached_mlp_and_drawing_invalidates_it (__main__.GuiTests.test_startup_shows_real_cached_mlp_and_drawing_invalidates_it) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.383s
+
+OK

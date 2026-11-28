@@ -1,0 +1,372 @@
+{
+  "status": "COMPLETE",
+  "scope": "Only unbound obsolete document copies; executable sources and recorded evidence retained",
+  "candidates": [
+    {
+      "path": "p0/archive/P0_NPU_SOC_REQUIREMENTS_R1.md",
+      "sha256": "40cd6d3962ad1d1812ab6ca1484b06b83f536879d95700aa2b8e9e0b42981cc8",
+      "bytes": 14008,
+      "protected": false
+    },
+    {
+      "path": "p1/README.md.p103-r1.bak",
+      "sha256": "abe2de5951691589ad7a855fef764e930651980e06b15eee48e710d4858dadfb",
+      "bytes": 1416,
+      "protected": false
+    },
+    {
+      "path": "p1/README.md.p104-r1.bak",
+      "sha256": "c3f2a08c229a199dd205bed4572f0006a6afeaf73bde736dbb1850c0943396a0",
+      "bytes": 1819,
+      "protected": false
+    },
+    {
+      "path": "p1/README.md.p105-r1.bak",
+      "sha256": "3772327ea2711a4b845c04a13cd0b5ac75eab559ef8b19cd404709a4aa5f1088",
+      "bytes": 2298,
+      "protected": false
+    },
+    {
+      "path": "p1/02_pe_array_dataflow/archive/README.md",
+      "sha256": "7cf49f399ae085b33791577306efda25883616addc97b61c4b542b3b535f6546",
+      "bytes": 399,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p1/02_pe_array_dataflow/README.md"
+    },
+    {
+      "path": "p1/02_pe_array_dataflow/archive/R0/P1_02_COMPUTE_ENGINE_V0.md",
+      "sha256": "3d9809ed7066779fb6e60d6a42ece17291c61b810f90fc764d739b8f892d7e04",
+      "bytes": 10409,
+      "protected": true
+    },
+    {
+      "path": "p1/02_pe_array_dataflow/archive/R0/README.md",
+      "sha256": "a14be5c7c7b16c5ed85ed082b8b9ff0d3daae987ec00538daf77505d11678355",
+      "bytes": 736,
+      "protected": true
+    },
+    {
+      "path": "p1/03_scratchpad_dma/archive/README.md",
+      "sha256": "5a3b99537f6efa37fad52a6a8f0a6f5026edf38dca955878ee31508aac1af53c",
+      "bytes": 305,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p1/03_scratchpad_dma/README.md"
+    },
+    {
+      "path": "p1/03_scratchpad_dma/archive/R0/P1_03_SCRATCHPAD_DMA_HAS_V0.md",
+      "sha256": "899df10a7452772a922c8099e2e411fdb7b8678a76db2c5218b91498baa0a4ee",
+      "bytes": 11807,
+      "protected": true
+    },
+    {
+      "path": "p1/03_scratchpad_dma/archive/R0/README.md",
+      "sha256": "31bbf9954c31e73ad263ab9e8237258aa5e13decc70427a23a4e9a8f18137605",
+      "bytes": 1884,
+      "protected": true
+    },
+    {
+      "path": "p1/04_control_csr_integration/archive/README.md",
+      "sha256": "d387dafdf5c357fbb5ccabbad2ef22a91c8b635485216b1f3e5375ff4dce3dd4",
+      "bytes": 304,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p1/04_control_csr_integration/README.md"
+    },
+    {
+      "path": "p1/04_control_csr_integration/archive/R0/P1_04_CSR_CONTROLLER_IRQ_HAS_V0.md",
+      "sha256": "4369973cda83fa068b5e0b904dceb3cd5b6956d4f8e601e087c33acb67de24df",
+      "bytes": 13537,
+      "protected": true
+    },
+    {
+      "path": "p1/04_control_csr_integration/archive/R0/PARENT_README_UPDATES.md",
+      "sha256": "8c7fe21e1ee72a9be5e01ed463c06faeb9338dc65f790ea5752ed0302c0af141",
+      "bytes": 736,
+      "protected": true
+    },
+    {
+      "path": "p1/04_control_csr_integration/archive/R0/README.md",
+      "sha256": "89b93fc89120f8cb50c2a2e213ac0c1c39666bf0398405d52216938351f32a87",
+      "bytes": 1672,
+      "protected": true
+    },
+    {
+      "path": "p1/05_performance_has_review/archive/README.md",
+      "sha256": "950ec21f42681c75df09bb5434e2309fdd4feca6721f27e99b59ecfa68096b6d",
+      "bytes": 367,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p1/05_performance_has_review/README.md"
+    },
+    {
+      "path": "p1/05_performance_has_review/archive/R0/P1_05_PERFORMANCE_HAS_REVIEW_V0.md",
+      "sha256": "0437e640b153768f3e5c680dac5fcfdaac6ae3be3eccbf96f8bd9d947d0b36e9",
+      "bytes": 14616,
+      "protected": true
+    },
+    {
+      "path": "p1/05_performance_has_review/archive/R0/P2_HANDOFF_DECISIONS.md",
+      "sha256": "6a076383e15ebefff0dbb006bc184fb0d782077fefd588798910eff11c818e1b",
+      "bytes": 3458,
+      "protected": true
+    },
+    {
+      "path": "p1/05_performance_has_review/archive/R0/PARENT_README_UPDATES.md",
+      "sha256": "5611ff3a5fafc9ce6fb66d7886ea655a52056af20f2ee01f00e3ec0bba1276a7",
+      "bytes": 821,
+      "protected": true
+    },
+    {
+      "path": "p1/05_performance_has_review/archive/R0/README.md",
+      "sha256": "c6bc9f9b0149c4726e45fef8e14cdfdcd6b935f0ed1ec6b3197d5d07ae316327",
+      "bytes": 2682,
+      "protected": true
+    },
+    {
+      "path": "p2/02_compute_timing_feeder/archive/README.md",
+      "sha256": "13dfe7a5936c8847ea91ad33bc8db2494703e3df2b28f7e5abe208d69b2d1a55",
+      "bytes": 653,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p2/02_compute_timing_feeder/README.md"
+    },
+    {
+      "path": "p2/02_compute_timing_feeder/archive/SOURCE_PACKAGE_README.md",
+      "sha256": "067914863cb8a77296dcf9bff2bc93f7c4d1736e1f677a519f6b6b41920eadf9",
+      "bytes": 794,
+      "protected": true
+    },
+    {
+      "path": "p2/02_compute_timing_feeder/archive/R0/P2_01_ABI_INTEGRATION_CHECKLIST.md",
+      "sha256": "ac80fca24be43d0e1a7778917ea7226b953ca0439be683503777c38ad887b0da",
+      "bytes": 1486,
+      "protected": true
+    },
+    {
+      "path": "p2/02_compute_timing_feeder/archive/R0/P2_02_COMPUTE_TIMING_MAS_V0.md",
+      "sha256": "60a695899c4459a8d34564043bbd14f413f92db62e92bb02b8ed132d9e46f5a2",
+      "bytes": 10482,
+      "protected": true
+    },
+    {
+      "path": "p2/02_compute_timing_feeder/archive/R0/README.md",
+      "sha256": "4ecd4e98d5726b7c8cd501b06bf83d04d57d87cf0dd7f97534842006c1eb3d25",
+      "bytes": 1417,
+      "protected": true
+    },
+    {
+      "path": "p2/03_axi_dma/archive/README.md",
+      "sha256": "d21622be4fd952c04eb3e0fc5fa9eded1a4095b7f839c90c5e117f121b2bc8ac",
+      "bytes": 507,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p2/03_axi_dma/REVIEW_FIXES_R1.md"
+    },
+    {
+      "path": "p2/03_axi_dma/archive/R0/P2_01_P2_02_INTEGRATION_CHECKLIST.md",
+      "sha256": "c6cfab3922c4414e419f983432f3b750bc8f6e431739b59d6b0439f852127002",
+      "bytes": 1467,
+      "protected": true
+    },
+    {
+      "path": "p2/03_axi_dma/archive/R0/P2_03_AXI_DMA_MAS_V0.md",
+      "sha256": "277b163817ea2b3f16d95c25b5f4800bf426397b94e568cc8fc34f41c0565dfd",
+      "bytes": 12520,
+      "protected": true
+    },
+    {
+      "path": "p2/03_axi_dma/archive/R0/README.md",
+      "sha256": "e121a045c83996e2b8c3977ffb87e20e77bc01a229fdffb93b6934f5c2c4db64",
+      "bytes": 1782,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/README.md",
+      "sha256": "001a8e72988b81e1719bcc454489f9f9c264f6a9fbec43ff4908ce54e4895605",
+      "bytes": 1005,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/SOURCE_R1_PACKAGE_README.md",
+      "sha256": "da4741920aac7e779c348743ad37f5277cb107b2402959622c253127a7ebc83f",
+      "bytes": 490,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/SOURCE_R1_PARENT_README_UPDATES.md",
+      "sha256": "863c0dc1080e2169d99520e2fdf49ef436fb1284dc617b6d36dac3509acdec8a",
+      "bytes": 704,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/R0/README.md",
+      "sha256": "f2d309fff6a342c0bbeb4ce280555453b4b0b6e587d4dfe2189980ba814c8c6a",
+      "bytes": 253,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/R0/p2/PARENT_README_UPDATES.md",
+      "sha256": "863c0dc1080e2169d99520e2fdf49ef436fb1284dc617b6d36dac3509acdec8a",
+      "bytes": 704,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/R0/p2/04_controller_fsm_reset/P2_01_P2_03_R1_INTEGRATION_CHECKLIST.md",
+      "sha256": "7cbd6a69e28eb8a2b18f8e3bf61696840c3a22eb7b2576a7a90cc58344a0f635",
+      "bytes": 2065,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/R0/p2/04_controller_fsm_reset/P2_04_CONTROLLER_FSM_RESET_MAS_V0.md",
+      "sha256": "6cc81459e3034256abb904428401ce3fe4d0eb2c4a5684a3a0f2c1482693fdf2",
+      "bytes": 12424,
+      "protected": true
+    },
+    {
+      "path": "p2/04_controller_fsm_reset/archive/R0/p2/04_controller_fsm_reset/README.md",
+      "sha256": "8163e22d57cf03a86a4a4314afc15f6b147a28862b78b048aaf77b1c76038721",
+      "bytes": 1336,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p2/04_controller_fsm_reset/archive/R0/p2/PARENT_README_UPDATES.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/CONSTRAINTS_REVIEW.md",
+      "sha256": "cedfc340582905f65b3b5f52f5ea02d24ecdd81015885c555bfe97e6d0fc90e5",
+      "bytes": 8630,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/project_completion_20261030/STATUS.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/EQY_REVIEW.md",
+      "sha256": "ffb3399384c944c8d831194a75c77846c6d863ce9856a02f3744dff0d82a8dbb",
+      "bytes": 11641,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/project_completion_20261030/STATUS.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/EXTERNAL_QUALIFICATION.md",
+      "sha256": "cddbc31d1f8d31057fbefcd136bb21a331ee3b4a74703ecdfb337de7fb608e4e",
+      "bytes": 3414,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/project_completion_20261030/STATUS.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/RTL_LINT_REVIEW.md",
+      "sha256": "1c176e51fc5e204d8d23f22cabc3f8095d6f1c3e3e81e852baa87eb00a9c191b",
+      "bytes": 2902,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/project_completion_20261030/STATUS.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/RUNBOOK.md",
+      "sha256": "547e56790cbb09769f264fc693d28fb4e142505a3749559f9bfbbeec94a18304",
+      "bytes": 8002,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/STATUS.md",
+      "sha256": "b6e78e5a5a4d0ae813e021024867a3e6f50c62115492f2e0121cda669c963bb4",
+      "bytes": 11266,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/do_an_npu/NPU_IP_HAS_v1.0.md"
+    },
+    {
+      "path": "reports/project_completion_20261030/asic_before_rebuild/asic/reports/STATUS.md",
+      "sha256": "17818119ac285fd76b296ec8b0d41aaef7558b8410609a8730929a3acf52f60e",
+      "bytes": 2230,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/asic_before_rebuild/asic/reports/archive_pre_antenna_diode_20261029/README.md",
+      "sha256": "33bddae06b4fa32d58b3580f82727b60b1fa716f904f4a7ced45d50608524ede",
+      "bytes": 302,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/asic_before_rebuild/asic/reports/archive_pre_antenna_diode_20261029/reports/STATUS.md",
+      "sha256": "2028cb0682619ea833be7ea9087ba2b2778d2bdb629b78f9215206e0fe63ebe2",
+      "bytes": 2592,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/before_continuation_20261101/asic/reports/STATUS.md",
+      "sha256": "b2b266a28dcc9b81750ef158a50f718febd6863ba1568734faa09b16cfe96b0d",
+      "bytes": 3144,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/before_continuation_20261101/fpga/vcu118/reports/EXECUTION_SUMMARY.md",
+      "sha256": "4e3df43389852a42bc60df6c8260fe6a1089a3abb11b6e4db3ba120319fd6ce3",
+      "bytes": 14588,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/before_continuation_20261101/reports/project_completion_20261030/STATUS.md",
+      "sha256": "e2e9fe3f34618e400ef35b4dd62830f2ffdbbafa9df9b12a24d4814a96be8574",
+      "bytes": 6290,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/prior_publication/PROJECT_STATUS_REPORT.md",
+      "sha256": "59a86d3b3684af115e5661b9fe318f482476a66040abc834a2dbb53e8d2864d6",
+      "bytes": 18247,
+      "protected": false
+    },
+    {
+      "path": "reports/project_completion_20261030/prior_reference/p3/02_quantized_mlp_cnn/reports/DELIVERY_SUMMARY.md",
+      "sha256": "da8661c359b70825edccc8a95930106dac679be6e900dc454f8d94e804a3f96c",
+      "bytes": 823,
+      "protected": true
+    },
+    {
+      "path": "reports/project_completion_20261030/prior_reference/p3/02_quantized_mlp_cnn/reports/blocked_baseline/README.md",
+      "sha256": "e22302b177476848c477442a52c637a7eea1379f0ad992204c43899ff7cbaeb6",
+      "bytes": 247,
+      "protected": true
+    },
+    {
+      "path": "reports/project_completion_20261030/prior_reference/p3/03_systemc_tlm_vp/reports/EXECUTION_SUMMARY.md",
+      "sha256": "a39afdbfb4e75d14fad93524baba7a704a184ad647d18cfdbaef47366ad98601",
+      "bytes": 811,
+      "protected": true
+    },
+    {
+      "path": "reports/project_review_20261030/REVIEW.md",
+      "sha256": "def7b39b4048fbabd1c3660d1a5f4ddaabd49c740bae237c6d1dbe9df8a2734e",
+      "bytes": 13219,
+      "protected": true,
+      "reason": "Linked from manifest-bound document reports/project_completion_20261030/STATUS.md"
+    },
+    {
+      "path": "reports/status_snapshots/p3_01_review_20261018/README.md",
+      "sha256": "21067c4eef5e4f75b6d09019770f151bc77dbca4bf801382d602e38bb69bf4e4",
+      "bytes": 298,
+      "protected": true,
+      "reason": "Linked from manifest-bound document p3/02_quantized_mlp_cnn/VERIFICATION.md"
+    },
+    {
+      "path": "exports/DOCS_TONG_HOP.md",
+      "bytes": 261286,
+      "sha256": "6b959dd82f5f18f9a6771a507c4f0bc0738f645c4fe809888048087d92b5d3ad",
+      "protected": false,
+      "reason": "Obsolete generated export; canonical source documents retained"
+    },
+    {
+      "path": "exports/NPU_SoC_Docs_20261118.zip",
+      "bytes": 13163177,
+      "sha256": "06da75a9ec612ae05d0e97cab3e3f4ab5910d746a2004f3d45b9c4cc3185c122",
+      "protected": false,
+      "reason": "Obsolete generated export; canonical source documents retained"
+    }
+  ],
+  "deleted_count": 14,
+  "deleted_bytes": 13499399,
+  "completed_utc": "2026-11-18T18:28:53.071539+00:00",
+  "validation": {
+    "checked_utc": "2026-11-18T18:30:01.962271+00:00",
+    "markdown_files_checked": 176,
+    "links_to_deleted_files": [],
+    "checks": [
+      "Real-MNIST benchmark --check PASS",
+      "P4 RTL --check PASS",
+      "P0/P1 normal/-O evidence and 9/9 manifests PASS"
+    ],
+    "status": "PASS"
+  }
+}

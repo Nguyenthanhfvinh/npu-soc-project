@@ -1,0 +1,5 @@
+80100000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/cpu_1.params.bin
+80101000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/a.bin
+80110000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/b.bin
+80120000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/golden.bin
+80600000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/npu_speedup/results/m13_n10_k65/b_packed.bin

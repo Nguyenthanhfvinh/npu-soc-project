@@ -1,0 +1,3 @@
+P4 PASS: actual RTL + 12 SVA obligation groups, 20 golden vectors/21 CSR cases, nine directed groups normal/-O, generic Yosys synthesis; physical sign-off OPEN
+
+STDERR:

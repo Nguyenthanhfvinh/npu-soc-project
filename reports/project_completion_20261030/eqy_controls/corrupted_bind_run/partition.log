@@ -1,0 +1,98 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `partition.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: combined.il
+
+2. Executing INSBUF pass (insert buffer cells for connected wires).
+
+3. Executing EQY PARTITION task.
+
+3.1. Processing module pair gold.tiny / gate.tiny.
+
+3.1.1. Processing matched IDs for module tiny.
+
+3.1.2. Create fragment partitions for module tiny.
+Adding output bit \q1 to partition 0.
+Adding output bit \q0 to partition 0.
+Adding output bit \o to partition 1.
+Adding bit \q0 to partition 1 by merging partition 0.
+
+Final list of fragment partitions:
+  1 \q1 \q0 \o <= \d \rst_n \clk
+
+3.1.3. Execute partitioning commands for module tiny.
+
+Amending partitions:
+Execute queued amend rules.
+Find automatic amend rules.
+  Checking partition 1:
+    Found 0 po matches and 0 auto/pi matches.
+
+Assigning partition names:
+Automatically naming partition 1 'o' using a PO name: o
+
+Partition Summary:
+  Fragments:
+       1: \o, \q0, \q1
+  Partitions:
+       1: o
+  Fragment-Partition-Matrix:
+           0          
+           01
+       1   ,#  o
+  Legend for Fragment-Partition-Matrix:
+      #  .... partition is this single fragment
+      *  .... fragments merged into single partition
+      +  .... fragments amended to the partition
+      =  .... fragment is driving a partition input
+      -  .... fragment is driving an amended fragment
+      .  .... no relationship between fragment and partition
+      ,  .... unused fragment index (as result of grouping)
+
+3.1.4. Write partitions for module tiny.
+Adding non-output bit \clk to partition 2.
+Adding non-output bit \d to partition 2.
+Adding output bit \o to partition 2.
+Adding non-output bit \q0 to partition 2.
+Adding non-output bit \q1 to partition 2.
+Adding non-output bit \rst_n to partition 2.
+Writing partition 1 as tiny.o.
+  partition pi bit 0: \d <-> \d
+  partition pi bit 1: \rst_n <-> \rst_n
+  partition pi bit 2: \clk <-> \clk
+  partition po bit 0: \q1 <-> \q1
+  partition po bit 1: \q0 <-> \q0
+  partition po bit 2: \o <-> \o
+
+3.1.5. Executing RTLIL backend.
+Output filename: partitions/tiny.o.il
+<suppressed ~247 debug messages>
+
+3.1.6. Executing CHECK pass (checking for obvious problems).
+Checking module gate.tiny.o...
+Checking module gold.tiny.o...
+Found and reported 0 problems.
+
+Writing partition 2 as tiny.
+  partition pi bit 0: \rst_n <-> \rst_n
+  partition pi bit 1: \d <-> \d
+  partition pi bit 2: \clk <-> \clk
+  partition mp bit 0: \q0 <-> \q0
+  partition mp bit 1: \q1 <-> \q1
+  partition po bit 0: \o <-> \o
+
+3.1.7. Executing RTLIL backend.
+Output filename: modules/tiny.il
+<suppressed ~95 debug messages>
+
+End of script. Logfile hash: 563b2859b7, CPU: user 0.00s system 0.01s, MEM: 16.62 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 61% 1x eqy_partition (0 sec), 12% 1x plugin (0 sec), ...

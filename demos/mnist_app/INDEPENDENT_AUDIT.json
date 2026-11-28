@@ -1,0 +1,21 @@
+{
+  "status": "PASS_EXECUTED_SCOPE",
+  "validated_utc": "2026-11-03T16:37:43.311160+00:00",
+  "scope": "Windows MNIST app, fresh CVA6/NPU RTL execution, negative controls, fresh Questa and Vivado NPU OOC; no board execution",
+  "evidence_sha256": {
+    "demos/mnist_app/audit_20261103_232343/AUDIT.json": "d811f8661e238257f70a6e2956c4b1323d2aa08be437d8172b84038c7c67dde3",
+    "demos/mnist_app/audit_20261103_232343/repeatability/REPEATABILITY.json": "553a94c0788e168468302d8ca6706b77cb0cc695d1201c0e03a0781b0bb74939",
+    "demos/mnist_app/APP_VALIDATION.json": "0c5b15ec34ede4495f86717df53c24b7303332e69211c2be5693f370b30309cd",
+    "demos/mnist_app/INTERACTIVE_VALIDATION.json": "1727312f41355e19fab08f2aaf783e81f8bab52be624730c5ff128cfac8ac0bb",
+    "demos/mnist_app/rtl_build/manifest.json": "b55df5d3369d337c006d09c1da6a1039f407d9fd0d0575715ef5c58b8d06f4f3",
+    "demos/vivado_estimate/build_20261103_232813/execution.json": "29e9159a03b5eadd4ec0c46aab57c812a71e8416b1e8690a72ba0052adb21133",
+    "demos/npu_speedup/questa_build/validation.log": "06b16dd51ee2451123dba4eda11078e5f1c65e53dac21e6ed0db61dd990462d2",
+    "demos/mnist_app/runs/validation_mlp/result.json": "0c66c4dd12ea41585914e7cb5892dbe337b37a93e17a4c84847ed1afa60fbc7e",
+    "demos/mnist_app/runs/validation_cnn/result.json": "ce7e11d2970a60f7a6faab59add4c54debcf79b6d59ce3957d5f81a3d8d08b81"
+  },
+  "clean_build_binary_sha256": "4ee9c5818e88d0d8a04f8389b031cffa1af943aa6b302184cd4cdf0b6e39c987",
+  "clean_build_manifest_sha256": "b55df5d3369d337c006d09c1da6a1039f407d9fd0d0575715ef5c58b8d06f4f3",
+  "upstream_input_count": 644,
+  "project_input_count": 27,
+  "unittest_count": 10
+}

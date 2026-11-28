@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "Data-only artifact regeneration, Python syntax and optional float diagnostics. Does not close native C or full integration gates.",
+  "native_code_executed": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p3\\02_quantized_mlp_cnn\\generate_artifacts.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "started_utc": "2026-10-18T08:49:28.841723+00:00",
+      "finished_utc": "2026-10-18T08:49:29.158552+00:00",
+      "elapsed_ms": 312,
+      "log": "p3/02_quantized_mlp_cnn/reports/artifact_normal_data_only.txt",
+      "log_sha256": "9c09492c28fe5b80487cd411d49f6a1c2b66b81be4ff59e67b55b29b2792b102"
+    },
+    {
+      "command": [
+        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-O",
+        "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p3\\02_quantized_mlp_cnn\\generate_artifacts.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "started_utc": "2026-10-18T08:49:29.158552+00:00",
+      "finished_utc": "2026-10-18T08:49:29.639314+00:00",
+      "elapsed_ms": 485,
+      "log": "p3/02_quantized_mlp_cnn/reports/artifact_optimized_data_only.txt",
+      "log_sha256": "9c09492c28fe5b80487cd411d49f6a1c2b66b81be4ff59e67b55b29b2792b102"
+    },
+    {
+      "command": [
+        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p3\\02_quantized_mlp_cnn\\float_diagnostics.py",
+        "--out",
+        "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p3\\02_quantized_mlp_cnn\\reports\\float_diagnostics.json"
+      ],
+      "returncode": 0,
+      "started_utc": "2026-10-18T08:49:29.639314+00:00",
+      "finished_utc": "2026-10-18T08:49:30.062590+00:00",
+      "elapsed_ms": 422,
+      "log": "p3/02_quantized_mlp_cnn/reports/float_diagnostics_data_only.txt",
+      "log_sha256": "f215754fbd1f83dd0f0f81cc90a2698a2d3e9e9d03edda2c92b32617e8fe01e0"
+    }
+  ],
+  "python_syntax_files": 16,
+  "artifact_files": 57
+}

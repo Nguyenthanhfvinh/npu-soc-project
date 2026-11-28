@@ -1,0 +1,51 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_whole_run/combine.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_whole_run/gold.il
+
+2. Executing UNIQUIFY pass (creating unique copies of modules).
+Created 0 unique modules.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tiny'. Setting top module to tiny.
+
+3.1. Analyzing design hierarchy..
+Top module:  \tiny
+
+3.2. Analyzing design hierarchy..
+Top module:  \tiny
+Removed 0 unused modules.
+
+4. Executing RTLIL frontend.
+Input filename: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_whole_run/gate_recoded.il
+
+5. Executing UNIQUIFY pass (creating unique copies of modules).
+Created 0 unique modules.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tiny'. Setting top module to tiny.
+
+6.1. Analyzing design hierarchy..
+Top module:  \tiny
+
+6.2. Analyzing design hierarchy..
+Top module:  \tiny
+Removed 0 unused modules.
+
+7. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold.tiny" and gate cell "gate.tiny".
+
+8. Executing RTLIL backend.
+Output filename: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match_whole_run/combined.il
+
+End of script. Logfile hash: 22c6310282, CPU: user 0.01s system 0.00s, MEM: 16.62 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 31% 4x read_rtlil (0 sec), 17% 1x plugin (0 sec), ...

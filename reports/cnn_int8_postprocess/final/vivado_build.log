@@ -1,0 +1,1048 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Fri Nov 27 15:15:16 2026
+# Process ID         : 45472
+# Current directory  : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final
+# Command line       : vivado.exe -mode batch -source D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\fpga\zedboard\scripts\build_zedboard_soc.tcl -log vivado_build.log -journal vivado_build.jou -tclargs 100 D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\final
+# Log file           : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/vivado_build.log
+# Journal file       : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final\vivado_build.jou
+# Running On         : Thinkbook
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16833 MB
+# Swap memory        : 12164 MB
+# Total Virtual      : 28997 MB
+# Available Virtual  : 3493 MB
+#-----------------------------------------------------------
+source {D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\fpga\zedboard\scripts\build_zedboard_soc.tcl}
+# set here [file normalize [file dirname [info script]]]
+# set root [file normalize [file join $here ..]]
+# set proj_dir [file join $root build zedboard_soc_proj]
+# set rpt_dir  [file join $root reports soc_100mhz]
+# if {[llength $argv] >= 2} {
+#     set dev_dir [file normalize [lindex $argv 1]]
+#     set proj_dir [file join $dev_dir project]
+#     set rpt_dir [file join $dev_dir hardware]
+#     if {[file exists $proj_dir] || [file exists $rpt_dir]} {
+#         error "Select a new development output directory: $dev_dir"
+#     }
+# } else {
+#     file delete -force $proj_dir
+#     file delete -force [file join $rpt_dir failure.txt]
+# }
+# file mkdir $proj_dir
+# file mkdir $rpt_dir
+# set target_freq_mhz 100.0
+# if {[llength $argv] >= 1} {
+#     set target_freq_mhz [lindex $argv 0]
+# }
+# set clk_hz [expr {int($target_freq_mhz * 1000000.0)}]
+# set stage preflight
+# if {[catch {
+#     if {[llength [get_parts -quiet xc7z020clg484-1]] != 1} {
+#         error "Required ZedBoard part xc7z020clg484-1 is not installed in Vivado"
+#     }
+# 
+#     create_project zedboard_soc $proj_dir -part xc7z020clg484-1 -force
+#     set_param general.maxThreads 8
+# 
+#     # Note: Do NOT set global SYNTHESIS define before adding zedboard_npu_subsys_v.v if module ref parser inspects it;
+#     # set it on synth_design instead, or after BD creation.
+#     set rtl_sv [list \
+#         [file join $root rtl npu_pe.sv] \
+#         [file join $root rtl npu_array.sv] \
+#         [file join $root rtl npu_skew.sv] \
+#         [file join $root rtl npu_compute.sv] \
+#         [file join $root rtl npu_sram_macro.sv] \
+#         [file join $root rtl npu_scratchpad.sv] \
+#         [file join $root rtl m_cnn_postproc.sv] \
+#         [file join $root rtl m_zed_ctrl_csr.sv] \
+#         [file join $root rtl m_csr_sync_fifo.sv] \
+#         [file join $root rtl npu_collector.sv] \
+#         [file join $root rtl npu_csr.sv] \
+#         [file join $root rtl npu_controller.sv] \
+#         [file join $root rtl npu_axi_dma.sv] \
+#         [file join $root rtl npu_isolation_guard.sv] \
+#         [file join $root rtl npu_axi_isolation.sv] \
+#         [file join $root rtl npu_top.sv] \
+#         [file join $root rtl npu_platform_wrapper.sv] \
+#         [file join $root rtl zedboard_axil_bridge.sv] \
+#         [file join $root rtl zedboard_npu_subsys.sv] \
+#     ]
+#     add_files -fileset sources_1 -norecurse $rtl_sv
+#     add_files -fileset sources_1 -norecurse [file join $root rtl zedboard_npu_subsys_v.v]
+#     add_files -fileset constrs_1 -norecurse [file join $root constraints zedboard.xdc]
+#     update_compile_order -fileset sources_1
+# 
+#     set stage block_design
+#     create_bd_design "zedboard_soc"
+# 
+#     # 1. Zynq7 Processing System with official ZedBoard preset
+#     set ps7 [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0]
+#     set_property -dict [list CONFIG.preset {ZedBoard}] $ps7
+#     set_property -dict [list \
+#         CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $target_freq_mhz \
+#         CONFIG.PCW_EN_CLK0_PORT {1} \
+#         CONFIG.PCW_EN_RST0_PORT {1} \
+#         CONFIG.PCW_USE_M_AXI_GP0 {1} \
+#         CONFIG.PCW_USE_S_AXI_HP0 {1} \
+#         CONFIG.PCW_S_AXI_HP0_DATA_WIDTH {64} \
+#         CONFIG.PCW_USE_FABRIC_INTERRUPT {1} \
+#         CONFIG.PCW_IRQ_F2P_INTR {1} \
+#     ] $ps7
+# 
+#     apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 \
+#         -config {make_external "FIXED_IO, DDR" Master "Disable" Slave "Disable"} $ps7
+# 
+#     # 2. Processor System Reset
+#     set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_100M]
+# 
+#     # 3. NPU Subsystem Module Reference
+#     set npu [create_bd_cell -type module -reference zedboard_npu_subsys_v npu_subsys_0]
+#     set_property -dict [list CONFIG.CLK_FREQ_HZ $clk_hz] $npu
+# 
+#     # 4. AXI Interconnects (with full register slices for 100 MHz timing closure)
+#     set axi_gp0 [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 axi_gp0_ic]
+#     set_property -dict [list \
+#         CONFIG.NUM_SI {1} \
+#         CONFIG.NUM_MI {1} \
+#         CONFIG.S00_HAS_REGSLICE {4} \
+#         CONFIG.M00_HAS_REGSLICE {4} \
+#     ] $axi_gp0
+# 
+#     set axi_hp0 [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 axi_hp0_ic]
+#     set_property -dict [list \
+#         CONFIG.NUM_SI {1} \
+#         CONFIG.NUM_MI {1} \
+#         CONFIG.S00_HAS_REGSLICE {4} \
+#         CONFIG.M00_HAS_REGSLICE {4} \
+#     ] $axi_hp0
+# 
+#     # 5. Clock & Reset wiring
+#     set fclk [get_bd_pins processing_system7_0/FCLK_CLK0]
+#     connect_bd_net $fclk [get_bd_pins rst_ps7_100M/slowest_sync_clk]
+#     connect_bd_net $fclk [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK]
+#     connect_bd_net $fclk [get_bd_pins processing_system7_0/S_AXI_HP0_ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_gp0_ic/ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_gp0_ic/S00_ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_gp0_ic/M00_ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_hp0_ic/ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_hp0_ic/S00_ACLK]
+#     connect_bd_net $fclk [get_bd_pins axi_hp0_ic/M00_ACLK]
+#     connect_bd_net $fclk [get_bd_pins npu_subsys_0/aclk]
+# 
+#     connect_bd_net [get_bd_pins processing_system7_0/FCLK_RESET0_N] [get_bd_pins rst_ps7_100M/ext_reset_in]
+#     connect_bd_net [get_bd_pins rst_ps7_100M/interconnect_aresetn] [get_bd_pins axi_gp0_ic/ARESETN]
+#     connect_bd_net [get_bd_pins rst_ps7_100M/interconnect_aresetn] [get_bd_pins axi_hp0_ic/ARESETN]
+# 
+#     set periph_rstn [get_bd_pins rst_ps7_100M/peripheral_aresetn]
+#     connect_bd_net $periph_rstn [get_bd_pins axi_gp0_ic/S00_ARESETN]
+#     connect_bd_net $periph_rstn [get_bd_pins axi_gp0_ic/M00_ARESETN]
+#     connect_bd_net $periph_rstn [get_bd_pins axi_hp0_ic/S00_ARESETN]
+#     connect_bd_net $periph_rstn [get_bd_pins axi_hp0_ic/M00_ARESETN]
+#     connect_bd_net $periph_rstn [get_bd_pins npu_subsys_0/aresetn]
+# 
+#     # 6. AXI Control & 64-bit High-Performance DMA wiring
+#     connect_bd_intf_net [get_bd_intf_pins processing_system7_0/M_AXI_GP0] [get_bd_intf_pins axi_gp0_ic/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins axi_gp0_ic/M00_AXI] [get_bd_intf_pins npu_subsys_0/s_axil]
+# 
+#     connect_bd_intf_net [get_bd_intf_pins npu_subsys_0/m_axi_dma] [get_bd_intf_pins axi_hp0_ic/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins axi_hp0_ic/M00_AXI] [get_bd_intf_pins processing_system7_0/S_AXI_HP0]
+# 
+#     # 7. Interrupt & ZedBoard User LEDs
+#     connect_bd_net [get_bd_pins npu_subsys_0/irq_o] [get_bd_pins processing_system7_0/IRQ_F2P]
+#     set leds_port [create_bd_port -dir O -from 7 -to 0 leds_o]
+#     connect_bd_net [get_bd_pins npu_subsys_0/leds_o] $leds_port
+# 
+#     # 8. Address Assignments
+#     assign_bd_address -offset 0x43C00000 -range 0x00010000 \
+#         -target_address_space [get_bd_addr_spaces processing_system7_0/Data] \
+#         [get_bd_addr_segs npu_subsys_0/s_axil/reg0] -force
+# 
+#     assign_bd_address -offset 0x00000000 -range 0x20000000 \
+#         -target_address_space [get_bd_addr_spaces npu_subsys_0/m_axi_dma] \
+#         [get_bd_addr_segs processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM] -force
+# 
+#     validate_bd_design
+#     save_bd_design
+# 
+#     set bd_file [get_files zedboard_soc.bd]
+#     set_property synth_checkpoint_mode None $bd_file
+#     generate_target all $bd_file
+# 
+#     set wrapper_path [make_wrapper -files $bd_file -top]
+#     add_files -norecurse $wrapper_path
+#     set_property top zedboard_soc_wrapper [current_fileset]
+#     set_property verilog_define {SYNTHESIS} [current_fileset]
+#     update_compile_order -fileset sources_1
+# 
+#     # 9. Global Synthesis + Implementation
+#     set stage synthesis
+#     synth_design -top zedboard_soc_wrapper -part xc7z020clg484-1 -directive PerformanceOptimized -retiming
+#     report_utilization -hierarchical -file [file join $rpt_dir synth_utilization_hier.txt]
+# 
+#     set stage optimization
+#     opt_design -directive Explore
+# 
+#     set stage placement
+#     place_design -directive ExtraTimingOpt
+#     phys_opt_design -directive AggressiveExplore
+# 
+#     set stage routing
+#     route_design -directive AggressiveExplore
+#     if {[get_property SLACK [get_timing_paths -delay_type max -max_paths 1]] < 0.0} {
+#         phys_opt_design -directive AggressiveExplore
+#     }
+# 
+#     set stage reporting
+#     report_utilization -file [file join $rpt_dir utilization_summary.txt]
+#     report_utilization -hierarchical -file [file join $rpt_dir routed_utilization_hier.txt]
+#     report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -file [file join $rpt_dir timing_summary.txt]
+#     report_timing -delay_type max -max_paths 20 -nworst 1 -file [file join $rpt_dir setup_paths.txt]
+#     report_route_status -file [file join $rpt_dir route_status.txt]
+#     report_drc -file [file join $rpt_dir drc.txt]
+#     write_checkpoint -force [file join $rpt_dir zedboard_soc_routed.dcp]
+# 
+#     set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+#     set hold  [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+#     set luts  [llength [get_cells -hier -filter {REF_NAME =~ LUT*}]]
+#     set ffs   [llength [get_cells -hier -filter {REF_NAME =~ FD*}]]
+#     set dsps  [llength [get_cells -hier -filter {REF_NAME == DSP48E1}]]
+#     set brams [llength [get_cells -hier -filter {REF_NAME == RAMB36E1 || REF_NAME == RAMB18E1}]]
+#     set drcs  [llength [get_drc_violations -filter {SEVERITY == Error}]]
+# 
+#     set bit_file [file join $rpt_dir zedboard_soc_wrapper.bit]
+#     set xsa_file [file join $rpt_dir zedboard_soc_wrapper.xsa]
+# 
+#     if {$setup >= 0.0 && $hold >= 0.0 && $drcs == 0} {
+#         set stage bitstream
+#         set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
+#         write_bitstream -force $bit_file
+#         set impl_dir [file join $proj_dir zedboard_soc.runs impl_1]
+#         file mkdir $impl_dir
+#         file copy -force $bit_file [file join $impl_dir zedboard_soc_wrapper.bit]
+#         write_hw_platform -fixed -force -file $xsa_file
+#         set status_str "PASS_BITSTREAM_AND_XSA_READY"
+#     } else {
+#         set status_str "TIMING_OR_DRC_OPEN"
+#     }
+# 
+#     set fd [open [file join $rpt_dir implementation.json] w]
+#     puts $fd "\{\"status\":\"$status_str\",\"scope\":\"Full ZedBoard Zynq-7020 PS + PL NPU SoC\",\"part\":\"xc7z020clg484-1\",\"freq_mhz\":$target_freq_mhz,\"setup_slack_ns\":$setup,\"hold_slack_ns\":$hold,\"lut_cells_by_prefix\":$luts,\"ff\":$ffs,\"dsp\":$dsps,\"bram\":$brams,\"drc_errors\":$drcs,\"bitstream\":\"zedboard_soc_wrapper.bit\",\"xsa\":\"zedboard_soc_wrapper.xsa\"\}"
+#     close $fd
+#     puts "ZEDBOARD_SOC_RESULT: status=$status_str, freq=${target_freq_mhz}MHz, setup=${setup}ns, hold=${hold}ns, LUT=$luts, FF=$ffs, DSP=$dsps, BRAM=$brams, DRC=$drcs"
+# } message options]} {
+#     set fd [open [file join $rpt_dir failure.txt] w]
+#     puts $fd "Failed stage: $stage"
+#     puts $fd $message
+#     puts $fd [dict get $options -errorinfo]
+#     close $fd
+#     puts stderr "ZedBoard SoC build failed at $stage: $message"
+#     exit 1
+# }
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project'
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 534.133 ; gain = 205.750
+Wrote  : <D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\final\project\zedboard_soc.srcs\sources_1\bd\zedboard_soc\zedboard_soc.bd> 
+WARNING: [PS7-6] The applied preset does not match with  board preset. You may not get expected settings for  board. The ZedBoard preset is designed for ZedBoard board.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axil' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axil' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axi_dma' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axi_dma' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq_o' of definition 'xilinx.com:signal:interrupt:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq_o' of definition 'xilinx.com:signal:interrupt:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 's_axil'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axil': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axil': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axil': Added interface parameter 'ADDR_WIDTH' with value '16'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'PROTOCOL' with value 'AXI4'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'DATA_WIDTH' with value '64'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'ADDR_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'ID_WIDTH' with value '2'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'MAX_BURST_LENGTH' with value '16'.
+INFO: [IP_Flow 19-4728] Bus Interface 'm_axi_dma': Added interface parameter 'SUPPORTS_NARROW_BURST' with value '0'.
+INFO: [IP_Flow 19-4728] Bus Interface 'irq_o': Added interface parameter 'SENSITIVITY' with value 'LEVEL_HIGH'.
+WARNING: [IP_Flow 19-11770] Clock interface 'aclk' has no FREQ_HZ parameter.
+Slave segment '/npu_subsys_0/s_axil/reg0' is being assigned into address space '/processing_system7_0/Data' at <0x43C0_0000 [ 64K ]>.
+Slave segment '/processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM' is being assigned into address space '/npu_subsys_0/m_axi_dma' at <0x0000_0000 [ 512M ]>.
+Wrote  : <D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\reports\cnn_int8_postprocess\final\project\zedboard_soc.srcs\sources_1\bd\zedboard_soc\zedboard_soc.bd> 
+INFO: [BD 41-1662] The design 'zedboard_soc.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_hp0_ic/s00_couplers/auto_pc/m_axi_bid'(2) to pin: '/axi_hp0_ic/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_hp0_ic/s00_couplers/auto_pc/m_axi_rid'(2) to pin: '/axi_hp0_ic/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_WID'(6) to pin: '/axi_hp0_ic/M00_AXI_wid'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_hp0_ic/M00_AXI_arid'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_AWID'(6) to pin: '/axi_hp0_ic/M00_AXI_awid'(2) - Only lower order bits will be connected.
+Verilog Output written to : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_hp0_ic/s00_couplers/auto_pc/m_axi_bid'(2) to pin: '/axi_hp0_ic/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_hp0_ic/s00_couplers/auto_pc/m_axi_rid'(2) to pin: '/axi_hp0_ic/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_WID'(6) to pin: '/axi_hp0_ic/M00_AXI_wid'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_hp0_ic/M00_AXI_arid'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_AWID'(6) to pin: '/axi_hp0_ic/M00_AXI_awid'(2) - Only lower order bits will be connected.
+Verilog Output written to : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/sim/zedboard_soc.v
+Verilog Output written to : D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/hdl/zedboard_soc_wrapper.v
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S_AXI_HP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_100M .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block npu_subsys_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_gp0_ic/s00_couplers/s00_regslice .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_gp0_ic/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_hp0_ic/s00_couplers/s00_regslice .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_hp0_ic/s00_couplers/auto_pc .
+Exporting to file D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/hw_handoff/zedboard_soc.hwh
+Generated Hardware Definition File D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.hwdef
+generate_target: Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 722.898 ; gain = 33.848
+WARNING: [Common 17-576] 'retiming' is deprecated. Please use -global_retiming option
+Command: synth_design -top zedboard_soc_wrapper -part xc7z020clg484-1 -directive PerformanceOptimized -retiming
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 42788
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1424.891 ; gain = 493.781
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_wrapper' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/hdl/zedboard_soc_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:816]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_gp0_ic_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1346]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_X637KO' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:453]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_gp0_ic_imp_auto_pc_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_auto_pc_0/synth/zedboard_soc_axi_gp0_ic_imp_auto_pc_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_axi_protocol_converter' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5285]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4704]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_aw_channel' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4360]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_cmd_translator' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3720]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_incr_cmd' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3216]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_incr_cmd' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3216]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_wrap_cmd' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2982]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_wrap_cmd' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2982]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_cmd_translator' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3720]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_wr_cmd_fsm' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3392]
+INFO: [Synth 8-226] default block is never used [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3446]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_wr_cmd_fsm' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3392]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_aw_channel' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4360]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_b_channel' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3906]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_b_channel' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3906]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_ar_channel' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4516]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_rd_cmd_fsm' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3546]
+INFO: [Synth 8-226] default block is never used [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3608]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_rd_cmd_fsm' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3546]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_ar_channel' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4516]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_r_channel' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4155]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized2' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_simple_fifo__parameterized2' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2852]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s_r_channel' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4155]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized2' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized2' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+WARNING: [Synth 8-7071] port 'aclk2x' of module 'axi_register_slice_v2_1_35_axi_register_slice' is unconnected for instance 'SI_REG' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4871]
+WARNING: [Synth 8-7023] instance 'SI_REG' of module 'axi_register_slice_v2_1_35_axi_register_slice' has 93 connections declared, but only 92 given [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4871]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized3' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized3' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized4' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized4' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized5' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized5' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized6' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized6' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+WARNING: [Synth 8-7071] port 'aclk2x' of module 'axi_register_slice_v2_1_35_axi_register_slice' is unconnected for instance 'MI_REG' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5126]
+WARNING: [Synth 8-7023] instance 'MI_REG' of module 'axi_register_slice_v2_1_35_axi_register_slice' has 93 connections declared, but only 92 given [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5126]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b2s' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:4704]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_axi_protocol_converter' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5285]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_gp0_ic_imp_auto_pc_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_auto_pc_0/synth/zedboard_soc_axi_gp0_ic_imp_auto_pc_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_gp0_ic_imp_s00_regslice_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0/synth/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized7' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized7' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized8' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized8' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized9' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized9' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized10' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized10' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_gp0_ic_imp_s00_regslice_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0/synth/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0.v:53]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_X637KO' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:453]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_gp0_ic_0' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1346]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_hp0_ic_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1600]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_B3PACN' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:13]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_hp0_ic_imp_auto_pc_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_auto_pc_0/synth/zedboard_soc_axi_hp0_ic_imp_auto_pc_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_axi_protocol_converter__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5285]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_axi3_conv' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:951]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_b_downsizer' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2269]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_b_downsizer' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:2269]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_a_axi3_conv' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:60]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_async_rst' [C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1175]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_async_rst' (0#1) [C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1175]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_a_axi3_conv' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:60]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_w_axi3_conv' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:1998]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_w_axi3_conv' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:1998]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_a_axi3_conv__parameterized0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:60]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6157] synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen__parameterized1' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_fifo_gen__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:165]
+INFO: [Synth 8-6155] done synthesizing module 'axi_data_fifo_v2_1_35_axic_fifo__parameterized1' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/4846/hdl/axi_data_fifo_v2_1_vl_rfs.v:62]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_a_axi3_conv__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:60]
+INFO: [Synth 8-6157] synthesizing module 'axi_protocol_converter_v2_1_36_r_axi3_conv' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:1784]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_r_axi3_conv' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:1784]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_axi3_conv' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:951]
+INFO: [Synth 8-6155] done synthesizing module 'axi_protocol_converter_v2_1_36_axi_protocol_converter__parameterized0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:5285]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_hp0_ic_imp_auto_pc_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_auto_pc_0/synth/zedboard_soc_axi_hp0_ic_imp_auto_pc_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_axi_hp0_ic_imp_s00_regslice_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0/synth/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized2' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized2' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized2' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized2' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized2' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized11' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized11' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized12' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized12' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized13' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized13' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized14' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axic_register_slice__parameterized14' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1492]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_35_axi_register_slice__parameterized2' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:3721]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_hp0_ic_imp_s00_regslice_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0/synth/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0.v:53]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_B3PACN' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_axi_hp0_ic_0' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1600]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_npu_subsys_0_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_npu_subsys_0_0/synth/zedboard_soc_npu_subsys_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_npu_subsys_v' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_npu_subsys_v.v:2]
+	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
+	Parameter DMA_ADDR_BITS bound to: 7'b0100000 
+	Parameter DMA_FIRST bound to: 64'b0000000000000000000000000000000000010000000000000000000000000000 
+	Parameter DMA_LAST bound to: 64'b0000000000000000000000000000000000010000111111111111111111111111 
+INFO: [Synth 8-6157] synthesizing module 'zedboard_npu_subsys' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_npu_subsys.sv:8]
+	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
+	Parameter DMA_ADDR_BITS bound to: 7'b0100000 
+	Parameter DMA_FIRST bound to: 64'b0000000000000000000000000000000000010000000000000000000000000000 
+	Parameter DMA_LAST bound to: 64'b0000000000000000000000000000000000010000111111111111111111111111 
+INFO: [Synth 8-6157] synthesizing module 'zedboard_axil_bridge' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_axil_bridge.sv:3]
+	Parameter BASE_ADDR bound to: 64'b0000000000000000000000000000000000000011000000010000000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_axil_bridge' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_axil_bridge.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'npu_platform_wrapper' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_platform_wrapper.sv:4]
+	Parameter SRAM_TECH bound to: 0 - type: integer 
+	Parameter CSR_BASE bound to: 64'b0000000000000000000000000000000000000011000000010000000000000000 
+	Parameter ISO_BASE bound to: 64'b0000000000000000000000000000000000000011000000010001000000000000 
+	Parameter DMA_ADDR_BITS bound to: 7'b0100000 
+	Parameter DMA_FIRST bound to: 64'b0000000000000000000000000000000000010000000000000000000000000000 
+	Parameter DMA_LAST bound to: 64'b0000000000000000000000000000000000010000111111111111111111111111 
+INFO: [Synth 8-6157] synthesizing module 'npu_top' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:2]
+	Parameter CSR_BASE bound to: 64'b0000000000000000000000000000000000000011000000010000000000000000 
+	Parameter ISO_BASE bound to: 64'b0000000000000000000000000000000000000011000000010001000000000000 
+	Parameter SRAM_TECH bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'npu_csr' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_csr.sv:8]
+	Parameter BASE bound to: 64'b0000000000000000000000000000000000000011000000010000000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'npu_csr' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_csr.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'npu_controller' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_controller.sv:9]
+	Parameter ENABLE_PINGPONG bound to: 1'b1 
+INFO: [Synth 8-6155] done synthesizing module 'npu_controller' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_controller.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'npu_axi_dma' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_dma.sv:10]
+INFO: [Synth 8-6155] done synthesizing module 'npu_axi_dma' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_dma.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'npu_scratchpad' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv:1]
+	Parameter WORDS bound to: 128 - type: integer 
+	Parameter TECH bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'npu_sram_macro' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv:2]
+	Parameter WORDS bound to: 128 - type: integer 
+	Parameter TECH bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'npu_sram_macro' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'npu_scratchpad' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'npu_scratchpad__parameterized0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv:1]
+	Parameter WORDS bound to: 32 - type: integer 
+	Parameter TECH bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'npu_sram_macro__parameterized0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv:2]
+	Parameter WORDS bound to: 32 - type: integer 
+	Parameter TECH bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'npu_sram_macro__parameterized0' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_sram_macro.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'npu_scratchpad__parameterized0' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_scratchpad.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'npu_compute' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_compute.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'npu_skew' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_skew.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'npu_skew' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_skew.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'npu_array' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_array.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'npu_pe' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_pe.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'npu_pe' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_pe.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'npu_array' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_array.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'npu_compute' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_compute.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'npu_collector' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_collector.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'm_cnn_postproc' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10]
+INFO: [Synth 8-226] default block is never used [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:62]
+INFO: [Synth 8-226] default block is never used [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:62]
+INFO: [Synth 8-6155] done synthesizing module 'm_cnn_postproc' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:10]
+INFO: [Synth 8-6155] done synthesizing module 'npu_collector' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_collector.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'npu_isolation_guard' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_isolation_guard.sv:4]
+	Parameter BASE bound to: 64'b0000000000000000000000000000000000000011000000010001000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'npu_isolation_guard' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_isolation_guard.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'npu_top' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'npu_axi_isolation' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:9]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[0]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[1]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[2]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[3]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[4]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[5]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[6]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[7]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[8]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[9]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[10]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[11]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[12]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[13]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[14]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'wbuf[15]' is not inferred as ram due to incorrect usage [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:31]
+INFO: [Synth 8-6155] done synthesizing module 'npu_axi_isolation' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_axi_isolation.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'npu_platform_wrapper' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_platform_wrapper.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'm_zed_ctrl_csr' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_zed_ctrl_csr.sv:15]
+INFO: [Synth 8-6157] synthesizing module 'm_csr_sync_fifo' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+	Parameter PARA_DATA_W bound to: 12 - type: integer 
+	Parameter PARA_DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm_csr_sync_fifo' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'm_csr_sync_fifo__parameterized0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+	Parameter PARA_DATA_W bound to: 48 - type: integer 
+	Parameter PARA_DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm_csr_sync_fifo__parameterized0' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'm_csr_sync_fifo__parameterized1' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+	Parameter PARA_DATA_W bound to: 34 - type: integer 
+	Parameter PARA_DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm_csr_sync_fifo__parameterized1' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'm_csr_sync_fifo__parameterized2' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+	Parameter PARA_DATA_W bound to: 2 - type: integer 
+	Parameter PARA_DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm_csr_sync_fifo__parameterized2' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_csr_sync_fifo.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'm_zed_ctrl_csr' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_zed_ctrl_csr.sv:15]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_npu_subsys' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_npu_subsys.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_npu_subsys_v' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_npu_subsys_v.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_npu_subsys_0_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_npu_subsys_0_0/synth/zedboard_soc_npu_subsys_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'zedboard_soc_processing_system7_0_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'processing_system7_v5_5_processing_system7' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/hdl/verilog/processing_system7_v5_5_processing_system7.v:152]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6157] synthesizing module 'BIBUF' [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:2325]
+INFO: [Synth 8-6155] done synthesizing module 'BIBUF' (0#1) [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:2325]
+INFO: [Synth 8-6157] synthesizing module 'PS7' [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:133572]
+INFO: [Synth 8-6155] done synthesizing module 'PS7' (0#1) [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:133572]
+INFO: [Synth 8-6155] done synthesizing module 'processing_system7_v5_5_processing_system7' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/hdl/verilog/processing_system7_v5_5_processing_system7.v:152]
+WARNING: [Synth 8-7071] port 'M_AXI_GP0_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'M_AXI_GP1_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_GP0_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_GP1_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_ACP_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_HP0_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_HP2_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'S_AXI_HP3_ARESETN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'DMA0_RSTN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'DMA1_RSTN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'DMA2_RSTN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7071] port 'DMA3_RSTN' of module 'processing_system7_v5_5_processing_system7' is unconnected for instance 'inst' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+WARNING: [Synth 8-7023] instance 'inst' of module 'processing_system7_v5_5_processing_system7' has 685 connections declared, but only 672 given [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:482]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_processing_system7_0_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/synth/zedboard_soc_processing_system7_0_0.v:53]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'S_AXI_HP0_RCOUNT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'S_AXI_HP0_WCOUNT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'S_AXI_HP0_RACOUNT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7071] port 'S_AXI_HP0_WACOUNT' of module 'zedboard_soc_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'zedboard_soc_processing_system7_0_0' has 114 connections declared, but only 105 given [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1230]
+INFO: [Synth 8-638] synthesizing module 'zedboard_soc_rst_ps7_100M_0' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_rst_ps7_100M_0/synth/zedboard_soc_rst_ps7_100M_0.vhd:74]
+	Parameter C_FAMILY bound to: zynq - type: string 
+	Parameter C_EXT_RST_WIDTH bound to: 4 - type: integer 
+	Parameter C_AUX_RST_WIDTH bound to: 4 - type: integer 
+	Parameter C_EXT_RESET_HIGH bound to: 1'b0 
+	Parameter C_AUX_RESET_HIGH bound to: 1'b0 
+	Parameter C_NUM_BUS_RST bound to: 1 - type: integer 
+	Parameter C_NUM_PERP_RST bound to: 1 - type: integer 
+	Parameter C_NUM_INTERCONNECT_ARESETN bound to: 1 - type: integer 
+	Parameter C_NUM_PERP_ARESETN bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'proc_sys_reset' declared at 'd:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1243' bound to instance 'U0' of component 'proc_sys_reset' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_rst_ps7_100M_0/synth/zedboard_soc_rst_ps7_100M_0.vhd:139]
+INFO: [Synth 8-638] synthesizing module 'proc_sys_reset' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1302]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_inst' to cell 'FDRE' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1371]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_BSR' to cell 'FDRE' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1387]
+	Parameter INIT bound to: 1'b0 
+INFO: [Synth 8-113] binding component instance 'FDRE_BSR_N' to cell 'FDRE' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1413]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_PER' to cell 'FDRE' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1436]
+	Parameter INIT bound to: 1'b0 
+INFO: [Synth 8-113] binding component instance 'FDRE_PER_N' to cell 'FDRE' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1460]
+INFO: [Synth 8-638] synthesizing module 'lpf' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:821]
+INFO: [Synth 8-3491] module 'SRL16' declared at 'C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:158596' bound to instance 'POR_SRL_I' of component 'SRL16' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:873]
+INFO: [Synth 8-6157] synthesizing module 'SRL16' [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:158596]
+INFO: [Synth 8-6155] done synthesizing module 'SRL16' (0#1) [C:/Xilinx/2025.1/Vivado/scripts/rt/data/unisim_comp.v:158596]
+	Parameter DEST_SYNC_FF bound to: 4 - type: integer 
+	Parameter INIT_SYNC_FF bound to: 0 - type: integer 
+	Parameter SIM_ASSERT_CHK bound to: 0 - type: integer 
+	Parameter SRC_INPUT_REG bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_cdc_single' declared at 'C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152' bound to instance 'ACT_LO_EXT' of component 'xpm_cdc_single' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:968]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_single' [C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Common 17-14] Message 'Synth 8-6157' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_single' (0#1) [C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+	Parameter DEST_SYNC_FF bound to: 4 - type: integer 
+	Parameter INIT_SYNC_FF bound to: 0 - type: integer 
+	Parameter SIM_ASSERT_CHK bound to: 0 - type: integer 
+	Parameter SRC_INPUT_REG bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_cdc_single' declared at 'C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152' bound to instance 'ACT_LO_AUX' of component 'xpm_cdc_single' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1015]
+INFO: [Synth 8-256] done synthesizing module 'lpf' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:821]
+INFO: [Synth 8-638] synthesizing module 'sequence_psr' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:304]
+INFO: [Synth 8-638] synthesizing module 'upcnt_n' [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:126]
+INFO: [Synth 8-256] done synthesizing module 'upcnt_n' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:126]
+INFO: [Synth 8-256] done synthesizing module 'sequence_psr' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:304]
+INFO: [Synth 8-256] done synthesizing module 'proc_sys_reset' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1302]
+INFO: [Synth 8-256] done synthesizing module 'zedboard_soc_rst_ps7_100M_0' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_rst_ps7_100M_0/synth/zedboard_soc_rst_ps7_100M_0.vhd:74]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'zedboard_soc_rst_ps7_100M_0' is unconnected for instance 'rst_ps7_100M' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1336]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'zedboard_soc_rst_ps7_100M_0' is unconnected for instance 'rst_ps7_100M' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1336]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'zedboard_soc_rst_ps7_100M_0' is unconnected for instance 'rst_ps7_100M' [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1336]
+WARNING: [Synth 8-7023] instance 'rst_ps7_100M' of module 'zedboard_soc_rst_ps7_100M_0' has 10 connections declared, but only 7 given [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:1336]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc' (0#1) [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/synth/zedboard_soc.v:816]
+INFO: [Synth 8-6155] done synthesizing module 'zedboard_soc_wrapper' (0#1) [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/hdl/zedboard_soc_wrapper.v:13]
+INFO: [Common 17-14] Message 'Synth 8-6155' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-6014] Unused sequential element state_r1_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3596]
+WARNING: [Synth 8-6014] Unused sequential element s_arlen_r_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:3597]
+WARNING: [Synth 8-6014] Unused sequential element S_AXI_AUSER_Q_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:280]
+WARNING: [Synth 8-6014] Unused sequential element NO_B_CHANNEL.cmd_b_depth_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:852]
+WARNING: [Synth 8-6014] Unused sequential element S_AXI_AUSER_Q_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:280]
+WARNING: [Synth 8-6014] Unused sequential element cmd_b_push_block_reg was removed.  [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/f0b6/hdl/axi_protocol_converter_v2_1_vl_rfs.v:636]
+WARNING: [Synth 8-6014] Unused sequential element aw_now_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_axil_bridge.sv:71]
+WARNING: [Synth 8-6014] Unused sequential element w_now_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/zedboard_axil_bridge.sv:72]
+WARNING: [Synth 8-6014] Unused sequential element gen_lane[1].reg_pad_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/m_cnn_postproc.sv:72]
+WARNING: [Synth 8-6014] Unused sequential element a_valid_q_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:123]
+WARNING: [Synth 8-6014] Unused sequential element b_valid_q_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:123]
+WARNING: [Synth 8-6014] Unused sequential element c_valid_q_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:123]
+WARNING: [Synth 8-6014] Unused sequential element computed_q_reg was removed.  [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/rtl/npu_top.sv:123]
+WARNING: [Synth 8-7137] Register reg_mem_reg in module m_csr_sync_fifo has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'reg_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "reg_mem_reg" dissolved into registers
+WARNING: [Synth 8-7137] Register reg_mem_reg in module m_csr_sync_fifo__parameterized0 has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'reg_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "reg_mem_reg" dissolved into registers
+WARNING: [Synth 8-7137] Register reg_mem_reg in module m_csr_sync_fifo__parameterized1 has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'reg_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "reg_mem_reg" dissolved into registers
+WARNING: [Synth 8-7137] Register reg_mem_reg in module m_csr_sync_fifo__parameterized2 has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'reg_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "reg_mem_reg" dissolved into registers
+WARNING: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_COL in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_CRS in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RX_DV in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RX_ER in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[7] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[6] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[5] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[4] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[3] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[1] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET0_GMII_RXD[0] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_COL in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_CRS in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RX_DV in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RX_ER in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[7] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[6] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[5] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[4] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[3] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[1] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ENET1_GMII_RXD[0] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_GP0_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_GP0_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_GP1_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_GP1_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ACP_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ACP_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP0_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP0_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP1_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP1_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP2_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP2_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP3_ARSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_HP3_AWSIZE[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FCLK_CLKTRIG3_N in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FCLK_CLKTRIG2_N in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FCLK_CLKTRIG1_N in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FCLK_CLKTRIG0_N in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[31] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[30] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[29] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[28] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[27] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[26] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[25] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[24] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[23] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[22] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[21] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[20] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[19] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[18] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[17] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[16] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[15] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[14] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[13] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[12] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[11] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[10] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[9] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[8] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[7] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[6] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[5] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[4] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[3] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[1] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_DATA[0] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_VALID in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_ATID[3] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_ATID[2] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_ATID[1] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FTMD_TRACEIN_ATID[0] in module processing_system7_v5_5_processing_system7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_clk_reg in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_rst_n_reg in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_awprot[2] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_awprot[1] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_awprot[0] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_arprot[2] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_arprot[1] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port i_axi_arprot[0] in module m_zed_ctrl_csr is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[63] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[62] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[61] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[60] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[59] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[58] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[57] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[56] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[55] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[54] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[53] in module npu_axi_isolation is either unconnected or has no load
+WARNING: [Synth 8-7129] Port u_araddr_i[52] in module npu_axi_isolation is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 1786.383 ; gain = 855.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 1786.383 ; gain = 855.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 1786.383 ; gain = 855.273
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.419 . Memory (MB): peak = 1786.383 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/zedboard_soc_processing_system7_0_0.xdc] for cell 'zedboard_soc_i/processing_system7_0/inst'
+Finished Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/zedboard_soc_processing_system7_0_0.xdc] for cell 'zedboard_soc_i/processing_system7_0/inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_processing_system7_0_0/zedboard_soc_processing_system7_0_0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/zedboard_soc_wrapper_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/zedboard_soc_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_rst_ps7_100M_0/zedboard_soc_rst_ps7_100M_0_board.xdc] for cell 'zedboard_soc_i/rst_ps7_100M/U0'
+Finished Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_rst_ps7_100M_0/zedboard_soc_rst_ps7_100M_0_board.xdc] for cell 'zedboard_soc_i/rst_ps7_100M/U0'
+Parsing XDC File [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/constraints/zedboard.xdc]
+Finished Parsing XDC File [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/constraints/zedboard.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/fpga/zedboard/constraints/zedboard.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/zedboard_soc_wrapper_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/zedboard_soc_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0_clocks.xdc] for cell 'zedboard_soc_i/axi_gp0_ic/s00_couplers/s00_regslice/inst'
+Finished Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0/zedboard_soc_axi_gp0_ic_imp_s00_regslice_0_clocks.xdc] for cell 'zedboard_soc_i/axi_gp0_ic/s00_couplers/s00_regslice/inst'
+Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0_clocks.xdc] for cell 'zedboard_soc_i/axi_hp0_ic/s00_couplers/s00_regslice/inst'
+Finished Parsing XDC File [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ip/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0/zedboard_soc_axi_hp0_ic_imp_s00_regslice_0_clocks.xdc] for cell 'zedboard_soc_i/axi_hp0_ic/s00_couplers/s00_regslice/inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Xilinx/2025.1/Vivado/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/zedboard_soc_wrapper_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/zedboard_soc_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Project 1-1714] 5 XPM XDC files have been applied to the design.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1873.266 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  SRL16 => SRL16E: 1 instance 
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.098 . Memory (MB): peak = 1873.266 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:33 ; elapsed = 00:00:37 . Memory (MB): peak = 1873.266 ; gain = 942.156
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:33 ; elapsed = 00:00:37 . Memory (MB): peak = 1873.266 ; gain = 942.156
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:36 ; elapsed = 00:00:39 . Memory (MB): peak = 1873.266 ; gain = 942.156
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_protocol_converter_v2_1_36_b2s_wr_cmd_fsm'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_protocol_converter_v2_1_36_b2s_rd_cmd_fsm'
+INFO: [Synth 8-802] inferred FSM for state register 'gpregsm1.curr_fwft_state_reg' in module 'rd_fwft'
+INFO: [Synth 8-802] inferred FSM for state register 'state_q_reg' in module 'zedboard_axil_bridge'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 SM_IDLE |                               01 |                               00
+               SM_CMD_EN |                               11 |                               01
+         SM_CMD_ACCEPTED |                               10 |                               10
+            SM_DONE_WAIT |                               00 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_protocol_converter_v2_1_36_b2s_wr_cmd_fsm'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 SM_IDLE |                               01 |                               00
+               SM_CMD_EN |                               11 |                               01
+         SM_CMD_ACCEPTED |                               10 |                               10
+                 SM_DONE |                               00 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_protocol_converter_v2_1_36_b2s_rd_cmd_fsm'
+INFO: [Synth 8-6159] Found Keep on FSM register 'gpregsm1.curr_fwft_state_reg' in module 'rd_fwft', re-encoding will not be performed
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 invalid |                               00 |                               00
+            stage1_valid |                               10 |                               10
+       both_stages_valid |                               11 |                               11
+            stage2_valid |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 ST_IDLE |                              001 |                               00
+                  ST_REQ |                              010 |                               01
+                  iSTATE |                              100 |                               10
+*
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_q_reg' using encoding 'one-hot' in module 'zedboard_axil_bridge'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:40 ; elapsed = 00:00:45 . Memory (MB): peak = 1873.266 ; gain = 942.156
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   65 Bit       Adders := 3     
+	   2 Input   64 Bit       Adders := 5     
+	   2 Input   33 Bit       Adders := 2     
+	   2 Input   32 Bit       Adders := 14    
+	   3 Input   32 Bit       Adders := 3     
+	   2 Input   23 Bit       Adders := 7     
+	   2 Input   13 Bit       Adders := 8     
+	   2 Input   12 Bit       Adders := 9     
+	   2 Input   10 Bit       Adders := 3     
+	   3 Input   10 Bit       Adders := 1     
+	   2 Input    9 Bit       Adders := 4     
+	   2 Input    8 Bit       Adders := 6     
+	   3 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 6     
+	   2 Input    6 Bit       Adders := 7     
+	   2 Input    5 Bit       Adders := 22    
+	   2 Input    4 Bit       Adders := 9     
+	   4 Input    3 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 1     
+	   4 Input    2 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 15    
++---XORs : 
+	   2 Input      1 Bit         XORs := 60    
++---Registers : 
+	               73 Bit    Registers := 2     
+	               72 Bit    Registers := 16    
+	               69 Bit    Registers := 2     
+	               66 Bit    Registers := 2     
+	               65 Bit    Registers := 3     
+	               64 Bit    Registers := 19    
+	               63 Bit    Registers := 2     
+	               56 Bit    Registers := 2     
+	               50 Bit    Registers := 4     
+	               49 Bit    Registers := 2     
+	               48 Bit    Registers := 8     
+	               47 Bit    Registers := 4     
+	               40 Bit    Registers := 2     
+	               34 Bit    Registers := 2     
+	               33 Bit    Registers := 2     
+	               32 Bit    Registers := 44    
+	               24 Bit    Registers := 2     
+	               23 Bit    Registers := 7     
+	               21 Bit    Registers := 1     
+	               20 Bit    Registers := 1     
+	               16 Bit    Registers := 71    
+	               14 Bit    Registers := 3     
+	               13 Bit    Registers := 12    
+	               12 Bit    Registers := 14    
+	               10 Bit    Registers := 1     
+	                9 Bit    Registers := 5     
+	                8 Bit    Registers := 147   
+	                7 Bit    Registers := 10    
+	                6 Bit    Registers := 9     
+	                5 Bit    Registers := 34    
+	                4 Bit    Registers := 33    
+	                3 Bit    Registers := 16    
+	                2 Bit    Registers := 52    
+	                1 Bit    Registers := 416   
++---Multipliers : 
+	              16x31  Multipliers := 2     
++---RAMs : 
+	               8K Bit	(128 X 64 bit)          RAMs := 2     
+	               2K Bit	(32 X 64 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   73 Bit        Muxes := 2     
+	   2 Input   69 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 101   
+	   4 Input   64 Bit        Muxes := 5     
+	   2 Input   56 Bit        Muxes := 2     
+	   2 Input   50 Bit        Muxes := 4     
+	   2 Input   49 Bit        Muxes := 2     
+	   2 Input   48 Bit        Muxes := 3     
+	   2 Input   47 Bit        Muxes := 4     
+	   2 Input   40 Bit        Muxes := 2     
+	   2 Input   34 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 82    
+	   5 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 4     
+	   8 Input   32 Bit        Muxes := 2     
+	   2 Input   24 Bit        Muxes := 2     
+	   2 Input   23 Bit        Muxes := 7     
+	   2 Input   21 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 7     
+	   2 Input   16 Bit        Muxes := 78    
+	   3 Input   16 Bit        Muxes := 2     
+	   2 Input   14 Bit        Muxes := 2     
+	   2 Input   13 Bit        Muxes := 42    
+	   4 Input   13 Bit        Muxes := 5     
+	   2 Input   12 Bit        Muxes := 8     
+	   8 Input   12 Bit        Muxes := 2     
+	   2 Input   10 Bit        Muxes := 14    
+	   2 Input    9 Bit        Muxes := 13    
+	   2 Input    8 Bit        Muxes := 149   
+	   4 Input    8 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 32    
+	   4 Input    7 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 6     
+	   5 Input    5 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 54    
+	   4 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 53    
+	   4 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 63    
+	   3 Input    3 Bit        Muxes := 16    
+	   4 Input    3 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 77    
+	   3 Input    2 Bit        Muxes := 12    
+	   4 Input    2 Bit        Muxes := 8     
+	   5 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 782   
+	   5 Input    1 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 33    
+	   4 Input    1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP action_total_v1_w, operation Mode is: A*B.
+DSP Report: operator action_total_v1_w is absorbed into DSP action_total_v1_w.
+DSP Report: Generating DSP a_tile_chunks_m1_w, operation Mode is: (C:0xffffffffffff)+A*B.
+DSP Report: operator a_tile_chunks_m1_w is absorbed into DSP a_tile_chunks_m1_w.
+DSP Report: operator a_tile_chunks_m1_w0 is absorbed into DSP a_tile_chunks_m1_w.
+DSP Report: Generating DSP b_tile_chunks_m1_w, operation Mode is: (C:0xffffffffffff)+A*B.
+DSP Report: operator b_tile_chunks_m1_w is absorbed into DSP b_tile_chunks_m1_w.
+DSP Report: operator b_tile_chunks_m1_w0 is absorbed into DSP b_tile_chunks_m1_w.
+DSP Report: Generating DSP gen_lane[0].reg_round_bits1, operation Mode is: A*(B:0x2ed2).
+DSP Report: operator gen_lane[0].reg_round_bits1 is absorbed into DSP gen_lane[0].reg_round_bits1.
+DSP Report: operator gen_lane[0].reg_round_bits1 is absorbed into DSP gen_lane[0].reg_round_bits1.
+DSP Report: Generating DSP gen_lane[0].reg_round_bits1, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gen_lane[0].reg_round_bits1 is absorbed into DSP gen_lane[0].reg_round_bits1.
+DSP Report: operator gen_lane[0].reg_round_bits1 is absorbed into DSP gen_lane[0].reg_round_bits1.
+DSP Report: Generating DSP gen_lane[1].reg_round_bits1, operation Mode is: A*(B:0x2ed2).
+DSP Report: operator gen_lane[1].reg_round_bits1 is absorbed into DSP gen_lane[1].reg_round_bits1.
+DSP Report: operator gen_lane[1].reg_round_bits1 is absorbed into DSP gen_lane[1].reg_round_bits1.
+DSP Report: Generating DSP gen_lane[1].reg_round_bits1, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gen_lane[1].reg_round_bits1 is absorbed into DSP gen_lane[1].reg_round_bits1.
+DSP Report: operator gen_lane[1].reg_round_bits1 is absorbed into DSP gen_lane[1].reg_round_bits1.
+INFO: [Synth 8-3936] Found unconnected internal register 'inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg' and it is trimmed from '50' to '46' bits. [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1726]
+INFO: [Synth 8-3936] Found unconnected internal register 'inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/ar.ar_pipe/m_payload_i_reg' and it is trimmed from '50' to '46' bits. [d:/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/final/project/zedboard_soc.gen/sources_1/bd/zedboard_soc/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v:1726]
+WARNING: [Synth 8-3332] Sequential element (FDRE_inst) is unused and will be removed from module proc_sys_reset.
+WARNING: [Synth 8-3332] Sequential element (BSR_OUT_DFF[0].FDRE_BSR) is unused and will be removed from module proc_sys_reset.
+WARNING: [Synth 8-3332] Sequential element (ACTIVE_LOW_BSR_OUT_DFF[0].FDRE_BSR_N) is unused and will be removed from module proc_sys_reset.
+WARNING: [Synth 8-3332] Sequential element (PR_OUT_DFF[0].FDRE_PER) is unused and will be removed from module proc_sys_reset.

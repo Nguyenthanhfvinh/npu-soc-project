@@ -1,0 +1,21 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+HIGH_FANOUT 154 net5627 SIGNAL
+HIGH_FANOUT 149 net5628 SIGNAL
+HIGH_FANOUT 149 net5629 SIGNAL
+HIGH_FANOUT 145 net5639 SIGNAL
+HIGH_FANOUT 144 net5631 SIGNAL
+HIGH_FANOUT 144 net5640 SIGNAL
+HIGH_FANOUT 135 net5632 SIGNAL
+HIGH_FANOUT 134 net5634 SIGNAL
+HIGH_FANOUT 127 net5649 SIGNAL
+HIGH_FANOUT 123 net5641 SIGNAL
+HIGH_FANOUT 121 net5149 SIGNAL
+HIGH_FANOUT 121 net5636 SIGNAL
+HIGH_FANOUT 118 net5643 SIGNAL
+HIGH_FANOUT 117 net5648 SIGNAL
+HIGH_FANOUT 113 net5650 SIGNAL
+set_case_analysis 0|1|zero|one|rise|rising|fall|falling pins 
+unset_case_analysis pins 

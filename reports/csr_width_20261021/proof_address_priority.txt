@@ -1,0 +1,957 @@
+
+-- Executing script file `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.ys' --
+
+1. Executing Verilog-2005 frontend: /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv
+Parsing formal SystemVerilog input from `/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv' to AST representation.
+Generating RTLIL representation for module `\gold'.
+Generating RTLIL representation for module `\narrow'.
+Generating RTLIL representation for module `\proof'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \proof
+Used module:     \narrow
+Used module:     \gold
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \proof
+Used module:     \narrow
+Used module:     \gold
+Removed 0 unused modules.
+Module proof directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 21 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133 in module narrow.
+Marked 21 switch rules as full_case in process $proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5 in module gold.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 51 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~42 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:124$221'.
+Creating decoders for process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+Creating decoders for process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+     1/27: $9\validation_error[31:0]
+     2/27: $8\validation_error[31:0]
+     3/27: $7\validation_error[31:0]
+     4/27: $6\validation_error[31:0]
+     5/27: $5\validation_error[31:0]
+     6/27: $4\validation_error[31:0]
+     7/27: $3\validation_error[31:0]
+     8/27: $2\validation_error[31:0]
+     9/27: $1\validation_error[31:0]
+    10/27: $6\allow_c[0:0]
+    11/27: $6\allow_b[0:0]
+    12/27: $6\allow_a[0:0]
+    13/27: $5\allow_c[0:0]
+    14/27: $5\allow_b[0:0]
+    15/27: $5\allow_a[0:0]
+    16/27: $4\allow_c[0:0]
+    17/27: $4\allow_b[0:0]
+    18/27: $4\allow_a[0:0]
+    19/27: $3\allow_c[0:0]
+    20/27: $3\allow_b[0:0]
+    21/27: $3\allow_a[0:0]
+    22/27: $2\allow_c[0:0]
+    23/27: $2\allow_b[0:0]
+    24/27: $2\allow_a[0:0]
+    25/27: $1\allow_c[0:0]
+    26/27: $1\allow_b[0:0]
+    27/27: $1\allow_a[0:0]
+Creating decoders for process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+Creating decoders for process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+     1/27: $9\validation_error[31:0]
+     2/27: $8\validation_error[31:0]
+     3/27: $7\validation_error[31:0]
+     4/27: $6\validation_error[31:0]
+     5/27: $5\validation_error[31:0]
+     6/27: $4\validation_error[31:0]
+     7/27: $3\validation_error[31:0]
+     8/27: $2\validation_error[31:0]
+     9/27: $1\validation_error[31:0]
+    10/27: $6\allow_c[0:0]
+    11/27: $6\allow_b[0:0]
+    12/27: $6\allow_a[0:0]
+    13/27: $5\allow_c[0:0]
+    14/27: $5\allow_b[0:0]
+    15/27: $5\allow_a[0:0]
+    16/27: $4\allow_c[0:0]
+    17/27: $4\allow_b[0:0]
+    18/27: $4\allow_a[0:0]
+    19/27: $3\allow_c[0:0]
+    20/27: $3\allow_b[0:0]
+    21/27: $3\allow_a[0:0]
+    22/27: $2\allow_c[0:0]
+    23/27: $2\allow_b[0:0]
+    24/27: $2\allow_a[0:0]
+    25/27: $1\allow_c[0:0]
+    26/27: $1\allow_b[0:0]
+    27/27: $1\allow_a[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\narrow.\cfg_q[0]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[1]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[2]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[3]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[4]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[5]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[6]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[7]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\cfg_q[8]' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+No latch inferred for signal `\narrow.\abase' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\bbase' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\cbase' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\validation_error' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\allow_a' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\allow_b' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\allow_c' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\a_last' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\b_last' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\c_last' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\ab_bytes' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\ab_last_offset' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\c_bytes' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\c_last_offset' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\a_sum' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\b_sum' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.\c_sum' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\narrow.$fordecl_block$3.i' from process `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+No latch inferred for signal `\gold.\cfg_q[0]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[1]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[2]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[3]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[4]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[5]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[6]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[7]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\cfg_q[8]' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+No latch inferred for signal `\gold.\abase' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\bbase' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\cbase' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\alen' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\blen' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\clen' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\validation_error' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\allow_a' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\allow_b' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.\allow_c' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+No latch inferred for signal `\gold.$fordecl_block$1.i' from process `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `proof.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:124$221'.
+Removing empty process `narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$220'.
+Found and cleaned up 21 empty switches in `\narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+Removing empty process `narrow.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$133'.
+Removing empty process `gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$132'.
+Found and cleaned up 21 empty switches in `\gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+Removing empty process `gold.$proc$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:0$5'.
+Cleaned up 42 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~2 debug messages>
+Optimizing module narrow.
+<suppressed ~11 debug messages>
+Optimizing module gold.
+<suppressed ~11 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module narrow.
+Deleting now unused module gold.
+<suppressed ~2 debug messages>
+
+2.4. Executing FUTURE pass.
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~24 debug messages>
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 341 unused wires.
+<suppressed ~52 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module proof...
+Found and reported 0 problems.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+<suppressed ~156 debug messages>
+Removed a total of 52 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\g.$procmux$458.
+    dead port 1/2 on $mux $flatten\g.$procmux$461.
+    dead port 1/2 on $mux $flatten\g.$procmux$464.
+    dead port 1/2 on $mux $flatten\g.$procmux$467.
+    dead port 1/2 on $mux $flatten\g.$procmux$470.
+    dead port 1/2 on $mux $flatten\g.$procmux$473.
+    dead port 1/2 on $mux $flatten\g.$procmux$476.
+    dead port 1/2 on $mux $flatten\g.$procmux$479.
+    dead port 1/2 on $mux $flatten\g.$procmux$485.
+    dead port 1/2 on $mux $flatten\g.$procmux$488.
+    dead port 1/2 on $mux $flatten\g.$procmux$491.
+    dead port 1/2 on $mux $flatten\g.$procmux$494.
+    dead port 1/2 on $mux $flatten\g.$procmux$497.
+    dead port 1/2 on $mux $flatten\g.$procmux$500.
+    dead port 1/2 on $mux $flatten\g.$procmux$503.
+    dead port 1/2 on $mux $flatten\g.$procmux$509.
+    dead port 1/2 on $mux $flatten\g.$procmux$512.
+    dead port 1/2 on $mux $flatten\g.$procmux$515.
+    dead port 1/2 on $mux $flatten\g.$procmux$518.
+    dead port 1/2 on $mux $flatten\g.$procmux$521.
+    dead port 1/2 on $mux $flatten\g.$procmux$524.
+    dead port 1/2 on $mux $flatten\g.$procmux$530.
+    dead port 1/2 on $mux $flatten\g.$procmux$533.
+    dead port 1/2 on $mux $flatten\g.$procmux$536.
+    dead port 1/2 on $mux $flatten\g.$procmux$539.
+    dead port 1/2 on $mux $flatten\g.$procmux$542.
+    dead port 1/2 on $mux $flatten\g.$procmux$548.
+    dead port 1/2 on $mux $flatten\g.$procmux$551.
+    dead port 1/2 on $mux $flatten\g.$procmux$554.
+    dead port 1/2 on $mux $flatten\g.$procmux$557.
+    dead port 1/2 on $mux $flatten\g.$procmux$563.
+    dead port 1/2 on $mux $flatten\g.$procmux$566.
+    dead port 1/2 on $mux $flatten\g.$procmux$569.
+    dead port 1/2 on $mux $flatten\g.$procmux$575.
+    dead port 1/2 on $mux $flatten\g.$procmux$578.
+    dead port 1/2 on $mux $flatten\g.$procmux$584.
+    dead port 2/2 on $mux $flatten\g.$procmux$593.
+    dead port 2/2 on $mux $flatten\g.$procmux$599.
+    dead port 2/2 on $mux $flatten\g.$procmux$605.
+    dead port 2/2 on $mux $flatten\g.$procmux$620.
+    dead port 2/2 on $mux $flatten\g.$procmux$626.
+    dead port 2/2 on $mux $flatten\g.$procmux$632.
+    dead port 2/2 on $mux $flatten\g.$procmux$647.
+    dead port 2/2 on $mux $flatten\g.$procmux$653.
+    dead port 2/2 on $mux $flatten\g.$procmux$659.
+    dead port 1/2 on $mux $flatten\n1.$procmux$242.
+    dead port 1/2 on $mux $flatten\n1.$procmux$245.
+    dead port 1/2 on $mux $flatten\n1.$procmux$248.
+    dead port 1/2 on $mux $flatten\n1.$procmux$251.
+    dead port 1/2 on $mux $flatten\n1.$procmux$254.
+    dead port 1/2 on $mux $flatten\n1.$procmux$257.
+    dead port 1/2 on $mux $flatten\n1.$procmux$260.
+    dead port 1/2 on $mux $flatten\n1.$procmux$263.
+    dead port 1/2 on $mux $flatten\n1.$procmux$269.
+    dead port 1/2 on $mux $flatten\n1.$procmux$272.
+    dead port 1/2 on $mux $flatten\n1.$procmux$275.
+    dead port 1/2 on $mux $flatten\n1.$procmux$278.
+    dead port 1/2 on $mux $flatten\n1.$procmux$281.
+    dead port 1/2 on $mux $flatten\n1.$procmux$284.
+    dead port 1/2 on $mux $flatten\n1.$procmux$287.
+    dead port 1/2 on $mux $flatten\n1.$procmux$293.
+    dead port 1/2 on $mux $flatten\n1.$procmux$296.
+    dead port 1/2 on $mux $flatten\n1.$procmux$299.
+    dead port 1/2 on $mux $flatten\n1.$procmux$302.
+    dead port 1/2 on $mux $flatten\n1.$procmux$305.
+    dead port 1/2 on $mux $flatten\n1.$procmux$308.
+    dead port 1/2 on $mux $flatten\n1.$procmux$314.
+    dead port 1/2 on $mux $flatten\n1.$procmux$317.
+    dead port 1/2 on $mux $flatten\n1.$procmux$320.
+    dead port 1/2 on $mux $flatten\n1.$procmux$323.
+    dead port 1/2 on $mux $flatten\n1.$procmux$326.
+    dead port 1/2 on $mux $flatten\n1.$procmux$332.
+    dead port 1/2 on $mux $flatten\n1.$procmux$335.
+    dead port 1/2 on $mux $flatten\n1.$procmux$338.
+    dead port 1/2 on $mux $flatten\n1.$procmux$341.
+    dead port 1/2 on $mux $flatten\n1.$procmux$347.
+    dead port 1/2 on $mux $flatten\n1.$procmux$350.
+    dead port 1/2 on $mux $flatten\n1.$procmux$353.
+    dead port 1/2 on $mux $flatten\n1.$procmux$359.
+    dead port 1/2 on $mux $flatten\n1.$procmux$362.
+    dead port 1/2 on $mux $flatten\n1.$procmux$368.
+    dead port 2/2 on $mux $flatten\n1.$procmux$377.
+    dead port 2/2 on $mux $flatten\n1.$procmux$383.
+    dead port 2/2 on $mux $flatten\n1.$procmux$389.
+    dead port 2/2 on $mux $flatten\n1.$procmux$404.
+    dead port 2/2 on $mux $flatten\n1.$procmux$410.
+    dead port 2/2 on $mux $flatten\n1.$procmux$416.
+    dead port 2/2 on $mux $flatten\n1.$procmux$431.
+    dead port 2/2 on $mux $flatten\n1.$procmux$437.
+    dead port 2/2 on $mux $flatten\n1.$procmux$443.
+Removed 90 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 142 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+2.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+2.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.8.14. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell proof.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$223 ($gt).
+Removed top 31 bits (of 32) from port B of cell proof.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$229 ($gt).
+Removed top 28 bits (of 32) from mux cell proof.$flatten\g.$procmux$455 ($mux).
+Removed top 12 bits (of 32) from mux cell proof.$flatten\g.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:46$131 ($mux).
+Removed top 25 bits (of 32) from port B of cell proof.$flatten\g.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:39$103 ($lt).
+Removed top 25 bits (of 32) from port B of cell proof.$flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:38$101 ($gt).
+Removed top 43 bits (of 64) from port A of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74 ($sub).
+Removed top 31 bits (of 32) from port B of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74 ($sub).
+Removed top 42 bits (of 64) from port Y of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74 ($sub).
+Removed top 36 bits (of 64) from port A of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66 ($sub).
+Removed top 31 bits (of 32) from port B of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66 ($sub).
+Removed top 35 bits (of 64) from port Y of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66 ($sub).
+Removed top 3 bits (of 20) from port B of cell proof.$flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:29$63 ($gt).
+Removed top 31 bits (of 32) from port B of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$24 ($sub).
+Removed top 36 bits (of 64) from port B of cell proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$23 ($add).
+Removed top 31 bits (of 32) from port B of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$19 ($sub).
+Removed top 43 bits (of 64) from port B of cell proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$18 ($add).
+Removed top 31 bits (of 32) from port B of cell proof.$flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$14 ($sub).
+Removed top 36 bits (of 64) from port B of cell proof.$flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$13 ($add).
+Removed top 28 bits (of 32) from mux cell proof.$flatten\n1.$procmux$239 ($mux).
+Removed top 12 bits (of 32) from mux cell proof.$flatten\n1.$ternary$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:116$219 ($mux).
+Removed top 1 bits (of 65) from port A of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:90$139 ($add).
+Removed top 44 bits (of 65) from port B of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:90$139 ($add).
+Removed top 1 bits (of 65) from port A of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:89$138 ($add).
+Removed top 37 bits (of 65) from port B of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:89$138 ($add).
+Removed top 1 bits (of 65) from port A of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:88$137 ($add).
+Removed top 37 bits (of 65) from port B of cell proof.$flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:88$137 ($add).
+Removed top 20 bits (of 21) from port B of cell proof.$flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$136 ($sub).
+Removed top 27 bits (of 28) from port B of cell proof.$flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$135 ($sub).
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$9\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\n1.$9\validation_error[31:0].
+Removed top 12 bits (of 32) from wire proof.g_actions.
+Removed top 12 bits (of 32) from wire proof.n_actions.
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+2.12.4. Finished fast OPT passes.
+
+2.13. Printing statistics.
+
+=== proof ===
+
+   Number of wires:                274
+   Number of wire bits:           5848
+   Number of public wires:          89
+   Number of public wire bits:    4096
+   Number of ports:                 10
+   Number of port bits:            655
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                206
+     $add                            6
+     $check                          4
+     $eq                             2
+     $ge                             9
+     $gt                             7
+     $le                            32
+     $logic_and                     34
+     $logic_not                     11
+     $logic_or                      17
+     $lt                             1
+     $mux                           56
+     $not                            3
+     $reduce_bool                    9
+     $scopeinfo                      2
+     $shr                            6
+     $sub                            7
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module proof...
+Found and reported 0 problems.
+
+3. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module proof:
+  creating $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$23 ($add).
+  creating $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$13 ($add).
+  creating $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$18 ($add).
+  creating $macc model for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$24 ($sub).
+  creating $macc model for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$14 ($sub).
+  creating $macc model for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$19 ($sub).
+  creating $macc model for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66 ($sub).
+  creating $macc model for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74 ($sub).
+  creating $macc model for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:88$137 ($add).
+  creating $macc model for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:89$138 ($add).
+  creating $macc model for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:90$139 ($add).
+  creating $macc model for $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$135 ($sub).
+  creating $macc model for $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$136 ($sub).
+  merging $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$18 into $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$19.
+  merging $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$13 into $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$14.
+  merging $macc model for $flatten\g.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$23 into $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$24.
+  creating $alu model for $macc $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:89$138.
+  creating $alu model for $macc $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:88$137.
+  creating $alu model for $macc $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74.
+  creating $alu model for $macc $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66.
+  creating $alu model for $macc $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:90$139.
+  creating $alu model for $macc $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$135.
+  creating $alu model for $macc $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$136.
+  creating $macc cell for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$19: $auto$alumacc.cc:365:replace_macc$696
+  creating $macc cell for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$14: $auto$alumacc.cc:365:replace_macc$697
+  creating $macc cell for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$24: $auto$alumacc.cc:365:replace_macc$698
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$22 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$37 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$7 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$12 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$27 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$42 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$17 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$32 ($ge): new $alu
+  creating $alu model for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$47 ($ge): new $alu
+  creating $alu model for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:29$63 ($gt): new $alu
+  creating $alu model for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$68 ($gt): new $alu
+  creating $alu model for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:33$72 ($gt): new $alu
+  creating $alu model for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$76 ($gt): new $alu
+  creating $alu model for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:38$101 ($gt): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$10 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$25 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$40 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$15 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$30 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$45 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$20 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$35 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$50 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:36$79 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:36$82 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$86 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$89 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$94 ($le): new $alu
+  creating $alu model for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$97 ($le): new $alu
+  creating $alu model for $flatten\g.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:39$103 ($lt): merged with $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:38$101.
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:106$183 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:106$184 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$186 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$187 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$190 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$191 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$141 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$150 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$159 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$144 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$153 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$162 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$147 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$156 ($le): new $alu
+  creating $alu model for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$165 ($le): new $alu
+  creating $alu model for $gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$223 ($gt): new $alu
+  creating $alu model for $gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$229 ($gt): new $alu
+  creating $alu model for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$224 ($le): new $alu
+  creating $alu model for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$230 ($le): new $alu
+  creating $alu cell for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$230: $auto$alumacc.cc:495:replace_alu$747
+  creating $alu cell for $le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$224: $auto$alumacc.cc:495:replace_alu$756
+  creating $alu cell for $gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$229: $auto$alumacc.cc:495:replace_alu$765
+  creating $alu cell for $gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$223: $auto$alumacc.cc:495:replace_alu$776
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$165: $auto$alumacc.cc:495:replace_alu$787
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$156: $auto$alumacc.cc:495:replace_alu$796
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:97$147: $auto$alumacc.cc:495:replace_alu$805
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$162: $auto$alumacc.cc:495:replace_alu$814
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$153: $auto$alumacc.cc:495:replace_alu$823
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:96$144: $auto$alumacc.cc:495:replace_alu$832
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$159: $auto$alumacc.cc:495:replace_alu$841
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$150: $auto$alumacc.cc:495:replace_alu$850
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:95$141: $auto$alumacc.cc:495:replace_alu$859
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$191: $auto$alumacc.cc:495:replace_alu$868
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$190: $auto$alumacc.cc:495:replace_alu$877
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$187: $auto$alumacc.cc:495:replace_alu$886
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:107$186: $auto$alumacc.cc:495:replace_alu$895
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:106$184: $auto$alumacc.cc:495:replace_alu$904
+  creating $alu cell for $flatten\n1.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:106$183: $auto$alumacc.cc:495:replace_alu$913
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$97: $auto$alumacc.cc:495:replace_alu$922
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$94: $auto$alumacc.cc:495:replace_alu$931
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$89: $auto$alumacc.cc:495:replace_alu$940
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:37$86: $auto$alumacc.cc:495:replace_alu$949
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:36$82: $auto$alumacc.cc:495:replace_alu$958
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:36$79: $auto$alumacc.cc:495:replace_alu$967
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$50: $auto$alumacc.cc:495:replace_alu$976
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$35: $auto$alumacc.cc:495:replace_alu$985
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$20: $auto$alumacc.cc:495:replace_alu$994
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$45: $auto$alumacc.cc:495:replace_alu$1003
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$30: $auto$alumacc.cc:495:replace_alu$1012
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$15: $auto$alumacc.cc:495:replace_alu$1021
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$40: $auto$alumacc.cc:495:replace_alu$1030
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$25: $auto$alumacc.cc:495:replace_alu$1039
+  creating $alu cell for $flatten\g.$le$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$10: $auto$alumacc.cc:495:replace_alu$1048
+  creating $alu cell for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:38$101, $flatten\g.$lt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:39$103: $auto$alumacc.cc:495:replace_alu$1057
+  creating $alu cell for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$76: $auto$alumacc.cc:495:replace_alu$1068
+  creating $alu cell for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:33$72: $auto$alumacc.cc:495:replace_alu$1079
+  creating $alu cell for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$68: $auto$alumacc.cc:495:replace_alu$1090
+  creating $alu cell for $flatten\g.$gt$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:29$63: $auto$alumacc.cc:495:replace_alu$1101
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$47: $auto$alumacc.cc:495:replace_alu$1112
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$32: $auto$alumacc.cc:495:replace_alu$1125
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:27$17: $auto$alumacc.cc:495:replace_alu$1138
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$42: $auto$alumacc.cc:495:replace_alu$1151
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$27: $auto$alumacc.cc:495:replace_alu$1164
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:26$12: $auto$alumacc.cc:495:replace_alu$1177
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$7: $auto$alumacc.cc:495:replace_alu$1190
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$37: $auto$alumacc.cc:495:replace_alu$1203
+  creating $alu cell for $flatten\g.$ge$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:25$22: $auto$alumacc.cc:495:replace_alu$1216
+  creating $alu cell for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:90$139: $auto$alumacc.cc:495:replace_alu$1229
+  creating $alu cell for $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$135: $auto$alumacc.cc:495:replace_alu$1232
+  creating $alu cell for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:31$66: $auto$alumacc.cc:495:replace_alu$1235
+  creating $alu cell for $flatten\n1.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:85$136: $auto$alumacc.cc:495:replace_alu$1238
+  creating $alu cell for $flatten\g.$sub$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:35$74: $auto$alumacc.cc:495:replace_alu$1241
+  creating $alu cell for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:88$137: $auto$alumacc.cc:495:replace_alu$1244
+  creating $alu cell for $flatten\n1.$add$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:89$138: $auto$alumacc.cc:495:replace_alu$1247
+  created 55 $alu and 3 $macc cells.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~45 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$455:
+      Old ports: A=4'0000, B=4'1001, Y=$auto$wreduce.cc:514:run$672 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$672 [0]
+      New connections: $auto$wreduce.cc:514:run$672 [3:1] = { $auto$wreduce.cc:514:run$672 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$482:
+      Old ports: A={ 28'0000000000000000000000000000 $auto$wreduce.cc:514:run$672 [3:0] }, B=4, Y=$flatten\g.$8\validation_error[31:0]
+      New ports: A=$auto$wreduce.cc:514:run$672 [3:0], B=4'0100, Y=$flatten\g.$8\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$8\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$239:
+      Old ports: A=4'0000, B=4'1001, Y=$auto$wreduce.cc:514:run$673 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$673 [0]
+      New connections: $auto$wreduce.cc:514:run$673 [3:1] = { $auto$wreduce.cc:514:run$673 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$266:
+      Old ports: A={ 28'0000000000000000000000000000 $auto$wreduce.cc:514:run$673 [3:0] }, B=4, Y=$flatten\n1.$8\validation_error[31:0]
+      New ports: A=$auto$wreduce.cc:514:run$673 [3:0], B=4'0100, Y=$flatten\n1.$8\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$8\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$482:
+      Old ports: A=$auto$wreduce.cc:514:run$672 [3:0], B=4'0100, Y=$flatten\g.$8\validation_error[31:0] [3:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$672 [0] }, B=2'10, Y={ $flatten\g.$8\validation_error[31:0] [2] $flatten\g.$8\validation_error[31:0] [0] }
+      New connections: { $flatten\g.$8\validation_error[31:0] [3] $flatten\g.$8\validation_error[31:0] [1] } = { $flatten\g.$8\validation_error[31:0] [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$506:
+      Old ports: A=3, B=$flatten\g.$8\validation_error[31:0], Y=$flatten\g.$7\validation_error[31:0]
+      New ports: A=4'0011, B=$flatten\g.$8\validation_error[31:0] [3:0], Y=$flatten\g.$7\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$7\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$266:
+      Old ports: A=$auto$wreduce.cc:514:run$673 [3:0], B=4'0100, Y=$flatten\n1.$8\validation_error[31:0] [3:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$673 [0] }, B=2'10, Y={ $flatten\n1.$8\validation_error[31:0] [2] $flatten\n1.$8\validation_error[31:0] [0] }
+      New connections: { $flatten\n1.$8\validation_error[31:0] [3] $flatten\n1.$8\validation_error[31:0] [1] } = { $flatten\n1.$8\validation_error[31:0] [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$290:
+      Old ports: A=$flatten\n1.$8\validation_error[31:0], B=3, Y=$flatten\n1.$7\validation_error[31:0]
+      New ports: A=$flatten\n1.$8\validation_error[31:0] [3:0], B=4'0011, Y=$flatten\n1.$7\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$7\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$527:
+      Old ports: A=$flatten\g.$7\validation_error[31:0], B=2, Y=$flatten\g.$6\validation_error[31:0]
+      New ports: A=$flatten\g.$7\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\g.$6\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$6\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$311:
+      Old ports: A=$flatten\n1.$7\validation_error[31:0], B=2, Y=$flatten\n1.$6\validation_error[31:0]
+      New ports: A=$flatten\n1.$7\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\n1.$6\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$6\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$545:
+      Old ports: A=3, B=$flatten\g.$6\validation_error[31:0], Y=$flatten\g.$5\validation_error[31:0]
+      New ports: A=4'0011, B=$flatten\g.$6\validation_error[31:0] [3:0], Y=$flatten\g.$5\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$5\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$329:
+      Old ports: A=$flatten\n1.$6\validation_error[31:0], B=3, Y=$flatten\n1.$5\validation_error[31:0]
+      New ports: A=$flatten\n1.$6\validation_error[31:0] [3:0], B=4'0011, Y=$flatten\n1.$5\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$5\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$560:
+      Old ports: A=$flatten\g.$5\validation_error[31:0], B=2, Y=$flatten\g.$4\validation_error[31:0]
+      New ports: A=$flatten\g.$5\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\g.$4\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$4\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$344:
+      Old ports: A=$flatten\n1.$5\validation_error[31:0], B=2, Y=$flatten\n1.$4\validation_error[31:0]
+      New ports: A=$flatten\n1.$5\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\n1.$4\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$4\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$572:
+      Old ports: A=3, B=$flatten\g.$4\validation_error[31:0], Y=$flatten\g.$3\validation_error[31:0]
+      New ports: A=4'0011, B=$flatten\g.$4\validation_error[31:0] [3:0], Y=$flatten\g.$3\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$3\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$356:
+      Old ports: A=$flatten\n1.$4\validation_error[31:0], B=3, Y=$flatten\n1.$3\validation_error[31:0]
+      New ports: A=$flatten\n1.$4\validation_error[31:0] [3:0], B=4'0011, Y=$flatten\n1.$3\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$3\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$581:
+      Old ports: A=$flatten\g.$3\validation_error[31:0], B=2, Y=$flatten\g.$2\validation_error[31:0]
+      New ports: A=$flatten\g.$3\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\g.$2\validation_error[31:0] [3:0]
+      New connections: $flatten\g.$2\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$365:
+      Old ports: A=$flatten\n1.$3\validation_error[31:0], B=2, Y=$flatten\n1.$2\validation_error[31:0]
+      New ports: A=$flatten\n1.$3\validation_error[31:0] [3:0], B=4'0010, Y=$flatten\n1.$2\validation_error[31:0] [3:0]
+      New connections: $flatten\n1.$2\validation_error[31:0] [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+    Consolidated identical input bits for $mux cell $flatten\g.$procmux$587:
+      Old ports: A=1, B=$flatten\g.$2\validation_error[31:0], Y=\g.validation_error
+      New ports: A=4'0001, B=$flatten\g.$2\validation_error[31:0] [3:0], Y=\g.validation_error [3:0]
+      New connections: \g.validation_error [31:4] = 28'0000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\n1.$procmux$371:
+      Old ports: A=1, B=$flatten\n1.$2\validation_error[31:0], Y=\n1.validation_error
+      New ports: A=4'0001, B=$flatten\n1.$2\validation_error[31:0] [3:0], Y=\n1.validation_error [3:0]
+      New connections: \n1.validation_error [31:4] = 28'0000000000000000000000000000
+  Optimizing cells in module \proof.
+Performed a total of 20 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_SHARE pass.
+
+4.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 11 unused cells and 151 unused wires.
+<suppressed ~14 debug messages>
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~4 debug messages>
+
+4.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+4.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.14. Executing OPT_SHARE pass.
+
+4.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+4.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+4.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+4.22. Executing OPT_SHARE pass.
+
+4.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+4.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+4.26. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from wire proof.$auto$wreduce.cc:514:run$672.
+Removed top 28 bits (of 32) from wire proof.$auto$wreduce.cc:514:run$673.
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$2\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$3\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$4\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$5\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$6\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$7\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\g.$8\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\n1.$2\validation_error[31:0].
+Removed top 29 bits (of 32) from wire proof.$flatten\n1.$3\validation_error[31:0].
+Removed top 29 bits (of 32) from wire proof.$flatten\n1.$4\validation_error[31:0].
+Removed top 29 bits (of 32) from wire proof.$flatten\n1.$5\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\n1.$6\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\n1.$7\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.$flatten\n1.$8\validation_error[31:0].
+Removed top 28 bits (of 32) from wire proof.g_code.
+Removed top 28 bits (of 32) from wire proof.n_code.
+
+6. Executing TECHMAP pass (map to technology primitives).
+
+6.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$74a36ce84d492d3c437595b2f171af2f65358d61\_90_alu for cells of type $alu.
+Using template $paramod$6fddc33f5c20f22a72be1cbdb0e25247df4792bc\_90_alu for cells of type $alu.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \c (64 bits, unsigned)
+  add \c_bytes_cut (21 bits, unsigned)
+  add 64'1111111111111111111111111111111111111111111111111111111111111111 (64 bits, unsigned)
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$constmap:d3ae30d22245b87d6fe91dc262e663aa6dcebd30$paramod$d1d75a53422d5d7bc6614b740c6ec352a63a5324\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$8196ce97c1082e7b94a76568eecc8e3aae404c45\_90_alu for cells of type $alu.
+Using template $paramod$54c4bd2cc03a4bfdf276706d1caa6fd6db51ab2d\_90_alu for cells of type $alu.
+Using template $paramod$5546fdacc672a3d7dd1c41165b00804f01545b36\_90_alu for cells of type $alu.
+Using template $paramod$f1f5513bd1e0c25e6d4ddfd127d570c6519eb081\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+  add \b (64 bits, unsigned)
+  add \ab_bytes_cut (28 bits, unsigned)
+  add 64'1111111111111111111111111111111111111111111111111111111111111111 (64 bits, unsigned)
+  add \a (64 bits, unsigned)
+  add \ab_bytes_cut (28 bits, unsigned)
+  add 64'1111111111111111111111111111111111111111111111111111111111111111 (64 bits, unsigned)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~18056 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~5274 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+<suppressed ~16458 debug messages>
+Removed a total of 5486 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_SHARE pass.
+
+7.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 7674 unused cells and 7524 unused wires.
+<suppressed ~7675 debug messages>
+
+7.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+7.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+7.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Removed a total of 0 cells.
+
+7.14. Executing OPT_SHARE pass.
+
+7.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+7.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+7.18. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 20215 cells to SAT database.
+Import constraint from assume cell: $logic_and$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:125$227_Y when 1'1.
+Import constraint from assume cell: $logic_and$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:126$233_Y when 1'1.
+Import proof for assert: $eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:127$235_Y when 1'1.
+Import proof for assert: $eq$/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/csr_width_20261021/proof_address_priority.sv:127$237_Y when 1'1.
+Import show expression: \a
+Import show expression: \ab_bytes_cut
+Import show expression: \action_cut
+Import show expression: \b
+Import show expression: \c
+Import show expression: \c_bytes_cut
+Import show expression: \dma_addr_bits_i
+Import show expression: \ram_first_i
+Import show expression: \ram_last_i
+Import show expression: \ram_region_valid_i
+
+Solving problem with 112167 variables and 294118 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

@@ -1,0 +1,16 @@
+{
+  "scope": "Actual failed FPGA attempt: Vivado report_utilization requires one pblock; no placement or route acceptance",
+  "files": {
+    "fpga/vcu118/baseline_locality.tcl": "34aff9cb39d927b54d344c6910d35c5254fe8c943f168657764bd06d30e5fbe5",
+    "fpga/vcu118/run_baseline_locality.py": "0514ebf37222462d1edf0eabbf4894439e1d36f3afd1a7d085d96a324f068f70",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101.jou": "0f9af6e86e456f5de2abf6ace5dfe9d22d7b593b7e78e97cfd97b2b1da88137d",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101.log": "a75a5e8e2d542a387099b8b09f9f422d89975735455faddd3f67db0f38157cf4",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_bus_constraints.txt": "f26300a2d6ac7447efad6c394544f6fcfa2ca1f44f1640b01828f51ad341ccdd",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_execution.json": "54dcb029e0473b298d51e9039d4536076c9f85f63f52b2d346b9786c8296e704",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_invocation.txt": "df462a31f2fe40358c045effa72f9050260eeac1c91b08490667a4d67d39478e",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_normalized_acceptance.json": "674b42704f1a7bfd4c25017fe4e9dd8eb4f5205e17ab350a22f32487e6918ae6",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_planned_inputs.json": "73ede39f4d41e75db9785a3ce5d72fb6efdef4306cf25a7de638d75d7786d824",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_reset_eco.txt": "6aa16f37cac5c611828a13eb1aa89bbbf05f6a9c3d1aefdc2c2e322bd353950a",
+    "fpga/vcu118/reports/closure_baseline_locality_20261101_ui_locality.txt": "385ce9cd6980d72421b0eb8a2a2a49342d808d084e0d769cefe9c8e99f603283"
+  }
+}

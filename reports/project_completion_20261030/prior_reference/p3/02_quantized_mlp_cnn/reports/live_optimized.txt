@@ -1,0 +1,13 @@
+Command: /usr/bin/python3 -O /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/crosscheck_networks.py --out /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/reports/live_optimized.json
+Return code: 0
+Started UTC: 2026-10-18T11:09:52.843400+00:00
+Finished UTC: 2026-10-18T11:10:11.578357+00:00
+STDOUT:
+NETWORK mlp_b1; stalled=False
+NETWORK mlp_b13; stalled=False
+NETWORK cnn_b1; stalled=False
+NETWORK mlp_b1; stalled=True
+NETWORK cnn_b1; stalled=True
+PASS: 5 complete network runs, every intermediate matched
+
+STDERR:

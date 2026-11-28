@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-11-18T18:38:04.854957+00:00",
+  "scope": "Documentation validation including hardware-hardened ZedBoard Zynq-7020 100 MHz PS+PL records (fpga/zedboard: VAL1/VAL2 isolation fix, UG585 HP0 FIFO drain, post-halt JTAG mailbox); frozen P4 manifest verified unchanged and IP package refreshed.",
+  "status": "PASS",
+  "local_documents_checked": 24,
+  "broken_local_links": 0,
+  "has_builder_negative_controls_passed": 9,
+  "has_integrity_modes": [
+    "normal",
+    "optimized"
+  ],
+  "english_pdf_pages": 30,
+  "vietnamese_pdf_pages": 53,
+  "initial_freshness_checks": 28,
+  "initial_passed": 26,
+  "initial_failed": 2,
+  "resolved_failures": "Only two edited report Markdown entries differed in p4/SHA256SUMS.txt. All non-document hashes were checked unchanged; normal and optimized P4 --check then passed.",
+  "remaining_failures": 0,
+  "logs": {
+    "reports/DOCUMENTATION_FRESHNESS.log": "10475f1a829d5698a5d238b4aeb16774c7a5681b2b941494dd80f1da1a624604",
+    "reports/DOCUMENTATION_P4_FRESHNESS.log": "5da3d68b640edb52cb9a9328187762ddc280b3fc2bec0c973ccaa02f6d069430"
+  },
+  "artifacts": {
+    "reports/do_an_npu/HAS_BUILD_MANIFEST.json": "c7949de1b4ce596ba405a10bb892ef192e18798ad35bf5ba47ae9c5456790a02",
+    "reports/do_an_npu/NPU_IP_HAS_v1.0.docx": "8db629ba7e4f74e219d306ee54548337566f15d792f586e76e73185806206ab4",
+    "reports/do_an_npu/NPU_IP_HAS_v1.0.pdf": "5f1d0e499fb42ca2da59efc282a92f52c34e8cd914cb5c9b47a92e4e9583b2aa",
+    "doc/NPU_HAS_v0.2.docx": "6ee4ec3fc8fba328927672fe85057bf6d2f596fb9139fddc6a6dd20327b59642",
+    "doc/NPU_HAS_v0.2.pdf": "fdd1fb7d1746d812f88f6921b6239ccc52e029b3811c2422ec8cbb7924a8e307",
+    "ip_package/npu_v1.0/SHA256SUMS.txt": "3d5002f59b620c1e336eec43422fea691f520db4c35e8247bf78cb1b4628131f",
+    "p4/SHA256SUMS.txt": "5eb8d85e4a39fb38a8725730b26e04afd0c9ff63d488a4814176348b5c33a022"
+  },
+  "baseline_row_correction": "ZedBoard unpipelined baseline row now cites reports/zedboard_feasibility/routed_utilization.txt (10 996 LUT, 6 056 FF, 9 DSP48E1, 3 RAMB36E1) instead of VCU118 vivado_r4 figures; HAS rebuilt, build_has.py --check PASS (53 pages).",
+  "questa_flow": "fpga/zedboard/sim/questa (QuestaSim 10.7c): zedboard_subsys_tb PASS, 132 SVA / 0 fail, 0 X/Z over 4376 cycles, X-injection selftest detected; cycle counts identical to Verilator.",
+  "p3_rerun": "P3-01/02/03 re-run 2026-11-18 (stale only via root README.md fingerprint); all --check PASS; HAS rebuilt against refreshed evidence.",
+  "ip_npu_zynq_v1_1": "ip_package/npu_zynq_v1.1: Vivado IP npu-soc:ip:npu_zynq:1.1; SoC rebuilt from IP Catalog = +0.269/+0.029 ns, 12448 LUT, 10439 FF, 3 DSP, 3 BRAM, DRC 0, bitstream PASS"
+}

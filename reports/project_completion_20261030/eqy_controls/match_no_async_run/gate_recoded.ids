@@ -1,0 +1,9 @@
+tiny . A:top=1 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:5.1-9.26"
+tiny clk w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:5.19-5.22" P=I
+tiny d w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:5.31-5.32" P=I
+tiny n0 w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:6.5-6.7"
+tiny n1 w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:6.8-6.10"
+tiny o w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:5.41-5.42" P=O
+tiny q0 w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:6.17-6.19"
+tiny q1 w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:6.30-6.32"
+tiny rst_n w=0:0 A:src="/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/eqy_controls/match.v:5.24-5.29" P=I

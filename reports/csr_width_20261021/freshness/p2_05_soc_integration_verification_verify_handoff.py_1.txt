@@ -1,0 +1,4 @@
+['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p2/05_soc_integration_verification/verify_handoff.py', '--check']
+PASS: 22 traceability rows; 14 P0 IDs; 6 suites x 2 modes, 200 test executions per mode, zero skips; 39 local files checked. Physical/RTL/SoC sign-off remains OPEN.
+
+STDERR:

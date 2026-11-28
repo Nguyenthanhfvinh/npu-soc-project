@@ -1,0 +1,16 @@
+test_all_workloads_against_three_versions (test_cross_stage.CrossStageTests.test_all_workloads_against_three_versions) ... ok
+test_burst_4k_boundary_caveat (test_cross_stage.CrossStageTests.test_burst_4k_boundary_caveat) ... ok
+test_controller_rejects_too_many_actions (test_cross_stage.CrossStageTests.test_controller_rejects_too_many_actions) ... ok
+test_accounting_identities (test_performance.PerformanceBudgetTests.test_accounting_identities) ... ok
+test_clock_calculation (test_performance.PerformanceBudgetTests.test_clock_calculation) ... ok
+test_conv_golden (test_performance.PerformanceBudgetTests.test_conv_golden) ... ok
+test_fc_golden (test_performance.PerformanceBudgetTests.test_fc_golden) ... ok
+test_invalid_inputs (test_performance.PerformanceBudgetTests.test_invalid_inputs) ... ok
+test_other_workloads (test_performance.PerformanceBudgetTests.test_other_workloads) ... ok
+test_report_reproducible (test_performance.PerformanceBudgetTests.test_report_reproducible) ... ok
+test_shape_command_cap (test_performance.PerformanceBudgetTests.test_shape_command_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK

@@ -1,0 +1,8 @@
+Command: /usr/bin/python3 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/float_diagnostics.py --out /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/02_quantized_mlp_cnn/reports/float_diagnostics.json
+Return code: 0
+Started UTC: 2026-10-18T11:10:21.430473+00:00
+Finished UTC: 2026-10-18T11:10:29.660180+00:00
+STDOUT:
+DIAGNOSTIC ONLY: no agreement/error threshold participates in integer PASS
+
+STDERR:

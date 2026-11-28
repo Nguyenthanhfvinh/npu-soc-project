@@ -1,0 +1,259 @@
+{
+  "status": "TIMING_OPEN_THREE_PVT_SAME_RC",
+  "started_utc": "2026-11-15T20:26:11.302486+00:00",
+  "inputs": {
+    "asic/check_pvt.py": "a6d4fd27feeb4b4a71f2df44f21eee3e3d5fb6001d418d9e807a93a8e996a630",
+    "asic/corner_models.py": "c16824bc4f41f6ca59a02fd751c4927203e59e1ae685dc34c75d327e92ef2bd4",
+    "asic/tools/bootstrap_corner_libraries.py": "89baec102973c12fd81e8580417f0acd632a0e8c507fea0a05afa554f85239f0",
+    "asic/common.py": "b9f283104b370a3126df4d3ebea7ce5f30b2467df019fab3bc94b6bc0bc70ffd",
+    "asic/summarize.py": "d2a0a34555cd98f13a0e3af4c3eeab7176c1706d231916ecb5998e19f054c51c",
+    "asic/physical.py": "3a8b8d8108d1a28ca29ba4e5e9cf6f9d2034ac43c31ac9591b8fb2ee7217f980",
+    "asic/postroute_timing.py": "2fd6748b1b05d10c035357cee4217598aec6094a6128189adcbfa85f27e9f4d0",
+    "asic/reports/physical.json": "3de3a4b64c4a5de23834f29ec672b8122309dadc55f73d96fb3b571f5e16adee",
+    "asic/reports/postroute_timing.json": "827743e5c639403330bca1e4c5ab0233a6435ed3a4f4079e3d99505f2f05ce94",
+    "asic/build/routed.odb": "fb6d7791b68f2999296df80400b08a5b761948bd6fd3a98fbd3ae31a5594eee6",
+    "asic/build/routed.def": "edf97ae3a823532bb2d455d85aafec4dda9b1ea166870686f91e00a725c34701",
+    "asic/build/npu_asic_physical.sdc": "c26e2067410f2942bc8743e9eb83243ac14d82d98bcfed388fc183531d16bc00",
+    "asic/build/npu_asic_extracted.spef": "d735d14503bd6f108fe40f6df4e7d9713068809b8d6f3be41df835cec663c2d6",
+    "asic/platform/nangate45/lib/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "asic/toolchain/openroad/usr/bin/openroad": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+    "asic/toolchain/nangate45_corners/provenance.json": "92d7a493e8334ad669b8a93c3ad3c894851242432a8ef86783780611cff274bb",
+    "asic/toolchain/nangate45_corners/Nangate45_fast.lib": "7c08823aa809fb8c1d633b7f985c3f8a56c1f06e4d3a05b00c487e9e4b4805b7",
+    "asic/toolchain/nangate45_corners/Nangate45_slow.lib": "899e4a91977dde6aaca8e99073ae7a02fa546510bb4a393e6bab4a8ee2f98b16",
+    "asic/toolchain/nangate45_corners/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/pvt/typ.tcl"
+      ],
+      "started_utc": "2026-11-15T20:26:27.099535+00:00",
+      "finished_utc": "2026-11-15T20:27:23.958165+00:00",
+      "returncode": 0,
+      "log": "asic/reports/pvt_typ.log",
+      "sha256": "bd7814de6199936057659b1236b9db3729f3ef0fa580425f3659f430a9353be6"
+    },
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/pvt/slow.tcl"
+      ],
+      "started_utc": "2026-11-15T20:27:23.974957+00:00",
+      "finished_utc": "2026-11-15T20:28:21.212547+00:00",
+      "returncode": 0,
+      "log": "asic/reports/pvt_slow.log",
+      "sha256": "bf46f8c12383fb5855010e62c78f429d88460ec6c9c133242719756b67e8a7b7"
+    },
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/pvt/fast.tcl"
+      ],
+      "started_utc": "2026-11-15T20:28:21.233886+00:00",
+      "finished_utc": "2026-11-15T20:29:22.383581+00:00",
+      "returncode": 0,
+      "log": "asic/reports/pvt_fast.log",
+      "sha256": "eebef5660c7cfda7acdd4f4e6a7edaa1f0ffdae8a362a3c6f10e24c4beeb65d5"
+    }
+  ],
+  "artifacts": {
+    "asic/build/pvt/typ.tcl": "8cf5ab9d98b2153c68164fcd3947a2799b3204f6e5ff38c1759b6ee107f7fbd6",
+    "asic/reports/pvt_typ_metrics.json": "06c73f93e7571a537c69ec53e482f5d1e7d2815147f1584c129a237b366710ab",
+    "asic/build/pvt/slow.tcl": "abd7c33b491153dedf38e09b0061d633da2548ee8040cd99df51fd5246e2b8a6",
+    "asic/reports/pvt_slow_metrics.json": "1061dd0af6691d29ad2cbad1a1ec568d54ece530af898849e82eb439c5f79d4a",
+    "asic/build/pvt/fast.tcl": "c8a0b0dad4fb71403a5e30f791fb4f1b59c76a96bc596fe89c317785f7f18c50",
+    "asic/reports/pvt_fast_metrics.json": "3844e4502ab37d4322ae1a42959e4e582754fa58e297a7af6174ed3ef726ecdf"
+  },
+  "corners": {
+    "typ": {
+      "voltage": 1.1,
+      "temperature_c": 25.0,
+      "process": 1.0,
+      "operating_condition": "typical",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": 5.412118462,
+        "hold_wns_ns": 0.001536882,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": true
+    },
+    "slow": {
+      "voltage": 0.95,
+      "temperature_c": 125.0,
+      "process": 1.0,
+      "operating_condition": "slow",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": -5.90952104,
+        "hold_wns_ns": 0.108547285,
+        "setup_tns_ns": -4366.063545393
+      },
+      "timing_met": false
+    },
+    "fast": {
+      "voltage": 1.25,
+      "temperature_c": 0.0,
+      "process": 1.0,
+      "operating_condition": "fast",
+      "cell_declarations": 134,
+      "unused_physical_only_missing": [
+        "TAPCELL_X1"
+      ],
+      "metrics": {
+        "setup_wns_ns": 6.478652909,
+        "hold_wns_ns": -0.038408888,
+        "setup_tns_ns": 0.0
+      },
+      "timing_met": false
+    }
+  },
+  "physical_signoff": false,
+  "initial_reset_qualified": false,
+  "multi_rc": false,
+  "multi_mode": false,
+  "scope": "Educational Nangate45 fast/typical/slow characterization with the same routed TT OpenRCX SPEF; 10 ns functional steady-state, not foundry multi-RC/multi-mode timing sign-off",
+  "model_compatibility": {
+    "status": "PASS_MODEL_DECLARATION_COMPATIBILITY_NOT_TIMING",
+    "checked_utc": "2026-11-15T20:26:27.089444+00:00",
+    "routed_cell_types": [
+      "AND2_X1",
+      "AND2_X2",
+      "AND2_X4",
+      "AND3_X1",
+      "AND3_X2",
+      "AND3_X4",
+      "AND4_X1",
+      "AND4_X2",
+      "AND4_X4",
+      "ANTENNA_X1",
+      "AOI211_X1",
+      "AOI211_X2",
+      "AOI21_X1",
+      "AOI21_X2",
+      "AOI21_X4",
+      "AOI221_X1",
+      "AOI221_X2",
+      "AOI222_X2",
+      "AOI22_X1",
+      "AOI22_X2",
+      "AOI22_X4",
+      "BUF_X16",
+      "BUF_X2",
+      "BUF_X32",
+      "BUF_X4",
+      "BUF_X8",
+      "CLKBUF_X1",
+      "CLKBUF_X2",
+      "CLKBUF_X3",
+      "DFFR_X1",
+      "DFFR_X2",
+      "DFFS_X2",
+      "DFF_X1",
+      "DFF_X2",
+      "FILLCELL_X1",
+      "FILLCELL_X16",
+      "FILLCELL_X2",
+      "FILLCELL_X32",
+      "FILLCELL_X4",
+      "FILLCELL_X8",
+      "INV_X1",
+      "INV_X16",
+      "INV_X2",
+      "INV_X32",
+      "INV_X4",
+      "INV_X8",
+      "LOGIC0_X1",
+      "LOGIC1_X1",
+      "MUX2_X1",
+      "MUX2_X2",
+      "NAND2_X1",
+      "NAND2_X2",
+      "NAND2_X4",
+      "NAND3_X1",
+      "NAND3_X2",
+      "NAND3_X4",
+      "NAND4_X1",
+      "NAND4_X2",
+      "NAND4_X4",
+      "NOR2_X1",
+      "NOR2_X2",
+      "NOR2_X4",
+      "NOR3_X1",
+      "NOR3_X2",
+      "NOR3_X4",
+      "NOR4_X1",
+      "NOR4_X2",
+      "NOR4_X4",
+      "OAI211_X1",
+      "OAI211_X2",
+      "OAI211_X4",
+      "OAI21_X1",
+      "OAI21_X2",
+      "OAI21_X4",
+      "OAI221_X1",
+      "OAI221_X2",
+      "OAI222_X2",
+      "OAI22_X1",
+      "OAI22_X2",
+      "OAI22_X4",
+      "OAI33_X1",
+      "OR2_X1",
+      "OR2_X2",
+      "OR2_X4",
+      "OR3_X1",
+      "OR3_X2",
+      "OR3_X4",
+      "OR4_X1",
+      "OR4_X2",
+      "OR4_X4",
+      "XNOR2_X1",
+      "XNOR2_X2",
+      "XOR2_X1",
+      "XOR2_X2"
+    ],
+    "corners": {
+      "typ": {
+        "voltage": 1.1,
+        "temperature_c": 25.0,
+        "process": 1.0,
+        "operating_condition": "typical",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ]
+      },
+      "slow": {
+        "voltage": 0.95,
+        "temperature_c": 125.0,
+        "process": 1.0,
+        "operating_condition": "slow",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ]
+      },
+      "fast": {
+        "voltage": 1.25,
+        "temperature_c": 0.0,
+        "process": 1.0,
+        "operating_condition": "fast",
+        "cell_declarations": 134,
+        "unused_physical_only_missing": [
+          "TAPCELL_X1"
+        ]
+      }
+    }
+  },
+  "finished_utc": "2026-11-15T20:29:27.415709+00:00"
+}

@@ -1,0 +1,8 @@
+$ /usr/bin/verilator_bin --lint-only -Wall --top-module m_cnn_postproc ../../../fpga/zedboard/rtl/m_cnn_postproc.sv
+(cwd /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/cnn_int8_postprocess/v1)
+
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.023 MB sources in 2 modules, into 0.027 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.018 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.009 s on 1 threads; alloced 8.016 MB
+
+exit code 0

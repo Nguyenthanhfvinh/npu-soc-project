@@ -1,0 +1,13 @@
+flowchart TB
+    CTL["P2-01 Command Controller / Stage Interface"] --> VAL["Stage Validator + Address Latch"]
+    VAL --> PLAN["Burst Legalizer: 8-byte, <=16 beats, 4KiB split"]
+    PLAN --> SEL{Stage type}
+    SEL -->|READ_A / READ_B| RD["AXI Read Engine: AR -> R"]
+    SEL -->|WRITE_C| WR["AXI Write Engine: AW -> W -> B"]
+    RD --> A["A/B Buffer Write Port"]
+    C["Packed C Output Buffer Read Port"] --> WR
+    RD <-->|AR/R| BUS["AXI4 fabric / DDR memory"]
+    WR <-->|AW/W/B| BUS
+    RD --> D["Status + Fault + Drain Controller"]
+    WR --> D
+    D --> CTL

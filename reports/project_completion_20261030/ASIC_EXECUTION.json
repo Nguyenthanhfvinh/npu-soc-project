@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/physical.py",
+      "--promote-antenna-trial"
+    ],
+    "started_utc": "2026-10-30T01:37:30.755660+00:00",
+    "finished_utc": "2026-10-30T01:41:26.558738+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_physical.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/postroute_timing.py"
+    ],
+    "started_utc": "2026-10-30T01:41:26.560952+00:00",
+    "finished_utc": "2026-10-30T01:44:05.269738+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_postroute_timing.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/streamout.py"
+    ],
+    "started_utc": "2026-10-30T01:44:05.271955+00:00",
+    "finished_utc": "2026-10-30T01:45:34.988758+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_streamout.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/check_drc.py"
+    ],
+    "started_utc": "2026-10-30T01:45:34.991562+00:00",
+    "finished_utc": "2026-10-30T01:58:45.204434+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_check_drc.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/audit_constants.py"
+    ],
+    "started_utc": "2026-10-30T01:58:45.208522+00:00",
+    "finished_utc": "2026-10-30T01:59:04.015084+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_audit_constants.log"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "asic/summarize.py",
+      "--write"
+    ],
+    "started_utc": "2026-10-30T01:59:04.017057+00:00",
+    "finished_utc": "2026-10-30T02:04:32.802482+00:00",
+    "returncode": 0,
+    "log": "reports/project_completion_20261030/asic_summarize.log"
+  }
+]

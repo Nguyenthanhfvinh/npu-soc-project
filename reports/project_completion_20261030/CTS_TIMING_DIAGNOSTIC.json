@@ -1,0 +1,26 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_ESTIMATED_ONLY",
+  "started_utc": "2026-10-30T06:35:22.400770+00:00",
+  "command": [
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+    "-exit",
+    "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/reports/project_completion_20261030/cts_timing_diagnostic.tcl"
+  ],
+  "inputs": {
+    "asic/build/physical_runs/202610300523148280300000/cts_pre_hold.odb": "3676f9384752a8b5a0f3191d41a177cdc87e138a99890b7312e41d508b559943",
+    "reports/project_completion_20261030/cts_timing_diagnostic.tcl": "cfe487d07f1c652a830e63349269d6e60e9e31e09360e9b6eceb74053ab0b9b6",
+    "asic/toolchain/openroad/usr/bin/openroad": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+    "asic/constraints/npu_asic.sdc": "f65e04ebaa740cf76986f2cead50882021e3c6abdad26d381e6f3eeca29b80bc",
+    "asic/platform/nangate45/setRC.tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+    "asic/toolchain/nangate45_corners/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "asic/toolchain/nangate45_corners/Nangate45_slow.lib": "899e4a91977dde6aaca8e99073ae7a02fa546510bb4a393e6bab4a8ee2f98b16",
+    "asic/toolchain/nangate45_corners/Nangate45_fast.lib": "7c08823aa809fb8c1d633b7f985c3f8a56c1f06e4d3a05b00c487e9e4b4805b7"
+  },
+  "scope": "Pre-hold CTS estimated parasitics diagnostic only; not routed or extracted acceptance",
+  "physical_signoff": false,
+  "returncode": 0,
+  "finished_utc": "2026-10-30T06:35:54.430010+00:00",
+  "log": "reports/project_completion_20261030/cts_timing_diagnostic.log",
+  "log_sha256": "28c550d572f15462c9926385f3921002f50612e20bf78476d3bc6f18a499bc7d",
+  "inputs_unchanged": true
+}

@@ -1,0 +1,22 @@
+{
+  "status": "UNPROVEN",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "asic/prove_eqy.py",
+    "--name",
+    "eqy_full_outputs_20261030",
+    "--memory-limit-mb",
+    "8192",
+    "--timeout",
+    "7200",
+    "--partition-timeout",
+    "300"
+  ],
+  "started_utc": "2026-10-30T12:02:43.319959+00:00",
+  "log": "reports/project_completion_20261030/eqy_full_outputs_driver.log",
+  "physical_signoff": false,
+  "returncode": null,
+  "finished_utc": "2026-10-31T03:54:55.812732+00:00",
+  "reason": "EQY interrupted during partition pass (external termination signal); driver exited before final record cleanup"
+}

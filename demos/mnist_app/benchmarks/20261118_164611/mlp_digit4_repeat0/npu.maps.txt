@@ -1,0 +1,9 @@
+80100000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/npu.params.bin
+80101000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/input.bin
+80110000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/w1.bin
+80140000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/w2.bin
+80150000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/bias1.bin
+80151000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/bias2.bin
+80152000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/golden_logits.bin
+80600000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/packed_w1.bin
+80640000 /mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/mlp_digit4_repeat0/packed_w2.bin

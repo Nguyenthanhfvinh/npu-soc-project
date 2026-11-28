@@ -1,0 +1,11 @@
+Python: 3.12.10
+Run from project root: python p2/02_compute_timing_feeder/test_against_p102_p103.py -v
+
+test_p102_compute (__main__.Crosscheck.test_p102_compute) ... ok
+test_p103_packing_and_results (__main__.Crosscheck.test_p103_packing_and_results) ... ok
+test_p105_conditional_serialized_budget_reconciliation (__main__.Crosscheck.test_p105_conditional_serialized_budget_reconciliation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.175s
+
+OK

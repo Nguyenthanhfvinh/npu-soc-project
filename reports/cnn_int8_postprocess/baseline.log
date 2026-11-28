@@ -1,0 +1,27 @@
+CNN fused INT8 post-processing comparison
+Baseline source: fpga/zedboard/reports/board_run/demo_20261120_144217_board/
+Implementation source: fpga/zedboard/reports/soc_100mhz/implementation.json
+Evidence type: historical board execution; CSV statistics recomputed on 2026-11-27.
+Platform: ZedBoard, 100 MHz PL, MNIST, turbo, flags=7.
+CSV SHA-256: 5d6f6a6c0f92d166aed93baaca5fbe80481f6c7e9f10ecb19928994c82279bf5
+Implementation bitstream SHA-256: 17d73d1938a72bd7627d4c10e49ce72fe1eb861ffdec5b7ce7dc6672f0edb04b
+
+Metric                                            Turbo baseline        Fused INT8
+Image indices (ordered)                           0..9999               NOT_RUN
+Correct predictions                               9759/10000            NOT_RUN
+CPU logit and prediction matches                  10000/10000           NOT_RUN
+Mean end-to-end CNN latency (us, summary.json)     654.2543133542544     NOT_RUN
+Mean end-to-end CNN latency (us, CSV)             654.25483             NOT_RUN
+Median end-to-end CNN latency (us, CSV)           654.4                 NOT_RUN
+P95 end-to-end CNN latency (us, CSV nearest rank) 657.3                 NOT_RUN
+Mean CNN PL cycles per image                      30071.4102            NOT_RUN
+Slice LUTs / registers                            12744 / 10650         NOT_RUN
+RAMB36E1 / DSP48E1                                3 / 3                 NOT_RUN
+Post-route setup / hold worst slack (ns)          +0.533 / +0.035       NOT_RUN
+
+End-to-end latency is the on-board ARM-timed CNN inference interval.
+The CSV stores per-image times to one decimal place. Use the summary
+mean from each board run for the old/new speedup ratio.
+The CSV records final logits via the firmware's bit-exact flag. It does
+not contain intermediate convolution activations or per-stage ARM times.
+No development bitstream or development board run is represented here.

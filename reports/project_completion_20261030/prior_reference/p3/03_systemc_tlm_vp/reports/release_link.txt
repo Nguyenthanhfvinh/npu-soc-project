@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/npu_vp.dir/link.d CMakeFiles/npu_vp.dir/src/platform.cpp.o CMakeFiles/npu_vp.dir/src/script_host.cpp.o -o npu_vp  /usr/lib/x86_64-linux-gnu/libsystemc.so

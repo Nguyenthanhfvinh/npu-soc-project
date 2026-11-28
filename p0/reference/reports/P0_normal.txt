@@ -1,0 +1,31 @@
+Command: ['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/tools/cleanup/run_p1.py', '--worker', 'P0', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p0/reference/reports/P0_normal.json']
+Started UTC: 2026-10-18T10:55:24.912858+00:00
+Finished UTC: 2026-10-18T10:55:25.414633+00:00
+Return code: 0
+test_bad_dimensions (cleanup_P0.V0Tests.test_bad_dimensions) ... ok
+test_bias_bounds (cleanup_P0.V0Tests.test_bias_bounds) ... ok
+test_bias_is_separate (cleanup_P0.V0Tests.test_bias_is_separate) ... ok
+test_bias_overflow (cleanup_P0.V0Tests.test_bias_overflow) ... ok
+test_cap_exceeded (cleanup_P0.V0Tests.test_cap_exceeded) ... ok
+test_contract_constants (cleanup_P0.V0Tests.test_contract_constants) ... ok
+test_cpu_relu (cleanup_P0.V0Tests.test_cpu_relu) ... ok
+test_cpu_round_half_away_and_saturation (cleanup_P0.V0Tests.test_cpu_round_half_away_and_saturation) ... ok
+test_empty_ragged_and_k_mismatch (cleanup_P0.V0Tests.test_empty_ragged_and_k_mismatch) ... ok
+test_exact_action_cap (cleanup_P0.V0Tests.test_exact_action_cap) ... ok
+test_final_logits_argmax_tie (cleanup_P0.V0Tests.test_final_logits_argmax_tie) ... ok
+test_independent_p301_vectors (cleanup_P0.V0Tests.test_independent_p301_vectors) ... ok
+test_k4096_signed_extremes (cleanup_P0.V0Tests.test_k4096_signed_extremes) ... ok
+test_k_chunk_cancellation_and_tails (cleanup_P0.V0Tests.test_k_chunk_cancellation_and_tails) ... ok
+test_old_fused_api_rejected (cleanup_P0.V0Tests.test_old_fused_api_rejected) ... ok
+test_pool_and_relu (cleanup_P0.V0Tests.test_pool_and_relu) ... ok
+test_raw_conv_lowering (cleanup_P0.V0Tests.test_raw_conv_lowering) ... ok
+test_raw_result_only (cleanup_P0.V0Tests.test_raw_result_only) ... ok
+test_requant_validation (cleanup_P0.V0Tests.test_requant_validation) ... ok
+test_signed_dtype_required (cleanup_P0.V0Tests.test_signed_dtype_required) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.164s
+
+OK
+
+STDERR:

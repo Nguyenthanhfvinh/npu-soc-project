@@ -1,0 +1,8 @@
+read_verilog reports/project_completion_20261030/encoded_chain_debug/control.v
+proc
+async2sync
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_struct
+equiv_simple -undef -short -seq 4
+equiv_status -assert

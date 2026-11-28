@@ -1,0 +1,4 @@
+['/usr/bin/python3', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p4/platform_integration/check_synthesis.py']
+Yosys mapping and bounded isolation proof PASS
+
+STDERR:

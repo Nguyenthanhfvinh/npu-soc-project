@@ -1,0 +1,22 @@
+
+========================================================================
+  ZedBoard NPU Interactive Inference Demo (JTAG trans
+========================================================================
+  ZedBoard Zynq-7020 NPU SoC Acceleration Benchmark (ARM A9 + PL NPU)
+========================================================================
+NPU Hardware Verified : ABI v1.0 | Extension ZED1 | PL Clock = 100 MHz
+
+=== [1] PURE GEMM BENCHMARK (ARM Cortex-A9 vs ZedBoard 100 MHz NPU) ===
+Shape (MxNxK)   | CPU (us) | NPU HW (us) | PL Cycles | Overlap Cyc | Speedup
+----------------+----------+-------------+-----------+-------------+--------
+ 16x 16x 64     |   118.03 |       24.89 |      2489 |           0 |   4.74x
+ 64x 64x 64     |  1732.08 |      399.10 |     39910 |           0 |   4.33x
+128x128x128     | 13418.95 |     2435.26 |    243526 |       19707 |   5.51x
+256x256x256     | 910949.99 |    16470.40 |   1647040 |      236531 |  55.30x
+
+=== [2] 100-IMAGE TRAINED MNIST END-TO-END RESULTS ===
+MLP (784->100->10) Accuracy : 99 / 100 | Bit-Exact Tensor Mismatches: 0
+CNN (Conv3x8->Pool2->FC10)  : 97 / 100 | GIC IRQ 61 WFI Check (4 IRQs): PASS
+MLP Total (100 imgs): CPU=153406 us | NPU-Std=120047 us | NPU-Turbo=67145 us
+CNN Total (100 imgs): CPU=94032 us | NPU-Std=209096 us | NPU-Turbo=155750 us
+OVERALL STATUS: PASS (100% BIT-EXACT PARITY WITH GOLDEN MODEL)

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-15T18:30:49.926102+00:00",
+  "inputs": {
+    "asic/postroute_timing.py": "2fd6748b1b05d10c035357cee4217598aec6094a6128189adcbfa85f27e9f4d0",
+    "asic/common.py": "b9f283104b370a3126df4d3ebea7ce5f30b2467df019fab3bc94b6bc0bc70ffd",
+    "asic/physical.py": "3a8b8d8108d1a28ca29ba4e5e9cf6f9d2034ac43c31ac9591b8fb2ee7217f980",
+    "asic/reports/physical.json": "3de3a4b64c4a5de23834f29ec672b8122309dadc55f73d96fb3b571f5e16adee",
+    "asic/build/routed.odb": "fb6d7791b68f2999296df80400b08a5b761948bd6fd3a98fbd3ae31a5594eee6",
+    "asic/build/npu_asic_physical.sdc": "c26e2067410f2942bc8743e9eb83243ac14d82d98bcfed388fc183531d16bc00",
+    "asic/platform/nangate45/lib/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "asic/platform/nangate45/rcx_patterns.rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/openroad/usr/bin/openroad",
+        "-exit",
+        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/build/postroute_timing.tcl"
+      ],
+      "started_utc": "2026-11-15T18:30:50.434202+00:00",
+      "finished_utc": "2026-11-15T18:32:14.519700+00:00",
+      "returncode": 0,
+      "log": "asic/reports/postroute_timing.log",
+      "sha256": "e046d7f8a7010ce9bbc876352901b8c8581c37af3815cc1a692a2f0307384923"
+    }
+  ],
+  "artifacts": {
+    "asic/build/postroute_timing.tcl": "c4b7e601a1e5695c8f5cced6772f6de665f9012fbdfd3818c15796cff3c87668",
+    "asic/build/npu_asic_extracted.spef": "d735d14503bd6f108fe40f6df4e7d9713068809b8d6f3be41df835cec663c2d6",
+    "asic/reports/postroute_metrics.json": "06c73f93e7571a537c69ec53e482f5d1e7d2815147f1584c129a237b366710ab"
+  },
+  "physical_signoff": false,
+  "openroad_binary_sha256": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+  "metrics": {
+    "setup_wns_ns": 5.412118462,
+    "hold_wns_ns": 0.001536882,
+    "setup_tns_ns": 0.0
+  },
+  "timing_met": true,
+  "scope": "Nangate45 typical; routed OpenRCX SPEF, propagated clock, 10 ns, steady-state functional reset mode; no multi-corner sign-off; power uses default activity",
+  "finished_utc": "2026-11-15T18:32:16.283651+00:00"
+}

@@ -1,0 +1,18 @@
+flowchart TB
+    CPU["CVA6 / NPU Driver"] --> CSR["P2-01 CSR ABI 1.0 (unchanged)"]
+    CSR --> SNAP["Command Snapshot / Validation"]
+    SNAP --> FSM["P2-04 Stage Sequencer / FSM"]
+    FSM --> RD["P2-03 R1 DMA: READ_A / READ_B"]
+    FSM --> COMP["P2-02 R1: COMPUTE"]
+    FSM --> COL["P2-02 R1: COLLECT"]
+    FSM --> WR["P2-03 R1 DMA: WRITE_C"]
+    RD -->|stage_done, stage_error, quiesced| FSM
+    COMP -->|compute_done or error| FSM
+    COL -->|collect_done or error| FSM
+    WR -->|final successful BRESP or error| FSM
+    FSM --> ERR["Abort / Quiesce / FAULT_HOLD"]
+    ERR -->|Stop new stage; drain accepted transfer| RD
+    ERR -->|Stop new stage; drain accepted transfer| WR
+    FSM -->|DONE / ERROR event| IRQ["P2-01 Sticky IRQ/W1C"]
+    IRQ --> CPU
+

@@ -1,0 +1,4 @@
+['/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_build/npu_cheshire', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/benchmark.bin', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/cpu_1.maps.txt', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/benchmarks/20261118_164611/gemm/m1_n100_k784/cpu_1.json', '0']
+progress cycles=10000 pc=80000238 read=801010c0 data=0 status=10 instructions=2022 writes=128
+progress cycles=100000 pc=80000244 read=8018d3c8 data=bcf317d6fdfef7e9 status=10 instructions=68326 writes=128
+progress cycles=1000000 pc=80000244 read=80190cb8 data=5f5f5020a03effa status=10 instructions=780036 writes=392
