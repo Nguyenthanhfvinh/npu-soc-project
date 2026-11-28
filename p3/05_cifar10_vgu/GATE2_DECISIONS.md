@@ -16,7 +16,7 @@ targets, and verification plan for issues #6..#10.
 | Requested | 2026-11-28 |
 | Decision | **APPROVED as written (option 1)** |
 | Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-29 |
-| Scope of review | `fpga/zedboard/rtl_change_review.md` (plan v1) and `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (sheet `ZED_CTRL`) |
+| Scope of approval | `fpga/zedboard/rtl_change_review.md` (plan v1) and `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (sheet `ZED_CTRL`); every *Proposed* entry A-01..A-05 accepted (including D-06 = tile-packed 64 B/tile). Architecture is frozen. |
 
 ## Key architecture proposals for Gate 2
 
