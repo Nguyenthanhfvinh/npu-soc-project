@@ -8,7 +8,9 @@ Gate 3 reviews the independent Design Verification (DV) property package, antece
 |---|---|
 | Gate | 3 — independent VGU properties, antecedent coverage, and tensor scoreboards |
 | Requested | 2026-11-29 |
-| Decision | **PENDING human review** |
+| Decision | **CONDITIONALLY APPROVED — Gate 3a** (DV infrastructure); Gate 3b pending in #9 |
+| Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-29 |
+| Condition | VGU checks so far drive the collector with data computed by `vgu_reference` (`vgu_drive_collector_tile`), i.e. self-consistency of the harness, not DUT verification. Gate 3b requires binding `u_vgu_col_props` / `u_vgu_bus_props` to the real `npu_collector` / `m_cnn_postproc` from #7, excluding reference-driven collector stimulus from the pass criteria, and rerunning the full suite. |
 | Scope of review | [`fpga/zedboard/sim/cnn_postproc_properties.sv`](../../fpga/zedboard/sim/cnn_postproc_properties.sv), [`fpga/zedboard/sim/zedboard_subsys_tb.sv`](../../fpga/zedboard/sim/zedboard_subsys_tb.sv), and this requirement-to-property matrix & RTL integration handoff |
 
 ## 1. Independence of DV expectations
@@ -74,3 +76,4 @@ The decision requested is one of:
 | Date | Decision | By | Notes |
 |---|---|---|---|
 | 2026-11-29 | Gate 3 requested | Design verification (#6) | Submitted independent VGU properties, antecedent monitors, tensor scoreboards, and QuestaSim verification evidence (`SVA_TOTAL=170, SVA_FAILS=0`). |
+| 2026-11-29 | Conditional approval (Gate 3a): properties, antecedent monitors, scoreboards and harness accepted | Vinh Thanh Nguyen, project lead | VGU math checks are reference-driven only; Gate 3b (real RTL binding, full rerun) is required in #9 before integrated qualification passes. |
