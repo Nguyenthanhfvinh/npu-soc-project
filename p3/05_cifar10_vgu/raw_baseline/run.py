@@ -1,9 +1,11 @@
-"""Capture both fixed passes in a new directory and verify against frozen tensor bytes."""
+"""Capture both fixed passes of one mode (raw or vgu) in a new directory and verify them
+against the frozen tensor bytes."""
 import argparse
 import csv
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -11,11 +13,20 @@ import zipfile
 
 import numpy as np
 
-from build import HERE, HW, MODEL, WORKLOAD, digest, read, write
+from build import HERE, HW, MODEL, RUN_MAGIC, digest, read, write, WORKLOAD
 
 TIMER_HZ = 333333333
-HEADER = struct.Struct("<4IQ")
-STAGES = ("prep", "gemm", "post", "pool")
+HEADER = struct.Struct("<4IQ2I4I8I32s32s")
+STAGES = ("cfg", "prep", "gemm", "post", "pool")
+MODES = {"raw": 0, "vgu": 1}
+NPU_IDENT = (0x4E505530, 0x00010000, 0x5A454431)
+STATUS = {0: "OK", 2: "BAD_CONTROL", 3: "INPUT_READ", 4: "NPU_INIT", 5: "EXT_STATE", 6: "JOB_ERROR",
+          7: "RECORD_SIZE", 8: "OUTPUT_WRITE", 9: "VGU_UNSUPPORTED", 10: "BAD_VGU_PARAMS",
+          11: "VGU_PARAM_LOAD", 12: "MODE_READBACK", 13: "VGU_PARAM_READBACK", 14: "DMA_GUARD"}
+
+
+class RunError(RuntimeError):
+    pass
 
 
 def now():
@@ -39,25 +50,79 @@ def verify_tensor(data, name, gold, reference, parity):
     parity[name] = dict(bytes=len(raw), sha256=actual)
 
 
-def analyze(payload, mode, contract, gold, reference, out, result):
+def expected_packed(logical, m, n):
+    """VGU-L-07 tile bytes (padded rows/columns 0) from the frozen logical NHWC tensor."""
+    count = logical.shape[0]
+    mt, nt = -(-m // 8), -(-n // 8)
+    grid = np.zeros((count, mt*8, nt*8), dtype=np.int8)
+    grid[:, :m, :n] = logical.reshape(count, m, n)
+    return grid.reshape(count, mt, 8, nt, 8).transpose(0, 1, 3, 2, 4).reshape(count, -1)
+
+
+def check_header(payload, mode, count, meta, result):
+    (magic, processed, pl_hz, options, load, run_mode, caps, npu_id, abi, ext_id, jobs,
+     *rest) = HEADER.unpack_from(payload)
+    job_ext, model_sha, fw_sha = rest[:8], rest[8].hex(), rest[9].hex()
+    alloc = meta["allocation"]
+    want_ext = [int(a["vgu_mode_bits"], 16) if mode == "vgu" else 0 for a in alloc]
+    checks = {
+        "magic": magic == RUN_MAGIC, "count": processed == count, "pl_hz": pl_hz == 100000000,
+        "idle_ext_ctrl": options == 0, "mode": run_mode == MODES[mode],
+        "identity": (npu_id, abi, ext_id) == NPU_IDENT, "jobs": jobs == len(alloc),
+        "job_mode_readback": list(job_ext[:jobs]) == want_ext,
+        "model_sha256": model_sha == meta["model_sha256"] == digest(MODEL),
+        "firmware_sha256": fw_sha == meta["firmware_sha256"],
+        "vgu_capability": mode != "vgu" or bool(caps & 1),
+    }
+    result.update(model_load_ticks=load, model_load_us=load*1e6/TIMER_HZ, ext_ctrl=options,
+                  pl_hz=pl_hz, samples=processed, mode=mode, capabilities=dict(
+                      raw=caps, vgu=bool(caps & 1), cnn_int8=bool(caps & 2), dma_opts=caps & 0xC),
+                  npu_id=hex(npu_id), abi_version=hex(abi), ext_id=hex(ext_id),
+                  job_ext_ctrl=[hex(v) for v in job_ext[:jobs]],
+                  firmware_sha256=fw_sha, model_sha256=model_sha, header_checks=checks)
+    bad = [k for k, ok in checks.items() if not ok]
+    if bad:
+        raise ValueError(f"run header check failed: {', '.join(bad)}")
+
+
+def analyze(payload, pas, mode, meta, contract, gold, reference, out, result):
     names = [j["layer"] for j in contract["gemm"]]
     classes = contract["gemm"][-1]["N"]
-    count = len(gold["test_indices"][mode])
-    magic, processed, pl_hz, options, load = HEADER.unpack_from(payload)
-    if (magic, processed, pl_hz, options) != (0x52415731, count, 100000000, 0):
-        raise ValueError(f"bad run header: {magic:x}/{processed}/{pl_hz}/{options}")
-    result.update(model_load_ticks=load, model_load_us=load*1e6/TIMER_HZ,
-                  ext_ctrl=options, pl_hz=pl_hz, samples=count)
+    count = len(gold["test_indices"][pas])
+    check_header(payload, mode, count, meta, result)
     parity = result["parity"] = {}
-    if mode == "diagnostic":
+    if pas == "diagnostic":
         rows = np.frombuffer(payload, dtype="u1", offset=HEADER.size).reshape(count, -1)
+        jobs = {j["layer"]: j for j in contract["gemm"]}
         pos = 0
+        packed = {}
         for t in contract["tensors"]:
+            layer = t["boundary"].split(".")[0]
+            job = jobs.get(layer)
+            name = pas+"."+t["boundary"]+".bin"
+            if mode == "vgu" and t["boundary"].endswith(".acc") and job["post"].startswith("vgu"):
+                # No raw accumulator exists on the VGU path: the slot holds the packed C span.
+                end = pos + job["c_bytes_vgu"]
+                packed[layer] = rows[:, pos:end]
+                pos = end
+                continue
             end = pos + t["bytes"]
-            verify_tensor(rows[:, pos:end], mode+"."+t["boundary"]+".bin", gold, reference, parity)
+            verify_tensor(rows[:, pos:end], name, gold, reference, parity)
             pos = end
         if pos != rows.shape[1]:
             raise ValueError("unexpected diagnostic record length")
+        for layer, data in packed.items():
+            job = jobs[layer]
+            logical = np.fromfile(reference/f"{pas}.{layer}.out.bin", dtype=np.int8).reshape(count, -1)
+            want = expected_packed(logical, job["M"], job["N"])
+            got = data.view(np.int8)
+            if not np.array_equal(got, want):
+                img, byte = map(int, np.argwhere(got != want)[0])
+                raise ValueError(f"{layer} packed C span differs: image {img} byte {byte} "
+                                 f"{got[img, byte]} != {want[img, byte]}")
+            parity[f"{pas}.{layer}.packed_c8"] = dict(bytes=int(data.size),
+                                                     sha256=hashlib.sha256(data.tobytes()).hexdigest(),
+                                                     padded_lanes_zero=True)
         return
     dtype = np.dtype([("logits", "<i4", (classes,)), ("prediction", "<u4"), ("reserved", "<u4"),
                       ("stages", "<u8", (len(names), len(STAGES))), ("e2e", "<u8")])
@@ -73,7 +138,8 @@ def analyze(payload, mode, contract, gold, reference, out, result):
     for j, name in enumerate(names):
         for k, stage in enumerate(STAGES):
             timings[name+"."+stage] = rows["stages"][:, j, k]
-    timings["cpu"] = rows["stages"][:, :, [0, 2, 3]].sum(axis=(1, 2))
+    cpu = [STAGES.index(s) for s in ("cfg", "prep", "post", "pool")]
+    timings["cpu"] = rows["stages"][:, :, cpu].sum(axis=(1, 2))
     timings["e2e"] = rows["e2e"]
     if np.any(rows["stages"].sum(axis=(1, 2)) > rows["e2e"]):
         raise ValueError("stage times exceed elapsed time")
@@ -86,8 +152,23 @@ def analyze(payload, mode, contract, gold, reference, out, result):
     result["microseconds"] = {k: stats(v*(1e6/TIMER_HZ)) for k, v in timings.items()}
 
 
-def run(build, reference, out, xsdb):
+def run_status(log, returncode):
+    """Decode the firmware status line (host) or control-block readback (board)."""
+    text = log.read_text(encoding="utf-8", errors="replace")
+    match = re.search(r"status=(\d+)(?: detail=0x([0-9a-fA-F]+) image=(\d+))?", text)
+    code = int(match.group(1)) if match else returncode
+    info = dict(code=code, name=STATUS.get(code, "UNKNOWN"), returncode=returncode)
+    if match and match.group(2):
+        detail = int(match.group(2), 16)
+        info.update(detail=detail, detail_signed=detail - (1 << 32) if detail >> 31 else detail,
+                    image=int(match.group(3)))
+    return info
+
+
+def run(build, reference, out, mode, xsdb):
     meta = read(build/"build.json")
+    if meta.get("app") != "bench":
+        raise ValueError("build is not the CIFAR-10 benchmark")
     exe = build/meta["executable"]
     board = meta["target"] == "board"
     gold = read(WORKLOAD/"reports/goldens.json")
@@ -106,8 +187,10 @@ def run(build, reference, out, xsdb):
     out.mkdir(parents=True, exist_ok=False)
     shutil.copy2(exe, out/exe.name)
     shutil.copy2(build/"build.json", out/"build.json")
-    report = dict(backend=meta["target"], started_utc=now(), warmup_images=0,
-                  timer_hz=TIMER_HZ, completion="poll", executable_sha256=digest(out/exe.name),
+    report = dict(backend=meta["target"], mode=mode, started_utc=now(), warmup_images=0,
+                  timer_hz=TIMER_HZ, completion="poll", gemm_options=dict(
+                      a_broadcast=False, trim_k=False, dma_pipe=False),
+                  executable_sha256=digest(out/exe.name), firmware_sha256=meta["firmware_sha256"],
                   model_sha256=digest(MODEL), inputs={k: v for k, v in refs.items() if ".input." in k},
                   passes={})
     if board:
@@ -120,30 +203,40 @@ def run(build, reference, out, xsdb):
                 raise ValueError(f"{key} hash mismatch")
         with zipfile.ZipFile(xsa) as z:
             z.extract("ps7_init.tcl", out)
-    for mode in ("diagnostic", "board"):
-        dest = out/(mode+".bin")
-        inp = reference/(mode+".input.bin")
-        phase = report["passes"][mode] = dict(started_utc=now())
+    else:
+        report["bitstream_sha256"] = None  # host emulation of the VGU v1 ABI
+    for pas in ("diagnostic", "board"):
+        dest = out/(pas+".bin")
+        inp = reference/(pas+".input.bin")
+        phase = report["passes"][pas] = dict(started_utc=now())
         if board:
-            if mode == "diagnostic":
-                record_bytes = sum(t["bytes"] for t in contract["tensors"])
-            else:
-                record_bytes = 4*contract["gemm"][-1]["N"] + 16 + 32*len(contract["gemm"])
-            size = HEADER.size + len(gold["test_indices"][mode]) * record_bytes
+            key = "diagnostic_record_" + mode if pas == "diagnostic" else None
+            record_bytes = (meta["records"][key] if key else
+                            4*contract["gemm"][-1]["N"] + 16 + 8*len(STAGES)*len(contract["gemm"]))
+            size = HEADER.size + len(gold["test_indices"][pas]) * record_bytes
             cmd = [xsdb, HERE/"profile.tcl", bit, out/"ps7_init.tcl", out/exe.name, meta["done_pc"],
-                   inp, str(int(mode == "diagnostic")), str(size), dest]
+                   inp, str(int(pas == "diagnostic")), str(MODES[mode]), str(size), dest]
         else:
-            cmd = [out/exe.name, mode, inp, dest]
+            cmd = [out/exe.name, pas, mode, inp, dest]
         phase["command"] = [str(item) for item in cmd]
         write(out/"summary.json", report)
-        with (out/(mode+".log")).open("w", encoding="utf-8") as f:
-            subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, check=True, timeout=900)
+        log = out/(pas+".log")
+        with log.open("w", encoding="utf-8") as f:
+            proc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, timeout=900)
         phase["finished_utc"] = now()
-        analyze(dest.read_bytes(), mode, contract, gold, reference, out, phase)
+        phase["status"] = run_status(log, proc.returncode)
+        if proc.returncode or phase["status"]["code"]:
+            report["result"] = "FAILED"
+            write(out/"summary.json", report)
+            raise RunError(f"{pas} pass failed: {phase['status']}")
+        analyze(dest.read_bytes(), pas, mode, meta, contract, gold, reference, out, phase)
         write(out/"summary.json", report)
     report["finished_utc"] = now()
+    report["result"] = "PASS"
     write(out/"summary.json", report)
-    print(f"{meta['target']}: 15 boundaries x 100, logits and predictions x 1000 byte-exact")
+    vgu_note = " (VGU layers: packed C spans incl. padded lanes)" if mode == "vgu" else ""
+    print(f"{meta['target']} {mode}: diagnostic boundaries x 100{vgu_note}, "
+          "logits and predictions x 1000 byte-exact")
     print("mean e2e us:", report["passes"]["board"]["microseconds"]["e2e"]["mean"])
 
 
@@ -152,6 +245,7 @@ if __name__ == "__main__":
     parser.add_argument("build", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--mode", choices=sorted(MODES), required=True)
     parser.add_argument("--xsdb", help="program the board and capture both passes")
     args = parser.parse_args()
-    run(args.build.resolve(), args.reference.resolve(), args.out.resolve(), args.xsdb)
+    run(args.build.resolve(), args.reference.resolve(), args.out.resolve(), args.mode, args.xsdb)
