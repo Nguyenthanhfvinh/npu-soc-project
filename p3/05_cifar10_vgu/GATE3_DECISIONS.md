@@ -8,7 +8,7 @@ Gate 3 reviews the independent Design Verification (DV) property package, antece
 |---|---|
 | Gate | 3 — independent VGU properties, antecedent coverage, and tensor scoreboards |
 | Requested | 2026-11-29 |
-| Decision | **CONDITIONALLY APPROVED — Gate 3a** (DV infrastructure); **Gate 3b requested** in #9 (section 5), decision pending |
+| Decision | **APPROVED — Gate 3a (DV infrastructure) and Gate 3b (integrated qualification, #9)**; D-1 accepted as an approved resource deviation |
 | Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-29 |
 | Condition | VGU checks so far drive the collector with data computed by `vgu_reference` (`vgu_drive_collector_tile`), i.e. self-consistency of the harness, not DUT verification. Gate 3b requires binding `u_vgu_col_props` / `u_vgu_bus_props` to the real `npu_collector` / `m_cnn_postproc` from #7, excluding reference-driven collector stimulus from the pass criteria, and rerunning the full suite. |
 | Scope of review | [`fpga/zedboard/sim/cnn_postproc_properties.sv`](../../fpga/zedboard/sim/cnn_postproc_properties.sv), [`fpga/zedboard/sim/zedboard_subsys_tb.sv`](../../fpga/zedboard/sim/zedboard_subsys_tb.sv), and this requirement-to-property matrix & RTL integration handoff |
@@ -136,3 +136,4 @@ The decision requested is one of:
 | 2026-11-29 | Gate 3 requested | Design verification (#6) | Submitted independent VGU properties, antecedent monitors, tensor scoreboards, and QuestaSim verification evidence (`SVA_TOTAL=170, SVA_FAILS=0`). |
 | 2026-11-29 | Conditional approval (Gate 3a): properties, antecedent monitors, scoreboards and harness accepted | Vinh Thanh Nguyen, project lead | VGU math checks are reference-driven only; Gate 3b (real RTL binding, full rerun) is required in #9 before integrated qualification passes. |
 | 2026-11-29 | Gate 3b requested | Integrated qualification (#9) | Properties bound to the live RTL, reference-driven stimulus removed, full rerun in QuestaSim and Verilator, 100-image CIFAR-10 RTL co-simulation, firmware cross-check, Vivado post-route. Open: D-1 resource ceilings exceeded (LUT +4,377, FF +2,855), D-2 baseline mismatch, D-3 #7 report note. |
+| 2026-11-29 | Approve Gate 3b | Vinh Thanh Nguyen, project lead | D-1: post-route increment (+4,377 LUT, +2,855 FF, +0 RAMB36, +4 DSP48E1, WNS +0.012 ns) accepted as an approved deviation; A-05 ceilings revised (see GATE2_DECISIONS.md amendment). Root cause: generated `m_zed_ctrl_csr` coefficient tables (2,304 FFs) and generator AXI FIFOs; VGU datapath itself +745 LUT / +332 FF. No RTL change. D-2: baseline is the fresh pre-VGU build (15,559 LUT / 12,560 FF / 9 DSP). D-3: note added to `reports/vgu_rtl_implementation.md`. |

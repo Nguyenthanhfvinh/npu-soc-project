@@ -338,6 +338,8 @@ int  zb_npu_load_vgu_params(const int32_t *bias, const uint32_t *m0,
 
 ### 9.3 Incremental FPGA resource and timing estimates (`xc7z020clg484-1` @ 100 MHz)
 
+> **Amended 2026-11-29 (Gate 3b):** the baseline and ceilings below are superseded by [GATE2_DECISIONS.md](../../p3/05_cifar10_vgu/GATE2_DECISIONS.md) Amendment 1 (baseline 15,559 LUT / 12,560 FF / 9 DSP; measured increment +4,377 LUT / +2,855 FF / +0 RAMB36 / +4 DSP accepted).
+
 Reference baseline from [`fpga/zedboard/reports/soc_100mhz/implementation.json`](reports/soc_100mhz/implementation.json) (raw v2 SoC build: `12,744` Slice LUTs, `10,650` Slice Registers, `3` RAMB36E1, `3` DSP48E1, setup WNS `+0.533 ns`, hold WHS `+0.035 ns`) and fixed-coefficient post-processor build ([`reports/cnn_int8_postprocess/v1/hardware/utilization_summary.txt`](../../reports/cnn_int8_postprocess/v1/hardware/utilization_summary.txt): `12,981` LUTs, `10,844` FFs, `3` RAMB36E1, `7` DSP48E1, WNS `+0.225 ns`, WHS `+0.034 ns`):
 
 | Resource | Raw v2 Baseline | Proposed Incremental Ceiling (`BASELINE.md`) | VGU v1 Incremental Estimate | Component Breakdown (Estimate) |

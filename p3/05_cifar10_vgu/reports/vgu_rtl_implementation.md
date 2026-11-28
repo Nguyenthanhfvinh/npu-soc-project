@@ -32,6 +32,8 @@ Measured against the task-start snapshot of `fpga/zedboard/rtl/` (21 RTL files, 
 
 ## 2. Acceptance Criterion 1: Coefficient Selection, Last-K Application, Backpressure, and Abort Recovery
 
+> **Note (2026-11-29, Gate 3b):** the dedicated testbench `tb_vgu_rtl` cited in this section was never committed to the repository, so the results attributed to it cannot be reproduced from this report. The authoritative evidence for the VGU RTL is the integrated qualification suite of issue #9 ([vgu_qualification.md](vgu_qualification.md)).
+
 Verified in QuestaSim 10.7c (`vsim -c`) across both the full subsystem regression (`zedboard_subsys_tb` + `zedboard_xcheck`) and a dedicated VGU unit/subsystem testbench (`tb_vgu_rtl`):
 
 1. **Coefficient selection across N tiles (`n_tile = 0..3`, channels `0..31`) and 17 scalar corner cases (`VGU-P-05`, `VGU-Q-05..10`)**:

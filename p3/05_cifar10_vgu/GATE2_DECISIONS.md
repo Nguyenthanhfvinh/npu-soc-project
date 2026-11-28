@@ -42,3 +42,9 @@ The decision requested is one of:
 |---|---|---|---|
 | 2026-11-28 | Gate 2 requested | Architecture review (#5) | Submitted `fpga/zedboard/rtl_change_review.md` v1 and `fpga/zedboard/spec/zedboard_postproc_csr.xlsx`. |
 | 2026-11-29 | Approve Gate 2 as written (A-01..A-05; D-06 = tile-packed 64 B/tile) | Vinh Thanh Nguyen, project lead | Architecture frozen; #6, #7, #8 may start. Board bring-up only in #10. |
+| 2026-11-29 | Amend A-05 resource ceilings and baseline (Gate 3b, #9) | Vinh Thanh Nguyen, project lead | See amendment below. |
+
+## Amendment 1 — 2026-11-29 (decided at Gate 3b)
+
+- **Baseline (D-2).** The A-05 reference row (12,744 LUT / 10,650 FF / 3 RAMB36 / 3 DSP48E1, from `fpga/zedboard/reports/soc_100mhz/implementation.json`) does not match a fresh pre-VGU build with the same tool and settings. The incremental comparison uses the fresh pre-VGU Vivado 2025.1 post-route build: **15,559 LUT / 12,560 FF / 9 DSP48E1** (#9, `reports/vgu_qualification.md`).
+- **Ceilings (D-1).** Measured post-route increment of VGU v1 over that baseline: **+4,377 LUT, +2,855 FF, +0 RAMB36, +4 DSP48E1**, WNS +0.012 ns, WHS +0.024 ns at 100 MHz. This exceeds the original +1,000 LUT / +1,500 FF ceilings and is accepted as an approved deviation; the A-05 ceilings are revised to the measured values. The excess comes from the generated `m_zed_ctrl_csr` coefficient tables (2,304 FFs) and the generator's AXI FIFOs; the VGU datapath alone is +745 LUT / +332 FF. Performance targets of A-05 are unchanged.
