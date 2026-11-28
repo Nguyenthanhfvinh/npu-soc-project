@@ -7,7 +7,7 @@ from pathlib import Path
 from train import forward  # Float activations only, including calibration maxima.
 import numpy as np
 
-from dataset import LAYERS, file_hash, read_batches, write_json
+from dataset import LAYERS, ROOT, file_hash, read_batches, write_json
 
 
 def nearest(value):
@@ -76,6 +76,8 @@ def export(archive, checkpoint, out):
     np.savez(out / "int8.npz", **model)
     write_json(out / "model.json", dict(
         float_sha256=file_hash(checkpoint), int8_sha256=file_hash(out / "int8.npz"),
+        source_sha256={name: file_hash(ROOT / name)
+                       for name in ("export_model.py", "dataset.py", "train.py", "graph.json")},
         calibration=dict(batch="data_batch_1", start=0, stop=1000),
         zero_point=0, scales=scales,
         arrays={k: dict(shape=list(a.shape), dtype=a.dtype.str,

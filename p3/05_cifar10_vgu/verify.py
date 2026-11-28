@@ -30,6 +30,12 @@ def evaluate(archive, out):
     artifact = ROOT / "artifacts"
     metadata = read_json(artifact / "model.json")
     training = read_json(ROOT / "checkpoint" / "training.json")
+    history = training["history"]
+    if [row["epoch"] for row in history] != list(range(1, training["epochs"]+1)):
+        raise ValueError("training history is incomplete")
+    selected = max(history, key=lambda row: row["validation_correct"])
+    if selected["epoch"] != training["selected_epoch"]:
+        raise ValueError("checkpoint selection differs from validation history")
     source_hash = file_hash(archive)
     if source_hash != training["archive_sha256"]:
         raise ValueError("archive differs from training source")
@@ -93,6 +99,8 @@ def evaluate(archive, out):
                     float_pass=float_correct >= 7000,
                     int8_pass=correct >= 6900 and correct >= float_correct-100)
     manifest = dict(graph=read_json(ROOT / "graph.json")["name"],
+                    source_sha256={name: file_hash(ROOT / name) for name in (
+                        "dataset.py", "directed.py", "reference.py", "verify.py", "graph.json")},
                     archive_sha256=source_hash,
                     batch_sha256={**training["training_batch_sha256"], **test_hash},
                     seed=training["seed"], float_sha256=metadata["float_sha256"],
