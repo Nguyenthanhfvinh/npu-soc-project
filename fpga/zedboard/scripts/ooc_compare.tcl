@@ -21,6 +21,7 @@ if {[catch {
         [file join $root rtl npu_compute.sv] \
         [file join $root rtl npu_sram_macro.sv] \
         [file join $root rtl npu_scratchpad.sv] \
+        [file join $root rtl m_cnn_postproc.sv] \
         [file join $root rtl npu_collector.sv] \
         [file join $root rtl npu_csr.sv] \
         [file join $root rtl npu_controller.sv] \

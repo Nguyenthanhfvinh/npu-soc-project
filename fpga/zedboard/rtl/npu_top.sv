@@ -21,12 +21,21 @@ module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BA
  output wire mon_clear_o,mon_last_k_o,mon_last_tile_o,mon_protocol_fault_o,mon_job_done_o,
  output wire [31:0] mon_status_o,mon_error_o,mon_irqstatus_o,mon_irqmask_o,mon_actioncount_o,mon_csrindex_o,mon_reject_o,
  input logic cnn_int8_i = 1'b0,
+ input logic vgu_en_i = 1'b0,
+ input logic vgu_relu_i = 1'b0,
+ input logic [31:0][31:0] vgu_bias_i = '0,
+ input logic [31:0][31:0] vgu_m0_i = '0,
+ input logic [31:0][7:0]  vgu_shift_i = '0,
  input logic a_broadcast_i = 1'b0,
  input logic [1:0] dma_opt_i = 2'b00,   // ZED1 {OPT_DMA_PIPE, OPT_TRIM_K}, sampled at job start
  output wire mon_dma_pipe_o,
  output wire mon_comp_active_o,mon_job_start_o
 );
- wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce,csr_a_bcast,csr_cnn_int8;
+ wire csr_start,soft_reset,csr_idle,csr_busy,csr_quiesce,csr_a_bcast,csr_cnn_int8,csr_vgu_en,csr_vgu_relu;
+ wire [31:0][31:0] csr_vgu_bias;
+ wire [31:0][30:0] csr_vgu_m0;
+ wire [31:0][5:0]  csr_vgu_shift;
+ wire [1:0] ctrl_n_tile;
  wire [31:0] m,n,k,action_count,csr_index;wire [63:0] a,b,c;
  wire [31:0] error_code;wire stage_advance,job_done,job_error,ctrl_fault,reset_ack;
  wire dma_cmd,dma_write,dma_ready,dma_done,dma_ok,dma_quiesced,done_ready,abort_req;
@@ -65,11 +74,13 @@ module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BA
   .reset_ack_i(reset_ack),.recovery_ack_i(recovery_ack_o),.engine_error_i(error_code),
   .monitor_status_o(mon_status_o),.monitor_error_o(mon_error_o),.monitor_pending_o(mon_irqstatus_o),
   .monitor_mask_o(mon_irqmask_o),.monitor_reject_o(mon_reject_o),
-  .a_broadcast_i(a_broadcast_i),.a_broadcast_o(csr_a_bcast),.cnn_int8_i,.cnn_int8_o(csr_cnn_int8));
+  .a_broadcast_i(a_broadcast_i),.a_broadcast_o(csr_a_bcast),.cnn_int8_i,.cnn_int8_o(csr_cnn_int8),
+  .vgu_en_i,.vgu_relu_i,.vgu_bias_i,.vgu_m0_i,.vgu_shift_i,
+  .vgu_en_o(csr_vgu_en),.vgu_relu_o(csr_vgu_relu),.vgu_bias_o(csr_vgu_bias),.vgu_m0_o(csr_vgu_m0),.vgu_shift_o(csr_vgu_shift));
 
  npu_controller #(.ENABLE_PINGPONG(ENABLE_PINGPONG)) controller (
   .clk_i,.rst_ni,.external_fault_i,.start_i(csr_start),.soft_reset_i(soft_reset || isolate_req_o),.stage_ready_i,
-  .isolation_ack_i(isolation_ack_o),.recover_i(iso_recover),.a_broadcast_i(csr_a_bcast),.trim_k_i(dma_opt_q[0]),.cnn_int8_i(csr_cnn_int8),
+  .isolation_ack_i(isolation_ack_o),.recover_i(iso_recover),.a_broadcast_i(csr_a_bcast),.trim_k_i(dma_opt_q[0]),.cnn_int8_i(csr_cnn_int8 || csr_vgu_en),
   .m_i(m),.n_i(n),.k_i(k),.a_i(a),.b_i(b),.c_i(c),
   .dma_ready_i(dma_ready),.compute_ready_i(comp_ready),.collect_ready_i(col_ready),
   .dma_done_i(dma_done),.dma_ok_i(dma_ok),.dma_quiesced_i(dma_quiesced),.compute_done_i(comp_done),.collect_done_i(col_done),
@@ -79,7 +90,7 @@ module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BA
   .fault_o(ctrl_fault),.reset_ack_o(reset_ack),.recovery_ack_o,.error_code_o(error_code),.index_o(mon_index_o),
   .tile_o(mon_tile_o),.chunk_o(mon_chunk_o),.kind_o(mon_kind_o),.address_o(mon_addr_o),.bytes_o(mon_bytes_o),
   .rows_o(mon_rows_o),.cols_o(mon_cols_o),.valid_k_o(mon_valid_k_o),.clear_o(mon_clear_o),.last_k_o(mon_last_k_o),.last_tile_o(mon_last_tile_o),
-  .wr_bank_o(wr_bank),.rd_bank_o(rd_bank),.bg_busy_o(bg_busy),.bg_advance_o(bg_advance));
+  .n_tile_o(ctrl_n_tile),.wr_bank_o(wr_bank),.rd_bank_o(rd_bank),.bg_busy_o(bg_busy),.bg_advance_o(bg_advance));
 
  npu_axi_dma dma (
   .clk_i,.rst_ni,.abort_i(abort_req),.isolation_ack_i(isolation_ack_o),.recover_i(iso_recover),.pipe_i(dma_opt_q[1]),
@@ -109,7 +120,11 @@ module npu_top #(parameter logic [63:0] CSR_BASE=0,parameter logic [63:0] ISO_BA
    .a_valid_i(a_response),.b_valid_i(b_response),.ready_o(comp_ready),.done_o(comp_done),.done_ready_i(done_ready),
    .ram_re_o(ram_re),.ram_addr_o(ram_addr),.ram_ce_o(ram_ce),.accumulators_o(accumulators),.active_o(comp_active));
 
- npu_collector collector(.clk_i,.rst_ni,.sync_clear_i(recovery_ack_o),.start_i(col_start),.cnn_int8_i(csr_cnn_int8),.rows_i(mon_rows_o),.accumulators_i(accumulators),.ready_o(col_ready),.done_o(col_done),
+ npu_collector collector(.clk_i,.rst_ni,.sync_clear_i(recovery_ack_o || reset_ack),.start_i(col_start),
+   .cnn_int8_i(csr_cnn_int8),.vgu_en_i(csr_vgu_en),.vgu_relu_i(csr_vgu_relu),
+   .rows_i(mon_rows_o),.cols_i(mon_cols_o),.n_tile_i(ctrl_n_tile),
+   .vgu_bias_i(csr_vgu_bias),.vgu_m0_i(csr_vgu_m0),.vgu_shift_i(csr_vgu_shift),
+   .accumulators_i(accumulators),.ready_o(col_ready),.done_o(col_done),
    .done_ready_i(done_ready),.we_o(col_we),.addr_o(col_addr),.data_o(col_data),.words_o(col_words));
 
  npu_isolation_guard #(.BASE(ISO_BASE)) isolation (

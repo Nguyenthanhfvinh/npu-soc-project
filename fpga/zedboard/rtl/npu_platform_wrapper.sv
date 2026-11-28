@@ -28,6 +28,11 @@ module npu_platform_wrapper #(
  output wire [31:0] action_index_o,action_count_o,output wire boundary_idle_o,
  input wire a_broadcast_i = 1'b0,
  input wire cnn_int8_i = 1'b0,
+ input logic vgu_en_i = 1'b0,
+ input logic vgu_relu_i = 1'b0,
+ input logic [31:0][31:0] vgu_bias_i = '0,
+ input logic [31:0][31:0] vgu_m0_i = '0,
+ input logic [31:0][7:0]  vgu_shift_i = '0,
  input wire [1:0] dma_opt_i,
  output wire comp_active_o,job_start_o,job_done_o,read_pending_o,write_pending_o
 );
@@ -108,7 +113,9 @@ module npu_platform_wrapper #(
   .isolate_req_o,.isolation_ack_o,.recovery_ack_o,
   .mon_status_o(status_o),.mon_error_o(error_o),.mon_owner_o(owner_o),.mon_fault_hold_o(fault_o),
   .mon_csrindex_o(action_index_o),.mon_actioncount_o(action_count_o),
-  .a_broadcast_i(a_broadcast_i),.dma_opt_i(dma_opt_i),.cnn_int8_i(cnn_int8_i),.mon_dma_pipe_o(dma_pipe),
+  .a_broadcast_i(a_broadcast_i),.dma_opt_i(dma_opt_i),.cnn_int8_i(cnn_int8_i),
+  .vgu_en_i(vgu_en_i),.vgu_relu_i(vgu_relu_i),.vgu_bias_i(vgu_bias_i),.vgu_m0_i(vgu_m0_i),.vgu_shift_i(vgu_shift_i),
+  .mon_dma_pipe_o(dma_pipe),
   .mon_comp_active_o(comp_active_o),.mon_job_start_o(job_start_o),.mon_job_done_o(job_done_o),
   .araddr_o(u_araddr),.awaddr_o(u_awaddr),.arlen_o(u_arlen),.awlen_o(u_awlen),
   .arvalid_o(u_arvalid),.awvalid_o(u_awvalid),.wvalid_o(u_wvalid),.wlast_o(u_wlast),

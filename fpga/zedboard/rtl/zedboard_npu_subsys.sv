@@ -96,12 +96,21 @@ module zedboard_npu_subsys #(
  wire        npu_csr_ready, npu_csr_error;
  wire [31:0] npu_csr_rdata;
 
- wire ctrl_sel = ext_sel && csr_addr[11:0] == 12'h000;
- wire ctrl_req = csr_valid && ctrl_sel;
+ wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
+ wire        iso_req_w, iso_ack_w, rec_ack_w, owner_w, fault_w, bnd_idle_w;
+ wire        comp_active_w, job_start_w, job_done_w, rd_pend_w, wr_pend_w;
+
+ wire ctrl_sel = ext_sel && ((csr_addr[11:0] == 12'h000) ||
+                             (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580));
+ wire ctrl_coeff_sel = ext_sel && (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580);
+ wire ctrl_busy_lock = ctrl_coeff_sel && csr_write && ((status_w == 32'd1) || (status_w == 32'd9));
+ wire ctrl_req = csr_valid && ctrl_sel && !ctrl_busy_lock;
  wire ctrl_awready, ctrl_wready, ctrl_arready, ctrl_bvalid, ctrl_rvalid;
  wire [1:0] ctrl_bresp, ctrl_rresp;
  wire [31:0] ctrl_rdata;
- wire opt_cnn_int8, perf_clear_pulse;
+ wire opt_cnn_int8, opt_vgu_en, opt_vgu_relu, perf_clear_pulse;
+ wire [31:0][31:0] vgu_bias_w, vgu_m0_w;
+ wire [31:0][7:0]  vgu_shift_w;
  logic aw_sent_q, w_sent_q, ar_sent_q;
  wire opt_a_bcast_q;
  wire  [1:0]  opt_dma_q;     // {OPT_DMA_PIPE (bit3), OPT_TRIM_K (bit2)}
@@ -126,9 +135,6 @@ module zedboard_npu_subsys #(
  wire        tm_arvalid, tm_awvalid, tm_wvalid, tm_wlast, tm_rready, tm_bready;
  wire [63:0] tm_wdata;
  logic       tm_owner_q;
- wire [31:0] status_w, error_w, epoch_w, sup_r_w, sup_b_w, act_idx_w, act_cnt_w;
- wire        iso_req_w, iso_ack_w, rec_ack_w, owner_w, fault_w, bnd_idle_w;
- wire        comp_active_w, job_start_w, job_done_w, rd_pend_w, wr_pend_w;
 
  // HP0 master mux: the owner drives the request channels and sees the responses; the other side sees
  // READY/VALID low, so its requests stall legally (VALID held, payload stable).
@@ -171,8 +177,8 @@ module zedboard_npu_subsys #(
   .wready_i(tm_owner_q && m_axi_dma_wready),
   .bvalid_i(tm_owner_q && m_axi_dma_bvalid), .bresp_i(m_axi_dma_bresp), .bid_i(m_axi_dma_bid), .bready_o(tm_bready));
 
- assign csr_ready = ctrl_sel ? (csr_write ? ctrl_bvalid : ctrl_rvalid) : ext_sel ? ext_ready_q : npu_csr_ready;
- assign csr_error = ctrl_sel ? (csr_write ? ctrl_bresp[1] : ctrl_rresp[1]) : ext_sel ? ext_err_q   : npu_csr_error;
+ assign csr_ready = ctrl_sel ? (ctrl_busy_lock ? 1'b1 : (csr_write ? ctrl_bvalid : ctrl_rvalid)) : ext_sel ? ext_ready_q : npu_csr_ready;
+ assign csr_error = ctrl_sel ? (ctrl_busy_lock ? 1'b0 : (csr_write ? ctrl_bresp[1] : ctrl_rresp[1])) : ext_sel ? ext_err_q   : npu_csr_error;
  assign csr_rdata = ctrl_sel ? ctrl_rdata : ext_sel ? ext_rdata_q : npu_csr_rdata;
 
  zedboard_axil_bridge #(.BASE_ADDR(64'h0301_0000)) u_axil_bridge (
@@ -287,6 +293,11 @@ module zedboard_npu_subsys #(
   .boundary_idle_o  (bnd_idle_w),
   .a_broadcast_i    (opt_a_bcast_q),
   .cnn_int8_i       (opt_cnn_int8),
+  .vgu_en_i         (opt_vgu_en),
+  .vgu_relu_i       (opt_vgu_relu),
+  .vgu_bias_i       (vgu_bias_w),
+  .vgu_m0_i         (vgu_m0_w),
+  .vgu_shift_i      (vgu_shift_w),
   .dma_opt_i        (opt_dma_q),
   .comp_active_o    (comp_active_w),
   .job_start_o      (job_start_w),
@@ -312,16 +323,18 @@ module zedboard_npu_subsys #(
  end
  m_zed_ctrl_csr u_zed_ctrl(
   .i_clk_axi(aclk), .i_rst_n_axi(aresetn), .i_clk_reg(aclk), .i_rst_n_reg(aresetn),
-  .i_axi_awvalid(ctrl_awvalid), .o_axi_awready(ctrl_awready), .i_axi_awaddr(12'd0),
+  .i_axi_awvalid(ctrl_awvalid), .o_axi_awready(ctrl_awready), .i_axi_awaddr(csr_addr[11:0]),
   .i_axi_awprot(3'd0), .i_axi_wvalid(ctrl_wvalid), .o_axi_wready(ctrl_wready),
   .i_axi_wdata(csr_wdata), .i_axi_wstrb(csr_wstrb), .o_axi_bvalid(ctrl_bvalid),
   .i_axi_bready(ctrl_req && csr_write), .o_axi_bresp(ctrl_bresp),
-  .i_axi_arvalid(ctrl_arvalid), .o_axi_arready(ctrl_arready), .i_axi_araddr(12'd0),
+  .i_axi_arvalid(ctrl_arvalid), .o_axi_arready(ctrl_arready), .i_axi_araddr(csr_addr[11:0]),
   .i_axi_arprot(3'd0), .o_axi_rvalid(ctrl_rvalid), .i_axi_rready(ctrl_req && !csr_write),
-  .o_axi_rdata(ctrl_rdata), .o_axi_rresp(ctrl_rresp), .o_zed_ctrl_cnn_int8(opt_cnn_int8),
+  .o_axi_rdata(ctrl_rdata), .o_axi_rresp(ctrl_rresp),
+  .o_zed_ctrl_vgu_relu(opt_vgu_relu), .o_zed_ctrl_vgu_en(opt_vgu_en), .o_zed_ctrl_cnn_int8(opt_cnn_int8),
   .o_zed_ctrl_dma_pipe(opt_dma_q[1]), .o_zed_ctrl_trim_k(opt_dma_q[0]),
   .o_zed_ctrl_perf_clear(perf_clear_pulse), .i_hw_clr_zed_ctrl_perf_clear(perf_clear_pulse),
-  .o_zed_ctrl_a_broadcast(opt_a_bcast_q));
+  .o_zed_ctrl_a_broadcast(opt_a_bcast_q),
+  .o_vgu_bias_bias(vgu_bias_w), .o_vgu_m0_m0(vgu_m0_w), .o_vgu_shift_shift(vgu_shift_w));
 
  wire ext_fire_first = ext_csr_valid && !ctrl_sel && !ext_ready_q;
  assign tm_reg_valid = ext_fire_first && tm_sel;

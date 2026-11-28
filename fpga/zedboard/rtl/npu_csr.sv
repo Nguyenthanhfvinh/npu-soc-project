@@ -18,8 +18,24 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  output wire [31:0] monitor_status_o,monitor_error_o,monitor_pending_o,monitor_mask_o,monitor_reject_o,
  input logic a_broadcast_i = 1'b0,
  input logic cnn_int8_i = 1'b0,
- output logic cnn_int8_o, a_broadcast_o
+ input logic vgu_en_i = 1'b0,
+ input logic vgu_relu_i = 1'b0,
+ input logic [31:0][31:0] vgu_bias_i = '0,
+ input logic [31:0][31:0] vgu_m0_i = '0,
+ input logic [31:0][7:0]  vgu_shift_i = '0,
+ output logic cnn_int8_o, a_broadcast_o, vgu_en_o, vgu_relu_o,
+ output logic [31:0][31:0] vgu_bias_o,
+ output logic [31:0][30:0] vgu_m0_o,
+ output logic [31:0][5:0]  vgu_shift_o
 );
+ wire unused_vgu_shift_hi = |{vgu_shift_i[0][7:6],  vgu_shift_i[1][7:6],  vgu_shift_i[2][7:6],  vgu_shift_i[3][7:6],
+                              vgu_shift_i[4][7:6],  vgu_shift_i[5][7:6],  vgu_shift_i[6][7:6],  vgu_shift_i[7][7:6],
+                              vgu_shift_i[8][7:6],  vgu_shift_i[9][7:6],  vgu_shift_i[10][7:6], vgu_shift_i[11][7:6],
+                              vgu_shift_i[12][7:6], vgu_shift_i[13][7:6], vgu_shift_i[14][7:6], vgu_shift_i[15][7:6],
+                              vgu_shift_i[16][7:6], vgu_shift_i[17][7:6], vgu_shift_i[18][7:6], vgu_shift_i[19][7:6],
+                              vgu_shift_i[20][7:6], vgu_shift_i[21][7:6], vgu_shift_i[22][7:6], vgu_shift_i[23][7:6],
+                              vgu_shift_i[24][7:6], vgu_shift_i[25][7:6], vgu_shift_i[26][7:6], vgu_shift_i[27][7:6],
+                              vgu_shift_i[28][7:6], vgu_shift_i[29][7:6], vgu_shift_i[30][7:6], vgu_shift_i[31][7:6]};
  localparam logic [2:0] IDLE=3'd0,BUSY=3'd1,DONE=3'd2,ERROR=3'd3,QUIESCE=3'd4,HOLD=3'd5,VAL1=3'd6,VAL2=3'd7;
  logic [2:0] phase_q,phase_d;
  logic [31:0] cfg_q[0:8],cfg_d[0:8];
@@ -48,8 +64,25 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  wire [12:0] tiles_w   = 13'(m_tiles_w) * 13'(n_tiles_w);
  wire [12:0] a_tiles_w = a_broadcast_i ? 13'(m_tiles_w) : tiles_w;
  wire [7:0]  apt_w     = (8'(chunks_w)<<1) + 8'(chunks_w) + 8'd2;
- wire [20:0] c_last_off_w = cnn_int8_i ? 21'd5439 : {tiles_w - 13'd1, 8'hff};
+ wire [20:0] c_last_off_w = vgu_en_i ? {2'b00, tiles_w - 13'd1, 6'h3f} :
+                            cnn_int8_i ? 21'd5439 : {tiles_w - 13'd1, 8'hff};
  wire        dim_bad_w = (cfg_q[6]==0 || cfg_q[6]>1024 || cfg_q[7]==0 || cfg_q[7]>256 || cfg_q[8]==0 || cfg_q[8]>4096);
+ logic       vgu_param_bad_w;
+ always_comb begin
+  vgu_param_bad_w = 1'b0;
+  for(int c=0;c<32;c++) begin
+   if(32'(c) < cfg_q[7]) begin
+    if(vgu_m0_i[c][31:30] != 2'b01 || vgu_shift_i[c] < 8'd31 || vgu_shift_i[c] > 8'd62) begin
+     vgu_param_bad_w = 1'b1;
+    end
+   end
+  end
+ end
+ assign vgu_bias_o = vgu_bias_i;
+ for(genvar gc=0;gc<32;gc++) begin : gen_vgu_param_out
+  assign vgu_m0_o[gc]    = vgu_m0_i[gc][30:0];
+  assign vgu_shift_o[gc] = vgu_shift_i[gc][5:0];
+ end
 
  // Stage 1 combinational arithmetic (VAL1 -> VAL2)
  wire [19:0] action_total_v1_w   = 20'(tiles_v1_q) * 20'(apt_v1_q);
@@ -216,7 +249,7 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
   if(!rst_ni) begin
    phase_q<=IDLE;irq_en_q<=0;irq_q<=0;err_q<=0;reject_q<=0;jobs_q<=0;count_q<=0;index_q<=0;
    start_o<=0;soft_reset_q<=0;iso_seen_q<=0;engine_started_q<=0;
-   m_o<=0;n_o<=0;k_o<=0;a_o<=0;b_o<=0;c_o<=0;a_broadcast_o<=0;cnn_int8_o<=0;
+   m_o<=0;n_o<=0;k_o<=0;a_o<=0;b_o<=0;c_o<=0;a_broadcast_o<=0;cnn_int8_o<=0;vgu_en_o<=0;vgu_relu_o<=0;
    tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;c_last_off_v1_q<=0;dim_bad_v1_q<=0;
    dim_bad_v2_q<=0;action_total_v2_q<=0;a_sum_v2_q<=0;b_sum_v2_q<=0;c_sum_v2_q<=0;
    for(integer i=0;i<9;i++) cfg_q[i]<=0;
@@ -241,13 +274,16 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
     a_o<=abase_w;b_o<=bbase_w;c_o<=cbase_w;
     a_broadcast_o<=a_broadcast_i;
     cnn_int8_o<=cnn_int8_i;
+    vgu_en_o<=vgu_en_i;
+    vgu_relu_o<=vgu_relu_i;
     tiles_v1_q<=tiles_w;
     a_tiles_v1_q<=a_tiles_w;
     chunks_v1_q<=chunks_w;
     apt_v1_q<=apt_w;
     c_last_off_v1_q<=c_last_off_w;
-    dim_bad_v1_q<=dim_bad_w || (cnn_int8_i &&
-                   (cfg_q[6]!=32'd676 || cfg_q[7]!=32'd8 || cfg_q[8]!=32'd9));
+    dim_bad_v1_q<=dim_bad_w || (cnn_int8_i && vgu_en_i) ||
+                   (cnn_int8_i && (cfg_q[6]!=32'd676 || cfg_q[7]!=32'd8 || cfg_q[8]!=32'd9)) ||
+                   (vgu_en_i && (cfg_q[7]>32'd32 || vgu_param_bad_w));
    end
 
    // VAL1 -> VAL2 capture
