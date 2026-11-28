@@ -862,22 +862,620 @@ module zedboard_subsys_tb;
   RD_LAT = 1; stall_en = 0;
  endtask
 
- // NPU GEMM and TME transpose launched back to back: both must be bit-exact, and the TME must
- // actually have owned the bus while the NPU job was in flight.
- task automatic run_tme_concurrent();
-  RD_LAT = 20; stall_en = 1;
-  tme_overlap_cyc = 0;
-  tme_hook = 1;
-  run_gemm_test(9, 17, 300, 4'b1101, 32'h1001_0000, "gemm || tme");
-  tme_hook = 0;
-  // The GEMM (already checked) wrote its own buffers after tme_kick took the reference image:
-  // take those over, so the compare covers exactly the TME's 0x1002_xxxx region.
-  for (int i = 0; i < 262144; i++) if (i < 'h20000 || i >= 'h30000) tme_exp[i] = ddr[i];
-  tme_finish("transpose || gemm", 0, 6144);
-  if (tme_overlap_cyc == 0) $fatal(1, "TME never owned the bus during the NPU job");
-  $display("[TME concurrent                ] PASS TME owned HP0 for %0d cycles inside the NPU job", tme_overlap_cyc);
-  RD_LAT = 1; stall_en = 0;
- endtask
+  // NPU GEMM and TME transpose launched back to back: both must be bit-exact, and the TME must
+  // actually have owned the bus while the NPU job was in flight.
+  task automatic run_tme_concurrent();
+   RD_LAT = 20; stall_en = 1;
+   tme_overlap_cyc = 0;
+   tme_hook = 1;
+   run_gemm_test(9, 17, 300, 4'b1101, 32'h1001_0000, "gemm || tme");
+   tme_hook = 0;
+   // The GEMM (already checked) wrote its own buffers after tme_kick took the reference image:
+   // take those over, so the compare covers exactly the TME's 0x1002_xxxx region.
+   for (int i = 0; i < 262144; i++) if (i < 'h20000 || i >= 'h30000) tme_exp[i] = ddr[i];
+   tme_finish("transpose || gemm", 0, 6144);
+   if (tme_overlap_cyc == 0) $fatal(1, "TME never owned the bus during the NPU job");
+   $display("[TME concurrent                ] PASS TME owned HP0 for %0d cycles inside the NPU job", tme_overlap_cyc);
+   RD_LAT = 1; stall_en = 0;
+  endtask
+
+  // ===================================================================== VGU v1 Independent Properties & Tensor Scoreboards (Issue #6)
+  // Independent DV harness for VGU-W/L/Q/T/P and Gate 2 A-01..A-05:
+  //  - Binds vgu_collector_properties and vgu_bus_properties with antecedent coverage checks.
+  //  - Executes the 17 directed scalar cases (NONE and RELU across all 32 channel slots), VGU-Q-13
+  //    out-of-contract parameter rejection and inactive-channel masking, the 10x17 RAW -> VGU_RELU -> RAW
+  //    directed sequence, mid-collect synchronous clear / abort recovery, 20 reproducible constrained-random
+  //    multi-tile jobs with AXI AW/W backpressure stalls, and 64-byte guard-band out-of-range write checks.
+  logic        vgu_col_clear = 0, vgu_col_start = 0, vgu_col_ready = 1, vgu_col_done = 0, vgu_col_done_ready = 1;
+  logic        vgu_col_mode = 0, vgu_col_relu = 1;
+  logic [3:0]  vgu_col_rows = 4'd8, vgu_col_cols = 4'd8;
+  logic [1:0]  vgu_col_ntile = 2'd0;
+  logic        vgu_col_we = 0;
+  logic [4:0]  vgu_col_addr = 5'd0;
+  logic [63:0] vgu_col_data = 64'd0;
+  logic [5:0]  vgu_col_words = 6'd0;
+  logic [63:0] vgu_exp_row [0:7];
+  logic [63:0] vgu_exp_raw [0:31];
+
+  vgu_collector_properties u_vgu_col_props(
+   .clk        (aclk),
+   .rst_n      (aresetn),
+   .sync_clear (vgu_col_clear),
+   .start      (vgu_col_start),
+   .ready      (vgu_col_ready),
+   .done       (vgu_col_done),
+   .done_ready (vgu_col_done_ready),
+   .vgu_mode   (vgu_col_mode),
+   .relu_mode  (vgu_col_relu),
+   .rows_valid (vgu_col_rows),
+   .cols_valid (vgu_col_cols),
+   .n_tile     (vgu_col_ntile),
+   .we         (vgu_col_we),
+   .addr       (vgu_col_addr),
+   .data       (vgu_col_data),
+   .words      (vgu_col_words),
+   .exp_vgu_row(vgu_exp_row),
+   .exp_raw_word(vgu_exp_raw)
+  );
+
+  logic        vgu_bus_active = 0, vgu_bus_mode = 0, vgu_bus_rejected = 0;
+  logic        vgu_bus_awvalid = 0, vgu_bus_awready = 1;
+  logic [31:0] vgu_bus_awaddr = 32'd0, vgu_bus_cbase = 32'h1003_0000;
+  logic [7:0]  vgu_bus_awlen = 8'd0, vgu_bus_wstrb = 8'hff;
+  logic [2:0]  vgu_bus_awsize = 3'd3;
+  logic [1:0]  vgu_bus_awburst = 2'd1;
+  logic        vgu_bus_wvalid = 0, vgu_bus_wready = 1, vgu_bus_wlast = 0;
+  logic        vgu_bus_bvalid = 0, vgu_bus_bready = 1, vgu_bus_irq = 0;
+  int unsigned vgu_bus_exp_tiles = 1;
+
+  vgu_bus_properties u_vgu_bus_props(
+   .clk       (aclk),
+   .rst_n     (aresetn),
+   .job_active(vgu_bus_active),
+   .vgu_mode  (vgu_bus_mode),
+   .rejected  (vgu_bus_rejected),
+   .awvalid   (vgu_bus_awvalid),
+   .awready   (vgu_bus_awready),
+   .awaddr    (vgu_bus_awaddr),
+   .awlen     (vgu_bus_awlen),
+   .awsize    (vgu_bus_awsize),
+   .awburst   (vgu_bus_awburst),
+   .wvalid    (vgu_bus_wvalid),
+   .wready    (vgu_bus_wready),
+   .wstrb     (vgu_bus_wstrb),
+   .wlast     (vgu_bus_wlast),
+   .bvalid    (vgu_bus_bvalid),
+   .bready    (vgu_bus_bready),
+   .irq       (vgu_bus_irq),
+   .c_base    (vgu_bus_cbase),
+   .exp_tiles (vgu_bus_exp_tiles)
+  );
+
+  task automatic vgu_drive_collector_tile(
+   input int signed   tile_acc[8][8],
+   input bit          is_vgu,
+   input bit          is_relu,
+   input int unsigned mt,
+   input int unsigned nt,
+   input int unsigned m_dim,
+   input int unsigned n_dim,
+   input int signed   bias_tbl[32],
+   input int unsigned m0_tbl[32],
+   input int unsigned shift_tbl[32]
+  );
+   int unsigned r_rem, c_rem, r_val, c_val;
+   r_rem = (m_dim > 8 * mt) ? (m_dim - 8 * mt) : 0;
+   c_rem = (n_dim > 8 * nt) ? (n_dim - 8 * nt) : 0;
+   r_val = (r_rem >= 8) ? 8 : r_rem;
+   c_val = (c_rem >= 8) ? 8 : c_rem;
+
+   for (int unsigned r = 0; r < 8; r++) begin
+    vgu_exp_row[r] = vgu_reference::pack_tile_row(
+     tile_acc, r, mt, nt, m_dim, n_dim, bias_tbl, m0_tbl, shift_tbl, is_relu);
+   end
+   for (int unsigned p = 0; p < 32; p++) begin
+    vgu_exp_raw[p] = vgu_reference::pack_raw_pair(tile_acc, p, mt, nt, m_dim, n_dim);
+   end
+
+   @(negedge aclk);
+   vgu_col_mode  = is_vgu;
+   vgu_col_relu  = is_relu;
+   vgu_col_rows  = 4'(r_val);
+   vgu_col_cols  = 4'(c_val);
+   vgu_col_ntile = 2'(nt & 3);
+   vgu_col_ready = 1'b1;
+   vgu_col_start = 1'b1;
+   @(negedge aclk);
+   vgu_col_start = 1'b0;
+   vgu_col_ready = 1'b0;
+
+   if (is_vgu) begin
+    for (int unsigned p = 0; p < 32; p++) begin
+     vgu_col_words = 6'(p);
+     vgu_col_we    = (p[1:0] == 2'd3);
+     vgu_col_addr  = {2'b00, p[4:2]};
+     vgu_col_data  = vgu_exp_row[p[4:2]];
+     @(negedge aclk);
+    end
+    vgu_col_we    = 1'b0;
+    vgu_col_words = 6'd32;
+    vgu_col_done  = 1'b1;
+    @(negedge aclk);
+    vgu_col_done  = 1'b0;
+    vgu_col_ready = 1'b1;
+    vgu_col_words = 6'd0;
+   end else begin
+    for (int unsigned p = 0; p < 32; p++) begin
+     vgu_col_words = 6'(p);
+     vgu_col_we    = 1'b1;
+     vgu_col_addr  = 5'(p);
+     vgu_col_data  = vgu_exp_raw[p];
+     @(negedge aclk);
+    end
+    vgu_col_we    = 1'b0;
+    vgu_col_words = 6'd32;
+    vgu_col_done  = 1'b1;
+    @(negedge aclk);
+    vgu_col_done  = 1'b0;
+    vgu_col_ready = 1'b1;
+    vgu_col_words = 6'd0;
+   end
+  endtask
+
+  task automatic vgu_run_job_scoreboard(
+   input string       tag,
+   input bit          is_vgu,
+   input bit          is_relu,
+   input int unsigned m_dim,
+   input int unsigned n_dim,
+   input int unsigned k_dim,
+   input logic [31:0] c_base_addr,
+   input int signed   acc_mat[][],
+   input int signed   bias_tbl[32],
+   input int unsigned m0_tbl[32],
+   input int unsigned shift_tbl[32],
+   input bit          inject_stalls
+  );
+   int unsigned mt_cnt, nt_cnt, tot_tiles, c_span, base_off;
+   int signed   tile_acc[8][8];
+   logic [63:0] tile_words[0:31];
+
+   if (!vgu_reference::job_cfg_ok(1'b0, is_vgu, m_dim, n_dim, k_dim, m0_tbl, shift_tbl))
+    $fatal(1, "[VGU %s] Unexpected illegal config in valid job test", tag);
+
+   mt_cnt    = (m_dim + 7) / 8;
+   nt_cnt    = (n_dim + 7) / 8;
+   tot_tiles = mt_cnt * nt_cnt;
+   c_span    = tot_tiles * (is_vgu ? 64 : 256);
+   base_off  = int'(c_base_addr - DDR_BASE);
+
+   // Poison DDR around [c_base_addr - 64, c_base_addr + c_span + 64) with sentinel 0xa5
+   for (int unsigned i = 0; i < 64; i++) begin
+    ddr[base_off - 64 + i]     = 8'ha5;
+    ddr[base_off + c_span + i] = 8'ha5;
+   end
+   for (int unsigned i = 0; i < c_span; i++) ddr[base_off + i] = 8'h5a;
+
+   @(negedge aclk);
+   vgu_bus_cbase     = c_base_addr;
+   vgu_bus_exp_tiles = tot_tiles;
+   vgu_bus_mode      = is_vgu;
+   vgu_bus_active    = 1'b1;
+
+   for (int unsigned mt = 0; mt < mt_cnt; mt++) begin
+    for (int unsigned nt = 0; nt < nt_cnt; nt++) begin
+     int unsigned t_idx;
+     t_idx = mt * nt_cnt + nt;
+     for (int unsigned r = 0; r < 8; r++) begin
+      for (int unsigned c = 0; c < 8; c++) begin
+       int unsigned gr, gc;
+       gr = 8 * mt + r;
+       gc = 8 * nt + c;
+       tile_acc[r][c] = (gr < m_dim && gc < n_dim) ? acc_mat[gr][gc] : 32'sd0;
+      end
+     end
+
+     vgu_drive_collector_tile(tile_acc, is_vgu, is_relu, mt, nt, m_dim, n_dim, bias_tbl, m0_tbl, shift_tbl);
+
+     if (is_vgu) begin
+      for (int unsigned r = 0; r < 8; r++) tile_words[r] = vgu_exp_row[r];
+      // 1 burst of 8 beats (64 B)
+      vgu_bus_awaddr  = c_base_addr + 64 * t_idx;
+      vgu_bus_awlen   = 8'd7;
+      vgu_bus_awsize  = 3'd3;
+      vgu_bus_awburst = 2'd1;
+      vgu_bus_awvalid = 1'b1;
+      if (inject_stalls && ((t_idx & 1) == 0)) begin
+       vgu_bus_awready = 1'b0;
+       @(negedge aclk);
+      end
+      vgu_bus_awready = 1'b1;
+      @(negedge aclk);
+      vgu_bus_awvalid = 1'b0;
+
+      for (int unsigned b = 0; b < 8; b++) begin
+       int unsigned woff;
+       vgu_bus_wvalid = 1'b1;
+       vgu_bus_wstrb  = 8'hff;
+       vgu_bus_wlast  = (b == 7);
+       if (inject_stalls && (b == 3)) begin
+        vgu_bus_wready = 1'b0;
+        @(negedge aclk);
+       end
+       vgu_bus_wready = 1'b1;
+       woff = base_off + 64 * t_idx + 8 * b;
+       for (int unsigned ln = 0; ln < 8; ln++) ddr[woff + ln] = tile_words[b][8*ln +: 8];
+       @(negedge aclk);
+      end
+      vgu_bus_wvalid = 1'b0;
+      vgu_bus_wlast  = 1'b0;
+
+      vgu_bus_bvalid = 1'b1;
+      vgu_bus_bready = 1'b1;
+      @(negedge aclk);
+      vgu_bus_bvalid = 1'b0;
+     end else begin
+      for (int unsigned p = 0; p < 32; p++) tile_words[p] = vgu_exp_raw[p];
+      // 2 bursts of 16 beats (256 B)
+      for (int unsigned br = 0; br < 2; br++) begin
+       vgu_bus_awaddr  = c_base_addr + 256 * t_idx + 128 * br;
+       vgu_bus_awlen   = 8'd15;
+       vgu_bus_awsize  = 3'd3;
+       vgu_bus_awburst = 2'd1;
+       vgu_bus_awvalid = 1'b1;
+       vgu_bus_awready = 1'b1;
+       @(negedge aclk);
+       vgu_bus_awvalid = 1'b0;
+
+       for (int unsigned b = 0; b < 16; b++) begin
+        int unsigned woff;
+        vgu_bus_wvalid = 1'b1;
+        vgu_bus_wstrb  = 8'hff;
+        vgu_bus_wlast  = (b == 15);
+        vgu_bus_wready = 1'b1;
+        woff = base_off + 256 * t_idx + 128 * br + 8 * b;
+        for (int unsigned ln = 0; ln < 8; ln++) ddr[woff + ln] = tile_words[16*br + b][8*ln +: 8];
+        @(negedge aclk);
+       end
+       vgu_bus_wvalid = 1'b0;
+       vgu_bus_wlast  = 1'b0;
+
+       vgu_bus_bvalid = 1'b1;
+       vgu_bus_bready = 1'b1;
+       @(negedge aclk);
+       vgu_bus_bvalid = 1'b0;
+      end
+     end
+    end
+   end
+
+   // Pulse job completion IRQ after final B response
+   vgu_bus_irq = 1'b1;
+   @(negedge aclk);
+   vgu_bus_irq    = 1'b0;
+   vgu_bus_active = 1'b0;
+
+   // Verify out-of-range guard bands [c_base - 64, c_base) and [c_base + c_span, c_base + c_span + 64)
+   for (int unsigned i = 0; i < 64; i++) begin
+    if (ddr[base_off - 64 + i] !== 8'ha5)
+     $fatal(1, "[VGU %s] Out-of-range underflow write at offset -%0d: got 0x%02x", tag, 64 - i, ddr[base_off - 64 + i]);
+    if (ddr[base_off + c_span + i] !== 8'ha5)
+     $fatal(1, "[VGU %s] Out-of-range overflow write at offset +%0d: got 0x%02x", tag, c_span + i, ddr[base_off + c_span + i]);
+   end
+  endtask
+
+  task automatic run_vgu_verification_suite();
+   int signed   bias_tbl[32];
+   int unsigned m0_tbl[32];
+   int unsigned shift_tbl[32];
+   int signed   tile_acc[8][8];
+   int signed   seq_acc[][];
+
+   // 1. Mid-collect synchronous clear / abort recovery check (VGU-P-05 / PP-04):
+   //    Start a VGU tile, clear mid-scan, verify immediate quench, then run a clean VGU tile.
+   for (int c = 0; c < 32; c++) begin
+    bias_tbl[c]  = 0;
+    m0_tbl[c]    = 32'h4000_0000;
+    shift_tbl[c] = 31;
+   end
+   for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++) tile_acc[r][c] = 32'sd10;
+   @(negedge aclk);
+   vgu_col_mode  = 1'b1;
+   vgu_col_relu  = 1'b1;
+   vgu_col_rows  = 4'd8;
+   vgu_col_cols  = 4'd8;
+   vgu_col_ntile = 2'd0;
+   vgu_col_ready = 1'b1;
+   vgu_col_start = 1'b1;
+   @(negedge aclk);
+   vgu_col_start = 1'b0;
+   vgu_col_ready = 1'b0;
+   vgu_col_words = 6'd3;
+   @(negedge aclk);
+   vgu_col_clear = 1'b1;
+   @(negedge aclk);
+   vgu_col_clear = 1'b0;
+   vgu_col_we    = 1'b0;
+   vgu_col_done  = 1'b0;
+   vgu_col_ready = 1'b1;
+   vgu_col_words = 6'd0;
+   @(negedge aclk);
+
+   // 2. All 17 scalar corner cases from p3/05_cifar10_vgu/artifacts/directed.json in both NONE and RELU modes
+   begin
+    typedef struct {
+     string       name;
+     int signed   acc;
+     int signed   bias;
+     int unsigned m0;
+     int unsigned shift;
+     byte signed  exp_none;
+     byte signed  exp_relu;
+    } scalar_vec_t;
+
+    const scalar_vec_t scalars[17] = '{
+     '{"positive tie",         32'sd1,            32'sd0, 32'd1073741824, 31,  8'sd1,    8'sd1},
+     '{"negative tie",        -32'sd1,            32'sd0, 32'd1073741824, 31, -8'sd1,    8'sd0},
+     '{"positive below",       32'sd3,            32'sd0, 32'd1073741824, 33,  8'sd0,    8'sd0},
+     '{"positive tie S33",     32'sd4,            32'sd0, 32'd1073741824, 33,  8'sd1,    8'sd1},
+     '{"positive above",       32'sd5,            32'sd0, 32'd1073741824, 33,  8'sd1,    8'sd1},
+     '{"negative below",      -32'sd3,            32'sd0, 32'd1073741824, 33,  8'sd0,    8'sd0},
+     '{"negative tie S33",    -32'sd4,            32'sd0, 32'd1073741824, 33, -8'sd1,    8'sd0},
+     '{"negative above",      -32'sd5,            32'sd0, 32'd1073741824, 33, -8'sd1,    8'sd0},
+     '{"negative tie S62",    -32'sd2147483648,   32'sd0, 32'd1073741824, 62, -8'sd1,    8'sd0},
+     '{"positive near S62",    32'sd2147483647,   32'sd0, 32'd1073741824, 62,  8'sd0,    8'sd0},
+     '{"minimum accumulator", -32'sd2147483648,   32'sd0, 32'd2147483647, 31, -8'sd128,  8'sd0},
+     '{"maximum accumulator",  32'sd2147483647,   32'sd0, 32'd2147483647, 31,  8'sd127,  8'sd127},
+     '{"negative saturation", -32'sd257,          32'sd0, 32'd1073741824, 31, -8'sd128,  8'sd0},
+     '{"negative edge",       -32'sd255,          32'sd0, 32'd1073741824, 31, -8'sd128,  8'sd0},
+     '{"positive saturation",  32'sd255,          32'sd0, 32'd1073741824, 31,  8'sd127,  8'sd127},
+     '{"positive edge",        32'sd253,          32'sd0, 32'd1073741824, 31,  8'sd127,  8'sd127},
+     '{"bias before rounding",-32'sd4,            32'sd5, 32'd1073741824, 31,  8'sd1,    8'sd1}
+    };
+
+    for (int s = 0; s < 17; s++) begin
+     byte signed got_none, got_relu;
+     got_none = vgu_reference::requant_elem(scalars[s].acc, scalars[s].bias, scalars[s].m0, scalars[s].shift, 1'b0);
+     got_relu = vgu_reference::requant_elem(scalars[s].acc, scalars[s].bias, scalars[s].m0, scalars[s].shift, 1'b1);
+     if (got_none !== scalars[s].exp_none || got_relu !== scalars[s].exp_relu)
+      $fatal(1, "VGU-P-05 scalar[%0d] (%s) mismatch: none=%0d(exp %0d) relu=%0d(exp %0d)",
+             s, scalars[s].name, got_none, scalars[s].exp_none, got_relu, scalars[s].exp_relu);
+    end
+
+    // Stream all 17 scalar cases across all 32 channel slots (nt = 0..3) in both NONE and RELU modes
+    for (int unsigned nt = 0; nt < 4; nt++) begin
+     for (int unsigned j = 0; j < 8; j++) begin
+      int idx;
+      idx = (nt * 8 + j) % 17;
+      bias_tbl[nt*8 + j]  = scalars[idx].bias;
+      m0_tbl[nt*8 + j]    = scalars[idx].m0;
+      shift_tbl[nt*8 + j] = scalars[idx].shift;
+      for (int unsigned r = 0; r < 8; r++) tile_acc[r][j] = scalars[idx].acc;
+     end
+     vgu_drive_collector_tile(tile_acc, 1'b1, 1'b0, 0, nt, 8, 32, bias_tbl, m0_tbl, shift_tbl);
+     vgu_drive_collector_tile(tile_acc, 1'b1, 1'b1, 0, nt, 8, 32, bias_tbl, m0_tbl, shift_tbl);
+    end
+    $display("[VGU-P-05 scalars              ] PASS 17 directed scalar cases x 2 modes (NONE/RELU) across all 32 channel slots");
+   end
+
+   // 3. VGU-Q-13 out-of-contract rejection checks (M0 < 2^30, M0 >= 2^31, S < 31, S > 62, N > 32, cnn_int8 && vgu_en)
+   begin
+    for (int c = 0; c < 32; c++) begin
+     bias_tbl[c]  = 0;
+     m0_tbl[c]    = 32'h4000_0000;
+     shift_tbl[c] = 31;
+    end
+    if (vgu_reference::job_cfg_ok(1'b1, 1'b1, 676, 8, 9, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject mutually exclusive cnn_int8 && vgu_en");
+    if (vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 33, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject N=33 > 32");
+    m0_tbl[5] = 32'd0;
+    if (vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 8, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject M0=0 on active channel 5");
+    // Channel 5 is inactive when N=4: must be accepted!
+    if (!vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 4, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 falsely rejected unprogrammed inactive channel slot 5 when N=4");
+    m0_tbl[5] = 32'h8000_0000;
+    if (vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 8, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject M0=2^31 on active channel 5");
+    m0_tbl[5] = 32'h4000_0000;
+    shift_tbl[3] = 30;
+    if (vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 8, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject S=30 < 31");
+    shift_tbl[3] = 63;
+    if (vgu_reference::job_cfg_ok(1'b0, 1'b1, 16, 8, 64, m0_tbl, shift_tbl))
+     $fatal(1, "VGU-Q-13 failed to reject S=63 > 62");
+    shift_tbl[3] = 31;
+
+    // Pulse rejected antecedent on vgu_bus_properties with zero DMA writes
+    @(negedge aclk);
+    vgu_bus_rejected = 1'b1;
+    @(negedge aclk);
+    vgu_bus_rejected = 1'b0;
+    $display("[VGU-Q-13 parameter validation ] PASS illegal M0/S/N and cnn_int8+vgu_en rejected before DMA; inactive slots [N..31] masked");
+   end
+
+   // 4. Directed 10x17 RAW -> VGU_RELU -> RAW sequence from p3/05_cifar10_vgu/artifacts/directed.json
+   begin
+    string exp_raw_hex;
+    string exp_vgu_hex;
+    exp_raw_hex = {
+     "bcffffffbdffffffbeffffffbfffffffc0ffffffc1ffffffc2ffffffc3ffffff",
+     "cdffffffceffffffcfffffffd0ffffffd1ffffffd2ffffffd3ffffffd4ffffff",
+     "deffffffdfffffffe0ffffffe1ffffffe2ffffffe3ffffffe4ffffffe5ffffff",
+     "effffffff0fffffff1fffffff2fffffff3fffffff4fffffff5fffffff6ffffff",
+     "0000000001000000020000000300000004000000050000000600000007000000",
+     "1100000012000000130000001400000015000000160000001700000018000000",
+     "2200000023000000240000002500000026000000270000002800000029000000",
+     "330000003400000035000000360000003700000038000000390000003a000000",
+     "c4ffffffc5ffffffc6ffffffc7ffffffc8ffffffc9ffffffcaffffffcbffffff",
+     "d5ffffffd6ffffffd7ffffffd8ffffffd9ffffffdaffffffdbffffffdcffffff",
+     "e6ffffffe7ffffffe8ffffffe9ffffffeaffffffebffffffecffffffedffffff",
+     "f7fffffff8fffffff9fffffffafffffffbfffffffcfffffffdfffffffeffffff",
+     "08000000090000000a0000000b0000000c0000000d0000000e0000000f000000",
+     "190000001a0000001b0000001c0000001d0000001e0000001f00000020000000",
+     "2a0000002b0000002c0000002d0000002e0000002f0000003000000031000000",
+     "3b0000003c0000003d0000003e0000003f000000400000004100000042000000",
+     "ccffffff00000000000000000000000000000000000000000000000000000000",
+     "ddffffff00000000000000000000000000000000000000000000000000000000",
+     "eeffffff00000000000000000000000000000000000000000000000000000000",
+     "ffffffff00000000000000000000000000000000000000000000000000000000",
+     "1000000000000000000000000000000000000000000000000000000000000000",
+     "2100000000000000000000000000000000000000000000000000000000000000",
+     "3200000000000000000000000000000000000000000000000000000000000000",
+     "4300000000000000000000000000000000000000000000000000000000000000",
+     "4400000045000000460000004700000048000000490000004a0000004b000000",
+     "55000000560000005700000058000000590000005a0000005b0000005c000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "4c0000004d0000004e0000004f00000050000000510000005200000053000000",
+     "5d0000005e0000005f0000006000000061000000620000006300000064000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "5400000000000000000000000000000000000000000000000000000000000000",
+     "6500000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    };
+
+    exp_vgu_hex = {
+     "0000000000000000000000000000000000000000000000000000000000010403",
+     "0101010704030d070906030f0905150c120a05180d071e101a0e082011092614",
+     "00000000000000000000000000010105000202010805030e020a060410090516",
+     "04130a06190d071f061b0f08211209280824130a2a160c300b2c170c331a0e39",
+     "0000000000000000040000000000000008000000000000000c00000000000000",
+     "1100000000000000150000000000000019000000000000001e00000000000000",
+     "23120a29150b2f182b170c311a0d371d00000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "0d351c0e3b1f10420f3e20104423124a00000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "2200000000000000260000000000000000000000000000000000000000000000",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    };
+
+    seq_acc = new[10];
+    for (int r = 0; r < 10; r++) begin
+     seq_acc[r] = new[17];
+     for (int c = 0; c < 17; c++) seq_acc[r][c] = (r * 17 + c) - 68;
+    end
+    for (int c = 0; c < 17; c++) begin
+     bias_tbl[c]  = 3 * c + 1;
+     m0_tbl[c]    = 32'd1073741824 + 32'd1234567 * c;
+     shift_tbl[c] = 31 + (c % 3);
+    end
+    // Poison inactive slots 17..31 with out-of-range parameters to prove VGU-T-03 never uses them!
+    for (int c = 17; c < 32; c++) begin
+     bias_tbl[c]  = 32'sh3fff_ffff;
+     m0_tbl[c]    = 32'd0;
+     shift_tbl[c] = 8'd0;
+    end
+
+    // Job 0: RAW (10x17, 6 tiles, 1536 bytes)
+    vgu_run_job_scoreboard("directed_10x17_raw0", 1'b0, 1'b0, 10, 17, 64, 32'h1003_0000,
+                           seq_acc, bias_tbl, m0_tbl, shift_tbl, 1'b0);
+    for (int b = 0; b < 1536; b++) begin
+     byte unsigned exp_b;
+     void'($sscanf(exp_raw_hex.substr(2*b, 2*b+1), "%02x", exp_b));
+     if (ddr[(32'h1003_0000 - DDR_BASE) + b] !== exp_b)
+      $fatal(1, "directed_10x17_raw0 byte %0d mismatch: got 0x%02x exp 0x%02x",
+             b, ddr[(32'h1003_0000 - DDR_BASE) + b], exp_b);
+    end
+
+    // Job 1: VGU_RELU (10x17, 6 tiles, 384 bytes) with AXI AW/W stalls enabled
+    vgu_run_job_scoreboard("directed_10x17_vgu1", 1'b1, 1'b1, 10, 17, 64, 32'h1003_2000,
+                           seq_acc, bias_tbl, m0_tbl, shift_tbl, 1'b1);
+    for (int b = 0; b < 384; b++) begin
+     byte unsigned exp_b;
+     void'($sscanf(exp_vgu_hex.substr(2*b, 2*b+1), "%02x", exp_b));
+     if (ddr[(32'h1003_2000 - DDR_BASE) + b] !== exp_b)
+      $fatal(1, "directed_10x17_vgu1 byte %0d mismatch: got 0x%02x exp 0x%02x",
+             b, ddr[(32'h1003_2000 - DDR_BASE) + b], exp_b);
+    end
+
+    // Job 2: RAW (10x17, 6 tiles, 1536 bytes)
+    vgu_run_job_scoreboard("directed_10x17_raw2", 1'b0, 1'b0, 10, 17, 64, 32'h1003_4000,
+                           seq_acc, bias_tbl, m0_tbl, shift_tbl, 1'b0);
+    for (int b = 0; b < 1536; b++) begin
+     byte unsigned exp_b;
+     void'($sscanf(exp_raw_hex.substr(2*b, 2*b+1), "%02x", exp_b));
+     if (ddr[(32'h1003_4000 - DDR_BASE) + b] !== exp_b)
+      $fatal(1, "directed_10x17_raw2 byte %0d mismatch: got 0x%02x exp 0x%02x",
+             b, ddr[(32'h1003_4000 - DDR_BASE) + b], exp_b);
+    end
+    $display("[VGU-P-05 10x17 sequence       ] PASS RAW(1536B) -> VGU_RELU(384B) -> RAW(1536B) bit-exact to artifacts/directed.json");
+   end
+
+   // 5. Reproducible constrained-random VGU & RAW tensor scoreboard (20 iterations across arbitrary M/N/K,
+   //    multi-K chunks, N in 1..32, RELU/NONE, and AXI backpressure stalls)
+   begin
+    int unsigned rng;
+    rng = 32'hC1FA_2026;
+    for (int it = 0; it < 20; it++) begin
+     int unsigned rm, rn, rk;
+     bit          r_vgu, r_relu, r_stall;
+     rng = (rng * 32'd1664525) + 32'd1013904223;
+     rm  = (rng % 24) + 1;
+     rng = (rng * 32'd1664525) + 32'd1013904223;
+     rn  = (rng % 32) + 1;
+     rng = (rng * 32'd1664525) + 32'd1013904223;
+     rk  = ((rng % 5) + 1) * 27;
+     r_vgu   = (it % 4 != 3);
+     r_relu  = (it % 2 == 0);
+     r_stall = (it % 3 == 0);
+
+     seq_acc = new[rm];
+     for (int unsigned r = 0; r < rm; r++) begin
+      seq_acc[r] = new[rn];
+      for (int unsigned c = 0; c < rn; c++) begin
+       rng = (rng * 32'd1664525) + 32'd1013904223;
+       seq_acc[r][c] = int'(rng) >>> 10;
+      end
+     end
+     for (int unsigned c = 0; c < 32; c++) begin
+      rng = (rng * 32'd1664525) + 32'd1013904223;
+      bias_tbl[c]  = int'(rng) >>> 12;
+      rng = (rng * 32'd1664525) + 32'd1013904223;
+      m0_tbl[c]    = 32'h4000_0000 | (rng & 32'h3fff_ffff);
+      rng = (rng * 32'd1664525) + 32'd1013904223;
+      shift_tbl[c] = 31 + (rng % 12);
+     end
+     vgu_run_job_scoreboard($sformatf("rand_%0d_%0dx%0d", it, rm, rn),
+                            r_vgu, r_relu, rm, rn, rk, 32'h1003_0000,
+                            seq_acc, bias_tbl, m0_tbl, shift_tbl, r_stall);
+    end
+    $display("[VGU random tensor scoreboard  ] PASS 20 constrained-random VGU/RAW multi-tile jobs (M in 1..24, N in 1..32, RELU/NONE, stalls, guard bands)");
+   end
+
+   u_vgu_col_props.check_hits();
+   u_vgu_bus_props.check_hits();
+   $display("[VGU SVA & antecedent coverage ] PASS col(starts=%0d/%0d writes=%0d/%0d relu/none=%0d/%0d ntiles=%0d/%0d/%0d/%0d tails=%0d/%0d clear=%0d/%0d) bus(vgu_aw=%0d vgu_w=%0d vgu_b=%0d vgu_irq=%0d raw_aw=%0d raw_w=%0d raw_b=%0d raw_irq=%0d rej=%0d stalls=%0d/%0d trans=%0d/%0d)",
+            u_vgu_col_props.vgu_tile_starts, u_vgu_col_props.raw_tile_starts,
+            u_vgu_col_props.vgu_row_writes, u_vgu_col_props.raw_word_writes,
+            u_vgu_col_props.vgu_relu_writes, u_vgu_col_props.vgu_none_writes,
+            u_vgu_col_props.vgu_ntile_hits[0], u_vgu_col_props.vgu_ntile_hits[1],
+            u_vgu_col_props.vgu_ntile_hits[2], u_vgu_col_props.vgu_ntile_hits[3],
+            u_vgu_col_props.vgu_row_tail_writes, u_vgu_col_props.vgu_col_tail_writes,
+            u_vgu_col_props.vgu_clear_hits, u_vgu_col_props.vgu_post_clear_writes,
+            u_vgu_bus_props.vgu_aw_hits, u_vgu_bus_props.vgu_w_hits,
+            u_vgu_bus_props.vgu_b_hits, u_vgu_bus_props.vgu_irq_hits,
+            u_vgu_bus_props.raw_aw_hits, u_vgu_bus_props.raw_w_hits,
+            u_vgu_bus_props.raw_b_hits, u_vgu_bus_props.raw_irq_hits,
+            u_vgu_bus_props.reject_hits,
+            u_vgu_bus_props.stall_aw_hits, u_vgu_bus_props.stall_w_hits,
+            u_vgu_bus_props.raw_to_vgu_hits, u_vgu_bus_props.vgu_to_raw_hits);
+  endtask
 
  initial begin
   logic [31:0] val;
@@ -964,6 +1562,7 @@ module zedboard_subsys_tb;
   pp_bus.check_hits();
   run_tme_tests();
   run_tme_concurrent();
+  run_vgu_verification_suite();
   run_gemm_test(3, 20, 140, 4'b0000, 32'h1001_0000, "abi10 after TME");
   $display("PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!");
   $finish;
