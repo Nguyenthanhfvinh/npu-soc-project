@@ -1,0 +1,30 @@
+# Gate 3b suite over extra seeds, QuestaSim 10.7c, commit ec1f030 TB
+# vsim -c -voptargs=+acc work.zedboard_subsys_tb work.zedboard_xcheck +VGU_SEED=<hex> -do "run -all; quit -f"
+
+## seed_00000001
+[VGU suite] +VGU_SEED=00000001
+[VGU Gate 3b coverage         ] PASS live collector: starts=301/173 writes=2408/5536 relu/none=1488/920 ntiles=880/720/488/320 tails=324/528 clear=1/8 done=300/173 | HP0: vgu_aw=298 vgu_w=2384 vgu_b=298 vgu_irq=41 raw_aw=346 raw_w=5536 raw_b=346 raw_irq=19 rej=2748 stalls=51/995 trans=15/14
+[VGU Gate 3b summary          ] PASS 60 accepted jobs (41 VGU, 19 RAW, 63360 C bytes compared), 9 rejected
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+XCHECK PASS: 0 X/Z events over 713686 checked cycles
+
+## seed_1234abcd
+[VGU suite] +VGU_SEED=1234abcd
+[VGU Gate 3b coverage         ] PASS live collector: starts=298/148 writes=2384/4736 relu/none=1504/880 ntiles=944/760/480/200 tails=225/600 clear=1/8 done=297/148 | HP0: vgu_aw=295 vgu_w=2360 vgu_b=295 vgu_irq=44 raw_aw=296 raw_w=4736 raw_b=296 raw_irq=16 rej=2748 stalls=56/981 trans=14/13
+[VGU Gate 3b summary          ] PASS 60 accepted jobs (44 VGU, 16 RAW, 56768 C bytes compared), 9 rejected
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+XCHECK PASS: 0 X/Z events over 703696 checked cycles
+
+## seed_5eed0002
+[VGU suite] +VGU_SEED=5eed0002
+[VGU Gate 3b coverage         ] PASS live collector: starts=348/81 writes=2784/2592 relu/none=1816/968 ntiles=1056/832/600/296 tails=373/640 clear=1/8 done=347/81 | HP0: vgu_aw=345 vgu_w=2760 vgu_b=345 vgu_irq=49 raw_aw=162 raw_w=2592 raw_b=162 raw_irq=11 rej=2748 stalls=37/738 trans=11/10
+[VGU Gate 3b summary          ] PASS 60 accepted jobs (49 VGU, 11 RAW, 42816 C bytes compared), 9 rejected
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+XCHECK PASS: 0 X/Z events over 696123 checked cycles
+
+## seed_c0ffee03
+[VGU suite] +VGU_SEED=c0ffee03
+[VGU Gate 3b coverage         ] PASS live collector: starts=319/149 writes=2552/4768 relu/none=1712/840 ntiles=920/776/520/336 tails=300/448 clear=1/8 done=318/149 | HP0: vgu_aw=316 vgu_w=2528 vgu_b=316 vgu_irq=43 raw_aw=298 raw_w=4768 raw_b=298 raw_irq=17 rej=2748 stalls=39/891 trans=15/14
+[VGU Gate 3b summary          ] PASS 60 accepted jobs (43 VGU, 17 RAW, 58368 C bytes compared), 9 rejected
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+XCHECK PASS: 0 X/Z events over 702069 checked cycles

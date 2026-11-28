@@ -8,7 +8,7 @@ Gate 3 reviews the independent Design Verification (DV) property package, antece
 |---|---|
 | Gate | 3 — independent VGU properties, antecedent coverage, and tensor scoreboards |
 | Requested | 2026-11-29 |
-| Decision | **CONDITIONALLY APPROVED — Gate 3a** (DV infrastructure); Gate 3b pending in #9 |
+| Decision | **CONDITIONALLY APPROVED — Gate 3a** (DV infrastructure); **Gate 3b requested** in #9 (section 5), decision pending |
 | Approved by / date | Vinh Thanh Nguyen (project lead), 2026-11-29 |
 | Condition | VGU checks so far drive the collector with data computed by `vgu_reference` (`vgu_drive_collector_tile`), i.e. self-consistency of the harness, not DUT verification. Gate 3b requires binding `u_vgu_col_props` / `u_vgu_bus_props` to the real `npu_collector` / `m_cnn_postproc` from #7, excluding reference-driven collector stimulus from the pass criteria, and rerunning the full suite. |
 | Scope of review | [`fpga/zedboard/sim/cnn_postproc_properties.sv`](../../fpga/zedboard/sim/cnn_postproc_properties.sv), [`fpga/zedboard/sim/zedboard_subsys_tb.sv`](../../fpga/zedboard/sim/zedboard_subsys_tb.sv), and this requirement-to-property matrix & RTL integration handoff |
@@ -63,7 +63,65 @@ When RTL (#7) and firmware (#8) are integrated in issue #9:
    - Zero out-of-range DDR writes outside `[c_base, c_base + T*64)` (`VGU-P-03`).
    - Bit-exact match (`tolerance = 0`) on `artifacts/directed.json` (17 scalar cases in `NONE`/`RELU` and `10x17` `RAW -> VGU_RELU -> RAW` sequence), 100-image MNIST legacy parity (`99/100` MLP, `97/100` CNN), 100-image CIFAR-10 diagnostic parity across all 15 `VGU-L-08` tensor boundaries, and 1,000-image CIFAR-10 board-set parity (`771/1000`).
 
-## Request
+## 5. Gate 3b — integrated qualification evidence (issue #9)
+
+Full report: [reports/vgu_qualification.md](reports/vgu_qualification.md). Evidence:
+[reports/qual_evidence/](reports/qual_evidence/).
+
+### 5.1 Gate 3a condition, item by item
+
+| Condition (section 4) | Status | Evidence |
+|---|---|---|
+| Bind `u_vgu_col_props` to the live `npu_collector` | Done. All 14 signals are taken from `dut.u_impl.u_npu_wrapper.core.collector`. Expected rows come from the testbench INT8 GEMM and the coefficients written over AXI4-Lite. | `ec1f030`, report section 2 |
+| Bind `u_vgu_bus_props` to the `S_AXI_HP0` write channel and IRQ during MMIO VGU jobs | Done | `ec1f030` |
+| Exclude reference-driven collector stimulus from the pass criteria | Done. `vgu_drive_collector_tile` and `vgu_run_job_scoreboard` are deleted. | `ec1f030` |
+| Rerun the full suite (directed, randomized, fault/recovery) | Done in QuestaSim (5 seeds) and Verilator | [questa_final.txt](reports/qual_evidence/questa_final.txt), [questa_seeds.txt](reports/qual_evidence/questa_seeds.txt), [verilator_final.txt](reports/qual_evidence/verilator_final.txt) |
+| `SVA_FAILS = 0` across all SVA | `SVA_TOTAL=177`, `SVA_FAILS=0` | questa_final.txt |
+| Non-zero antecedents from `pp_bus`, `u_vgu_col_props`, `u_vgu_bus_props` | All non-zero, and also on the new `u_vgu_unit_props`. 34/34 VGU cover directives hit. | questa_final.txt |
+| Zero DDR writes outside `[c_base, c_base + T*64)` | 64-byte guards on every subsystem job. 4 KiB guard on every CIFAR-10 layer job. | report sections 2 and 5 |
+| Bit-exact `directed.json` (17 scalars NONE/RELU, 10×17 RAW→VGU_RELU→RAW) | Byte-exact on the RTL through MMIO | report section 2 |
+| 100-image MNIST legacy parity (99/100 MLP, 97/100 CNN) | PASS | verilator_final.txt |
+| 100-image CIFAR-10 diagnostic parity at all 15 VGU-L-08 boundaries | RTL: all four conv outputs (VGU), all four conv accumulators (raw), fc10 acc, logits and argmax byte-exact for 100/100 images. The ARM-side boundaries (pools, flatten) are checked by the firmware run (15/15). | [layer_cosim_*.json](reports/qual_evidence/), [firmware_host.json](reports/qual_evidence/firmware_host.json) |
+| 1,000-image CIFAR-10 board-set parity (771/1000) | Firmware host emulation, both modes: 771/1000 with identical predictions. The RTL path for these images is the same jobs already checked on the diagnostic set. A board run is issue #10. | firmware_host.json |
+
+The mutation sweep shows the binding is not vacuous. The Gate 3b suite kills 8/8 single-line
+VGU RTL mutants. The previous reference-driven suite killed 2/8, and only through legacy
+MNIST checks ([mutation.txt](reports/qual_evidence/mutation.txt)).
+
+### 5.2 Open findings that need a decision
+
+| ID | Decision needed |
+|---|---|
+| D-1 (F-07) | Post-route LUT +4,377 and FF +2,855 exceed the A-05 ceilings (+1,000 / +1,500). RAMB36 +0, DSP +4 and timing (WNS +0.012 ns) are met. The VGU datapath is +745 LUT / +332 FF. The excess is in the generated `m_zed_ctrl_csr` coefficient block: 2,304 table bits in FFs, plus ~3,000 LUTs of generator AXI FIFOs. Options: (a) accept the deviation for v1 and revise the A-05 ceilings; (b) open an RTL change, for example LUTRAM/BRAM tables or a slimmer CSR template, followed by re-qualification; (c) stop. |
+| D-2 (F-08) | The Gate 2 baseline row (12,744 LUT / 10,650 FF / 3 DSP) does not match a fresh build of the frozen pre-VGU tree `f6265c5` (15,559 / 12,560 / 9). Choose the baseline for A-05. |
+| D-3 (F-03) | The issue #7 report cites a `tb_vgu_rtl` testbench that was never committed. Decide whether #7's report needs a correction note. Its numbers were reproduced independently here. |
+
+### 5.3 Proposed board-entry conditions (issue #10)
+
+1. Gate 3b approved, with D-1 and D-2 resolved. If D-1 leads to an RTL change, this
+   qualification is rerun on the changed tree.
+2. The bitstream is the one qualified here (SHA-256 `f19f638b…fb594c0a`, XSA
+   `4ea85788…ed4572d5`), or one rebuilt from the approved commit. The post-route record must
+   show WNS ≥ 0, WHS ≥ 0 and 0 DRC errors.
+3. Firmware built from the same commit with `build.py board`. The firmware digest is
+   recorded and `run.py` records BIT/XSA digests.
+4. Separate, explicit approval for each JTAG load and board pass.
+5. On the board: `vgutest.elf` 82/0. Diagnostic pass in raw and VGU modes with 15/15
+   boundaries and byte-exact packed spans. Board-set pass in both modes with 771/1000 and
+   identical predictions. `compare.py` reports CPU ≥ 0.50P, e2e ≥ 0.25P, P95_V ≤ P95_G.
+   The MNIST legacy app passes on the same bitstream.
+6. On any failure: stop, keep the run directory, report before any fix, and never fall back
+   to the other mode.
+
+### 5.4 Request
+
+The decision requested is one of:
+
+1. **APPROVE Gate 3b** with the D-1 / D-2 / D-3 resolutions stated.
+2. **REVISE** with listed changes.
+3. **STOP** / reject.
+
+## Gate 3a request (decided)
 
 The decision requested is one of:
 
@@ -77,3 +135,4 @@ The decision requested is one of:
 |---|---|---|---|
 | 2026-11-29 | Gate 3 requested | Design verification (#6) | Submitted independent VGU properties, antecedent monitors, tensor scoreboards, and QuestaSim verification evidence (`SVA_TOTAL=170, SVA_FAILS=0`). |
 | 2026-11-29 | Conditional approval (Gate 3a): properties, antecedent monitors, scoreboards and harness accepted | Vinh Thanh Nguyen, project lead | VGU math checks are reference-driven only; Gate 3b (real RTL binding, full rerun) is required in #9 before integrated qualification passes. |
+| 2026-11-29 | Gate 3b requested | Integrated qualification (#9) | Properties bound to the live RTL, reference-driven stimulus removed, full rerun in QuestaSim and Verilator, 100-image CIFAR-10 RTL co-simulation, firmware cross-check, Vivado post-route. Open: D-1 resource ceilings exceeded (LUT +4,377, FF +2,855), D-2 baseline mismatch, D-3 #7 report note. |

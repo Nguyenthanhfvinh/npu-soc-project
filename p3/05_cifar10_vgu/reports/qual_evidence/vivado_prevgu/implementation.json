@@ -1,0 +1,1 @@
+{"status":"PASS_BITSTREAM_AND_XSA_READY","scope":"Full ZedBoard Zynq-7020 PS + PL NPU SoC","part":"xc7z020clg484-1","freq_mhz":100,"setup_slack_ns":0.159,"hold_slack_ns":0.029,"lut_cells_by_prefix":22149,"ff":12560,"dsp":9,"bram":3,"drc_errors":0,"bitstream":"zedboard_soc_wrapper.bit","xsa":"zedboard_soc_wrapper.xsa"}

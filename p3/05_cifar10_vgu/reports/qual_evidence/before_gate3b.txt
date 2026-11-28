@@ -1,0 +1,35 @@
+# Re-verification before Gate 3b changes (fresh output directories, 2026-11-29)
+
+## A. Issue #7 tree alone (5c62d93), QuestaSim 10.7c: cd fpga/zedboard/sim/questa && ZB_SIM_OUT=<fresh> vsim -c -do questa.do
+Errors: 0, Warnings: 21
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+SVA_TOTAL=156
+SVA_FAILS=0
+XCHECK PASS: 0 X/Z events over 288409 checked cycles
+Errors: 0, Warnings: 21
+rc=0
+(no VGU test exists in this tree's zedboard_subsys_tb.sv)
+
+## B. Issue #7 tree alone (5c62d93), Verilator 5.032: ZB_SIM_OUT=<fresh> python3 fpga/zedboard/sim/run_regression.py
+PASS npu_top + SVA VAL1/VAL2 isolation & error-priority checks
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+OVERALL STATUS: PASS (100% BIT-EXACT PARITY WITH GOLDEN MODEL)
+TME HOST CHECK: PASS
+ALL ZEDBOARD RTL, SUBSYSTEM, SVA, AND 100-IMAGE MNIST CHECKS PASSED!
+rc=0
+
+## C. Merged tree before Gate 3b (7a0b6c0), QuestaSim: VGU lines are reference-driven (self-consistency)
+Errors: 0, Warnings: 21
+[VGU-P-05 scalars              ] PASS 17 directed scalar cases x 2 modes (NONE/RELU) across all 32 channel slots
+[VGU-Q-13 parameter validation ] PASS illegal M0/S/N and cnn_int8+vgu_en rejected before DMA; inactive slots [N..31] masked
+[VGU-P-05 10x17 sequence       ] PASS RAW(1536B) -> VGU_RELU(384B) -> RAW(1536B) bit-exact to artifacts/directed.json
+[VGU random tensor scoreboard  ] PASS 20 constrained-random VGU/RAW multi-tile jobs (M in 1..24, N in 1..32, RELU/NONE, stalls, guard bands)
+[VGU SVA & antecedent coverage ] PASS col(starts=96/44 writes=760/1408 relu/none=480/280 ntiles=312/232/168/48 tails=239/192 clear=1/8) bus(vgu_aw=87 vgu_w=696 vgu_b=87 vgu_irq=16 raw_aw=88 raw_w=1408 raw_b=88 raw_irq=7 rej=1 stalls=19/37 trans=6/6)
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+SVA_TOTAL=170
+SVA_FAILS=0
+XCHECK PASS: 0 X/Z events over 295836 checked cycles
+Errors: 0, Warnings: 21
+rc=0
+
+## D. Merged tree before Gate 3b (7a0b6c0), Verilator: see verilator_before.txt (build fails, rc=1)
