@@ -7,9 +7,17 @@ One firmware build runs the frozen CIFAR-10 graph on either path of the same bit
 | `raw` (G) | raw INT32, 256 B per tile | raw INT32 | unpack, bias + requant + ReLU, pool, re-pack |
 | `vgu` (V) | inline VGU, tile-packed INT8, 64 B per tile (VGU-L-07) | raw INT32 (VGU-W-04) | unpack, pool, re-pack; fc10 bias and argmax (VGU-W-05) |
 
-The mode is a runtime input (host: argument, board: control block word 3). Both modes
-use the same model, input bytes and order, buffers, packing code and GEMM options
-(A-broadcast, TRIM_K and DMA_PIPE off). Per-layer selection comes from `post` in
+Control word 3 selects raw (bit 0 clear) or VGU (bit 0 set) and the DMA policy.
+Use `run.py --dma-options auto|on|off` with either host or board firmware.
+The default, `auto`, selects TRIM_K and DMA_PIPE together when both capability bits
+read back and clears both otherwise. Explicit `on` requires both bits. Explicit
+`off` selects the original full-fetch, single-outstanding path. The public request
+values for raw/VGU are 0/1 (auto), 2/3 (off), and 4/5 (on).
+Both modes use the same model, input order, buffers and packing code.
+A-broadcast stays disabled. Every physical A and B chunk occupies 512 bytes under
+ABI 1.0. TRIM_K reads only `valid_k * 8` bytes of each chunk (only a final partial K
+chunk is shorter) without changing its address or the next chunk's offset. DMA_PIPE
+allows up to four read bursts in flight and one-beat-per-cycle C stores. Per-layer selection comes from `post` in
 [graph.json](../graph.json): `vgu_relu` layers use the VGU in V mode, `raw_int32`
 layers never do. The build rejects any other `post` value or a VGU layer with N > 32.
 Architecture and ABI: [rtl_change_review.md](../../../fpga/zedboard/rtl_change_review.md)
@@ -40,8 +48,10 @@ At model load, the firmware packs B once and V mode validates each VGU layer's t
 N ≤ 32. Coefficients are never clamped. For each job:
 
 1. **cfg**: in V mode, load the layer's N coefficient slots. In both modes, write
-   `EXT_CTRL` and compare its readback with the job mode: `0x60` for VGU+RELU jobs,
-   `0` otherwise. G mode makes the same register write.
+   `EXT_CTRL` and compare its readback with the requested mode and effective DMA
+   options. Enabled raw jobs read `0x0c`, including fc10 on either path. Enabled
+   VGU+RELU convolutions read `0x6c`. With the pair off these values are 0 and
+   `0x60`, respectively.
 2. **prep**: im2col and A packing (unchanged from issue #4).
 3. **gemm**: START to DONE, then the HP0 drain (`zb_npu_profile_gemm`).
 4. **post**: G runs the issue #4 INT32 loop. V reads each 8x8 tile row with one 64-bit
@@ -73,12 +83,15 @@ and `cached_buffers`. At START the NPU repeats the range check (`ERROR_CODE` 3/4
 
 ## Run record and status
 
-The run record header (`CIF2`, 144 B) holds the count, PL clock, idle EXT_CTRL value, model
+The run record header (`CIF2`, 144 B) holds the count, PL clock, effective DMA bits
+read back at setup, model
 load ticks, mode and capability bits. It also stores `NPU_ID`/`ABI_VERSION`/`EXT_ID`, the
 EXT_CTRL readback for each job on image 0, the model SHA-256 and the firmware source
 SHA-256. The firmware digest covers `baseline.c`, the driver, `boot_a9.S` and the linker
 script, and is computed by `build.py`. `run.py` checks every header field against the
-build record and the mode it requested. It then adds the executable, input-set and, on
+build record, capability probe and requested policy. The summary records the request under
+`dma_policy`, the selected bits under `gemm_options`, and individual readbacks under
+`passes.*.job_ext_ctrl`. It then adds the executable, input-set and, on
 board, BIT/XSA SHA-256 values. Timed records add a `cfg` stage to the issue #4 layout.
 In V mode, the diagnostic record stores each VGU layer's full packed C span where the
 INT32 accumulator would sit. `run.py` compares that span byte for byte, including padded
@@ -93,7 +106,7 @@ the image index to word 6, and `run.py` records all three under `passes.*.status
 |---:|---|---|
 | 2 | BAD_CONTROL | Unknown pass or mode request. |
 | 4 | NPU_INIT | NPU, ABI or ZED1 identity mismatch. |
-| 5 | EXT_STATE | EXT_CTRL not idle after init, or the PL clock is not 100 MHz. |
+| 5 | EXT_STATE | Setup EXT_CTRL readback differs from the selected pair, or the PL clock differs from 100 MHz. |
 | 6 | JOB_ERROR | The NPU rejected or failed a job. Detail holds the driver code (−1 BAD_DIM … −9 range, −110 timeout). |
 | 9 | VGU_UNSUPPORTED | V mode on a bitstream without the VGU capability. |
 | 10 | BAD_VGU_PARAMS | Model coefficients are outside the VGU contract. Detail holds the job index. |
@@ -101,6 +114,7 @@ the image index to word 6, and `run.py` records all three under `passes.*.status
 | 12 | MODE_READBACK | The EXT_CTRL readback differs from the job mode. |
 | 13 | VGU_PARAM_READBACK | The table readback differs from the model (diagnostic pass). Detail holds the channel. |
 | 14 | DMA_GUARD | A write landed past the C span (diagnostic pass). Detail holds the byte offset. |
+| 15 | DMA_PAIR_UNSUPPORTED | Explicit on requires TRIM_K and DMA_PIPE. Detail holds the probed capability mask. |
 
 ## Reproduce (no board)
 
@@ -108,9 +122,15 @@ Set `REF` to the output of [verify.py](../verify.py) and use fresh directories.
 
 ```sh
 python -B build.py host /tmp/fw-host
-python -B run.py /tmp/fw-host "$REF" /tmp/fw-raw --mode raw
-python -B run.py /tmp/fw-host "$REF" /tmp/fw-vgu --mode vgu
-python -B compare.py /tmp/fw-raw /tmp/fw-vgu /tmp/compare.json
+for setting in off on; do
+  for mode in raw vgu; do
+    python -B run.py /tmp/fw-host "$REF" "/tmp/fw-$mode-$setting" --mode "$mode" --dma-options "$setting"
+  done
+  python -B compare.py "/tmp/fw-raw-$setting" "/tmp/fw-vgu-$setting" "/tmp/raw-vgu-$setting.json"
+done
+for mode in raw vgu; do
+  python -B compare.py "/tmp/fw-$mode-off" "/tmp/fw-$mode-on" "/tmp/$mode-dma-ab.json" --dma-ab
+done
 python -B build.py host /tmp/vgutest --app vgutest && /tmp/vgutest/vgutest-host.exe
 python -B build.py board /tmp/fw-arm                    # Vitis 2025.1 arm-none-eabi-gcc
 python -B build.py board /tmp/vgutest-arm --app vgutest
@@ -118,9 +138,10 @@ ZB_HOST_NO_VGU=1 python -B run.py /tmp/fw-host "$REF" /tmp/fw-novgu --mode vgu  
 ZB_HOST_FAIL_JOB=13 python -B run.py /tmp/fw-host "$REF" /tmp/fw-jobfail --mode vgu # expect JOB_ERROR
 ```
 
-Issue #10 runs the board passes once JTAG use is authorized. Each is the same command with
-the board build and `--xsdb`, run once per mode, followed by `compare.py`. `profile.tcl`
-writes the mode word and prints the status line that `run.py` decodes.
+The [A2 board plan](../../06_upgrade_profile/A2.md) specifies the four capture cells,
+staged BIT/XSA hashes, per-job counters and physical self-test entry condition.
+The [D2 qualification report](../reports/d2_qualification.md) records the enabled and
+disabled firmware runs, independent layer simulations and chained RTL evidence.
 
 ## Directed self-test ([vgu_selftest.c](vgu_selftest.c))
 

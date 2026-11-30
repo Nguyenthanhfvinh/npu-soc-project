@@ -1,7 +1,7 @@
 """Run the frozen CIFAR-10 layers through the ZedBoard RTL and compare every boundary byte for byte.
 
-For each selected diagnostic image, conv1..conv4 are issued as the firmware issues them (ABI 1.0
-A/B layout, A-broadcast/TRIM_K/DMA_PIPE off, VGU tables for the layer, EXT_CTRL 0x60) from the
+For each selected diagnostic image, conv1..conv4 use ABI 1.0 A/B layout, A-broadcast off,
+per-layer VGU tables and selectable TRIM_K + DMA_PIPE (on by default). The input comes from the
 frozen input of that layer (input, conv1.out, pool1.out, conv3.out). fc10 runs as a raw INT32 job
 on the frozen flatten tensor. Optionally the convolutions are also run in raw mode.
 
@@ -123,7 +123,7 @@ def tables(model, layer, n):
     return "".join(f"{int(v):08x}\n" for v in np.concatenate([bias, m0, shift]))
 
 
-def build_jobs(tensors, model, images, raw_images, out):
+def build_jobs(tensors, model, images, raw_images, out, dma_bits=0):
     jobs, meta = [], []
     data_dir = out / "jobs"
     data_dir.mkdir(parents=True)
@@ -142,7 +142,7 @@ def build_jobs(tensors, model, images, raw_images, out):
                 data.write_bytes(ab + bb)
                 tab = data_dir / f"{name}.tab"
                 tab.write_text(tables(model, layer, n))
-                ext = 0x60 if mode == "vgu" else 0x00
+                ext = dma_bits | (0x60 if mode == "vgu" else 0)
                 jobs.append((name, m, n, k, ext, len(ab), len(bb), data, tab, data_dir / f"{name}.out"))
                 meta.append({"name": name, "image": img, "layer": layer, "mode": mode, "m": m, "n": n, "k": k})
         flat = tensors["flatten"][img].reshape(1, -1)
@@ -152,7 +152,7 @@ def build_jobs(tensors, model, images, raw_images, out):
         data.write_bytes(ab + bb)
         tab = data_dir / f"{name}.tab"
         tab.write_text("00000000\n" * 96)
-        jobs.append((name, 1, 10, flat.shape[1], 0, len(ab), len(bb), data, tab, data_dir / f"{name}.out"))
+        jobs.append((name, 1, 10, flat.shape[1], dma_bits, len(ab), len(bb), data, tab, data_dir / f"{name}.out"))
         meta.append({"name": name, "image": img, "layer": "fc10", "mode": "raw", "m": 1, "n": 10, "k": flat.shape[1]})
     lines = []
     for name, m, n, k, ext, la, lb, data, tab, res in jobs:
@@ -218,6 +218,8 @@ def main():
     ap.add_argument("--raw-images", default="0-1")
     ap.add_argument("--sim", choices=("questa", "verilator"), default="questa")
     ap.add_argument("--stall", action="store_true")
+    ap.add_argument("--dma-options", choices=("on", "off"), default="on",
+                    help="enable TRIM_K and DMA_PIPE together (default on)")
     a = ap.parse_args()
     if a.out.exists():
         raise SystemExit("select a fresh output directory")
@@ -227,7 +229,7 @@ def main():
     model = dict(np.load(PKG / "artifacts/int8.npz"))
     images, raw_images = parse_range(a.images), set(parse_range(a.raw_images))
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    meta = build_jobs(tensors, model, images, raw_images, out)
+    meta = build_jobs(tensors, model, images, raw_images, out, 0x0c if a.dma_options == "on" else 0)
     cmds, secs, log = simulate(a.sim, out, a.stall)
     cycles = {}
     for line in log.splitlines():
@@ -271,7 +273,7 @@ def main():
         "scope": "CIFAR-10 diagnostic images through zedboard_npu_subsys_v RTL, per-layer jobs from frozen boundary tensors",
         "started_utc": started,
         "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "simulator": a.sim, "stall": a.stall, "sim_wall_seconds": round(secs, 1),
+        "simulator": a.sim, "dma_options": a.dma_options, "stall": a.stall, "sim_wall_seconds": round(secs, 1),
         "commands": cmds,
         "images": images, "raw_images": sorted(raw_images),
         "jobs": len(results), "failures": failures,

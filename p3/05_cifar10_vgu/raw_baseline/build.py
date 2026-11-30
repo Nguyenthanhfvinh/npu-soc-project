@@ -211,7 +211,8 @@ def build(out, target, cc, app):
                 compiler=subprocess.check_output([cc, "--version"], text=True).splitlines()[0],
                 command=command)
     if inventory is not None:
-        meta.update(allocation=inventory, records=records, physical=dict(
+        meta.update(dma_policy_control=True, packed_chunk_stride_bytes=512,
+                    allocation=inventory, records=records, physical=dict(
             a_buffer=hex(A_BASE), b_resident=hex(B_BASE), c_buffer=hex(C_BASE),
             control=hex(CONTROL_BASE), mailbox=hex(MAILBOX), input=hex(INPUT_BASE),
             output=hex(OUTPUT_BASE), c_guard_bytes=C_GUARD_BYTES))

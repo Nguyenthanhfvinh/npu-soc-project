@@ -24,7 +24,8 @@ def main(cosim, build, run, out):
     jobs = {(r["image"], r["layer"], r["mode"]): r for r in cos["results"]}
     images = cos["images"]
     checks, ok = [], True
-    for alloc in fw_build["allocation"]:
+    observed_ext = fw_run["passes"]["diagnostic"]["job_ext_ctrl"]
+    for index, alloc in enumerate(fw_build["allocation"]):
         layer = alloc["layer"]
         vgu = alloc["post"].startswith("vgu")
         mode = "vgu" if vgu else "raw"
@@ -34,7 +35,7 @@ def main(cosim, build, run, out):
         got = {"M": int(f[1]), "N": int(f[2]), "K": int(f[3]), "mode_bits": int(f[4], 16),
                "a_bytes": int(f[5]), "b_bytes": int(f[6]), "c_bytes": row["span_bytes"]}
         want = {"M": alloc["M"], "N": alloc["N"], "K": alloc["K"],
-                "mode_bits": int(alloc.get("vgu_mode_bits", "0x0"), 16) if vgu else 0,
+                "mode_bits": int(observed_ext[index], 16),
                 "a_bytes": alloc["a_bytes"], "b_bytes": alloc["b_bytes"],
                 "c_bytes": alloc["c_bytes_vgu"] if vgu else alloc["c_bytes_raw"]}
         same = got == want

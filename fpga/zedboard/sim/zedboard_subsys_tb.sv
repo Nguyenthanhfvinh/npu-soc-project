@@ -1601,9 +1601,10 @@ module zedboard_subsys_tb;
    // 8. Paired raw vs VGU PL cycles on identical shapes (RD_LAT=1, no stalls).
    begin
     int unsigned shp[3][3] = '{'{8, 16, 64}, '{64, 16, 27}, '{16, 32, 288}};
-    logic [3:0] popt[2] = '{4'b0101, 4'b1101};
+    // Also measure D2 firmware dispatch: TRIM_K + DMA_PIPE with full ABI 1.0 A spacing.
+    logic [3:0] popt[3] = '{4'b0101, 4'b1101, 4'b1100};
     for (int s = 0; s < 3; s++)
-     for (int o = 0; o < 2; o++) begin
+     foreach (popt[o]) begin
       int unsigned T;
       vj_legal_tables(1'b0, 32);
       vj_random_ab(shp[s][0], shp[s][1], shp[s][2]);
