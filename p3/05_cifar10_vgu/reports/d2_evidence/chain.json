@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "diagnostic_images": 100,
+  "jobs_per_mode": 500,
+  "dma_options": "on",
+  "raw_ext": "0xc",
+  "vgu_conv_ext": "0x6c",
+  "fc10_ext": "0xc",
+  "boundaries": {
+    "raw": {
+      "conv1.acc": {
+        "bytes": 6553600,
+        "sha256": "9b6f929bf8ae44a3104dc512efb2b81c27255d0e2ef4ed28d72f88e738c90865"
+      },
+      "conv1.out": {
+        "bytes": 1638400,
+        "sha256": "b1981f3b481ea2ab4c3857c45f8fd47991951d847cb4a608ab3b2e9877669167"
+      },
+      "conv2.acc": {
+        "bytes": 6553600,
+        "sha256": "47854bede4e3870d80a7030491e697b038c43e46aa3bb5d2d6da13403173f513"
+      },
+      "conv2.out": {
+        "bytes": 1638400,
+        "sha256": "7dac7f562dc16d5f9245d96b9e5740ab09afb47c1da346c1229ae245dc73953d"
+      },
+      "pool1.out": {
+        "bytes": 409600,
+        "sha256": "da069f17f4db6891e3338f1a13d6d5483346cea98db6a0fe53d85db150de21d6"
+      },
+      "conv3.acc": {
+        "bytes": 3276800,
+        "sha256": "e71dd56d1de70990d32c4b0e51da9cdf0bf3bfca8942a1550c58a50b7c079796"
+      },
+      "conv3.out": {
+        "bytes": 819200,
+        "sha256": "7db9e95f4f6a9ee0c8c6f756fd2940b06f2de901fb441266ff9a65e7f552e875"
+      },
+      "conv4.acc": {
+        "bytes": 3276800,
+        "sha256": "ce328a12288f3c4a86c6f7ceb3656862c4939322d6bd98a92255acd558d40f8c"
+      },
+      "conv4.out": {
+        "bytes": 819200,
+        "sha256": "c83d27f0dbc24a6808f7e43312c31b37b9129a88ada69238c773cb0d38ac6bcb"
+      },
+      "pool2.out": {
+        "bytes": 204800,
+        "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+      },
+      "flatten": {
+        "bytes": 204800,
+        "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+      },
+      "fc10.acc": {
+        "bytes": 4000,
+        "sha256": "f934a49d4fc5b66166cc017c83d09d7ff075b35d60163b3e98b69b682b1c5371"
+      },
+      "logits": {
+        "bytes": 4000,
+        "sha256": "ea430dc9991ca6c25cabc0ec905796a1ececae30a5928a761cb3664b31db5704"
+      },
+      "argmax": {
+        "bytes": 100,
+        "sha256": "a73ea44590b8dd06e4489aa87d901979bc7a85daf0755d6c692ee6d31d80a76d"
+      }
+    },
+    "vgu": {
+      "conv1.out": {
+        "bytes": 1638400,
+        "sha256": "b1981f3b481ea2ab4c3857c45f8fd47991951d847cb4a608ab3b2e9877669167"
+      },
+      "conv2.out": {
+        "bytes": 1638400,
+        "sha256": "7dac7f562dc16d5f9245d96b9e5740ab09afb47c1da346c1229ae245dc73953d"
+      },
+      "pool1.out": {
+        "bytes": 409600,
+        "sha256": "da069f17f4db6891e3338f1a13d6d5483346cea98db6a0fe53d85db150de21d6"
+      },
+      "conv3.out": {
+        "bytes": 819200,
+        "sha256": "7db9e95f4f6a9ee0c8c6f756fd2940b06f2de901fb441266ff9a65e7f552e875"
+      },
+      "conv4.out": {
+        "bytes": 819200,
+        "sha256": "c83d27f0dbc24a6808f7e43312c31b37b9129a88ada69238c773cb0d38ac6bcb"
+      },
+      "pool2.out": {
+        "bytes": 204800,
+        "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+      },
+      "flatten": {
+        "bytes": 204800,
+        "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+      },
+      "fc10.acc": {
+        "bytes": 4000,
+        "sha256": "f934a49d4fc5b66166cc017c83d09d7ff075b35d60163b3e98b69b682b1c5371"
+      },
+      "logits": {
+        "bytes": 4000,
+        "sha256": "ea430dc9991ca6c25cabc0ec905796a1ececae30a5928a761cb3664b31db5704"
+      },
+      "argmax": {
+        "bytes": 100,
+        "sha256": "a73ea44590b8dd06e4489aa87d901979bc7a85daf0755d6c692ee6d31d80a76d"
+      }
+    }
+  },
+  "manifest_sha256": "581bd4da31b8ba2270d6f04cc8e7c48c69735522b6ec054aa88e3a45d74726b5",
+  "compile": [
+    "verilator",
+    "--binary",
+    "--timing",
+    "--timescale",
+    "1ns/1ps",
+    "--assert",
+    "-Wno-fatal",
+    "-Wno-lint",
+    "-Wno-style",
+    "--top-module",
+    "vgu_layer_tb",
+    "--Mdir",
+    "<build>/d2/chain-on/obj",
+    "-o",
+    "vgu_layer_tb",
+    "-j",
+    "4",
+    "fpga/zedboard/rtl/m_cnn_postproc.sv",
+    "fpga/zedboard/rtl/m_csr_sync_fifo.sv",
+    "fpga/zedboard/rtl/m_zed_ctrl_csr.sv",
+    "fpga/zedboard/rtl/npu_array.sv",
+    "fpga/zedboard/rtl/npu_axi_dma.sv",
+    "fpga/zedboard/rtl/npu_axi_isolation.sv",
+    "fpga/zedboard/rtl/npu_collector.sv",
+    "fpga/zedboard/rtl/npu_compute.sv",
+    "fpga/zedboard/rtl/npu_controller.sv",
+    "fpga/zedboard/rtl/npu_csr.sv",
+    "fpga/zedboard/rtl/npu_isolation_guard.sv",
+    "fpga/zedboard/rtl/npu_pe.sv",
+    "fpga/zedboard/rtl/npu_platform_wrapper.sv",
+    "fpga/zedboard/rtl/npu_scratchpad.sv",
+    "fpga/zedboard/rtl/npu_skew.sv",
+    "fpga/zedboard/rtl/npu_sram_macro.sv",
+    "fpga/zedboard/rtl/npu_tensor_mover.sv",
+    "fpga/zedboard/rtl/npu_top.sv",
+    "fpga/zedboard/rtl/zedboard_axil_bridge.sv",
+    "fpga/zedboard/rtl/zedboard_npu_subsys.sv",
+    "fpga/zedboard/rtl/zedboard_npu_subsys_v.v",
+    "p4/assertions/npu_assertions.sv",
+    "fpga/zedboard/sim/cnn_postproc_properties.sv",
+    "fpga/zedboard/sim/vgu_layer_tb.sv"
+  ],
+  "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+  "simulator_sha256": "b6ec29f988516df0696b62b6962158825531f924344c82c773332c890dbc21dc",
+  "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2"
+}
