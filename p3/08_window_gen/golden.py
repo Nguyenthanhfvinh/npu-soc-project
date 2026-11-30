@@ -73,7 +73,6 @@ def reject_reasons(g):
     if g.pad not in (0, 1): r.append("pad")
     if g.h < 1 or g.w < 1 or g.cin < 1 or g.n < 1: r.append("zero")
     if g.hout < 1 or g.wout < 8: r.append("min_output")
-    if not (g.cin <= 8 or g.cin % 8 == 0): r.append("cin_form")
     if g.row_words > WORDS_PER_SLOT or g.h > 255 or g.w > 255 or g.cin > 255: r.append("row_capacity")
     if g.m > MAX_M or g.k > MAX_K or g.n > MAX_N: r.append("abi_limit")
     return r
@@ -96,7 +95,7 @@ class Stats:
     fetch_commands: list = field(default_factory=list)  # (byte offset from A, bytes)
     fetch_bytes: int = 0
     lb_writes: int = 0            # bank word writes
-    write_cycles: int = 0         # beats; every beat writes <= 1 word per bank
+    write_cycles: int = 0         # cycles at one word address per bank per cycle
     gen_words: int = 0            # scratch words written (sum of valid_k over stages)
     gen_passes: int = 0           # line-buffer read passes (1 per word, 2 for straddling tiles)
     straddle_tiles: int = 0       # m-tiles whose lanes span two output rows
@@ -132,17 +131,22 @@ def fetch_row(ddr, g, y, lb, st, live_lo):
         st.fetch_commands.append((addr, n))
         st.fetch_bytes += n
         for beat in range(addr, addr + n, 8):
-            used = {}
+            writes = {}
             for j in range(8):
                 o = beat + j - start
                 if not 0 <= o < g.row_bytes:
                     continue                     # neighbouring row or tensor tail: discarded
                 ix, ci = divmod(o, g.cin)
                 bank, word, byte = LineBuffer.place(g, y, ix, ci)
-                assert used.setdefault(bank, word) == word, "two words of one bank in a beat"
-                lb.mem[bank, word, byte] = ddr[beat + j]
-            st.lb_writes += len(used)
-            st.write_cycles += 1
+                writes.setdefault(bank, {}).setdefault(word, []).append((byte, ddr[beat + j]))
+            passes = max(len(group) for group in writes.values())
+            assert passes <= 2
+            for bank, group in writes.items():
+                for word, lanes in group.items():
+                    for byte, value in lanes:
+                        lb.mem[bank, word, byte] = value
+            st.lb_writes += sum(len(group) for group in writes.values())
+            st.write_cycles += passes
         addr += n
     lb.tag[slot] = y
     st.rows_fetched.append(y)

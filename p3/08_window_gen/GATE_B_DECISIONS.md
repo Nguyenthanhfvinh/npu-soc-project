@@ -1,47 +1,22 @@
-# Gate B (window generator) — open decisions
+# Gate B decision record
 
-Status: **PENDING**. Nothing here is approved. This is a partial B1 record. The golden model
-and its proof are complete. SPEC.md, the architecture/cycle model, the verification plan and
-the CSR workbook proposal are **not written yet**.
+**PENDING project-lead review.** The [specification](SPEC.md), [architecture and cycle model](ARCHITECTURE.md), [host and CSR evidence](reports/B1_CHECKS.md) and [B2/B3 verification plan](VERIFICATION.md) describe the recommended options. B1 authorizes no RTL change or implementation sign-off.
 
-## Evidence so far
+**Decision required for D2.** The same-option traffic saving is 993 KiB/image with TRIM_K off and 743 KiB with it on. Even completely eliminating the 774 KiB of trimmed legacy convolution A reads cannot save 900 KiB. The previously approved target remains in force until the project lead resolves B-D11. Existing [A1 decisions](../06_upgrade_profile/PROFILE.md) stand.
 
-`golden.py` builds the scratchpad-A operand in two independent ways. `reference_span()` follows
-the VGU-L-02/L-06 definition. `generate()` follows the proposed hardware algorithm: aligned row
-fetches of at most 512 B, an 8-bank line buffer (bank = column mod 8), 4 row slots, and
-one 64-bit word per pass in controller order. `check_golden.py` compiles the unmodified
-firmware `pack_input()` (baseline.c) and the MNIST firmware paths into host harnesses. It then
-compares the bytes ([reports/golden_summary.json](reports/golden_summary.json)):
-
-- CIFAR conv1..conv4, 100 frozen diagnostic images each (inputs pinned by goldens.json): firmware
-  span, reference and generator are byte-identical on the whole span. The guard after the span
-  is untouched, and every GEN-stage stream matches.
-- MNIST 28x28x1 valid convolution, 100 built-in images: the generator matches the std path on the
-  whole span. It also matches the turbo (production) path on every consumed word. The turbo path
-  leaves words 9..63 of each tile unwritten. The array never reads them (valid_k = 9).
-- 60 seeded generic shapes (M/K tails, straddling tiles, valid padding, non-square shapes)
-  pass. Out-of-limit shapes are rejected.
-- Ad-hoc mutation controls (kh/kw swap, padding off by one, K order, M-tail mask, 3 slots)
-  were detected where they change semantics. Three slots suffice without straddles (CIFAR). The
-  valid MNIST convolution needs 4.
-
-## Open decisions (recommendation first)
-
-| ID | Decision | Options | Recommendation |
-|---|---|---|---|
-| B-D1 | Input fetch path | (a) new controller ROW stage that reuses `npu_axi_dma`/HP0; it is serial but needs no new AXI master. (b) A separate read master on HP1. | (a). CIFAR fetch is 31,744 B (96 commands), estimated ~5k–12k cycles per image. |
-| B-D2 | Line buffer | (a) LUTRAM: 8 banks x 64 words x 64 b (4 KiB), row store ceil(W/8)*ceil(Cin/8) <= 16 words, ~0.7k LUT, 0 BRAM. (b) BRAM banks: larger rows, +4..8 RAMB36. | (a) |
-| B-D3 | Cin support | (a) Cin <= 8 or Cin % 8 == 0. (b) Any Cin with 2-cycle writes. | (a). It covers CIFAR (3/16/32) and MNIST (1). |
-| B-D4 | Shape limits | 3x3, stride 1, dilation 1, pad 0 or 1, Wout >= 8, H/W/Cin <= 255, M <= 1024, K <= 4096 | As listed |
-| B-D5 | Straddling tiles (Wout % 8 != 0) | 2 read passes per word, or a wider crossbar | 2 passes (MNIST: 19 of 85 tiles) |
-| B-D6 | ACTION_COUNT | ROW stages are not counted, so the count formula and the SVA index+1==count stay unchanged | Not counted |
-| B-D7 | Reject reporting | Reuse ERROR_CODE 1 plus a WG status register, or a new code 10 | Reuse 1 |
-| B-D8 | Firmware staging of layer inputs into the DMA window | Explicit copy (~101 us/image, A1 estimate) or producers write directly into the window | Decide in SPEC; count it in T_prep |
-| B-D9 | CSR | EXT_CTRL bit 7 `wg_en`; `wg_geom` at 0x600 (W[7:0], H[15:8], Cin[23:16], pad[24]); RO cap/status at 0x604/0x608; subsys decode extended | Proposal is still to be entered in the workbook and checked with CSR_Generation.py. The current workbook regenerates `m_zed_ctrl_csr.sv` identically. |
-| B-D10 | Validation timing | The tensor span and the M == Hout*Wout / K == 9*Cin checks go in an extra VAL stage, away from the +0.012 ns A-range path | Extra stage |
-
-## Decision log
-
-| Date | Decision | By |
+| ID | Recommended option and rationale | Alternative and trade-off |
 |---|---|---|
-| — | none | — |
+| B-D1 | Use row commands on the existing HP0 DMA. The 96 CIFAR row commands cost 4,672–12,224 modeled clocks and share the existing drain/isolation path. | Dedicated HP1 reader can overlap B, but adds an AXI master, contention and independent recovery. |
+| B-D2 | Use eight LUTRAM banks with four rows and 16 words per bank/slot. Cheap independent read access for eight adjacent pixels. | Eight BRAM banks alleviate distributed-RAM pressure but may consume up to eight RAMB36 blocks at low utilization. |
+| B-D3 | Support every integer Cin in the row capacity. E.g., Cin=13 can split a beat across two channel groups. A 512-byte command buffer allows one/two scatter cycles without altering the DMA. The revised model covers irregular channel counts. | Restrict Cin>8 to multiples of eight. Saves staging and second-pass logic, excludes general 13-channel inputs. |
+| B-D4 | Specify Wout≥8, pad VALID/SAME, 3×3/s1/d1, row capacity and ordinary GEMM limits as WG-T-03. Four rows bound storage for every legal job. | Support smaller output widths by splitting one M tile into more row segments and enlarging/reloading its working set. Extends coverage and latency. |
+| B-D5 | Two gather cycles per word when an M tile crosses a row. MNIST costs 171 extra passes per image. | Duplicate/broaden bank ports to serve two rows in one cycle; increases area and routing. |
+| B-D6 | Count a row refill inside the logical READ_A action. Preserve action count, index and validation budget. Expose physical read events separately. | Add public row actions and revise action count and monitoring ABI. More visible progress at higher compatibility cost. |
+| B-D7 | Use core geometry error 1 plus prioritized wg_sts.reason, preserving existing command/error handling. | Allocate a new core error code, reducing auxiliary reads but requiring core driver updates. |
+| B-D8 | Stage compact NHWC in uncached DMA A. Charge copy and barriers to conv prep. One ownership model works for all four sources. | Write directly from producers into an approved DMA buffer, with cache maintenance or slower uncached producers; benchmark separately. |
+| B-D9 | Adopt the pending worksheet and idle enable-bit probe before reading capability. A_BASE serves as the source only in WG mode. | Separate source address pair and standalone enable register simplify tracing simultaneous staging but add registers and driver state. |
+| B-D10 | Add a WG-only validation stage and register the span before final range checking. Protect bypass timing and the +0.012 ns baseline margin. | Extend combinational validation without another cycle. Smaller launch latency, higher timing risk. |
+| B-D11 | Retain a matched D2-off pair for the approved 900 KiB target, and additionally require/report a matched D2-on pair for the shipping configuration. Proposed D2-on traffic criterion is ≥743 KiB at the specified shapes, with all other approved gates evaluated on that pair. The lead must explicitly approve this two-control interpretation. | Keep a single D2-on control and the original 900 KiB threshold. Record that B alone fails it; achieving it requires a separately authorized reduction of at least 157 KiB in other HP0 traffic. |
+| B-D12 | Set B-only route ceilings of +3,000 LUT, +1,300 FF, +1 RAMB36 and +2 DSP over routed VGU. Require 100 MHz, WNS/WHS≥0 and DRC=0. | Gate on an initial synthesis report before fixing resource ceilings. More measured data, less early cost certainty. |
+
+The lead may propose a different option on any row. Record the row IDs, approval scope, revised evidence requirements, date and reviewer when returning APPROVE, REVISE or STOP. Every B choice is currently PENDING.

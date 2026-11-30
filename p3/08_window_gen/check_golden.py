@@ -3,7 +3,7 @@
   python -B p3/08_window_gen/check_golden.py <verify.py output dir> <fresh work dir>
           [--images 100] [--random 60] [--seed 20261130] [--summary PATH]
 
-Checks (SPEC.md WG-E-01..05):
+Checks for the tensor and operand requirements in SPEC.md:
   1. The CIFAR layer inputs are the frozen diagnostic tensors: every file used is checked against
      its SHA-256 in p3/05_cifar10_vgu/reports/goldens.json.
   2. CIFAR conv1..conv4: for each image, the unmodified firmware pack_input() span (host build of
@@ -91,7 +91,8 @@ def stage_words_match(stream, span, g):
 
 def stats_dict(st):
     return dict(fetch_commands=len(st.fetch_commands), fetch_bytes=st.fetch_bytes,
-                write_beats=st.write_cycles, lb_word_writes=st.lb_writes, gen_stages=st.gen_stages,
+                write_beats=st.fetch_bytes // 8, write_cycles=st.write_cycles,
+                lb_word_writes=st.lb_writes, gen_stages=st.gen_stages,
                 gen_words=st.gen_words, gen_passes=st.gen_passes, straddle_tiles=st.straddle_tiles,
                 max_resident_rows=st.max_resident_rows)
 
@@ -165,7 +166,7 @@ def check_mnist(exe, work):
 
 def random_shapes(rng, count):
     """Seeded generic shapes inside SPEC.md limits, mixing tails, straddles and channel forms."""
-    cins = [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 64]
+    cins = list(range(1, 65))
     shapes = []
     while len(shapes) < count:
         pad = int(rng.integers(0, 2)) if len(shapes) % 3 == 2 else 1
@@ -199,7 +200,7 @@ def check_generic(exe, work, count, seed):
             row["guard_untouched"] = fw[g.span_bytes:] == b"\xa5"*GUARD
         fails += not all(v for k, v in row.items() if isinstance(v, bool))
         rows.append(row)
-    rejects = [G.Geometry(32, 32, 12, 1, 16), G.Geometry(6, 6, 3, 1, 8), G.Geometry(9, 9, 3, 0, 8),
+    rejects = [G.Geometry(32, 32, 33, 1, 16), G.Geometry(6, 6, 3, 1, 8), G.Geometry(9, 9, 3, 0, 8),
                G.Geometry(16, 16, 3, 2, 8), G.Geometry(40, 40, 3, 1, 8),
                G.Geometry(16, 136, 1, 1, 8), G.Geometry(8, 8, 136, 1, 8),
                G.Geometry(32, 32, 40, 1, 16), G.Geometry(32, 32, 0, 1, 16)]
@@ -222,9 +223,11 @@ def main():
     ap.add_argument("--images", type=int, default=100)
     ap.add_argument("--random", type=int, default=60)
     ap.add_argument("--seed", type=int, default=20261130)
-    ap.add_argument("--summary", type=Path, default=HERE / "reports/golden_summary.json")
+    ap.add_argument("--summary", type=Path, help="default: summary.json in the fresh work directory")
     a = ap.parse_args()
     a.work.mkdir(parents=True, exist_ok=False)
+    if a.summary is None:
+        a.summary = a.work / "summary.json"
     t0 = time.time()
     frozen, pinned = load_frozen(a.ref)
     exes, compiler = build(a.work)
