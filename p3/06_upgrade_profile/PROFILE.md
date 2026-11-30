@@ -123,6 +123,15 @@ The MNIST-era target (2× versus CPU, ≤452 µs) does not carry over. The CIFAR
 3. **TME alternative.** Retain the generic tensor mover for layout operations. The tested DDR im2col path spends more exclusive bus time than the complete estimated VGU inference. An alternative descriptor strategy would need a new measured traffic/time result before changing the order.
 4. **Legacy and sign-off.** Preserve MNIST 10,000/10,000 CPU-logit parity per network and historical accuracy (MLP 9,745, CNN 9,759). The physical CIFAR baseline, upgrade timing, new routed resource usage, layout selection, and A2 self-test count disposition remain open. No implementation or release gate is approved by this analysis. [Final bring-up procedure](A2.md)
 
+## Decision record
+
+| Date | Decision | By |
+|---|---|---|
+| 2026-11-30 | Order: **B (3x3 window generator) first, C (pool + pack) after B**. TME DDR im2col rejected. | Vinh Thanh Nguyen, project lead |
+| 2026-11-30 | CIFAR-10 acceptance targets approved as proposed above (B: >=15% lower mean e2e vs its feature-disabled control, no P95 regression, >=70% less conv prep, >=900 KiB fewer HP0 bytes per image, 771/1000 parity; C: >=2% e2e, >=75% less pooled-layer ARM time, 18,432 fewer HP0 bytes). They replace the MNIST-only target (2x vs CPU, <=452 us). | Vinh Thanh Nguyen, project lead |
+| 2026-11-30 | C output layout (compact NHWC vs direct packed FC operand) is decided in C's own specification. | Vinh Thanh Nguyen, project lead |
+| 2026-11-30 | Self-test count: accept the split, 78/0 on the ARM build at bring-up plus 82/0 on the host build; recorded in GATE3_DECISIONS.md. | Vinh Thanh Nguyen, project lead |
+
 ## Reproduce A1
 
 Run from the repository root. The output path is relative so that WSL and a Windows shell resolve it to the same git-ignored folder; an absolute `/tmp` path given from Git Bash is rewritten to a Windows path and fails. The simulation needs Python 3, NumPy, Verilator 5.032 and a C++ toolchain. Select a fresh output path. Every input job, descriptor, generated scratch testbench, compile transcript, both simulation transcripts and binary spans stay there. The tracked JSON is the summarized result. The estimate program recomputes costs from the source shapes, exact counters and historical board CSV.
