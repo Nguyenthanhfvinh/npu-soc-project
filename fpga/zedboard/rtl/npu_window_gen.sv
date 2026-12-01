@@ -2,6 +2,9 @@
 // Owns logical READ_A stages when wg_en_i == 1, issues private <=512 B aligned row refills
 // on the shared npu_axi_dma port, scatters dense INT8 NHWC input rows into an 8-bank x 4-row
 // distributed-RAM line buffer, and emits valid_k 64-bit Packed-A words into scratchpad A.
+// Fast streaming path (1 beat/cycle) handles Cin divisible by 8 (CIFAR conv2..4, Cin=8..128);
+// the 512 B distributed-RAM command staging buffer handles all other integer Cin (1..127)
+// using a single shared 64-bit line-buffer write port to keep area and timing well within B-D12.
 module npu_window_gen (
  input  logic        clk_i,
  input  logic        rst_ni,
@@ -68,8 +71,6 @@ module npu_window_gen (
  logic [3:0]  wg_cg_lo_q;
  logic [3:0]  wg_cg_m1_q;
  logic        fast_f1_q; // Cin % 8 == 0 (8, 16, ..., 128)
- logic        fast_f2_q; // Cin < 8 (1..7)
- logic        fast_any_q;
 
  // Tile & resident-row tracking across the job
  logic [7:0]  prev_mt_q;
@@ -96,7 +97,7 @@ module npu_window_gen (
  logic        fast_beat_v_q;
  logic [63:0] fast_beat_d_q;
 
- // Slow-path 512 B (64 x 64-bit) command staging buffer in distributed RAM
+ // Command staging buffer (64 x 64-bit = 512 B) in distributed RAM for Cin % 8 != 0
  (* ram_style = "distributed" *) logic [63:0] cmd_buf [0:63];
  logic [6:0]  buf_wr_q, buf_rd_q;
  logic [63:0] slow_beat_d_q;
@@ -123,16 +124,18 @@ module npu_window_gen (
 
  logic        done_ok_q, done_quiesced_q;
 
- // Line buffer interconnect
- logic [7:0][5:0]  lb_waddr;
- logic [7:0][7:0]  lb_wbe;
- logic [7:0][63:0] lb_wdata;
+ // Line buffer interconnect (single shared write port + 8 independent read banks)
+ logic [2:0]       lb_wbank;
+ logic [5:0]       lb_waddr;
+ logic [7:0]       lb_wbe;
+ logic [63:0]      lb_wdata;
  logic [7:0][5:0]  lb_raddr;
  logic [2:0]       lb_rbyte_sel;
  logic [7:0][7:0]  lb_rdata_byte;
 
  npu_window_linebuf u_linebuf (
   .clk_i        (clk_i),
+  .wbank_i      (lb_wbank),
   .waddr_i      (lb_waddr),
   .wbe_i        (lb_wbe),
   .wdata_i      (lb_wdata),
@@ -164,7 +167,7 @@ module npu_window_gen (
  wire [23:0] row_lo_off_w  = {next_row_start_q[23:3], 3'b000};
  wire [10:0] row_aligned_w = ({8'd0, next_row_start_q[2:0]} + wg_row_bytes_i + 11'd7) & 11'h7F8;
 
- // Slow-path chunk size (1..8 bytes within current (ix, cg) word)
+ // Command-buffered scatter chunk size (1..8 bytes within current (ix, cg) word)
  wire [3:0] slow_left_beat_w = 4'd8 - slow_j_q;
  wire [3:0] slow_left_cg_w   = 4'd8 - {1'b0, sc_ci_q[2:0]};
  wire [7:0] slow_pix_rem_w   = wg_cin_i - sc_ci_q;
@@ -174,75 +177,27 @@ module npu_window_gen (
  wire [3:0] slow_min1_w      = (slow_left_pix_w  < slow_left_row_w) ? slow_left_pix_w  : slow_left_row_w;
  wire [3:0] slow_take_w      = (slow_min0_w < slow_min1_w) ? slow_min0_w : slow_min1_w;
 
- // Fast-path F2 (Cin < 8) combinational scatter decode
- logic [7:0]  f2_ix_next;
- logic [2:0]  f2_ci_next;
- logic [3:0]  f2_valid_cnt;
- logic [7:0][5:0]  f2_waddr;
- logic [7:0][7:0]  f2_wbe;
- logic [7:0][63:0] f2_wdata;
-
+ // Line-buffer single shared write port (F1 fast streaming vs command-buffered scatter)
  always_comb begin
-  logic [3:0] max_in_beat;
-  logic [7:0] t_ix;
-  logic [2:0] t_ci;
-  max_in_beat  = 4'd8 - {1'b0, row_skip_q};
-  f2_valid_cnt = (row_rem_q >= {7'd0, max_in_beat}) ? max_in_beat : row_rem_q[3:0];
-  t_ix = sc_ix_q;
-  t_ci = sc_ci_q[2:0];
-  for (int b = 0; b < 8; b++) begin
-   f2_waddr[b] = 6'd0;
-   f2_wbe[b]   = 8'd0;
-   f2_wdata[b] = 64'd0;
-  end
-  for (int j = 0; j < 8; j++) begin
-   if (({1'b0, j[2:0]} >= {1'b0, row_skip_q}) &&
-       ({1'b0, j[2:0]} < ({1'b0, row_skip_q} + f2_valid_cnt))) begin
-    f2_waddr[t_ix[2:0]]                = {next_fetch_y_q[1:0], t_ix[6:3]};
-    f2_wbe[t_ix[2:0]][t_ci]            = 1'b1;
-    f2_wdata[t_ix[2:0]][8*t_ci +: 8]   = fast_beat_d_q[8*j +: 8];
-    if (t_ci == cin_m1_q[2:0]) begin
-     t_ci = 3'd0;
-     t_ix = t_ix + 8'd1;
-    end else begin
-     t_ci = t_ci + 3'd1;
-    end
-   end
-  end
-  f2_ix_next = t_ix;
-  f2_ci_next = t_ci;
- end
-
- // Line-buffer write port mux (F1 / F2 / Slow scatter)
- always_comb begin
-  logic [2:0] sb;
   logic [2:0] src_j;
-  sb    = sc_ix_q[2:0];
-  src_j = 3'd0;
-  for (int b = 0; b < 8; b++) begin
-   lb_waddr[b] = 6'd0;
-   lb_wbe[b]   = 8'd0;
-   lb_wdata[b] = 64'd0;
-  end
+  lb_wbank = sc_ix_q[2:0];
+  lb_waddr = 6'd0;
+  lb_wbe   = 8'd0;
+  lb_wdata = 64'd0;
+  src_j    = 3'd0;
   if (!abort_i && !sync_clear_i) begin
-   if (state_q == ST_CMD_WAIT && fast_beat_v_q) begin
-    if (fast_f1_q) begin
-     lb_waddr[sc_ix_q[2:0]] = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[3:0])};
-     lb_wbe[sc_ix_q[2:0]]   = 8'hFF;
-     lb_wdata[sc_ix_q[2:0]] = fast_beat_d_q;
-    end else if (fast_f2_q) begin
-     lb_waddr = f2_waddr;
-     lb_wbe   = f2_wbe;
-     lb_wdata = f2_wdata;
-    end
+   if (state_q == ST_CMD_WAIT && fast_f1_q && fast_beat_v_q) begin
+    lb_waddr = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[3:0])};
+    lb_wbe   = 8'hFF;
+    lb_wdata = fast_beat_d_q;
    end else if (state_q == ST_SLOW_SCATTER) begin
-    lb_waddr[sb] = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[6:3])};
+    lb_waddr = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[6:3])};
     for (int k = 0; k < 8; k++) begin
      if (({1'b0, k[2:0]} >= {1'b0, sc_ci_q[2:0]}) &&
          ({1'b0, k[2:0]} < ({1'b0, sc_ci_q[2:0]} + slow_take_w))) begin
       src_j = 3'(slow_j_q[2:0] + k[2:0] - sc_ci_q[2:0]);
-      lb_wbe[sb][k]            = 1'b1;
-      lb_wdata[sb][8*k +: 8]   = slow_beat_d_q[8*src_j +: 8];
+      lb_wbe[k]            = 1'b1;
+      lb_wdata[8*k +: 8]   = slow_beat_d_q[8*src_j +: 8];
      end
     end
    end
@@ -325,7 +280,7 @@ module npu_window_gen (
 
  // Command buffer distributed RAM write
  always_ff @(posedge clk_i) begin
-  if (state_q == ST_CMD_WAIT && !fast_any_q && dma_beat_valid_i && !abort_i && !sync_clear_i) begin
+  if (state_q == ST_CMD_WAIT && !fast_f1_q && dma_beat_valid_i && !abort_i && !sync_clear_i) begin
    cmd_buf[buf_wr_q[5:0]] <= dma_beat_data_i;
   end
  end
@@ -340,8 +295,6 @@ module npu_window_gen (
    wg_cg_lo_q       <= 4'd1;
    wg_cg_m1_q       <= 4'd0;
    fast_f1_q        <= 1'b0;
-   fast_f2_q        <= 1'b0;
-   fast_any_q       <= 1'b0;
    prev_mt_q        <= 8'd0;
    oh0_q            <= 8'd0;
    ow0_q            <= 8'd0;
@@ -411,8 +364,6 @@ module npu_window_gen (
     wg_cg_lo_q <= init_cg_w[3:0];
     wg_cg_m1_q <= 4'(init_cg_w - 5'd1);
     fast_f1_q  <= (wg_cin_i[2:0] == 3'd0);
-    fast_f2_q  <= (wg_cin_i < 8'd8);
-    fast_any_q <= (wg_cin_i < 8'd8) || (wg_cin_i[2:0] == 3'd0);
    end
   end else begin
    // Default pipeline advance for Stage R2
@@ -502,25 +453,18 @@ module npu_window_gen (
     end
 
     ST_CMD_WAIT: begin
-     if (fast_any_q) begin
+     if (fast_f1_q) begin
       fast_beat_v_q <= dma_beat_valid_i && !abort_i;
       if (dma_beat_valid_i) fast_beat_d_q <= dma_beat_data_i;
       if (fast_beat_v_q && !abort_i) begin
-       if (fast_f1_q) begin
-        if (sc_ci_q[3:0] == wg_cg_m1_q) begin
-         sc_ci_q <= 8'd0;
-         sc_ix_q <= sc_ix_q + 8'd1;
-         if (sc_ix_q[2:0] == 3'd7) begin
-          sc_pix_wbase_q <= 4'(sc_pix_wbase_q + wg_cg_lo_q);
-         end
-        end else begin
-         sc_ci_q <= sc_ci_q + 8'd1;
+       if (sc_ci_q[3:0] == wg_cg_m1_q) begin
+        sc_ci_q <= 8'd0;
+        sc_ix_q <= sc_ix_q + 8'd1;
+        if (sc_ix_q[2:0] == 3'd7) begin
+         sc_pix_wbase_q <= 4'(sc_pix_wbase_q + wg_cg_lo_q);
         end
        end else begin
-        sc_ix_q    <= f2_ix_next;
-        sc_ci_q    <= {5'd0, f2_ci_next};
-        row_rem_q  <= row_rem_q - {7'd0, f2_valid_cnt};
-        row_skip_q <= 3'd0;
+        sc_ci_q <= sc_ci_q + 8'd1;
        end
       end
      end else begin
@@ -539,7 +483,7 @@ module npu_window_gen (
        done_ok_q       <= 1'b0;
        done_quiesced_q <= 1'b1;
        state_q         <= ST_DONE;
-      end else if (fast_any_q) begin
+      end else if (fast_f1_q) begin
        if (rem_aligned_q != 11'd0) begin
         state_q <= ST_CMD_ISSUE;
        end else begin
