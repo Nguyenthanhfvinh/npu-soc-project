@@ -86,12 +86,25 @@ struct zb_jtag_mailbox {
 #define ZB_EXT_CNN_INT8           UINT32_C(0x10) /* bit4: legacy fixed MNIST 676x8x9 packed INT8 mode */
 #define ZB_EXT_VGU_EN             UINT32_C(0x20) /* bit5: programmable VGU packed INT8 output (VGU v1)  */
 #define ZB_EXT_VGU_RELU           UINT32_C(0x40) /* bit6: 1 = RELU [0,127], 0 = NONE [-128,127]        */
+#define ZB_EXT_WG_EN              UINT32_C(0x80) /* bit7: direct 3x3 NHWC window generator for A (v1)  */
 /* VGU v1 coefficient tables (offsets from ZB_NPU_EXT_BASE), one 32-bit word per output channel.
    The active job snapshots them at START; channel c of a job reads slot c (c < N <= 32). */
 #define ZB_VGU_MAX_CHANNELS       UINT32_C(32)
 #define ZB_EXT_VGU_BIAS_BASE      UINT32_C(0x400) /* 32 x INT32  (0x400..0x47C) */
 #define ZB_EXT_VGU_M0_BASE        UINT32_C(0x480) /* 32 x UINT32 (0x480..0x4FC), M0 in [2^30, 2^31-1] */
 #define ZB_EXT_VGU_SHIFT_BASE     UINT32_C(0x500) /* 32 x UINT8  (0x500..0x57C), S in [31, 62] */
+/* Window generator v1 extension registers (offsets from ZB_NPU_EXT_BASE, sheet WG_B1_PROPOSAL). */
+#define ZB_EXT_WG_GEOM            UINT32_C(0x600) /* [7:0] w, [15:8] h, [23:16] cin, [24] pad */
+#define ZB_EXT_WG_CAP             UINT32_C(0x604) /* [7:0] version (0x01 = dense NHWC v1)     */
+#define ZB_EXT_WG_STS             UINT32_C(0x608) /* [1:0] first geometry reject reason       */
+#define ZB_WG_CAP_V1              UINT32_C(1)
+#define ZB_WG_STS_CLEAR           UINT32_C(0)
+#define ZB_WG_STS_EMPTY_OR_NARROW UINT32_C(1)
+#define ZB_WG_STS_ROW_CAP         UINT32_C(2)
+#define ZB_WG_STS_MK_MISMATCH     UINT32_C(3)
+#define ZB_WG_PACK_GEOM(w, h, cin, pad) \
+    (((uint32_t)(w) & 0xFFu) | (((uint32_t)(h) & 0xFFu) << 8) | \
+     (((uint32_t)(cin) & 0xFFu) << 16) | (((uint32_t)(pad) & 1u) << 24))
 #define ZB_VGU_M0_MIN             UINT32_C(0x40000000)
 #define ZB_VGU_M0_MAX             UINT32_C(0x7FFFFFFF)
 #define ZB_VGU_SHIFT_MIN          31u
@@ -136,6 +149,15 @@ void     zb_npu_read_ident(uint32_t *npu_id, uint32_t *abi_version, uint32_t *ex
 bool     zb_npu_has_cnn_int8(void);
 /* VGU v1 capability (EXT_CTRL bits 5 and 6 implemented), probed by zb_npu_init(). */
 bool     zb_npu_has_vgu(void);
+/* Direct 3x3 window generator v1 capability (probed via idle EXT_CTRL bit 7 + WG_CAP). */
+bool     zb_npu_has_wg(void);
+uint32_t zb_npu_wg_version(void);
+/* Stage and verify wg_geom (returns 0, -22 on out-of-range fields, -95 if WG absent, -5 on readback mismatch). */
+int      zb_npu_set_wg_geom(uint32_t w, uint32_t h, uint32_t cin, uint32_t pad);
+int      zb_npu_read_wg_geom(uint32_t *geom);
+int      zb_npu_read_wg_status(uint32_t *reason);
+/* Full data write barrier before handing staged uncached DDR buffers to the NPU. */
+void     zb_npu_write_barrier(void);
 /* Write bias/M0/shift for channels 0..channels-1 into the VGU tables. Values are not range
    checked here: the NPU rejects out-of-contract M0/S for c < N at START (ERROR_CODE 1), and
    callers validate their model at load time. Returns 0, -22 for bad arguments, or -95 when the
@@ -174,8 +196,9 @@ volatile struct zb_jtag_mailbox *zb_mailbox(void);
 
 #ifdef ZEDBOARD_HOST_EMULATION
 void    *zb_phys_ptr(uint32_t phys_addr);
-/* Host-only: emulate a bitstream with or without the VGU (also ZB_HOST_NO_VGU=1 at zb_npu_init). */
+/* Host-only: emulate a bitstream with or without VGU / WG (also ZB_HOST_NO_VGU=1 / ZB_HOST_NO_WG=1). */
 void     zb_host_set_vgu_present(bool present);
+void     zb_host_set_wg_present(bool present);
 #else
 static inline void *zb_phys_ptr(uint32_t phys_addr) { return (void *)(uintptr_t)phys_addr; }
 #endif

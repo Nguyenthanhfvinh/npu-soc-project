@@ -22,6 +22,7 @@ struct layer {
 
 enum { MODE_RAW = 0, MODE_VGU = 1 };
 enum { DMA_AUTO = 0, DMA_OFF = 2, DMA_ON = 4 };
+enum { WG_OFF = 0, WG_ON = 8 };
 #define DMA_PAIR (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE)
 /* Run status, reported in the control block (board) or the exit code (host). */
 enum {
@@ -38,6 +39,8 @@ enum {
     ST_PARAM_READBACK = 13,/* coefficient table readback differs (diagnostic pass) */
     ST_DMA_GUARD = 14,     /* a DMA write landed outside the declared C span (diagnostic pass) */
     ST_NO_DMA_PAIR = 15,   /* explicit on request requires both capability bits */
+    ST_NO_WG = 16,         /* WG explicitly requested on a bitstream without WG v1 capability */
+    ST_WG_GEOM = 17,       /* WG geometry write or readback failed; detail = driver code */
 };
 
 struct stages { uint64_t cfg, prep, gemm, post, pool; };
@@ -63,6 +66,7 @@ static int32_t logical_acc[MAX_ACT];
 static uint8_t *cursor;
 static struct header h;
 static unsigned g_mode;
+static unsigned g_wg;
 static uint32_t g_detail;
 
 static void emit(const void *data, size_t size) {
@@ -73,8 +77,16 @@ static void emit(const void *data, size_t size) {
 static unsigned groups8(unsigned n) { return (n + 7) / 8; }
 static unsigned padded_k(unsigned k) { return (k + 63) & ~63u; }
 static int use_vgu(const struct layer *l) { return g_mode == MODE_VGU && l->vgu; }
+/* WG-S-01: software geometry check for dense 3x3/s1/d1 SAME convolutions; FC stays bypassed. */
+static int use_wg(const struct layer *l) {
+    return g_wg && l->m0 && l->hw >= 8u && l->hw <= 128u && l->cin >= 1u && l->cin <= 128u &&
+           groups8(l->hw) * groups8(l->cin) <= 16u &&
+           l->m == l->hw * l->hw && l->k == 9u * l->cin;
+}
 static uint32_t job_mode_bits(const struct layer *l) {
-    return use_vgu(l) ? ZB_EXT_VGU_EN | (l->relu ? ZB_EXT_VGU_RELU : 0u) : 0u;
+    uint32_t bits = use_vgu(l) ? (ZB_EXT_VGU_EN | (l->relu ? ZB_EXT_VGU_RELU : 0u)) : 0u;
+    if (use_wg(l)) bits |= ZB_EXT_WG_EN;
+    return bits;
 }
 static uint32_t c_span(const struct layer *l) {
     return groups8(l->m) * groups8(l->n) * (use_vgu(l) ? 64u : 256u);
@@ -138,6 +150,15 @@ static void pack_input(const struct layer *l, const int8_t *x) {
     }
 }
 
+/* B-D8 / WG-S-02: stage compact dense NHWC activation into uncached DMA A with zeroed suffix and barrier. */
+static void stage_compact_input(const struct layer *l, const int8_t *x) {
+    uint32_t bytes = l->hw * l->hw * l->cin;
+    uint8_t *dst = (uint8_t *)zb_phys_ptr(ZB_DMA_A_BUF);
+    memcpy(dst, x, bytes);
+    if (bytes & 7u) memset(dst + bytes, 0, 8u - (bytes & 7u));
+    zb_npu_write_barrier();
+}
+
 static int8_t requant_relu(int32_t acc, const struct layer *l, unsigned n) {
     int64_t biased = (int64_t)acc + l->bias[n];
     if (biased <= 0) return 0;
@@ -197,6 +218,10 @@ static int configure(const struct layer *l, int diagnostic, uint32_t *readback) 
                 }
         }
     }
+    if (use_wg(l)) {
+        int rc = zb_npu_set_wg_geom(l->hw, l->hw, l->cin, 1u);
+        if (rc) { g_detail = (uint32_t)rc; return ST_WG_GEOM; }
+    }
     uint32_t want = h.options | job_mode_bits(l);
     uint32_t got = zb_npu_set_ext(false, want, false);
     if (got != want) { g_detail = got; return ST_MODE_READBACK; }
@@ -237,7 +262,8 @@ static int infer(const int8_t *input, int diagnostic, int first) {
         if (rc) return rc;
         t->cfg = zb_timer_ticks() - mark;
         mark = zb_timer_ticks();
-        pack_input(l, x);
+        if (use_wg(l)) stage_compact_input(l, x);
+        else pack_input(l, x);
         t->prep = zb_timer_ticks() - mark;
         if (diagnostic) poison_c(l);
         rc = zb_npu_profile_gemm(ZB_DMA_A_BUF, l->b_addr, ZB_DMA_C_BUF,
@@ -288,15 +314,17 @@ static int infer(const int8_t *input, int diagnostic, int first) {
             if (diagnostic) emit(x, l->m*l->n/4);
         }
     }
+    if (g_wg) (void)zb_npu_set_ext(false, h.options, false);
     if (!diagnostic) emit(&s, sizeof(s));
     return ST_OK;
 }
 
 /* Prepare the identity header, validate the requested mode and load the model once. */
 static int setup(unsigned count, unsigned request, uint8_t *output) {
-    unsigned policy = request & ~1u;
+    unsigned policy = request & ~(1u | WG_ON);
     if (policy != DMA_AUTO && policy != DMA_OFF && policy != DMA_ON) return ST_BAD_CONTROL;
     g_mode = request & 1u;
+    g_wg   = (request & WG_ON) != 0u;
     zb_platform_early_init();
     if (zb_npu_init(false)) return ST_NPU_INIT;
     struct zb_npu_perf perf;
@@ -311,6 +339,7 @@ static int setup(unsigned count, unsigned request, uint8_t *output) {
              zb_npu_dma_opts_supported();
     bool has_pair = (h.caps & DMA_PAIR) == DMA_PAIR;
     if (policy == DMA_ON && !has_pair) { g_detail = h.caps; return ST_NO_DMA_PAIR; }
+    if (g_wg && !zb_npu_has_wg()) { g_detail = zb_npu_wg_version(); return ST_NO_WG; }
     uint32_t selected = has_pair && policy != DMA_OFF ? DMA_PAIR : 0u;
     h.options = zb_npu_set_ext(false, selected, true);
     zb_npu_read_ident(&h.npu_id, &h.abi, &h.ext_id);
@@ -357,18 +386,23 @@ static int8_t input_data[BOARD_COUNT * INPUT_BYTES];
 static uint8_t result[sizeof(struct header) + DIAG_COUNT * DIAG_BYTES_RAW +
                       BOARD_COUNT * sizeof(struct sample)];
 int main(int argc, char **argv) {
-    if ((argc != 5 && argc != 6) || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
+    if ((argc < 5 || argc > 7) || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
         (strcmp(argv[2], "raw") && strcmp(argv[2], "vgu"))) {
-        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT [auto|on|off]\n", argv[0]);
+        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT [auto|on|off [wg_off|wg_on]]\n", argv[0]);
         return ST_BAD_CONTROL;
     }
     int diagnostic = !strcmp(argv[1], "diagnostic");
     unsigned mode = strcmp(argv[2], "vgu") ? MODE_RAW : MODE_VGU;
     unsigned policy = DMA_AUTO;
-    if (argc == 6) {
+    unsigned wg = WG_OFF;
+    if (argc >= 6) {
         if (!strcmp(argv[5], "off")) policy = DMA_OFF;
         else if (!strcmp(argv[5], "on")) policy = DMA_ON;
         else if (strcmp(argv[5], "auto")) return ST_BAD_CONTROL;
+    }
+    if (argc == 7) {
+        if (!strcmp(argv[6], "wg_on")) wg = WG_ON;
+        else if (strcmp(argv[6], "wg_off")) return ST_BAD_CONTROL;
     }
     unsigned count = diagnostic ? DIAG_COUNT : BOARD_COUNT;
     FILE *file = fopen(argv[3], "rb");
@@ -376,7 +410,7 @@ int main(int argc, char **argv) {
         return 3;
     fclose(file);
     uint32_t image = 0;
-    int rc = setup(count, mode | policy, result);
+    int rc = setup(count, mode | policy | wg, result);
     if (!rc) rc = run_all(input_data, count, diagnostic, result, &image);
     if (rc) {
         fprintf(stderr, "status=%d detail=0x%08x image=%u\n", rc, (unsigned)g_detail, (unsigned)image);
