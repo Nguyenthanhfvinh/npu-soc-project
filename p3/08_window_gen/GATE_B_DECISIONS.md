@@ -1,6 +1,6 @@
 # Gate B decision record
 
-**PENDING project-lead review.** The [specification](SPEC.md), [architecture and cycle model](ARCHITECTURE.md), [host and CSR evidence](reports/B1_CHECKS.md) and [B2/B3 verification plan](VERIFICATION.md) describe the recommended options. B1 authorizes no RTL change or implementation sign-off.
+**APPROVED 2026-12-01 by Vinh Thanh Nguyen (project lead).** See the decision log below. The [specification](SPEC.md), [architecture and cycle model](ARCHITECTURE.md), [host and CSR evidence](reports/B1_CHECKS.md) and [B2/B3 verification plan](VERIFICATION.md) describe the recommended options. B1 authorizes no RTL change or implementation sign-off.
 
 **Decision required for D2.** The same-option traffic saving is 993 KiB/image with TRIM_K off and 743 KiB with it on. Even completely eliminating the 774 KiB of trimmed legacy convolution A reads cannot save 900 KiB. The previously approved target remains in force until the project lead resolves B-D11. Existing [A1 decisions](../06_upgrade_profile/PROFILE.md) stand.
 
@@ -19,4 +19,15 @@
 | B-D11 | Retain a matched D2-off pair for the approved 900 KiB target, and additionally require/report a matched D2-on pair for the shipping configuration. Proposed D2-on traffic criterion is ≥743 KiB at the specified shapes, with all other approved gates evaluated on that pair. The lead must explicitly approve this two-control interpretation. | Keep a single D2-on control and the original 900 KiB threshold. Record that B alone fails it; achieving it requires a separately authorized reduction of at least 157 KiB in other HP0 traffic. |
 | B-D12 | Set B-only route ceilings of +3,000 LUT, +1,300 FF, +1 RAMB36 and +2 DSP over routed VGU. Require 100 MHz, WNS/WHS≥0 and DRC=0. | Gate on an initial synthesis report before fixing resource ceilings. More measured data, less early cost certainty. |
 
-The lead may propose a different option on any row. Record the row IDs, approval scope, revised evidence requirements, date and reviewer when returning APPROVE, REVISE or STOP. Every B choice is currently PENDING.
+The lead may propose a different option on any row. Record the row IDs, approval scope, revised evidence requirements, date and reviewer when returning APPROVE, REVISE or STOP.
+
+## Decision log
+
+| Date | Rows | Decision | Scope and evidence requirements | Reviewer |
+|---|---|---|---|---|
+| 2026-12-01 | B-D1 to B-D10 | APPROVE recommended options | B2 implements them as specified in SPEC.md and ARCHITECTURE.md. B3 verifies them against VERIFICATION.md. | Vinh Thanh Nguyen — lead |
+| 2026-12-01 | B-D11 | APPROVE two-control criterion | Matched D2-off pair: traffic saving ≥900 KiB/image. Matched D2-on pair (shipping configuration): traffic saving ≥743 KiB/image at the specified shapes. All other approved gates (mean latency −15%, conv prep −70%, P95 ≤ control, identical logits and predictions on 1,000 images, 771 correct) are evaluated on the D2-on pair. | Vinh Thanh Nguyen — lead |
+| 2026-12-01 | B-D12 | APPROVE proposed ceilings | B-only over routed VGU: ≤ +3,000 LUT, +1,300 FF, +1 RAMB36, +2 DSP. 100 MHz, WNS ≥ 0, WHS ≥ 0, DRC = 0. | Vinh Thanh Nguyen — lead |
+
+Gate B authorizes B2 production RTL and B3 independent verification in simulation and synthesis. Board runs and JTAG loads remain deferred to the final bring-up and need separate authorization.
+
