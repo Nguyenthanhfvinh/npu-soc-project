@@ -97,6 +97,7 @@ module npu_window_gen (
  logic [10:0] row_rem_q;
  logic [7:0]  sc_ix_q;
  logic [7:0]  sc_ci_q;
+ logic [7:0]  sc_ci_rem_q;
  logic [3:0]  sc_pix_wbase_q;
  logic        fast_beat_v_q;
  logic [63:0] fast_beat_d_q;
@@ -174,12 +175,13 @@ module npu_window_gen (
  // Command-buffered scatter chunk size (1..8 bytes within current (ix, cg) word)
  wire [3:0] slow_left_beat_w = 4'd8 - slow_j_q;
  wire [3:0] slow_left_cg_w   = 4'd8 - {1'b0, sc_ci_q[2:0]};
- wire [7:0] slow_pix_rem_w   = wg_cin_i - sc_ci_q;
- wire [3:0] slow_left_pix_w  = (slow_pix_rem_w >= 8'd8) ? 4'd8 : slow_pix_rem_w[3:0];
- wire [3:0] slow_left_row_w  = (row_rem_q >= 11'd8) ? 4'd8 : row_rem_q[3:0];
+ wire [3:0] slow_left_pix_w  = (|sc_ci_rem_q[7:3]) ? 4'd8 : {1'b0, sc_ci_rem_q[2:0]};
+ wire [3:0] slow_left_row_w  = (|row_rem_q[10:3])  ? 4'd8 : {1'b0, row_rem_q[2:0]};
  wire [3:0] slow_min0_w      = (slow_left_beat_w < slow_left_cg_w) ? slow_left_beat_w : slow_left_cg_w;
  wire [3:0] slow_min1_w      = (slow_left_pix_w  < slow_left_row_w) ? slow_left_pix_w  : slow_left_row_w;
  wire [3:0] slow_take_w      = (slow_min0_w < slow_min1_w) ? slow_min0_w : slow_min1_w;
+ wire       slow_pix_end_w   = (!(|sc_ci_rem_q[7:4])) && (sc_ci_rem_q[3:0] == slow_take_w);
+ wire       slow_row_end_w   = (!(|row_rem_q[10:4]))  && (row_rem_q[3:0]   == slow_take_w);
 
  // Line-buffer single shared write port (registered at output before driving 8 LUTRAM banks)
  always_comb begin
@@ -323,6 +325,7 @@ module npu_window_gen (
    row_rem_q        <= 11'd0;
    sc_ix_q          <= 8'd0;
    sc_ci_q          <= 8'd0;
+   sc_ci_rem_q      <= 8'd0;
    sc_pix_wbase_q   <= 4'd0;
    fast_beat_v_q    <= 1'b0;
    fast_beat_d_q    <= 64'd0;
@@ -457,6 +460,7 @@ module npu_window_gen (
      row_rem_q      <= wg_row_bytes_i;
      sc_ix_q        <= 8'd0;
      sc_ci_q        <= 8'd0;
+     sc_ci_rem_q    <= wg_cin_i;
      sc_pix_wbase_q <= 4'd0;
      fast_beat_v_q  <= 1'b0;
      if (abort_i) begin
@@ -562,16 +566,18 @@ module npu_window_gen (
      end else begin
       row_rem_q <= row_rem_q - {7'd0, slow_take_w};
       slow_j_q  <= slow_j_q + slow_take_w;
-      if ({1'b0, sc_ci_q} + {5'd0, slow_take_w} == {1'b0, wg_cin_i}) begin
-       sc_ci_q <= 8'd0;
-       sc_ix_q <= sc_ix_q + 8'd1;
+      if (slow_pix_end_w) begin
+       sc_ci_q     <= 8'd0;
+       sc_ci_rem_q <= wg_cin_i;
+       sc_ix_q     <= sc_ix_q + 8'd1;
        if (sc_ix_q[2:0] == 3'd7) begin
         sc_pix_wbase_q <= 4'(sc_pix_wbase_q + wg_cg_lo_q);
        end
       end else begin
-       sc_ci_q <= sc_ci_q + {4'd0, slow_take_w};
+       sc_ci_q     <= sc_ci_q + {4'd0, slow_take_w};
+       sc_ci_rem_q <= sc_ci_rem_q - {4'd0, slow_take_w};
       end
-      if ((slow_j_q + slow_take_w == 4'd8) || (row_rem_q == {7'd0, slow_take_w})) begin
+      if ((slow_j_q + slow_take_w == 4'd8) || slow_row_end_w) begin
        state_q <= ST_SLOW_LOAD;
       end
      end

@@ -106,8 +106,9 @@ module zedboard_npu_subsys #(
  wire ctrl_sel = ext_sel && ((csr_addr[11:0] == 12'h000) ||
                              (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580) ||
                              ctrl_wg_sel);
+ logic ctrl_req_q, aw_sent_q, w_sent_q, ar_sent_q;
  wire ctrl_coeff_sel = ext_sel && (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580);
- wire ctrl_busy_lock = ctrl_coeff_sel && csr_write && ((status_w == 32'd1) || (status_w == 32'd9));
+ wire ctrl_busy_lock = ctrl_coeff_sel && csr_write && !ctrl_req_q && ((status_w == 32'd1) || (status_w == 32'd9));
  wire ctrl_req = csr_valid && ctrl_sel && !ctrl_busy_lock;
  wire ctrl_awready, ctrl_wready, ctrl_arready, ctrl_bvalid, ctrl_rvalid;
  wire [1:0] ctrl_bresp, ctrl_rresp;
@@ -117,7 +118,6 @@ module zedboard_npu_subsys #(
  wire [1:0] wg_sts_reason_w;
  wire [31:0][31:0] vgu_bias_w, vgu_m0_w;
  wire [31:0][7:0]  vgu_shift_w;
- logic aw_sent_q, w_sent_q, ar_sent_q;
  wire opt_a_bcast_q;
  wire  [1:0]  opt_dma_q;     // {OPT_DMA_PIPE (bit3), OPT_TRIM_K (bit2)}
  logic        ext_ready_q, ext_err_q;
@@ -183,7 +183,7 @@ module zedboard_npu_subsys #(
   .wready_i(tm_owner_q && m_axi_dma_wready),
   .bvalid_i(tm_owner_q && m_axi_dma_bvalid), .bresp_i(m_axi_dma_bresp), .bid_i(m_axi_dma_bid), .bready_o(tm_bready));
 
- assign csr_ready = ctrl_sel ? (ctrl_busy_lock ? 1'b1 : (csr_write ? ctrl_bvalid : ctrl_rvalid)) : ext_sel ? ext_ready_q : npu_csr_ready;
+ assign csr_ready = ctrl_sel ? (ctrl_busy_lock ? 1'b1 : (ctrl_req_q && (csr_write ? ctrl_bvalid : ctrl_rvalid))) : ext_sel ? ext_ready_q : npu_csr_ready;
  assign csr_error = ctrl_sel ? (ctrl_busy_lock ? 1'b0 : (csr_write ? ctrl_bresp[1] : ctrl_rresp[1])) : ext_sel ? ext_err_q   : npu_csr_error;
  assign csr_rdata = ctrl_sel ? ctrl_rdata : ext_sel ? ext_rdata_q : npu_csr_rdata;
 
@@ -318,19 +318,23 @@ module zedboard_npu_subsys #(
   .write_pending_o  (wr_pend_w)
  );
 
- // The outer regbus holds requests through the response. Issue each AXI channel once.
- wire ctrl_awvalid = ctrl_req && csr_write && !aw_sent_q;
- wire ctrl_wvalid  = ctrl_req && csr_write && !w_sent_q;
- wire ctrl_arvalid = ctrl_req && !csr_write && !ar_sent_q;
+ // The outer regbus holds requests through the response. Register ctrl_req_q to cut
+ // addr_q -> ctrl_sel -> u_zed_ctrl write-enable timing, then issue each AXI channel once.
+ wire ctrl_awvalid = ctrl_req_q && csr_write && !aw_sent_q;
+ wire ctrl_wvalid  = ctrl_req_q && csr_write && !w_sent_q;
+ wire ctrl_arvalid = ctrl_req_q && !csr_write && !ar_sent_q;
  always_ff @(posedge aclk or negedge aresetn) begin
   if (!aresetn) begin
-   aw_sent_q <= 0; w_sent_q <= 0; ar_sent_q <= 0;
+   ctrl_req_q <= 1'b0;
+   aw_sent_q <= 1'b0; w_sent_q <= 1'b0; ar_sent_q <= 1'b0;
   end else if (!ctrl_req || csr_ready) begin
-   aw_sent_q <= 0; w_sent_q <= 0; ar_sent_q <= 0;
+   ctrl_req_q <= 1'b0;
+   aw_sent_q <= 1'b0; w_sent_q <= 1'b0; ar_sent_q <= 1'b0;
   end else begin
-   if (ctrl_awvalid && ctrl_awready) aw_sent_q <= 1;
-   if (ctrl_wvalid && ctrl_wready) w_sent_q <= 1;
-   if (ctrl_arvalid && ctrl_arready) ar_sent_q <= 1;
+   ctrl_req_q <= 1'b1;
+   if (ctrl_awvalid && ctrl_awready) aw_sent_q <= 1'b1;
+   if (ctrl_wvalid && ctrl_wready) w_sent_q <= 1'b1;
+   if (ctrl_arvalid && ctrl_arready) ar_sent_q <= 1'b1;
   end
  end
  m_zed_ctrl_csr u_zed_ctrl(
@@ -338,9 +342,9 @@ module zedboard_npu_subsys #(
   .i_axi_awvalid(ctrl_awvalid), .o_axi_awready(ctrl_awready), .i_axi_awaddr(csr_addr[11:0]),
   .i_axi_awprot(3'd0), .i_axi_wvalid(ctrl_wvalid), .o_axi_wready(ctrl_wready),
   .i_axi_wdata(csr_wdata), .i_axi_wstrb(csr_wstrb), .o_axi_bvalid(ctrl_bvalid),
-  .i_axi_bready(ctrl_req && csr_write), .o_axi_bresp(ctrl_bresp),
+  .i_axi_bready(ctrl_req_q && csr_write), .o_axi_bresp(ctrl_bresp),
   .i_axi_arvalid(ctrl_arvalid), .o_axi_arready(ctrl_arready), .i_axi_araddr(csr_addr[11:0]),
-  .i_axi_arprot(3'd0), .o_axi_rvalid(ctrl_rvalid), .i_axi_rready(ctrl_req && !csr_write),
+  .i_axi_arprot(3'd0), .o_axi_rvalid(ctrl_rvalid), .i_axi_rready(ctrl_req_q && !csr_write),
   .o_axi_rdata(ctrl_rdata), .o_axi_rresp(ctrl_rresp),
   .o_zed_ctrl_wg_en(opt_wg_en),
   .o_zed_ctrl_vgu_relu(opt_vgu_relu), .o_zed_ctrl_vgu_en(opt_vgu_en), .o_zed_ctrl_cnn_int8(opt_cnn_int8),

@@ -67,6 +67,8 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
 
  // WG-only registered validation pipeline (B-D10: keeps bypass cycle count and VAL2 path untouched)
  logic [15:0] wg_hw_prod_q;
+ logic [7:0]  wg_hout_q;
+ logic        wg_bad_geom_q, wg_bad_cap_q;
  logic [23:0] wg_a_last_off_q;
  logic [1:0]  wg_reason_v1_q, wg_reason_v2_q;
 
@@ -108,23 +110,23 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  wire [5:0]  wg_w_grp_w     = 6'(wg_w_o[7:3]) + 6'(|wg_w_o[2:0]);
  wire [5:0]  wg_cg_w        = 6'(wg_cin_o[7:3]) + 6'(|wg_cin_o[2:0]);
  wire [10:0] wg_row_words_w = 11'(wg_w_grp_w) * 11'(wg_cg_w);
- wire [15:0] wg_m_exp_w     = 16'(wg_hout_w) * 16'(wg_wout_w);
- wire [11:0] wg_k_exp_w     = {1'b0, wg_cin_o, 3'b000} + {4'd0, wg_cin_o};
  wire [15:0] wg_hw_prod_w   = 16'(wg_h_o) * 16'(wg_w_o);
  wire [10:0] wg_row_bytes_w = 11'(wg_w_o) * 11'(wg_cin_o);
+
+ // WG-only Stage 2 combinational M/K match & compact source last offset (VAL_WG2 -> VAL1)
+ wire [15:0] wg_m_exp_w     = 16'(wg_hout_q) * 16'(wg_wout_o);
+ wire [11:0] wg_k_exp_w     = {1'b0, wg_cin_o, 3'b000} + {4'd0, wg_cin_o};
  logic [1:0] wg_reason_w;
  always_comb begin
-  if (wg_h_o == 8'd0 || wg_w_o == 8'd0 || wg_cin_o == 8'd0 || !wg_hout_ok_w || !wg_wout_ok_w)
+  if (wg_bad_geom_q)
    wg_reason_w = 2'd1;
-  else if (wg_row_words_w > 11'd16)
+  else if (wg_bad_cap_q)
    wg_reason_w = 2'd2;
   else if ((m_o != {16'd0, wg_m_exp_w}) || (k_o != {20'd0, wg_k_exp_w}))
    wg_reason_w = 2'd3;
   else
    wg_reason_w = 2'd0;
  end
-
- // WG-only Stage 2 combinational compact source last offset (VAL_WG2 -> VAL1)
  wire [23:0] wg_a_last_w    = ((24'(wg_hw_prod_q) * 24'(wg_cin_o)) - 24'd1) | 24'd7;
 
  // Stage 1 combinational arithmetic (VAL1 -> VAL2)
@@ -299,7 +301,8 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
    start_o<=0;soft_reset_q<=0;iso_seen_q<=0;engine_started_q<=0;
    m_o<=0;n_o<=0;k_o<=0;a_o<=0;b_o<=0;c_o<=0;a_broadcast_o<=0;cnn_int8_o<=0;vgu_en_o<=0;vgu_relu_o<=0;
    wg_en_o<=0;wg_w_o<=0;wg_h_o<=0;wg_cin_o<=0;wg_wout_o<=0;wg_pad_o<=0;wg_row_bytes_o<=0;wg_sts_reason_o<=0;
-   wg_hw_prod_q<=0;wg_a_last_off_q<=0;wg_reason_v1_q<=0;wg_reason_v2_q<=0;
+   wg_hw_prod_q<=0;wg_hout_q<=0;wg_bad_geom_q<=0;wg_bad_cap_q<=0;
+   wg_a_last_off_q<=0;wg_reason_v1_q<=0;wg_reason_v2_q<=0;
    tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;c_last_off_v1_q<=0;dim_bad_v1_q<=0;
    dim_bad_v2_q<=0;action_total_v2_q<=0;a_sum_v2_q<=0;b_sum_v2_q<=0;c_sum_v2_q<=0;
    for(integer i=0;i<9;i++) cfg_q[i]<=0;
@@ -349,11 +352,14 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
     wg_hw_prod_q<=wg_hw_prod_w;
     wg_row_bytes_o<=wg_row_bytes_w;
     wg_wout_o<=wg_wout_w;
-    wg_reason_v1_q<=wg_reason_w;
-    dim_bad_v1_q<=dim_bad_v1_q || (wg_reason_w != 2'd0);
+    wg_hout_q<=wg_hout_w;
+    wg_bad_geom_q<=(wg_h_o == 8'd0 || wg_w_o == 8'd0 || wg_cin_o == 8'd0 || !wg_hout_ok_w || !wg_wout_ok_w);
+    wg_bad_cap_q<=(wg_row_words_w > 11'd16);
    end
    if(phase_q==VAL_WG2) begin
     wg_a_last_off_q<=wg_a_last_w;
+    wg_reason_v1_q<=wg_reason_w;
+    dim_bad_v1_q<=dim_bad_v1_q || (wg_reason_w != 2'd0);
    end
 
    // VAL1 -> VAL2 capture
