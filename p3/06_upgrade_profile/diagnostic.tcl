@@ -49,12 +49,16 @@ proc diagnostic {kind bit init elf args} {
         puts "checks=$n failures=$errors first_failure=[mrd -value 0x10fe0014]"
         if {$n != $limit || $errors != 0} {error "Self-test gate mismatch"}
     } else {
-        lassign $args input mode
-        if {$mode ni {0 1}} {error "Expected raw=0 or VGU=1"}
+        lassign $args input request
+        # D2 control word 3: bit 0 mode (raw 0, VGU 1) | policy (off 2, on 4).
+        # Auto (0/1) is refused here: its EXT_CTRL value depends on the probed capability.
+        if {$request ni {2 3 4 5}} {error "Need an explicit off (2/3) or on (4/5) CIFAR request"}
+        set mode [expr {$request & 1}]
+        set options [expr {$request >= 4 ? 12 : 0}]
         dow -data $input 0x04000000
         mwr 0x10fe0000 0x43494632
         mwr 0x10fe0004 1
-        mwr 0x10fe000c $mode
+        mwr 0x10fe000c $request
         set pcs [lmap p [lrange $args 2 end] {expr {wide($p)}}]
         foreach pc $pcs {lappend bps [bpadd -addr $pc -type hw]}
         puts "layer M N K EXT LAST_TOTAL LAST_COMP LAST_RD LAST_WR LAST_OVERLAP"
@@ -66,7 +70,8 @@ proc diagnostic {kind bit init elf args} {
             foreach addr {0x43c00038 0x43c0003c 0x43c00040} {lappend actual [expr {[mrd -value $addr]+0}]}
             if {$actual ne $dims} {error "Wrong job shape $actual"}
             set ext [mrd -value 0x43c02000]
-            if {$ext != (($layer ne "fc10" && $mode) ? 96 : 0)} {error "Unexpected job mode $ext"}
+            set expected [expr {$options | (($layer ne "fc10" && $mode) ? 96 : 0)}]
+            if {$ext != $expected} {error "Unexpected job mode $ext, expected $expected"}
             set counts {}
             foreach addr {0x43c02008 0x43c0200c 0x43c02010 0x43c02014 0x43c02018} {
                 lappend counts [expr {[mrd -value $addr]+0}]

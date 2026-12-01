@@ -3,7 +3,7 @@
  *   vgu (V): layers marked for the VGU return tile-packed INT8 (VGU-L-07) from the inline VGU;
  *            the remaining layers (fc10) stay raw INT32. ARM pools and re-packs in both modes.
  * Both modes use the same build, model, input order, buffers and GEMM options. The only
- * runtime inputs are signed NHWC pixels, the pass type and the mode. */
+ * runtime inputs are signed NHWC pixels, the pass type, the mode and the DMA option policy. */
 #include "zedboard_npu_driver.h"
 #include <string.h>
 #ifdef ZEDBOARD_HOST_EMULATION
@@ -21,6 +21,8 @@ struct layer {
 #include "model.h"
 
 enum { MODE_RAW = 0, MODE_VGU = 1 };
+enum { DMA_AUTO = 0, DMA_OFF = 2, DMA_ON = 4 };
+#define DMA_PAIR (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE)
 /* Run status, reported in the control block (board) or the exit code (host). */
 enum {
     ST_OK = 0,
@@ -35,6 +37,7 @@ enum {
     ST_MODE_READBACK = 12, /* EXT_CTRL readback differs from the selected job mode */
     ST_PARAM_READBACK = 13,/* coefficient table readback differs (diagnostic pass) */
     ST_DMA_GUARD = 14,     /* a DMA write landed outside the declared C span (diagnostic pass) */
+    ST_NO_DMA_PAIR = 15,   /* explicit on request requires both capability bits */
 };
 
 struct stages { uint64_t cfg, prep, gemm, post, pool; };
@@ -46,7 +49,7 @@ struct sample {
 };
 /* Run record header: model, mode, firmware and bitstream identity (VGU-M-06/07). */
 struct header {
-    uint32_t magic, count, pl_hz, options;  /* options = idle EXT_CTRL readback (must be 0) */
+    uint32_t magic, count, pl_hz, options;  /* EXT_CTRL DMA bits read back before the first job */
     uint64_t load_ticks;
     uint32_t mode, caps;                    /* caps: bit0 VGU, bit1 CNN_INT8, [3:2] DMA opts */
     uint32_t npu_id, abi, ext_id, jobs;
@@ -177,7 +180,7 @@ static void pool2(const struct layer *l, const int8_t *x, int8_t *out) {
 
 /* Per-job mode selection: coefficient tables for VGU jobs, then EXT_CTRL with readback.
  * Raw jobs write the same register, so both modes cross the same CSR boundary. */
-static int configure(const struct layer *l, int diagnostic) {
+static int configure(const struct layer *l, int diagnostic, uint32_t *readback) {
     if (use_vgu(l)) {
         int rc = zb_npu_load_vgu_params(l->bias, l->m0, l->shift, l->n);
         if (rc) { g_detail = (uint32_t)rc; return ST_PARAM_LOAD; }
@@ -194,9 +197,10 @@ static int configure(const struct layer *l, int diagnostic) {
                 }
         }
     }
-    uint32_t want = job_mode_bits(l);
+    uint32_t want = h.options | job_mode_bits(l);
     uint32_t got = zb_npu_set_ext(false, want, false);
     if (got != want) { g_detail = got; return ST_MODE_READBACK; }
+    if (readback) *readback = got;
     return ST_OK;
 }
 
@@ -229,9 +233,8 @@ static int infer(const int8_t *input, int diagnostic, int first) {
         struct stages *t = &s.layer[j];
         if (diagnostic && !l->m0) emit(x, l->k);  /* NHWC flatten is a view. */
         uint64_t mark = zb_timer_ticks();
-        int rc = configure(l, diagnostic);
+        int rc = configure(l, diagnostic, first ? &h.job_ext[j] : NULL);
         if (rc) return rc;
-        if (first) h.job_ext[j] = job_mode_bits(l);
         t->cfg = zb_timer_ticks() - mark;
         mark = zb_timer_ticks();
         pack_input(l, x);
@@ -290,26 +293,31 @@ static int infer(const int8_t *input, int diagnostic, int first) {
 }
 
 /* Prepare the identity header, validate the requested mode and load the model once. */
-static int setup(unsigned count, unsigned mode, uint8_t *output) {
-    g_mode = mode;
+static int setup(unsigned count, unsigned request, uint8_t *output) {
+    unsigned policy = request & ~1u;
+    if (policy != DMA_AUTO && policy != DMA_OFF && policy != DMA_ON) return ST_BAD_CONTROL;
+    g_mode = request & 1u;
     zb_platform_early_init();
     if (zb_npu_init(false)) return ST_NPU_INIT;
     struct zb_npu_perf perf;
     memset(&h, 0, sizeof(h));
     h.magic = RUN_MAGIC;
     h.count = count;
-    h.mode = mode;
+    h.mode = g_mode;
     h.jobs = JOB_COUNT;
-    h.options = zb_npu_set_ext(false, 0, true);
     zb_npu_read_perf(&perf);
     h.pl_hz = perf.pl_clk_hz;
     h.caps = (zb_npu_has_vgu() ? 1u : 0u) | (zb_npu_has_cnn_int8() ? 2u : 0u) |
              zb_npu_dma_opts_supported();
+    bool has_pair = (h.caps & DMA_PAIR) == DMA_PAIR;
+    if (policy == DMA_ON && !has_pair) { g_detail = h.caps; return ST_NO_DMA_PAIR; }
+    uint32_t selected = has_pair && policy != DMA_OFF ? DMA_PAIR : 0u;
+    h.options = zb_npu_set_ext(false, selected, true);
     zb_npu_read_ident(&h.npu_id, &h.abi, &h.ext_id);
     memcpy(h.model_sha256, model_sha256, sizeof(h.model_sha256));
     memcpy(h.firmware_sha256, firmware_sha256, sizeof(h.firmware_sha256));
-    if (h.options != 0 || h.pl_hz != 100000000) { g_detail = h.options; return ST_EXT_STATE; }
-    if (mode == MODE_VGU) {
+    if (h.options != selected || h.pl_hz != 100000000) { g_detail = h.options; return ST_EXT_STATE; }
+    if (g_mode == MODE_VGU) {
         if (!zb_npu_has_vgu()) { g_detail = h.caps; return ST_NO_VGU; }
         for (unsigned j = 0; j < JOB_COUNT; ++j)
             if (layers[j].vgu && check_vgu_params(&layers[j])) { g_detail = j; return ST_BAD_PARAMS; }
@@ -349,20 +357,26 @@ static int8_t input_data[BOARD_COUNT * INPUT_BYTES];
 static uint8_t result[sizeof(struct header) + DIAG_COUNT * DIAG_BYTES_RAW +
                       BOARD_COUNT * sizeof(struct sample)];
 int main(int argc, char **argv) {
-    if (argc != 5 || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
+    if ((argc != 5 && argc != 6) || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
         (strcmp(argv[2], "raw") && strcmp(argv[2], "vgu"))) {
-        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT\n", argv[0]);
+        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT [auto|on|off]\n", argv[0]);
         return ST_BAD_CONTROL;
     }
     int diagnostic = !strcmp(argv[1], "diagnostic");
     unsigned mode = strcmp(argv[2], "vgu") ? MODE_RAW : MODE_VGU;
+    unsigned policy = DMA_AUTO;
+    if (argc == 6) {
+        if (!strcmp(argv[5], "off")) policy = DMA_OFF;
+        else if (!strcmp(argv[5], "on")) policy = DMA_ON;
+        else if (strcmp(argv[5], "auto")) return ST_BAD_CONTROL;
+    }
     unsigned count = diagnostic ? DIAG_COUNT : BOARD_COUNT;
     FILE *file = fopen(argv[3], "rb");
     if (!file || fread(input_data, INPUT_BYTES, count, file) != count || fgetc(file) != EOF)
         return 3;
     fclose(file);
     uint32_t image = 0;
-    int rc = setup(count, mode, result);
+    int rc = setup(count, mode | policy, result);
     if (!rc) rc = run_all(input_data, count, diagnostic, result, &image);
     if (rc) {
         fprintf(stderr, "status=%d detail=0x%08x image=%u\n", rc, (unsigned)g_detail, (unsigned)image);
@@ -376,7 +390,7 @@ int main(int argc, char **argv) {
 }
 #else
 /* Control block written by the debugger before launch:
- *   [0] magic in, [1] diagnostic flag in, [2] result bytes out, [3] mode in,
+ *   [0] magic in, [1] diagnostic flag in, [2] result bytes out, [3] mode | DMA policy in,
  *   [4] status out, [5] detail out, [6] image index out. */
 int main(void) {
     volatile uint32_t *ctl = (volatile uint32_t *)CONTROL_BASE;
@@ -384,7 +398,7 @@ int main(void) {
     ctl[4] = ST_BAD_CONTROL;
     ctl[5] = 0;
     ctl[6] = 0;
-    if (ctl[0] != RUN_MAGIC || ctl[1] > 1 || ctl[3] > MODE_VGU) return ST_BAD_CONTROL;
+    if (ctl[0] != RUN_MAGIC || ctl[1] > 1) return ST_BAD_CONTROL;
     int diagnostic = (int)ctl[1];
     unsigned count = diagnostic ? DIAG_COUNT : BOARD_COUNT;
     uint8_t *output = (uint8_t *)OUTPUT_BASE;
