@@ -58,7 +58,6 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  logic [12:0] tiles_v1_q, a_tiles_v1_q;
  logic [6:0]  chunks_v1_q;
  logic [7:0]  apt_v1_q;
- logic [20:0] c_last_off_v1_q;
  logic        dim_bad_v1_q;
 
  logic        dim_bad_v2_q;
@@ -82,8 +81,6 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  wire [12:0] tiles_w   = 13'(m_tiles_w) * 13'(n_tiles_w);
  wire [12:0] a_tiles_w = a_broadcast_i ? 13'(m_tiles_w) : tiles_w;
  wire [7:0]  apt_w     = (8'(chunks_w)<<1) + 8'(chunks_w) + 8'd2;
- wire [20:0] c_last_off_w = vgu_en_i ? {2'b00, tiles_w - 13'd1, 6'h3f} :
-                            cnn_int8_i ? 21'd5439 : {tiles_w - 13'd1, 8'hff};
  wire        dim_bad_w = (cfg_q[6]==0 || cfg_q[6]>1024 || cfg_q[7]==0 || cfg_q[7]>256 || cfg_q[8]==0 || cfg_q[8]>4096);
  logic       vgu_param_bad_w;
  always_comb begin
@@ -138,7 +135,10 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  wire [27:0] b_last_off_w        = {b_tile_chunks_m1_w, 9'h1ff};
  wire [64:0] a_sum_v1_w          = {1'b0, a_o} + 65'(a_last_off_sel_w);
  wire [64:0] b_sum_v1_w          = {1'b0, b_o} + 65'(b_last_off_w);
- wire [64:0] c_sum_v1_w          = {1'b0, c_o} + 65'(c_last_off_v1_q);
+ wire [12:0] c_tiles_m1_v1_w     = tiles_v1_q - 13'd1;
+ wire [20:0] c_last_off_v1_w     = vgu_en_o ? {2'b00, c_tiles_m1_v1_w, 6'h3f} :
+                                   cnn_int8_o ? 21'd5439 : {c_tiles_m1_v1_w, 8'hff};
+ wire [64:0] c_sum_v1_w          = {1'b0, c_o} + 65'(c_last_off_v1_w);
 
  // Stage 2 combinational range/overlap checks (VAL2 -> BUSY/ERROR)
  wire [63:0] a_last_v2 = a_sum_v2_q[63:0];
@@ -303,7 +303,7 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
    wg_en_o<=0;wg_w_o<=0;wg_h_o<=0;wg_cin_o<=0;wg_wout_o<=0;wg_pad_o<=0;wg_row_bytes_o<=0;wg_sts_reason_o<=0;
    wg_hw_prod_q<=0;wg_hout_q<=0;wg_bad_geom_q<=0;wg_bad_cap_q<=0;
    wg_a_last_off_q<=0;wg_reason_v1_q<=0;wg_reason_v2_q<=0;
-   tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;c_last_off_v1_q<=0;dim_bad_v1_q<=0;
+   tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;dim_bad_v1_q<=0;
    dim_bad_v2_q<=0;action_total_v2_q<=0;a_sum_v2_q<=0;b_sum_v2_q<=0;c_sum_v2_q<=0;
    for(integer i=0;i<9;i++) cfg_q[i]<=0;
   end else begin
@@ -341,7 +341,6 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
     a_tiles_v1_q<=a_tiles_w;
     chunks_v1_q<=chunks_w;
     apt_v1_q<=apt_w;
-    c_last_off_v1_q<=c_last_off_w;
     dim_bad_v1_q<=dim_bad_w || (cnn_int8_i && vgu_en_i) ||
                    (cnn_int8_i && (cfg_q[6]!=32'd676 || cfg_q[7]!=32'd8 || cfg_q[8]!=32'd9)) ||
                    (vgu_en_i && (cfg_q[7]>32'd32 || vgu_param_bad_w));
