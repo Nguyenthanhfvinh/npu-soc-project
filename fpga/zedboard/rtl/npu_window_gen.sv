@@ -53,21 +53,23 @@ module npu_window_gen (
 );
  localparam logic [3:0]
   ST_IDLE         = 4'd0,
-  ST_PREP         = 4'd1,
-  ST_ROW_SETUP    = 4'd2,
-  ST_CMD_ISSUE    = 4'd3,
-  ST_CMD_WAIT     = 4'd4,
-  ST_SLOW_LOAD    = 4'd5,
-  ST_SLOW_SCATTER = 4'd6,
-  ST_GEN          = 4'd7,
-  ST_GEN_DRAIN1   = 4'd8,
-  ST_GEN_DRAIN2   = 4'd9,
-  ST_DONE         = 4'd10;
+  ST_PREP1        = 4'd1,
+  ST_PREP2        = 4'd2,
+  ST_ROW_SETUP    = 4'd3,
+  ST_CMD_ISSUE    = 4'd4,
+  ST_CMD_WAIT     = 4'd5,
+  ST_SLOW_LOAD    = 4'd6,
+  ST_SLOW_SCATTER = 4'd7,
+  ST_GEN          = 4'd8,
+  ST_GEN_DRAIN1   = 4'd9,
+  ST_GEN_DRAIN2   = 4'd10,
+  ST_DONE         = 4'd11;
 
  logic [3:0] state_q;
 
  // Job-scoped precomputed constants (captured on job_start_i)
  logic [7:0]  cin_m1_q;
+ logic [7:0]  h_m1_q;
  logic [3:0]  wg_cg_lo_q;
  logic [3:0]  wg_cg_m1_q;
  logic        fast_f1_q; // Cin % 8 == 0 (8, 16, ..., 128)
@@ -82,9 +84,11 @@ module npu_window_gen (
 
  // Current READ_A stage descriptors
  logic [3:0]  rows_q;
+ logic [2:0]  rows_m1_q;
  logic [5:0]  vk_m1_q;
  logic        straddle_q;
  logic [3:0]  split_lane_q;
+ logic [7:0]  y_hi_q;
 
  // Row-refill DMA & scatter state
  logic [63:0] cur_dma_addr_q;
@@ -124,21 +128,21 @@ module npu_window_gen (
 
  logic        done_ok_q, done_quiesced_q;
 
- // Line buffer interconnect (single shared write port + 8 independent read banks)
- logic [2:0]       lb_wbank;
- logic [5:0]       lb_waddr;
- logic [7:0]       lb_wbe;
- logic [63:0]      lb_wdata;
+ // Line buffer interconnect (registered single shared write port + 8 independent read banks)
+ logic [2:0]       lb_wbank_d, lb_wbank_q;
+ logic [5:0]       lb_waddr_d, lb_waddr_q;
+ logic [7:0]       lb_wbe_d, lb_wbe_q;
+ logic [63:0]      lb_wdata_d, lb_wdata_q;
  logic [7:0][5:0]  lb_raddr;
  logic [2:0]       lb_rbyte_sel;
  logic [7:0][7:0]  lb_rdata_byte;
 
  npu_window_linebuf u_linebuf (
   .clk_i        (clk_i),
-  .wbank_i      (lb_wbank),
-  .waddr_i      (lb_waddr),
-  .wbe_i        (lb_wbe),
-  .wdata_i      (lb_wdata),
+  .wbank_i      (lb_wbank_q),
+  .waddr_i      (lb_waddr_q),
+  .wbe_i        (lb_wbe_q),
+  .wdata_i      (lb_wdata_q),
   .raddr_i      (lb_raddr),
   .rbyte_sel_i  (lb_rbyte_sel),
   .rdata_byte_o (lb_rdata_byte)
@@ -155,13 +159,13 @@ module npu_window_gen (
  wire [7:0] oh0_next_w  = ow0_wrap_w ? (oh0_q + 8'd1) : oh0_q;
  wire [7:0] ow0_next_w  = ow0_wrap_w ? 8'(ow0_plus8_w - {1'b0, wg_wout_i}) : ow0_plus8_w[7:0];
 
- // ST_PREP geometry
- wire [8:0] last_ow_w    = {1'b0, ow0_q} + {5'd0, rows_q - 4'd1};
+ // ST_PREP1 geometry (registered before ST_PREP2 row-fetch compare)
+ wire [8:0] last_ow_w    = {1'b0, ow0_q} + {6'd0, rows_m1_q};
  wire       prep_strad_w = (last_ow_w >= {1'b0, wg_wout_i});
  wire [3:0] prep_split_w = prep_strad_w ? 4'({1'b0, wg_wout_i} - {1'b0, ow0_q}) : rows_q;
  wire [7:0] prep_oh_hi_w = oh0_q + {7'd0, prep_strad_w};
  wire [8:0] prep_yhi_u_w = {1'b0, prep_oh_hi_w} + 9'd2 - {8'd0, wg_pad_i};
- wire [7:0] prep_yhi_w   = (prep_yhi_u_w >= {1'b0, wg_h_i}) ? (wg_h_i - 8'd1) : prep_yhi_u_w[7:0];
+ wire [7:0] prep_yhi_w   = (prep_yhi_u_w >= {1'b0, wg_h_i}) ? h_m1_q : prep_yhi_u_w[7:0];
 
  // ST_ROW_SETUP aligned byte bounds (exact 11-bit arithmetic, max 1032 B)
  wire [23:0] row_lo_off_w  = {next_row_start_q[23:3], 3'b000};
@@ -177,27 +181,27 @@ module npu_window_gen (
  wire [3:0] slow_min1_w      = (slow_left_pix_w  < slow_left_row_w) ? slow_left_pix_w  : slow_left_row_w;
  wire [3:0] slow_take_w      = (slow_min0_w < slow_min1_w) ? slow_min0_w : slow_min1_w;
 
- // Line-buffer single shared write port (F1 fast streaming vs command-buffered scatter)
+ // Line-buffer single shared write port (registered at output before driving 8 LUTRAM banks)
  always_comb begin
   logic [2:0] src_j;
-  lb_wbank = sc_ix_q[2:0];
-  lb_waddr = 6'd0;
-  lb_wbe   = 8'd0;
-  lb_wdata = 64'd0;
-  src_j    = 3'd0;
+  lb_wbank_d = sc_ix_q[2:0];
+  lb_waddr_d = 6'd0;
+  lb_wbe_d   = 8'd0;
+  lb_wdata_d = 64'd0;
+  src_j      = 3'd0;
   if (!abort_i && !sync_clear_i) begin
    if (state_q == ST_CMD_WAIT && fast_f1_q && fast_beat_v_q) begin
-    lb_waddr = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[3:0])};
-    lb_wbe   = 8'hFF;
-    lb_wdata = fast_beat_d_q;
+    lb_waddr_d = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[3:0])};
+    lb_wbe_d   = 8'hFF;
+    lb_wdata_d = fast_beat_d_q;
    end else if (state_q == ST_SLOW_SCATTER) begin
-    lb_waddr = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[6:3])};
+    lb_waddr_d = {next_fetch_y_q[1:0], 4'(sc_pix_wbase_q + sc_ci_q[6:3])};
     for (int k = 0; k < 8; k++) begin
      if (({1'b0, k[2:0]} >= {1'b0, sc_ci_q[2:0]}) &&
          ({1'b0, k[2:0]} < ({1'b0, sc_ci_q[2:0]} + slow_take_w))) begin
       src_j = 3'(slow_j_q[2:0] + k[2:0] - sc_ci_q[2:0]);
-      lb_wbe[k]            = 1'b1;
-      lb_wdata[8*k +: 8]   = slow_beat_d_q[8*src_j +: 8];
+      lb_wbe_d[k]            = 1'b1;
+      lb_wdata_d[8*k +: 8]   = slow_beat_d_q[8*src_j +: 8];
      end
     end
    end
@@ -292,6 +296,7 @@ module npu_window_gen (
   if (!rst_ni) begin
    state_q          <= ST_IDLE;
    cin_m1_q         <= 8'd0;
+   h_m1_q           <= 8'd0;
    wg_cg_lo_q       <= 4'd1;
    wg_cg_m1_q       <= 4'd0;
    fast_f1_q        <= 1'b0;
@@ -303,9 +308,15 @@ module npu_window_gen (
    slot_valid_q     <= 4'd0;
    for (int s = 0; s < 4; s++) slot_tag_q[s] <= 8'd0;
    rows_q           <= 4'd0;
+   rows_m1_q        <= 3'd0;
    vk_m1_q          <= 6'd0;
    straddle_q       <= 1'b0;
    split_lane_q     <= 4'd0;
+   y_hi_q           <= 8'd0;
+   lb_wbank_q       <= 3'd0;
+   lb_waddr_q       <= 6'd0;
+   lb_wbe_q         <= 8'd0;
+   lb_wdata_q       <= 64'd0;
    cur_dma_addr_q   <= 64'd0;
    rem_aligned_q    <= 11'd0;
    row_skip_q       <= 3'd0;
@@ -357,15 +368,23 @@ module npu_window_gen (
    s1_valid_q       <= 1'b0;
    partial_word_q   <= 64'd0;
    a_we_q           <= 1'b0;
+   lb_wbe_q         <= 8'd0;
    done_ok_q        <= 1'b0;
    done_quiesced_q  <= 1'b1;
    if (job_start_i && wg_en_i) begin
     cin_m1_q   <= wg_cin_i - 8'd1;
+    h_m1_q     <= wg_h_i - 8'd1;
     wg_cg_lo_q <= init_cg_w[3:0];
     wg_cg_m1_q <= 4'(init_cg_w - 5'd1);
     fast_f1_q  <= (wg_cin_i[2:0] == 3'd0);
    end
   end else begin
+   // Registered line-buffer write port (1-cycle pipeline isolates LUTRAM WE/D from scatter logic)
+   lb_wbank_q <= lb_wbank_d;
+   lb_waddr_q <= lb_waddr_d;
+   lb_wbe_q   <= lb_wbe_d;
+   lb_wdata_q <= lb_wdata_d;
+
    // Default pipeline advance for Stage R2
    if (s1_valid_q && !abort_i) begin
     if (!s1_commit_q) begin
@@ -385,8 +404,9 @@ module npu_window_gen (
      s1_valid_q    <= 1'b0;
      fast_beat_v_q <= 1'b0;
      if (stage_valid_i) begin
-      rows_q  <= rows_i;
-      vk_m1_q <= 6'(valid_k_i - 7'd1);
+      rows_q    <= rows_i;
+      rows_m1_q <= 3'(rows_i - 4'd1);
+      vk_m1_q   <= 6'(valid_k_i - 7'd1);
       if (q_i == 6'd0) begin
        kh_q     <= 2'd0;
        kw_q     <= 2'd0;
@@ -397,18 +417,29 @@ module npu_window_gen (
        ow0_q     <= ow0_next_w;
        prev_mt_q <= mt_i;
       end
-      state_q <= ST_PREP;
+      state_q <= ST_PREP1;
      end
     end
 
-    ST_PREP: begin
+    ST_PREP1: begin
      straddle_q   <= prep_strad_w;
      split_lane_q <= prep_split_w;
+     y_hi_q       <= prep_yhi_w;
      if (abort_i) begin
       done_ok_q       <= 1'b0;
       done_quiesced_q <= 1'b1;
       state_q         <= ST_DONE;
-     end else if (next_fetch_y_q <= {1'b0, prep_yhi_w}) begin
+     end else begin
+      state_q <= ST_PREP2;
+     end
+    end
+
+    ST_PREP2: begin
+     if (abort_i) begin
+      done_ok_q       <= 1'b0;
+      done_quiesced_q <= 1'b1;
+      state_q         <= ST_DONE;
+     end else if (next_fetch_y_q <= {1'b0, y_hi_q}) begin
       state_q <= ST_ROW_SETUP;
      end else begin
       u_q        <= 6'd0;
@@ -491,7 +522,7 @@ module npu_window_gen (
         slot_tag_q[next_fetch_y_q[1:0]]   <= next_fetch_y_q[7:0];
         next_fetch_y_q                    <= next_fetch_y_q + 9'd1;
         next_row_start_q                  <= next_row_start_q + {13'd0, wg_row_bytes_i};
-        state_q                           <= ST_PREP;
+        state_q                           <= ST_PREP2;
        end
       end else begin
        state_q <= ST_SLOW_LOAD;
@@ -512,7 +543,7 @@ module npu_window_gen (
        slot_tag_q[next_fetch_y_q[1:0]]   <= next_fetch_y_q[7:0];
        next_fetch_y_q                    <= next_fetch_y_q + 9'd1;
        next_row_start_q                  <= next_row_start_q + {13'd0, wg_row_bytes_i};
-       state_q                           <= ST_PREP;
+       state_q                           <= ST_PREP2;
       end
      end else begin
       slow_beat_d_q <= cmd_buf[buf_rd_q[5:0]];

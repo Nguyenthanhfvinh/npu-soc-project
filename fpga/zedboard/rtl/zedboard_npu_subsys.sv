@@ -352,7 +352,9 @@ module zedboard_npu_subsys #(
   .i_wg_cap_version(8'h01), .i_wg_sts_reason(wg_sts_reason_w));
 
  wire ext_fire_first = ext_csr_valid && !ctrl_sel && !ext_ready_q;
- assign tm_reg_valid = ext_fire_first && tm_sel;
+ // tm_sel (0x2100..0x21FF) is disjoint from ctrl_sel (0x2000, 0x2400..0x257F, 0x2600..0x2608);
+ // keep ctrl_sel off the TME register-enable timing cone.
+ assign tm_reg_valid = ext_csr_valid && tm_sel && !ext_ready_q;
 
  always_ff @(posedge aclk or negedge aresetn) begin
   if (!aresetn) begin
