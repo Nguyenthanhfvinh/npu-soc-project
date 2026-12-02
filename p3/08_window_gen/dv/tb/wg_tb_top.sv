@@ -58,7 +58,25 @@ module wg_tb_top;
   wire obs_buffer_drain, obs_validate, obs_job_start, obs_isolate, obs_pending_commit;
   wire [7:0] obs_row_write_mask;
   wire obs_row_publish;
-  bit r_legal = 0, b_legal = 0;
+  bit r_offer_clean = 0;
+  bit response_history_dirty = 0, response_recovered = 0;
+  wire malformed_r_offer = rvalid && !r_offer_clean;
+  wire r_legal = r_offer_clean && !response_history_dirty;
+  wire b_legal = !response_history_dirty && !malformed_r_offer;
+  int unsigned legal_r_offers = 0, legal_b_offers = 0;
+  int unsigned dirty_r_stalls = 0;
+  bit check_recovery_successor = 0;
+
+  // Taint both response channels from the first malformed offer until recovery.
+  always @(posedge clk) begin
+    if (!rstn || response_recovered) response_history_dirty <= 0;
+    else if (malformed_r_offer) response_history_dirty <= 1;
+    if (rstn) begin
+      if (rvalid && r_legal) legal_r_offers++;
+      if (bvalid && b_legal) legal_b_offers++;
+      if (rvalid && !rready && !r_legal) dirty_r_stalls++;
+    end
+  end
   wire [64:0] obs_a_end;
   wire [1:0] obs_b_valid;
   wire [31:0] obs_chunk;
@@ -192,7 +210,7 @@ module wg_tb_top;
   always @(posedge clk) begin
     if (!rstn) begin
       r_injected <= 0;
-      r_legal <= 0;
+      r_offer_clean <= 0;
       arready <= 0; rvalid <= 0; rlast <= 0; rq.delete(); rbeat = 0; rd_out = 0;
     end else begin
       if (fault_mode == 0) r_injected <= 0;
@@ -211,7 +229,7 @@ module wg_tb_top;
       if ((!rvalid || rready) && rq.size() > 0 && (!isolate_probe || obs_isolate) &&
           (bp == 0 || rs_r[2:0] != 3'd0)) begin
         // The queue supplies ordered legal responses unless this burst is deliberately malformed.
-        r_legal <= (rbeat <= rq[0].len) && !(fault_mode == 6 && r_injected);
+        r_offer_clean <= (rbeat <= rq[0].len);
         rvalid <= 1'b1;
         rid    <= rq[0].id;
         rdata  <= rd_mem({32'd0, rq[0].addr} + 8*rbeat);
@@ -219,9 +237,9 @@ module wg_tb_top;
         rresp  <= 2'b00;
         if (!r_injected) begin
           case (fault_mode)
-            1: begin rid <= 2'd1; r_injected <= 1; r_legal <= 0; end
-            2, 6: if (rq[0].len != 0) begin rlast <= 1; r_injected <= 1; r_legal <= 0; end
-            3: if (rbeat == rq[0].len) begin rlast <= 0; r_injected <= 1; r_legal <= 0; end
+            1: begin rid <= 2'd1; r_injected <= 1; r_offer_clean <= 0; end
+            2, 6: if (rq[0].len != 0) begin rlast <= 1; r_injected <= 1; r_offer_clean <= 0; end
+            3: if (rbeat == rq[0].len) begin rlast <= 0; r_injected <= 1; r_offer_clean <= 0; end
             4: begin rresp <= 2'b10; r_injected <= 1; end
             default: begin end
           endcase
@@ -262,7 +280,6 @@ module wg_tb_top;
   always @(posedge clk) begin
     if (!rstn) begin
       b_injected <= 0;
-      b_legal <= 0;
       awready <= 0; bvalid <= 0; wq.delete(); bq.delete(); wq_n = 0; wbeat = 0;
     end else begin
       if (fault_mode == 0) b_injected <= 0;
@@ -292,7 +309,6 @@ module wg_tb_top;
       if (bvalid && bready) begin bvalid <= 1'b0; void'(bq.pop_front()); end
       if ((!bvalid || bready) && bq.size() > 0 && (bp == 0 || rs_b[1:0] != 2'd0)) begin
         bvalid <= 1'b1; bid <= bq[0]; bresp <= 2'b00;
-        b_legal <= 1;
         if (fault_mode == 5 && !b_injected) begin
           bresp <= 2'b10;
           b_injected <= 1;
@@ -729,7 +745,14 @@ module wg_tb_top;
       csr_wr(16'h1000, 32'd4);
       expect_rd(R_STATUS, ST_IDLE, "CHK_HOLD_RECOVER_IDLE");
       csr_rd(R_STATUS, st);
-      if (st != ST_IDLE) begin
+      if (st == ST_IDLE && iso[2] && !obs_isolate && rd_out == 0 &&
+          wq.size() == 0 && bq.size() == 0 && !rvalid && !bvalid) begin
+        @(negedge clk);
+        response_recovered = 1;
+        @(negedge clk);
+        response_recovered = 0;
+      end else begin
+        sb_error("CHK_RESPONSE_HISTORY_RECOVERY");
         // Contain a failed recovery before starting the next independent case.
         $display("B3_FAULT_RECOVERY_FALLBACK hard_reset");
         @(negedge clk);
@@ -781,8 +804,13 @@ module wg_tb_top;
   task automatic run_job(input string d, input int idx);
     logic [31:0] st, ec, rs, act_idx, act_cnt, irqs, rd;
     logic [31:0] ctrl, geom;
-    int unsigned tmo, t0, prior_abort_hits;
-    bit reject, aborted, restaged;
+    int unsigned tmo, t0, prior_abort_hits, prior_legal_r, prior_legal_b, prior_dirty_stalls;
+    bit reject, aborted, restaged, recovery_control;
+    recovery_control = check_recovery_successor;
+    check_recovery_successor = 0;
+    prior_legal_r = legal_r_offers;
+    prior_legal_b = legal_b_offers;
+    prior_dirty_stalls = dirty_r_stalls;
     load_job(d);
     job_err = 0; jobs_run++;
     prior_abort_hits = abort_pending_hits;
@@ -877,7 +905,15 @@ module wg_tb_top;
       isolate_probe = 0;
       sb_on = 0; ctx_active = 0;
     end else if (fault_mode != 0) begin
+      if (fault_mode <= 3 || fault_mode == 6) begin
+        if (!response_history_dirty) sb_error("CHK_MALFORMED_HISTORY_NOT_LATCHED");
+        check_recovery_successor = 1;
+      end
       fault_disposition();
+      if (fault_mode == 1 && dirty_r_stalls == prior_dirty_stalls)
+        sb_error("CHK_DIRTY_R_STALL_UNEXERCISED");
+      if (check_recovery_successor)
+        $display("B3_DIRTY_RESPONSE %s r_stalls=%0d", d, dirty_r_stalls - prior_dirty_stalls);
       ctx_active = 0;
       sb_on = 0;
       fault_mode = 0;
@@ -971,6 +1007,12 @@ module wg_tb_top;
         csr_wr(R_IRQ_ST, 32'h3);
         if (restaged) expect_rd(X_GEOM, 32'h0001_0101, "CHK_RESTAGE_HELD_FOR_NEXT_START");
       end
+    end
+    if (recovery_control) begin
+      if (response_history_dirty || legal_r_offers == prior_legal_r ||
+          legal_b_offers == prior_legal_b) sb_error("CHK_RECOVERED_RESPONSE_CLASS");
+      $display("B3_RECOVERED_RESPONSE %s r=%0d b=%0d", d,
+               legal_r_offers - prior_legal_r, legal_b_offers - prior_legal_b);
     end
     if (kv.exists("tme_overlap")) check_tme();
     foreach (guard_q[i]) if (rd_mem(guard_q[i]) !== 64'h5A5A_5A5A_5A5A_5A5A)

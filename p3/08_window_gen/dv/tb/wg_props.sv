@@ -75,6 +75,9 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
       8, 9, 10: return randomized;
       27: return ENABLE_PINGPONG;
       32: return !ENABLE_PINGPONG;
+      // Gate B legal-response exclusion. Assertions 47 and 48 still run on all offers.
+      47, 48: return 0;
+      55, 56: return 1;
       default: return 1;
     endcase
   endfunction
