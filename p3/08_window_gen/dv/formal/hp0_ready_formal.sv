@@ -1,7 +1,8 @@
 module hp0_ready_formal #(
   parameter PIPE = 0,
   parameter TME = 0,
-  parameter RESET_INITIAL = 0
+  parameter RESET_INITIAL = 0,
+  parameter ABORT_ON_ISOLATE = 1
 ) (
   input wire clk, rstn, isolate, abort, recover,
   input wire arready, awready, wready, rvalid, bvalid,
@@ -97,7 +98,7 @@ module hp0_ready_formal #(
     always @(posedge clk) c_valid <= rstn && read_c;
 
     npu_axi_dma dma (
-      .clk_i(clk), .rst_ni(rstn), .abort_i(abort || isolate),
+      .clk_i(clk), .rst_ni(rstn), .abort_i(abort || (ABORT_ON_ISOLATE && isolate)),
       .isolation_ack_i(iso_ack), .recover_i(recover && iso_ack), .pipe_i(PIPE != 0),
       .cmd_valid_i(cmd_valid && !isolate), .cmd_write_i(cmd_write),
       .cmd_addr_i(cmd_addr), .cmd_bytes_i(cmd_bytes), .done_ready_i(1'b1),

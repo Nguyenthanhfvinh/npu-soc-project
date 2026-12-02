@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--path", choices=("serial", "pipe", "tme"))
     parser.add_argument("--witness", choices=("rvalid", "bvalid"),
                         help="search for a solicited response at the requested depth")
+    parser.add_argument("--independent-abort", action="store_true",
+                        help="do not drive abort from the isolation request")
     parser.add_argument("--pdr", action="store_true", help="try ABC PDR through AIGER")
     args = parser.parse_args()
     if args.pdr and (args.witness or args.induction or args.split):
@@ -51,9 +53,10 @@ def main():
             goal = (f"-set-at {args.depth} {args.witness} 1" if args.witness
                     else "-verify -prove-asserts")
             reset_initial = int(args.pdr)
+            abort_on_isolate = int(not args.independent_abort)
             frontend = (f"read_verilog -formal -sv -DSYNTHESIS {sources}; "
                         f"chparam -set PIPE {pipe} -set TME {tme} "
-                        f"-set RESET_INITIAL {reset_initial} hp0_ready_formal; "
+                        f"-set RESET_INITIAL {reset_initial} -set ABORT_ON_ISOLATE {abort_on_isolate} hp0_ready_formal; "
                         "prep -top hp0_ready_formal -flatten; async2sync; chformal -lower; memory_map; opt; ")
             if args.pdr:
                 script = frontend + (
