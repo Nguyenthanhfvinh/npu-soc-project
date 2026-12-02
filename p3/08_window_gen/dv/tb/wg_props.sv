@@ -51,6 +51,7 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
   input logic [63:0] a_data,
   input logic        a_ready, a_ready_bank, comp_start, comp_bank, comp_busy,
   // job context from the testbench
+  input logic        tme_owner, epoch_clear,
   input logic        ctx_active,      // between accepted START and terminal status
   input logic        ctx_reject,      // the active START is expected to be rejected
   input logic [63:0] ctx_a_lo, ctx_a_hi, ctx_b_lo, ctx_b_hi, ctx_c_lo, ctx_c_hi,
@@ -74,8 +75,6 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
       8, 9, 10: return randomized;
       27: return ENABLE_PINGPONG;
       32: return !ENABLE_PINGPONG;
-      // These channels may be ready continuously with a compliant peer.
-      35, 36, 37, 47, 48: return 0;
       default: return 1;
     endcase
   endfunction
@@ -106,7 +105,7 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
 
   logic [1:0] bank_ready = 2'b00;
   int unsigned words_since [2];
-  always @(posedge clk) if (!rstn) begin bank_ready <= 0; words_since[0] <= 0; words_since[1] <= 0; end
+  always @(posedge clk) if (!rstn || epoch_clear) begin bank_ready <= 0; words_since[0] <= 0; words_since[1] <= 0; end
     else begin
       if (a_we) words_since[a_bank] <= words_since[a_bank] + 1;
       if (a_ready) begin bank_ready[a_ready_bank] <= 1'b1; words_since[a_ready_bank] <= 0; end
@@ -169,11 +168,11 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
   `WG_P (22, P_AXLOCK_NORMAL, arvalid || awvalid, (!arvalid || !arlock) && (!awvalid || !awlock))
   // AR offered during a job -> the burst lies entirely inside the A source/legacy span or the
   // B span (WG-F-01 reserved source, WG-V-01 containment).
-  `WG_P (23, P_AR_IN_SPAN, arvalid && ctx_active && !ctx_reject,
+  `WG_P (23, P_AR_IN_SPAN, arvalid && ctx_active && !ctx_reject && !tme_owner,
          ar_in_a || ar_in_b)
   // AW offered during a job -> the burst lies inside the selected C span (WG-F-02: expanded A
   // is never written to DDR).
-  `WG_P (24, P_AW_IN_C, awvalid && ctx_active && !ctx_reject,
+  `WG_P (24, P_AW_IN_C, awvalid && ctx_active && !ctx_reject && !tme_owner,
          aw_in_c)
   // START expected to be rejected -> no physical transaction is offered (WG-V-01/02).
   `WG_P (25, P_REJECT_NO_AXI, ctx_reject, !arvalid && !awvalid && !wvalid)

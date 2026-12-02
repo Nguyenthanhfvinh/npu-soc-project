@@ -68,7 +68,24 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_a_ready_bank,
   output logic        obs_comp_start,    // COMPUTE launch
   output logic        obs_comp_bank,     // A bank read by that launch
-  output logic        obs_comp_busy      // compute is reading obs_comp_bank
+  output logic        obs_comp_busy,     // compute is reading obs_comp_bank
+  output logic        obs_b_we,
+  output logic        obs_b_bank,
+  output logic [1:0]  obs_b_valid,
+  output logic [31:0] obs_chunk,
+  output logic        obs_epoch_clear,
+  output logic        obs_epoch_dirty,
+  output logic        obs_abort,
+  output logic        obs_hold,
+  output logic        obs_tme_owner,
+  output logic        obs_row_offer,
+  output logic        obs_row_pending,
+  output logic        obs_gather_second,
+  output logic        obs_collect,
+  output logic        obs_buffer_drain,
+  output logic        obs_validate,
+  output logic [64:0] obs_a_end,
+  output logic        obs_job_start
 );
   zedboard_npu_subsys u_subsys (
     .aclk(aclk),
@@ -160,6 +177,30 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   assign obs_comp_busy = u_subsys.u_npu_wrapper.core.mon_comp_active_o;
   assign obs_comp_bank = obs_comp_start ? u_subsys.u_npu_wrapper.core.start_bank :
                                           u_subsys.u_npu_wrapper.core.rd_bank;
+
+  assign obs_b_we = u_subsys.u_npu_wrapper.core.b_ram_we;
+  assign obs_b_bank = u_subsys.u_npu_wrapper.core.wr_bank;
+  assign obs_b_valid = u_subsys.u_npu_wrapper.core.b_valid_q;
+  assign obs_chunk = u_subsys.u_npu_wrapper.core.mon_chunk_o;
+  assign obs_epoch_clear = u_subsys.u_npu_wrapper.core.csr_start || u_subsys.u_npu_wrapper.core.reset_ack || u_subsys.u_npu_wrapper.core.recovery_ack_o;
+  assign obs_epoch_dirty = (|u_subsys.u_npu_wrapper.core.u_window_gen.slot_valid_q) ||
+                          (|u_subsys.u_npu_wrapper.core.u_window_gen.slot_tag_q[0]) || (|u_subsys.u_npu_wrapper.core.u_window_gen.slot_tag_q[1]) ||
+                          (|u_subsys.u_npu_wrapper.core.u_window_gen.slot_tag_q[2]) || (|u_subsys.u_npu_wrapper.core.u_window_gen.slot_tag_q[3]) ||
+                          (|u_subsys.u_npu_wrapper.core.u_window_gen.buf_wr_q) || (|u_subsys.u_npu_wrapper.core.u_window_gen.buf_rd_q) ||
+                          (|u_subsys.u_npu_wrapper.core.u_window_gen.partial_word_q) || u_subsys.u_npu_wrapper.core.u_window_gen.s1_valid_q ||
+                          u_subsys.u_npu_wrapper.core.u_window_gen.fast_beat_v_q || (|u_subsys.u_npu_wrapper.core.a_valid_q) || (|u_subsys.u_npu_wrapper.core.b_valid_q);
+  assign obs_abort = u_subsys.u_npu_wrapper.core.abort_req;
+  assign obs_hold = u_subsys.u_npu_wrapper.core.mon_fault_hold_o;
+  assign obs_tme_owner = u_subsys.tm_owner_q;
+  assign obs_row_offer = u_subsys.u_npu_wrapper.core.mon_wg_row_dma_o && u_subsys.npu_arvalid;
+  assign obs_row_pending = u_subsys.u_npu_wrapper.core.mon_wg_row_dma_o && u_subsys.u_npu_wrapper.core.ar_owned;
+  assign obs_gather_second = u_subsys.u_npu_wrapper.core.u_window_gen.s1_valid_q && u_subsys.u_npu_wrapper.core.u_window_gen.s1_pass1_q;
+  assign obs_collect = u_subsys.u_npu_wrapper.core.col_we;
+
+  assign obs_buffer_drain = u_subsys.u_npu_wrapper.core.u_window_gen.buf_rd_q != u_subsys.u_npu_wrapper.core.u_window_gen.buf_wr_q && !u_subsys.u_npu_wrapper.core.ar_owned;
+  assign obs_validate = u_subsys.u_npu_wrapper.core.csr.phase_q == u_subsys.u_npu_wrapper.core.csr.VAL2;
+  assign obs_a_end = u_subsys.u_npu_wrapper.core.csr.a_sum_v2_q;
+  assign obs_job_start = u_subsys.u_npu_wrapper.core.mon_job_start_o;
 
 `ifdef VERILATOR
   initial begin

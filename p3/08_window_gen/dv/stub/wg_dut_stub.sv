@@ -76,7 +76,24 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_a_ready_bank,
   output logic        obs_comp_start,    // COMPUTE launch
   output logic        obs_comp_bank,     // A bank read by that launch
-  output logic        obs_comp_busy      // compute is reading obs_comp_bank
+  output logic        obs_comp_busy,     // compute is reading obs_comp_bank
+  output logic        obs_b_we,
+  output logic        obs_b_bank,
+  output logic [1:0]  obs_b_valid,
+  output logic [31:0] obs_chunk,
+  output logic        obs_epoch_clear,
+  output logic        obs_epoch_dirty,
+  output logic        obs_abort,
+  output logic        obs_hold,
+  output logic        obs_tme_owner,
+  output logic        obs_row_offer,
+  output logic        obs_row_pending,
+  output logic        obs_gather_second,
+  output logic        obs_collect,
+  output logic        obs_buffer_drain,
+  output logic        obs_validate,
+  output logic [64:0] obs_a_end,
+  output logic        obs_job_start
 );
   // ---- AXI4-Lite: accept everything, answer OKAY / zero (STUB) ----
   logic aw_got, w_got;
@@ -112,6 +129,25 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   assign irq_o = 1'b0;
   assign {obs_a_we, obs_a_bank, obs_a_addr, obs_a_data, obs_a_ready, obs_a_ready_bank} = '0;
   assign {obs_comp_start, obs_comp_bank, obs_comp_busy} = '0;
+  assign obs_b_we = '0;
+  assign obs_b_bank = '0;
+  assign obs_b_valid = '0;
+  assign obs_chunk = '0;
+  assign obs_epoch_clear = '0;
+  assign obs_epoch_dirty = '0;
+  assign obs_abort = '0;
+  assign obs_hold = '0;
+  assign obs_tme_owner = '0;
+  assign obs_row_offer = '0;
+  assign obs_row_pending = '0;
+  assign obs_gather_second = '0;
+  assign obs_collect = '0;
+
+  assign obs_buffer_drain = '0;
+  assign obs_validate = '0;
+  assign obs_a_end = '0;
+  assign obs_job_start = '0;
+
   wire unused_stub = &{1'b0, m_bid, m_bresp, m_bvalid, m_rid, m_rdata, m_rresp, m_rlast, m_rvalid,
                        s_axil_awaddr, s_axil_wdata, s_axil_wstrb, s_axil_araddr, ENABLE_PINGPONG};
 endmodule

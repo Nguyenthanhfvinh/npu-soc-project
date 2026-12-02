@@ -14,13 +14,14 @@ Each job lists the bins it can witness in the generated `job.txt` and `manifest.
 | Core error and geometry reason | Both campaigns have 26 rejected descriptors spanning codes 1/2/3/4/9 and reasons 0/1/2/3. `e_empty_and_rowcap`, `e_rowcap_and_mismatch` and `e_misalign_and_geom` exercise precedence. A CSR pad bit encodes exactly 0 or 1, so unsupported software padding is outside the CSR-level state space. |
 | Epoch, busy and abort | `pat_a/pat_a_inv` reuse addresses with complemented input. `abort_mid/after_abort` stop and restart at the same addresses. `restage_busy` exercises geometry staging with the active descriptor and busy START rejection. |
 
-The random matrix uses independent xorshift streams for ARREADY, gaps before RVALID, AWREADY, WREADY, delays before BVALID and Lite driver delays. Replay uses ideal mode with seed 1, and randomized mode with seeds 1, 2 and 3, per simulator and bank mode. For standalone stub sanity, these switches exercise harness paths only. The stub makes no HP0 requests.
+The random matrix uses independent xorshift streams for ARREADY, gaps before RVALID, AWREADY, WREADY, delays before BVALID and Lite driver delays. Qualification replays ideal and randomized mode with seeds 1, 2 and 3 per simulator and bank mode. For standalone stub sanity, these switches exercise harness paths only. The stub makes no HP0 requests.
 
 | Dynamic signal or property family | Expected integrated witness |
 |---|---|
 | HP0 AR/AW/W held under backpressure | Random transport, large row and raw C jobs. The dynamic counters record actual stalled offers. Ideal AR/AW/W stalls are observed when present, with randomized runs supplying required closure. |
-| Lite B/R held under backpressure | Directed CSR accesses with delayed BREADY/RREADY. The driver supplies at least a falling edge of separation and randomized extra delay. |
-| Lite AW/W/AR and HP0 R/B held under backpressure | These properties check every observed stall. The compliant peer can be continuously ready, so the checker excludes them from the current per-run missing count. Targeted qualification of these antecedents stays open. |
+| Lite B/R held under backpressure | The directed sequence samples VALID while READY is low, then holds back acceptance while it offers a second request. |
+| Lite AW/W/AR held under backpressure | A second legal write or read is offered while the bridge holds the first response. The request remains stable until accepted. |
+| HP0 R/B held under backpressure | Both antecedents remain mandatory in R2. The controlled fault campaign can exercise read stalls during protocol failure. The lead must decide whether to exclude the normal legal-response cases based on the structure and evidence in the R2 report. |
 | AR lengths and boundary | W=8/Cin=1 gives a 1-beat row. `addr_pages` gives long 16-beat bursts and a page-ending burst. |
 | Multiple outstanding and R gaps | `addr_pages` uses DMA_PIPE and 1,024-byte rows. Delaying R can accumulate read credits with sufficient pressure. Maximum outstanding is a measured runtime cover item. Serial transport excludes multiple outstanding. |
 | Two-bank overlap | Non-final multi-chunk `cin057` or a similar wide-K job may commit to the alternate bank while compute is busy. Single-bank mode excludes this overlap. |

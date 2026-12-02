@@ -13,8 +13,10 @@ from run_subsystem import QUESTA_ERROR
 sys.path.insert(0, str(run_dv.DV / "oracle"))
 import wg_oracle as oracle
 
+SUPPLEMENTAL = ("mixed_address", "single_address", "compat", "faults", "resets", "tme")
 
-def supplemental(build, campaign):
+
+def supplemental(build, campaign, pp=1):
     aperture = dict(h=4, w=8, cin=3, pad=1, n=8)
     offsets = dict(a=oracle.A_DEF, b=oracle.B_DEF, c=oracle.C_DEF)
     mixed = [
@@ -45,7 +47,20 @@ def supplemental(build, campaign):
                    stage_geom=None if wg else 0)
         for wg, vgu, trim, pipe in itertools.product((0, 1), repeat=4)
     ]
-    jobs = {"mixed_address": mixed, "single_address": single, "compat": compat}[campaign]
+    stress_shape = dict(h=8, w=11, cin=13, pad=1, n=16)
+    faults = [oracle.Job(name=f"fault_{kind}", **stress_shape, fault_mode=i)
+              for i, kind in enumerate(("rid", "early", "late", "rresp", "bresp", "early_with_drain"), 1)]
+    resets = [oracle.Job(name=f"reset_{kind}", **stress_shape, reset_phase=i)
+              for i, kind in enumerate(("ar_stall", "r_middle", "rlast", "gather_second",
+                                        "bank0", "bank1", "collect", "b_pending", "command_drain"), 1)]
+    if not pp:
+        resets = [job for job in resets if job.reset_phase != 6]
+    recovery = oracle.Job(name="successor", **stress_shape, seed=20261203)
+    faults = [job for fault in faults for job in
+              (fault, oracle.Job(name=f"after_{fault.name}", **stress_shape, seed=recovery.seed))]
+    jobs = {"mixed_address": mixed, "single_address": single, "compat": compat,
+            "faults": faults, "resets": [*resets, recovery],
+            "tme": [oracle.Job(name="wg_tme", **stress_shape, tme_overlap=1, dma_pipe=1)]}[campaign]
     directory = build / campaign
     directory.mkdir(parents=True, exist_ok=True)
     shared = {"index": {}}
@@ -59,11 +74,13 @@ def supplemental(build, campaign):
         json.dumps(records, indent=2) + "\n", encoding="utf-8")
 
 
-def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=90):
+def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=90, tag=None):
     lib = build / (f"questa_pp{pp}" if sim == "questa" else f"vl_pp{pp}")
     stem = f"replay_{sim}_{campaign}_pp{pp}_s{seed}_bp{bp}"
     if case:
         stem += f"_{case}"
+    if tag:
+        stem += f"_{tag}"
     plus = [f"+VEC=../{campaign}", f"+SEED={seed}", f"+BP={bp}"]
     if case:
         plus.append(f"+ONLY_JOB={case}")
@@ -128,15 +145,15 @@ def main():
     parser.add_argument("--sim", required=True, choices=("questa", "verilator"))
     parser.add_argument("--pp", required=True, type=int, choices=(0, 1))
     parser.add_argument("--campaign", required=True,
-                        choices=("smoke", "full", "mixed_address", "single_address", "compat"))
+                        choices=("smoke", "full", *SUPPLEMENTAL))
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--bp", type=int, choices=(0, 1), default=1)
     parser.add_argument("--case")
     parser.add_argument("--trace", action="store_true")
     args = parser.parse_args()
     build = args.build_dir.resolve()
-    if args.campaign in ("mixed_address", "single_address", "compat"):
-        supplemental(build, args.campaign)
+    if args.campaign in SUPPLEMENTAL:
+        supplemental(build, args.campaign, args.pp)
     code, markers, log = replay(build, args.sim, args.pp, args.campaign, args.seed, args.bp,
                               args.case, args.trace)
     counters = run_dv.COUNTERS_RE.fullmatch(markers[0]) if len(markers) == 1 else None
@@ -145,7 +162,6 @@ def main():
     jobs, _, _, sva, _, hit, bins, seed, bp, pp = map(int, counters.groups())
     if (seed, bp, pp) != (args.seed, args.bp, args.pp) or sva:
         return 1
-    # Mixed address precedence is an observation for Gate 4.
     if args.campaign == "mixed_address":
         records = mixed_readbacks(build, log, args.case)
         if jobs != len(records):
@@ -153,8 +169,8 @@ def main():
         suffix = f"_{args.case}" if args.case else ""
         name = f"mixed_{args.sim}_pp{pp}_s{seed}_bp{bp}{suffix}.json"
         (build / name).write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
-        return 0
-    if args.campaign in ("single_address", "compat") and not args.case:
+        return int(not markers[0].startswith("B3_RESULT PASS "))
+    if args.campaign in SUPPLEMENTAL and not args.case:
         required = (build / args.campaign / "required_bins.txt").read_text(encoding="utf-8")
         manifest = json.loads((build / args.campaign / "manifest.json").read_text(encoding="utf-8"))
         if jobs != len(manifest) or not hit == bins == len(required.splitlines()):

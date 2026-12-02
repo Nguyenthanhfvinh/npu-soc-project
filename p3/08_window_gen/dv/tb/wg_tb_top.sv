@@ -53,6 +53,13 @@ module wg_tb_top;
   logic [5:0]  a_addr;
   logic [63:0] a_data;
 
+  wire obs_b_we, obs_b_bank, obs_epoch_clear, obs_epoch_dirty, obs_abort, obs_hold;
+  wire obs_tme_owner, obs_row_offer, obs_row_pending, obs_gather_second, obs_collect;
+  wire obs_buffer_drain, obs_validate, obs_job_start;
+  wire [64:0] obs_a_end;
+  wire [1:0] obs_b_valid;
+  wire [31:0] obs_chunk;
+
   wg_dut #(.ENABLE_PINGPONG(PP)) dut (
     .aclk(clk), .aresetn(rstn),
     .s_axil_awaddr(s_awaddr), .s_axil_awvalid(s_awvalid), .s_axil_awready(s_awready),
@@ -72,7 +79,24 @@ module wg_tb_top;
     .irq_o(irq),
     .obs_a_we(a_we), .obs_a_bank(a_bank), .obs_a_addr(a_addr), .obs_a_data(a_data),
     .obs_a_ready(a_ready), .obs_a_ready_bank(a_ready_bank),
-    .obs_comp_start(comp_start), .obs_comp_bank(comp_bank), .obs_comp_busy(comp_busy));
+    .obs_comp_start(comp_start), .obs_comp_bank(comp_bank), .obs_comp_busy(comp_busy),
+    .obs_b_we(obs_b_we),
+    .obs_b_bank(obs_b_bank),
+    .obs_b_valid(obs_b_valid),
+    .obs_chunk(obs_chunk),
+    .obs_epoch_clear(obs_epoch_clear),
+    .obs_epoch_dirty(obs_epoch_dirty),
+    .obs_abort(obs_abort),
+    .obs_hold(obs_hold),
+    .obs_tme_owner(obs_tme_owner),
+    .obs_row_offer(obs_row_offer),
+    .obs_row_pending(obs_row_pending),
+    .obs_gather_second(obs_gather_second),
+    .obs_collect(obs_collect),
+    .obs_buffer_drain(obs_buffer_drain),
+    .obs_validate(obs_validate),
+    .obs_a_end(obs_a_end),
+    .obs_job_start(obs_job_start));
 
   // ---------------------------------------------------------------- job context
   logic        ctx_active = 0, ctx_reject = 0;
@@ -95,7 +119,8 @@ module wg_tb_top;
     .bid(bid), .bresp(bresp), .rid(rid), .rdata(rdata), .rresp(rresp),
     .a_we(a_we), .a_bank(a_bank), .a_addr(a_addr), .a_data(a_data), .a_ready(a_ready),
     .a_ready_bank(a_ready_bank), .comp_start(comp_start), .comp_bank(comp_bank), .comp_busy(comp_busy),
-    .ctx_active(ctx_active), .ctx_reject(ctx_reject), .ctx_a_lo(ctx_a_lo), .ctx_a_hi(ctx_a_hi),
+    .ctx_active(ctx_active), .ctx_reject(ctx_reject),
+    .tme_owner(obs_tme_owner), .epoch_clear(obs_epoch_clear), .ctx_a_lo(ctx_a_lo), .ctx_a_hi(ctx_a_hi),
     .ctx_b_lo(ctx_b_lo), .ctx_b_hi(ctx_b_hi), .ctx_c_lo(ctx_c_lo), .ctx_c_hi(ctx_c_hi),
     .csr_sample(csr_sample), .csr_expected(csr_expected), .csr_observed(csr_observed));
 
@@ -140,17 +165,28 @@ module wg_tb_top;
   typedef struct packed { logic [1:0] id; logic [31:0] addr; logic [7:0] len; } ar_t;
   ar_t rq [$];
   int unsigned rbeat = 0;
+  int unsigned fault_mode = 0, reset_phase = 0;
+  localparam logic [31:0] TME_SRC = 32'h10C0_0000, TME_DST = 32'h10C1_0000;
+  localparam int TME_BYTES = 4096;
+  int unsigned tm_wait_cycles = 0;
+  always @(posedge clk) if (rstn && ctx_active && obs_tme_owner && obs_row_offer)
+    tm_wait_cycles++;
+  bit r_injected = 0, b_injected = 0;
   always @(posedge clk) begin
     if (!rstn) begin
+      r_injected <= 0;
       arready <= 0; rvalid <= 0; rlast <= 0; rq.delete(); rbeat = 0; rd_out = 0;
     end else begin
+      if (fault_mode == 0) r_injected <= 0;
       rs_ar <= xs(rs_ar); rs_r <= xs(rs_r);
       if (arvalid && arready) begin
         rq.push_back('{id: arid, addr: araddr, len: arlen});
         rd_out++; if (rd_out > rd_out_max) rd_out_max = rd_out;
       end
       if (rvalid && rready) begin
-        if (rlast) begin void'(rq.pop_front()); rbeat = 0; rd_out--; end
+        if (rlast && !(fault_mode == 6 && rbeat < rq[0].len)) begin
+          void'(rq.pop_front()); rbeat = 0; rd_out--;
+        end
         else rbeat++;
         rvalid <= 1'b0;
       end
@@ -158,10 +194,19 @@ module wg_tb_top;
         rvalid <= 1'b1;
         rid    <= rq[0].id;
         rdata  <= rd_mem({32'd0, rq[0].addr} + 8*rbeat);
-        rlast  <= (rbeat == rq[0].len);
+        rlast  <= (rbeat >= rq[0].len);
         rresp  <= 2'b00;
+        if (!r_injected) begin
+          case (fault_mode)
+            1: begin rid <= 2'd1; r_injected <= 1; end
+            2, 6: if (rq[0].len != 0) begin rlast <= 1; r_injected <= 1; end
+            3: if (rbeat == rq[0].len) begin rlast <= 0; r_injected <= 1; end
+            4: begin rresp <= 2'b10; r_injected <= 1; end
+            default: begin end
+          endcase
+        end
       end
-      arready <= (rq.size() < 8) && (bp == 0 || rs_ar[1:0] != 2'd0);
+      arready <= (reset_phase != 1) && (rq.size() < 8) && (bp == 0 || rs_ar[1:0] != 2'd0);
     end
   end
 
@@ -170,7 +215,10 @@ module wg_tb_top;
     longint unsigned a, e;
     a = {32'd0, araddr}; e = a + 8*(arlen + 1);
     ar_cnt++;
-    if (ctx_reject) sb_error($sformatf("AR 0x%08x on a rejected START", araddr));
+    if (obs_tme_owner) begin
+      if (a < TME_SRC || e > TME_SRC + TME_BYTES)
+        sb_error("CHK_TME_READ_OWNER");
+    end else if (ctx_reject) sb_error($sformatf("AR 0x%08x on a rejected START", araddr));
     else if (!ctx_active && !after_abort) sb_error($sformatf("AR 0x%08x outside a job", araddr));
     else if (job_wg && a >= j_a_base && e <= j_a_base + j_a_span) begin
       if (a + 8 < last_src_ar)
@@ -192,12 +240,17 @@ module wg_tb_top;
   assign wready = (wq_n > 0) && (bp == 0 || rs_w[1:0] != 2'd0);
   always @(posedge clk) begin
     if (!rstn) begin
+      b_injected <= 0;
       awready <= 0; bvalid <= 0; wq.delete(); bq.delete(); wq_n = 0; wbeat = 0;
     end else begin
+      if (fault_mode == 0) b_injected <= 0;
       rs_aw <= xs(rs_aw); rs_w <= xs(rs_w); rs_b <= xs(rs_b);
       if (awvalid && awready) begin
         wq.push_back('{id: awid, addr: awaddr, len: awlen}); aw_cnt++;
-        if (ctx_reject) sb_error($sformatf("AW 0x%08x on a rejected START", awaddr));
+        if (obs_tme_owner) begin
+          if (awaddr < TME_DST || awaddr + 8*(awlen + 1) > TME_DST + TME_BYTES)
+            sb_error("CHK_TME_WRITE_OWNER");
+        end else if (ctx_reject) sb_error($sformatf("AW 0x%08x on a rejected START", awaddr));
         else if ({32'd0, awaddr} < j_c_base ||
                  {32'd0, awaddr} + 8*(awlen + 1) > j_c_base + j_c_span)
           sb_error($sformatf("AW 0x%08x len %0d outside the C span", awaddr, awlen));
@@ -207,7 +260,7 @@ module wg_tb_top;
         logic [63:0] old;
         wa = {32'd0, wq[0].addr} + 8*wbeat;
         old = rd_mem(wa);
-        for (int b = 0; b < 8; b++) if (wstrb[b]) begin old[8*b +: 8] = wdata[8*b +: 8]; c_wr_bytes++; end
+        for (int b = 0; b < 8; b++) if (wstrb[b]) begin old[8*b +: 8] = wdata[8*b +: 8]; if (!obs_tme_owner) c_wr_bytes++; end
         mem[wa] = old;
         if (wlast != (wbeat == wq[0].len)) sb_error($sformatf("WLAST mismatch at beat %0d", wbeat));
         if (wlast || wbeat == wq[0].len) begin
@@ -217,6 +270,10 @@ module wg_tb_top;
       if (bvalid && bready) begin bvalid <= 1'b0; void'(bq.pop_front()); end
       if ((!bvalid || bready) && bq.size() > 0 && (bp == 0 || rs_b[1:0] != 2'd0)) begin
         bvalid <= 1'b1; bid <= bq[0]; bresp <= 2'b00;
+        if (fault_mode == 5 && !b_injected) begin
+          bresp <= 2'b10;
+          b_injected <= 1;
+        end
       end
       awready <= (wq.size() < 4) && (bp == 0 || rs_aw[1:0] != 2'd0);
       wq_n = wq.size();
@@ -250,6 +307,64 @@ module wg_tb_top;
       if (t[31]) cov_dyn["dyn_straddle_commit"]++;
       a_idx++;
     end
+  end
+
+  // WG-A-03/04: score publication against accepted words and the descriptor K.
+  // WG-R-02: after a job start or recovery acknowledgement, no epoch state is valid.
+  int unsigned a_stage_words[2], b_stage_words[2];
+  bit [1:0] a_published = 0, b_published = 0, b_valid_prev = 0;
+  bit clear_pending = 0;
+  int unsigned expected_k = 0;
+  bit trim_enabled = 0;
+  bit check_a_end = 0;
+  bit validated = 0;
+  always @(posedge clk) begin
+    if (!rstn || !ctx_active) validated = 0;
+    if (rstn && ctx_active && job_wg) begin
+      if (obs_validate) begin
+        validated = 1;
+        if (check_a_end && obs_a_end !== ({1'b0, j_a_base} + {1'b0, j_a_span} - 65'd1))
+          sb_error("CHK_ROUNDED_A_END: validator omitted part of the rounded source span");
+      end
+      if (obs_job_start && (ctx_reject || !validated))
+        sb_error("CHK_VALIDATE_BEFORE_DMA: job launched before successful validation");
+    end
+  end
+  always @(posedge clk) begin
+    if (clear_pending && obs_epoch_dirty)
+      sb_error("CHK_EPOCH_CLEAR: old row, partial word or scratch readiness");
+    clear_pending = !rstn || obs_epoch_clear;
+    if (!rstn || !ctx_active || obs_epoch_clear || obs_abort) begin
+      a_stage_words[0] = 0; a_stage_words[1] = 0;
+      b_stage_words[0] = 0; b_stage_words[1] = 0;
+      a_published = 0; b_published = 0;
+    end else if (job_wg) begin
+      int unsigned remaining, vk;
+      remaining = expected_k - 64*obs_chunk;
+      vk = remaining > 64 ? 64 : remaining;
+      if (a_we) a_stage_words[a_bank]++;
+      if (obs_b_we) b_stage_words[obs_b_bank]++;
+      if (a_ready) begin
+        if (a_stage_words[a_ready_bank] != vk)
+          sb_error($sformatf("CHK_A_READY_VK: bank %0d committed %0d of %0d words",
+                            a_ready_bank, a_stage_words[a_ready_bank], vk));
+        a_published[a_ready_bank] = 1;
+      end
+      for (int bank = 0; bank < 2; bank++) begin
+        if (obs_b_valid[bank] && !b_valid_prev[bank]) begin
+          if (b_stage_words[bank] != (trim_enabled ? vk : 64))
+            sb_error("CHK_B_READY_VK: B published before the expected transfer completed");
+          b_published[bank] = 1;
+        end
+      end
+      if (comp_start) begin
+        if (!a_published[comp_bank] || !b_published[comp_bank])
+          sb_error("CHK_LAUNCH_READY: operands not published for the compute bank");
+        a_published[comp_bank] = 0; b_published[comp_bank] = 0;
+        a_stage_words[comp_bank] = 0; b_stage_words[comp_bank] = 0;
+      end
+    end
+    b_valid_prev = obs_b_valid;
   end
 
   // ---------------------------------------------------------------- dynamic coverage
@@ -349,6 +464,66 @@ module wg_tb_top;
     csr_sample = 1;
     @(negedge clk);
     csr_sample = 0;
+  endtask
+
+  // A3.2.2 and B1.1: hold each response, and offer the next request during that hold.
+  task automatic lite_stalls();
+    @(negedge clk);
+    s_araddr = X_CAP;
+    s_arvalid = 1;
+    do @(posedge clk); while (!s_arready);
+    @(negedge clk);
+    s_arvalid = 0;
+    do @(posedge clk); while (!s_rvalid);
+    @(negedge clk);
+    s_araddr = X_STS;
+    s_arvalid = 1;
+    repeat (2) @(negedge clk);
+    s_rready = 1;
+    @(posedge clk);
+    if (!s_rvalid || s_rresp != 0 || s_rdata != 1) sb_error("CHK_LITE_STALL first read");
+    do @(posedge clk); while (!s_arready);
+    @(negedge clk);
+    s_arvalid = 0;
+    do @(posedge clk); while (!s_rvalid);
+    if (s_rresp != 0 || s_rdata != 0) sb_error("CHK_LITE_STALL second read");
+    @(negedge clk);
+    s_rready = 0;
+
+    for (int request = 0; request < 2; request++) begin
+      bit aw_done, w_done;
+      s_awaddr = X_GEOM;
+      s_wdata = 32'(request);
+      s_wstrb = 4'hf;
+      s_awvalid = 1;
+      s_wvalid = 1;
+      if (request == 1) begin
+        repeat (2) @(negedge clk);
+        s_bready = 1;
+        @(posedge clk);
+        if (!s_bvalid || s_bresp != 0) sb_error("CHK_LITE_STALL first write");
+      end
+      aw_done = 0;
+      w_done = 0;
+      do begin
+        @(posedge clk);
+        aw_done |= s_awvalid && s_awready;
+        w_done |= s_wvalid && s_wready;
+        @(negedge clk);
+        s_bready = 0;
+        s_awvalid = !aw_done;
+        s_wvalid = !w_done;
+      end while (!aw_done || !w_done);
+      do @(posedge clk); while (!s_bvalid);
+      @(negedge clk);
+    end
+    s_bready = 1;
+    @(posedge clk);
+    if (!s_bvalid || s_bresp != 0) sb_error("CHK_LITE_STALL second write");
+    @(negedge clk);
+    s_bready = 0;
+    expect_rd(X_GEOM, 32'h1, "CHK_LITE_STALL scratch register");
+    csr_wr(X_GEOM, 32'h0);
   endtask
 
   // ---------------------------------------------------------------- CSR checks (WG-I-01, WG-C-01)
@@ -458,6 +633,96 @@ module wg_tb_top;
     if (exp_tag.size() != kv["exp_awords"]) $fatal(1, "vector inconsistency in %s", d);
   endtask
 
+  // WG-R-01: use externally observable handshakes and bound stage qualifiers.
+  function automatic bit reset_witness(input int phase);
+    case (phase)
+      1: return obs_row_offer && !arready;
+      2: return obs_row_pending && rvalid && rready && rbeat > 0 && !rlast;
+      3: return obs_row_pending && rvalid && rready && rlast;
+      4: return obs_gather_second;
+      5: return comp_busy && !comp_bank;
+      6: return comp_busy && comp_bank;
+      7: return obs_collect;
+      8: return bvalid && bq.size() == 1 && c_wr_bytes == kv["exp_c_bytes"];
+      9: return obs_buffer_drain;
+      default: return 0;
+    endcase
+  endfunction
+
+  task automatic fault_disposition();
+    logic [31:0] st, ec, irqs, iso;
+    bit malformed;
+    malformed = fault_mode <= 3 || fault_mode == 6;
+    if (!(r_injected || b_injected)) sb_error("CHK_FAULT_NOT_INJECTED");
+    csr_rd(R_STATUS, st);
+    csr_rd(R_ERR, ec);
+    csr_rd(R_IRQ_ST, irqs);
+    if (irqs[0]) sb_error("CHK_FAULT_NO_DONE");
+    if (malformed) begin
+      if (st != 9 || !obs_hold)
+        sb_error($sformatf("CHK_PROTOCOL_HOLD: status=%0d hold=%b error=%0d", st, obs_hold, ec));
+      csr_wr(R_CONTROL, 32'd2);
+      expect_rd(R_STATUS, 32'd9, "CHK_HOLD_BLOCKS_SOFT_RESET");
+      csr_wr(16'h1000, 32'd1);
+      for (int poll = 0; poll < 32; poll++) begin
+        csr_rd(16'h1004, iso);
+        if (iso[1]) break;
+      end
+      if (!iso[1]) sb_error("CHK_HOLD_ISOLATION_ACK");
+      csr_wr(16'h1000, 32'd2);
+      csr_rd(16'h1004, iso);
+      if (!iso[2]) sb_error("CHK_HOLD_RECOVER_ACK");
+      csr_wr(16'h1000, 32'd4);
+      expect_rd(R_STATUS, ST_IDLE, "CHK_HOLD_RECOVER_IDLE");
+      csr_rd(R_STATUS, st);
+      if (st != ST_IDLE) begin
+        // Contain a failed recovery before starting the next independent case.
+        $display("B3_FAULT_RECOVERY_FALLBACK hard_reset");
+        @(negedge clk);
+        rstn = 0;
+        repeat (4) @(negedge clk);
+        rstn = 1;
+      end
+    end else begin
+      if (st != ST_ERROR || !irqs[1] || ec != (fault_mode == 4 ? 5 : 6))
+        sb_error($sformatf("CHK_RESPONSE_ERROR: status=%0d error=%0d irq=%0d", st, ec, irqs));
+      csr_wr(R_IRQ_ST, 32'h3);
+      csr_wr(R_CONTROL, 32'd2);
+      expect_rd(R_STATUS, ST_IDLE, "CHK_ERROR_RECOVER_IDLE");
+    end
+  endtask
+
+  // WG-F-02: an independently scored TME copy competes with WG for the same AXI port.
+  task automatic stage_tme();
+    for (int i = 0; i < TME_BYTES; i += 8) begin
+      mem[TME_SRC + i] = 64'h1234_5A9B_6CCF_E18D ^ 64'(i);
+      mem[TME_DST + i] = '0;
+    end
+    csr_wr(16'h2120, TME_SRC); csr_wr(16'h2124, TME_BYTES);
+    csr_wr(16'h2150, TME_DST); csr_wr(16'h2154, TME_BYTES);
+    for (int dim = 0; dim < 4; dim++) begin
+      csr_wr(16'h2128 + 16'(8*dim), 1);
+      csr_wr(16'h212C + 16'(8*dim), 0);
+      csr_wr(16'h2158 + 16'(8*dim), 1);
+      csr_wr(16'h215C + 16'(8*dim), 0);
+    end
+    tm_wait_cycles = 0;
+  endtask
+
+  task automatic check_tme();
+    logic [31:0] st;
+    for (int poll = 0; poll < 4096; poll++) begin
+      csr_rd(16'h2108, st);
+      if (!st[0]) break;
+    end
+    if (st[15:0] != 16'h0002 || tm_wait_cycles == 0)
+      sb_error($sformatf("CHK_TME_OVERLAP status=%h WG wait=%0d", st, tm_wait_cycles));
+    for (int i = 0; i < TME_BYTES; i += 8)
+      if (rd_mem(TME_DST+i) !== rd_mem(TME_SRC+i)) sb_error("CHK_TME_COPY");
+    $display("B3_TME_WAIT %0d", tm_wait_cycles);
+    csr_wr(16'h2108, 2);
+  endtask
+
   // ---------------------------------------------------------------- one job
   task automatic run_job(input string d, input int idx);
     logic [31:0] st, ec, rs, act_idx, act_cnt, irqs, rd;
@@ -467,7 +732,12 @@ module wg_tb_top;
     load_job(d);
     job_err = 0; jobs_run++;
     reject = kv["exp_err"] != 0;
+    fault_mode = kv.exists("fault_mode") ? int'(kv["fault_mode"]) : 0;
+    reset_phase = kv.exists("reset_phase") ? int'(kv["reset_phase"]) : 0;
     job_wg = kv["wg_en"];
+    expected_k = kv["k"];
+    trim_enabled = kv["trim_k"] != 0;
+    check_a_end = kv["exp_err"] != 1 && kv["a_span"] != 0;
     j_a_base = kv["a_base"]; j_a_span = kv["a_span"]; j_b_base = kv["b_base"]; j_b_span = kv["b_span"];
     j_c_base = kv["c_base"]; j_c_span = kv["c_span"];
     a_idx = 0; a_extra = 0; legacy_a_words = 0; b_bytes = 0; leg_a_bytes = 0; src_bytes = 0;
@@ -494,12 +764,25 @@ module wg_tb_top;
     ctx_a_lo = kv["a_base"]; ctx_a_hi = kv["a_base"] + kv["a_span"] - 1;
     ctx_b_lo = kv["b_base"]; ctx_b_hi = kv["b_base"] + kv["b_span"] - 1;
     ctx_c_lo = kv["c_base"]; ctx_c_hi = kv["c_base"] + kv["c_span"] - 1;
+    if (kv.exists("tme_overlap")) stage_tme();
     ctx_reject = reject; ctx_active = 1; sb_on = 1;
     csr_wr(R_CONTROL, 32'h1);                                  // START
+    if (kv.exists("tme_overlap")) csr_wr(16'h2104, 1);
     tmo = 200000 + 20*(kv["exp_awords"] + kv["exp_b_bytes"]/8 + kv["exp_c_bytes"]/8 +
                        kv["exp_a_legacy_bytes"]/8 + kv["exp_src_bytes"]/8);
     t0 = cyc; aborted = 0; restaged = 0;
-    while (!irq && (cyc - t0) < tmo) begin
+    while (!irq && (fault_mode == 0 || !obs_hold) && (cyc - t0) < tmo) begin
+      @(negedge clk);
+      if (!aborted && reset_witness(reset_phase)) begin
+        $display("B3_RESET_PHASE %0d cycle=%0d", reset_phase, cyc);
+        aborted = 1;
+        rstn = 0;
+        sb_on = 0;
+        repeat (4) @(negedge clk);
+        rstn = 1;
+        reset_phase = 0;
+        break;
+      end
       @(posedge clk);
       if (!aborted && kv["abort_after"] != 0 && a_idx >= kv["abort_after"]) begin
         aborted = 1;
@@ -516,7 +799,18 @@ module wg_tb_top;
         if (rd == 0) sb_error("CHK_BUSY_START_REJECT: REJECT_STATUS stayed 0 after a busy START");
       end
     end
-    if (aborted) begin
+    if (fault_mode != 0) begin
+      fault_disposition();
+      ctx_active = 0;
+      sb_on = 0;
+      fault_mode = 0;
+      repeat (4) @(posedge clk);
+    end else if (reset_phase != 0 && !aborted) begin
+      sb_error("CHK_RESET_PHASE_UNREACHED");
+      reset_phase = 0;
+      ctx_active = 0;
+      sb_on = 0;
+    end else if (aborted) begin
       // WG-R-01: drain, no DONE, quiescent IDLE, then no further commits or requests
       t0 = cyc;
       do begin csr_rd(R_STATUS, st); end while (st != ST_IDLE && (cyc - t0) < 20000);
@@ -601,6 +895,7 @@ module wg_tb_top;
         if (restaged) expect_rd(X_GEOM, 32'h0001_0101, "CHK_RESTAGE_HELD_FOR_NEXT_START");
       end
     end
+    if (kv.exists("tme_overlap")) check_tme();
     foreach (guard_q[i]) if (rd_mem(guard_q[i]) !== 64'h5A5A_5A5A_5A5A_5A5A)
       sb_error($sformatf("CHK_GUARD: guard word 0x%0x overwritten", guard_q[i]));
     guard_q.delete();
@@ -629,6 +924,9 @@ module wg_tb_top;
     rstn = 1;
     repeat (20) @(posedge clk);
     csr_checks();
+    if ($test$plusargs("REQUIRE_COV") || $test$plusargs("LITE_STALLS")) begin
+      lite_stalls();
+    end
     fd = open_r({vec, "/campaign.txt"});
     idx = 0;
     while ($fscanf(fd, "%s\n", name) == 1) begin

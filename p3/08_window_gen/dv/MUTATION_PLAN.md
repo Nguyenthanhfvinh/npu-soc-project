@@ -26,3 +26,18 @@ Run the unmodified DUT first. Bind the same compiled observation contract and us
 | M20 | Issue DONE before the final successful B response | Delayed final B and an explicit terminal-response causality property. The latter is pending. WG-A-04. |
 
 Part 1 runs only the deliberately inert compile stub. Part 2 must run the real baseline and mutation sweep with evidence under both supported simulator modes, report killed, survived, equivalent and unresolved counts and list the score per requirement. The project requires human-reviewed SVA, real simulation results and at least 85% Yosys mutation score per signed-off requirement.
+
+## Part 2 R2 variants
+
+The source-level runner lists each distinct edit, frozen witness and accepted diagnostic. M09,
+M09B and M09L respectively perturb A publication, B publication and the controller's B wait.
+M10, M10P and M10F perturb row tags, the partial word and buffered-beat state. M17, M17G and
+M17D test the rounded source endpoint, geometry reason priority and premature launch.
+M21 through M33 add lane rotation, tap-axis, capacity, scratch address, legacy mux, trim,
+action count, staged geometry, busy START, abort, publication and traffic variants.
+The R2 report distinguishes diagnostic rates from requirements approval.
+
+WG-S-01/02 and WG-P-01 entries in this runner exercise subsystem-facing contracts. Firmware
+publication barriers, layer selection, staging time and image-level performance require
+system evidence. The Yosys runner exports a deterministic leaf sample and first checks an
+unmutated netlist with the same observations. Sample results carry no requirement-level credit.
