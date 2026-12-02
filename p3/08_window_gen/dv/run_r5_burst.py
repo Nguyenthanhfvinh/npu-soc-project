@@ -59,7 +59,9 @@ def run(matrix, out):
                            b_stability=assertions,successors=len(successor))
     finally:
         run_dv.TB = original
-    return int(any(r["result"]!="PASS" for r in rows))
+    status = int(any(r["result"]!="PASS" for r in rows))
+    (out/"done.json").write_text(json.dumps({"exit": status})+"\n",encoding="utf-8")
+    return status
 
 
 if __name__ == "__main__":

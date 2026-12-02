@@ -290,6 +290,10 @@ def legacy(build, artifacts):
             for signal in remove:
                 text=re.sub(rf"assign {signal}\s*=.*?;",f"assign {signal} = 0;",text,flags=re.S)
             text=re.sub(r"(wire \[3:0\] row_valid\s*=).*?;",r"\1 0;",text,flags=re.S)
+            bindings = {"a_ram_we":"a_ram.we_i", "a_ram_waddr":"a_ram.waddr_i",
+                        "a_ram_wdata":"a_ram.wdata_i", "b_ram_we":"b_ram.we_i"}
+            for signal, port in bindings.items():
+                text=text.replace(".core."+signal, ".core."+port)
             adapter.write_text(text,encoding="utf-8")
         original=run_dv.TB
         try:

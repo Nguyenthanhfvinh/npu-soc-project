@@ -84,7 +84,12 @@ def run(matrix, out, vendor):
     try:
         run_dv.TB=[*original[:-1],top]
         files=subsystem.simulator_files("questa",1,subsystem.pinned_sources(),out)
-        compiled=run_dv.compile_questa(1,[str(vendor),*files],[],out)
+        shared = vendor.parents[2]/"sc_util_v1_0"/"hdl"
+        utility = shared/"sc_util_v1_0_vl_rfs.sv"
+        headers = shared/"verilog"
+        deps = [str(utility)] if utility.is_file() else []
+        compile_options = [f"+incdir+{headers}"] if headers.is_dir() else []
+        compiled=run_dv.compile_questa(1,[*deps,str(vendor),*files],compile_options,out)
     finally:
         run_dv.TB=original
     rows=[]
