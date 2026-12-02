@@ -108,7 +108,7 @@ MUTATIONS = {
                      "epoch", "CHK_EPOCH_CLEAR|CHK_A_DATA", ("WG-R-01", "WG-R-02")),
     "M10F": Mutation(WG, "buf_rd_q         <= 7'd0;\n   kh_q",
                      "buf_rd_q         <= buf_rd_q;\n   kh_q",
-                     "epoch", "CHK_EPOCH_CLEAR|CHK_A_DATA", ("WG-R-02",)),
+                     "epoch", "CHK_EPOCH_CLEAR|CHK_A_DATA|WG_buf_bound", ("WG-R-02",)),
     "M17G": Mutation(CSR, "if (wg_bad_geom_q)\n   wg_reason_w = 2'd1;",
                      "if (wg_bad_geom_q && !wg_bad_cap_q)\n   wg_reason_w = 2'd1;",
                      "e_empty_and_rowcap", "CHK_WG_REASON", ("WG-V-02",)),

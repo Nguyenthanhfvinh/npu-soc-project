@@ -28,7 +28,6 @@ The lead may propose a different option on any row. Record the row IDs, approval
 | 2026-12-01 | B-D1 to B-D10 | APPROVE recommended options | B2 implements them as specified in SPEC.md and ARCHITECTURE.md. B3 verifies them against VERIFICATION.md. | Vinh Thanh Nguyen — lead |
 | 2026-12-01 | B-D11 | APPROVE two-control criterion | Matched D2-off pair: traffic saving ≥900 KiB/image. Matched D2-on pair (shipping configuration): traffic saving ≥743 KiB/image at the specified shapes. All other approved gates (mean latency −15%, conv prep −70%, P95 ≤ control, identical logits and predictions on 1,000 images, 771 correct) are evaluated on the D2-on pair. | Vinh Thanh Nguyen — lead |
 | 2026-12-01 | B-D12 | APPROVE proposed ceilings | B-only over routed VGU: ≤ +3,000 LUT, +1,300 FF, +1 RAMB36, +2 DSP. 100 MHz, WNS ≥ 0, WHS ≥ 0, DRC = 0. | Vinh Thanh Nguyen — lead |
-
 | 2026-12-02 | WG-V-02 | APPROVE existing address precedence | Keep the validation order shared by `fd85deb` and `94e31ee`. Geometry precedes per-operand alignment then wrap in A, B, C order, followed by overlap and aperture. Mixed faults are scored against this order. | Vinh Thanh Nguyen - lead |
 
 Gate B authorizes B2 production RTL and B3 independent verification in simulation and synthesis. Board runs and JTAG loads remain deferred to the final bring-up and need separate authorization.
