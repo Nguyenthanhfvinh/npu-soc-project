@@ -23,6 +23,7 @@ def run(sim, build, sources, timeout):
     else:
         prefix = ["wsl", "--cd", wsl_path(build), "-e"]
         compile_cmd = [*prefix, "verilator", "--binary", "--timing", "--assert", "-j", "4",
+                       "-MAKEFLAGS", "OPT_FAST=-O0 OPT_SLOW=-O0",
                        "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint", "-Wno-style",
                        "--top-module", TOP, "-o", "subsys_tb", *map(wsl_path, sources)]
         sim_cmd = [*prefix, "timeout", f"{timeout}s", "./obj_dir/subsys_tb"]
