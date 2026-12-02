@@ -16,7 +16,7 @@ SHA-256 of UTF-8 text with LF line endings, or exact bytes for the workbook.
 | `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (`WG_B1_PROPOSAL`) | `e1e665ebd8875821601ff84d47aa9f98c80d9bfa118fc79bcf646b69b673177b` |
 | `p3/05_cifar10_vgu/SPEC.md` (requantization) | `e91adcc4a20c646729f29d62b32d2a2c2a93908e71a2de32b432d8a6ab6ed99f` |
 | `p3/08_window_gen/dv/COVERAGE.md` | `48b2b9385df6e109b10b94b3a5d02590df788670a5131cf8f0a3f743e1c80d46` |
-| `p3/08_window_gen/dv/RTM.md` | `66a97ee651ae050aeddcf07a5b6cab322762a08454589e83594d2dc4d759b7db` |
+| `p3/08_window_gen/dv/RTM.md` | `202cd1856d7fd23acb59ec00d64daef61a30e8990c068726547d40f2d3fc0495` |
 
 The protocol basis is the repository-pinned specification, ARM IHI 0022H (ID040120). See the [clause map](RTM.md). [AMBA AXI and ACE Protocol Specification](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/IHI0022H_amba_axi_protocol_spec.pdf)
 
@@ -45,3 +45,12 @@ The stimulus seed base is 20261201. Each job records its data seed and case para
 The Part 1 correction changed only the `b_after_suffix/ddr.txt` record in each campaign. The DDR image is decoded after emission and compared byte for byte against the compact or normalized A, Packed-B, and initial C payloads, including alignment tails. The [historical fixtures](oracle/history/93ba0b1/README.md) preserve the original failing DDR and hashes. Fixed MNIST C uses comparison against the paired legacy job. VGU C compares valid bytes against the requantization reference.
 
 The Part 2 R2 freeze adds defined coefficients for the two rejected VGU descriptors. The approved per-operand alignment/wrap priority is applied to the separately generated mixed-address vectors.
+
+
+## R5 directed fixture freeze
+
+The additional directed cases retain separate coverage from smoke and full. Their digest hashes an ordered-key JSON map of job names and final normalized text-file SHA-256 values, including the admission-only and invalid-coefficient overrides used by the simulator.
+
+| Campaign | Jobs | Vector aggregate SHA-256 |
+|---|---|---|
+| r5_directed | 42 | `6af5862668f0381eaf2155fa2ed5adc59b5eed015c8d55cef4f3242d233e262f` |

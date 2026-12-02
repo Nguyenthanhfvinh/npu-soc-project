@@ -2,6 +2,8 @@
 
 import argparse
 from dataclasses import replace
+import hashlib
+import itertools
 import json
 from pathlib import Path
 import re
@@ -67,12 +69,10 @@ def make_vectors(build):
                 span = getattr(job, f"{operand}_span")
                 base = ORACLE.APER_LAST + 1 - span + 8 * outside
                 add(replace(job, **{f"{operand}_base": base}), r5_span=1)
-    for mode in ("raw", "packed"):
-        for trim in (0, 1):
-            for wg in (0, 1):
-                add(ORACLE.Job(f"trace_{mode}_trim{trim}_wg{wg}", **SHAPE, wg_en=wg,
-                               stage_geom=None if wg else 0, vgu_en=mode == "packed",
-                               trim_k=trim, dma_pipe=trim))
+    for mode, trim, pipe, wg in itertools.product(("raw", "packed"), (0, 1), (0, 1), (0, 1)):
+        add(ORACLE.Job(f"trace_{mode}_trim{trim}_pipe{pipe}_wg{wg}", **SHAPE, wg_en=wg,
+                       stage_geom=None if wg else 0, vgu_en=mode == "packed",
+                       trim_k=trim, dma_pipe=pipe))
     for name,h,n in (("action_below",127,128), ("action_max",128,128), ("action_above",128,129)):
         # Admission probes stop after the first AR. Their data cannot reach compute.
         cap = ORACLE.Job(name,h,8,65,1,n,b_base=0x10200000,c_base=0x10E00000)
@@ -111,6 +111,15 @@ def make_vectors(build):
     names = [job.name for job, _ in jobs]
     (directory / "campaign.txt").write_text("\n".join(names)+"\n", encoding="utf-8")
     (directory / "required_bins.txt").write_text("\n".join(sorted(required))+"\n", encoding="utf-8")
+    per_job = {name: {f.name: hashlib.sha256(
+        f.read_text(encoding="utf-8").encode()).hexdigest()
+        for f in sorted((directory/name).glob("*.txt"))} for name in names}
+    payload = json.dumps(per_job, sort_keys=True).encode()
+    digest = hashlib.sha256(payload).hexdigest()
+    manifest = dict(jobs=len(names), sha256=digest, files=per_job)
+    (directory/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    print(f"{CAMPAIGN}: {len(names)} descriptors, SHA-256 {digest}", flush=True)
+
     return names
 
 
@@ -151,6 +160,12 @@ def result(build,sim,pp,campaign,case=None,extra=(),tag=None,bp=1,trace=False):
 
 def directed(build, artifacts):
     names = make_vectors(build)
+    frozen = (run_dv.DV/"ORACLE_MANIFEST.md").read_text(encoding="utf-8")
+    row = re.search(r"\| r5_directed \| (\d+) \| `([a-f0-9]{64})` \|", frozen)
+    manifest = json.loads((build/CAMPAIGN/"manifest.json").read_text(encoding="utf-8"))
+    if row is None or (str(manifest["jobs"]), manifest["sha256"]) != row.groups():
+        raise ValueError("R5 directed vector freeze mismatch")
+
     fault_chain = "r5_response_chain"
     fault_vectors = build/fault_chain
     fault_vectors.mkdir(exist_ok=True)
@@ -188,14 +203,13 @@ def directed(build, artifacts):
             row,log = result(build,sim,1,CAMPAIGN,case,extra=(f"+R5_CONTROL={control}",),tag=control)
             record(dict(row,detected=not row["passed"] and diagnostic in log))
         for pp in (0,1):
-            for mode in ("raw","packed"):
-                for trim in (0,1):
-                    stem=f"trace_{mode}_trim{trim}_wg"
-                    a,b=(traces[sim,pp,stem+str(i)] for i in (0,1))
-                    passed,baseline,candidate=compare_trace(a,b,bc_only=True,timed=False)
-                    negative,*_=compare_trace(a,b,bc_only=True,timed=False,control=True)
-                    record(dict(sim=sim,pp=pp,case=stem,campaign="bc_address_order",passed=passed,
-                                ref_events=baseline,got_events=candidate,negative_detected=not negative))
+            for mode, trim, pipe in itertools.product(("raw","packed"), (0,1), (0,1)):
+                stem=f"trace_{mode}_trim{trim}_pipe{pipe}_wg"
+                a,b=(traces[sim,pp,stem+str(i)] for i in (0,1))
+                passed,baseline,candidate=compare_trace(a,b,bc_only=True,timed=False)
+                negative,*_=compare_trace(a,b,bc_only=True,timed=False,control=True)
+                record(dict(sim=sim,pp=pp,case=stem,campaign="bc_address_order",passed=passed,
+                            ref_events=baseline,got_events=candidate,negative_detected=not negative))
     return all((row["detected"] if row.get("tag") else row["passed"] and
                 row.get("negative_detected", True)) for row in rows)
 
@@ -222,8 +236,8 @@ def legacy(build, artifacts):
     out = artifacts / "legacy"
     out.mkdir(exist_ok=True)
     shutil.copytree(build/CAMPAIGN,out/CAMPAIGN,dirs_exist_ok=True)
-    names = ("trace_raw_trim0_wg0","trace_raw_trim1_wg0",
-             "trace_packed_trim0_wg0","trace_packed_trim1_wg0")
+    names = ("trace_raw_trim0_pipe0_wg0","trace_raw_trim1_pipe1_wg0",
+             "trace_packed_trim0_pipe0_wg0","trace_packed_trim1_pipe1_wg0")
     src = git_sources(out,BASELINE)
     def compile_side(root, baseline):
         root.mkdir(exist_ok=True)
