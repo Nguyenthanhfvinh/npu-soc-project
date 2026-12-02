@@ -30,7 +30,7 @@ WG-C-03 and software/system properties lack dedicated SVA in Part 1. The table i
 
 ## AXI clause map
 
-The Part 1 checker is the property source in this commit. It includes 20 Lite checks and 22 HP0 protocol or profile checks, including properties of the testbench peer and 4-state sanity. Integration with the project-pinned protocol checkers and proof of 20 *exercised* checks per standard interface remain open. The clause references use ARM IHI 0022H (ID040120). [AMBA AXI and ACE Protocol Specification](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/IHI0022H_amba_axi_protocol_spec.pdf)
+Part 1 established the clause map below. The integrated checker includes 20 Lite interface properties and 27 HP0 protocol or profile properties, including properties of the testbench peer and 4-state sanity. R3 reports exercised counts per run, and R4 retains the two READY counters as mandatory. Integration with the project-pinned protocol checkers remains open. The clause references use ARM IHI 0022H (ID040120). [AMBA AXI and ACE Protocol Specification](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/IHI0022H_amba_axi_protocol_spec.pdf)
 
 | Property IDs | Basis and observable |
 |---|---|

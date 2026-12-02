@@ -16,7 +16,7 @@ SHA-256 of UTF-8 text with LF line endings, or exact bytes for the workbook.
 | `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (`WG_B1_PROPOSAL`) | `e1e665ebd8875821601ff84d47aa9f98c80d9bfa118fc79bcf646b69b673177b` |
 | `p3/05_cifar10_vgu/SPEC.md` (requantization) | `e91adcc4a20c646729f29d62b32d2a2c2a93908e71a2de32b432d8a6ab6ed99f` |
 | `p3/08_window_gen/dv/COVERAGE.md` | `48b2b9385df6e109b10b94b3a5d02590df788670a5131cf8f0a3f743e1c80d46` |
-| `p3/08_window_gen/dv/RTM.md` | `33aa80a90431358f8c197894b8a41f73afa8c451f1fec351a982883bdaad200d` |
+| `p3/08_window_gen/dv/RTM.md` | `66a97ee651ae050aeddcf07a5b6cab322762a08454589e83594d2dc4d759b7db` |
 
 The protocol basis is the repository-pinned specification, ARM IHI 0022H (ID040120). See the [clause map](RTM.md). [AMBA AXI and ACE Protocol Specification](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/IHI0022H_amba_axi_protocol_spec.pdf)
 
