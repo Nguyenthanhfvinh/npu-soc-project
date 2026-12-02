@@ -1,6 +1,6 @@
 # Gate C decision record
 
-**PENDING — all rows await the project lead.** The [specification](SPEC.md), [architecture and cost model](ARCHITECTURE.md), [host evidence](reports/C1_CHECKS.md) and [C2/C3 verification plan](VERIFICATION.md) describe the recommended options. C1 authorizes no RTL change, workbook regeneration or implementation sign-off. Existing [A1 decisions](../06_upgrade_profile/PROFILE.md) and [Gate B](../08_window_gen/GATE_B_DECISIONS.md) stand.
+**APPROVED 2026-12-02 by Vinh Thanh Nguyen (project lead).** See the decision log below. The [specification](SPEC.md), [architecture and cost model](ARCHITECTURE.md), [host evidence](reports/C1_CHECKS.md) and [C2/C3 verification plan](VERIFICATION.md) describe the recommended options. C1 authorizes no RTL change, workbook regeneration or implementation sign-off. Existing [A1 decisions](../06_upgrade_profile/PROFILE.md) and [Gate B](../08_window_gen/GATE_B_DECISIONS.md) stand.
 
 ## Expected saving under the shipping configuration
 
@@ -44,4 +44,9 @@ The lead may propose a different option on any row. Record the row IDs, approval
 
 | Date | Rows | Decision | Scope and evidence requirements | Reviewer |
 |---|---|---|---|---|
-| — | C-D1..C-D12 | PENDING | — | — |
+| 2026-12-02 | C-D1 to C-D9 | APPROVE recommended options | C2 implements them as specified in SPEC.md and ARCHITECTURE.md; C3 verifies them against VERIFICATION.md. | Vinh Thanh Nguyen — lead |
+| 2026-12-02 | C-D10 | APPROVE single matched shipping pair | VGU, WG on, D2 on; C off vs on on the same bitstream and ELF, 1,000 frozen images. A1 C targets apply on that pair: mean latency −2% or better, pooled-layer ARM time −75% or better, HP0 −18,432 B/image, identical logits and predictions, 771 correct. A D2-off pair is reported for information only. | Vinh Thanh Nguyen — lead |
+| 2026-12-02 | C-D11 | APPROVE proposed ceilings | C-only over routed B2: ≤ +1,000 LUT, +700 FF, +1 RAMB36, +1 DSP. 100 MHz, WNS ≥ 0, WHS ≥ 0, DRC = 0. | Vinh Thanh Nguyen — lead |
+| 2026-12-02 | C-D12 | DEFER (recommended) | Unpooled compact-NHWC output mode is out of C2 scope; revisit after C board data. | Vinh Thanh Nguyen — lead |
+
+Gate C authorizes C2 production RTL (including the PK_C1_PROPOSAL workbook sheet and CSR generation) and C3 independent verification in simulation and synthesis. Board runs and JTAG loads remain deferred to the final bring-up and need separate authorization.
