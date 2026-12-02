@@ -5,6 +5,7 @@
 // for evidence).
 //
 // Plusargs: +VEC=<campaign dir> +SEED=<n> +BP=<0|1> +REQUIRE_COV +MAXJOBS=<n>
+// Negative stub replay can select one frozen descriptor with +ONLY_JOB=<name>.
 // Result line: "B3_RESULT PASS|FAIL jobs=.. job_fail=.. sb_err=.. sva_fail=.. sva_unexercised=..
 //               cov=hit/required"
 `timescale 1ns/1ps
@@ -613,11 +614,12 @@ module wg_tb_top;
 
   // ---------------------------------------------------------------- campaign
   initial begin
-    string vec, name, req [$];
+    string vec, name, only_job, req [$];
     int fd, n, idx, unexercised, cov_hit;
     void'($value$plusargs("SEED=%d", seed));
     void'($value$plusargs("BP=%d", bp));
     void'($value$plusargs("MAXJOBS=%d", maxjobs));
+    void'($value$plusargs("ONLY_JOB=%s", only_job));
     if (!$value$plusargs("VEC=%s", vec)) $fatal(1, "+VEC=<campaign dir> required");
     rs_ar = 32'h9E37_79B9 ^ seed; rs_r = 32'h85EB_CA6B ^ (seed << 3); rs_aw = 32'hC2B2_AE35 ^ (seed << 7);
     rs_w = 32'h27D4_EB2F ^ (seed << 11); rs_b = 32'h1656_67B1 ^ (seed << 13); rs_l = 32'hD3A2_646C ^ (seed << 17);
@@ -631,11 +633,12 @@ module wg_tb_top;
     idx = 0;
     while ($fscanf(fd, "%s\n", name) == 1) begin
       if (maxjobs != 0 && idx >= maxjobs) break;
-      run_job({vec, "/", name}, idx);
+      if (only_job == "" || name == only_job) run_job({vec, "/", name}, idx);
       idx++;
     end
     $fclose(fd);
-    // assertion summary: every assertion must be exercised at least once
+    if (only_job != "" && jobs_run != 1) $fatal(1, "expected one frozen case named %s", only_job);
+    // Required antecedents depend on the bank configuration and backpressure mode.
     unexercised = 0;
     for (int i = 0; i < u_props.NP; i++) begin
       $display("SVA %-28s ante=%0d fail=%0d", u_props.names[i], u_props.ante_cnt[i], u_props.fail_cnt[i]);
