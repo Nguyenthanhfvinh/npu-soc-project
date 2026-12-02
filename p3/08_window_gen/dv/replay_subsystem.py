@@ -1,0 +1,166 @@
+"""Targeted subsystem replays and supplemental vectors for B3 Part 2."""
+
+import argparse
+import itertools
+import json
+from pathlib import Path
+import re
+import sys
+
+import run_dv
+from run_subsystem import QUESTA_ERROR
+
+sys.path.insert(0, str(run_dv.DV / "oracle"))
+import wg_oracle as oracle
+
+
+def supplemental(build, campaign):
+    aperture = dict(h=4, w=8, cin=3, pad=1, n=8)
+    offsets = dict(a=oracle.A_DEF, b=oracle.B_DEF, c=oracle.C_DEF)
+    mixed = [
+        oracle.Job(name=f"wrap_{wrap}_align_{align}", **aperture, **{
+            f"{wrap}_base": (1 << 64) - 8, f"{align}_base": offsets[align] + 1})
+        for wrap, align in itertools.permutations(offsets, 2)
+    ]
+    mixed.extend([
+        oracle.Job(name="wrap_all", **aperture, **{f"{x}_base": (1 << 64) - 8 for x in offsets}),
+        oracle.Job(name="align_all", **aperture, **{f"{x}_base": offsets[x] + 1 for x in offsets}),
+        oracle.Job(name="overlap_and_region", **aperture, a_base=0x11000000, b_base=0x11000000),
+        oracle.Job(name="align_overlap_region", **aperture, a_base=0x11000001, b_base=0x11000001),
+        oracle.Job(name="geometry_align_wrap", **aperture, gemm_m=31, a_base=(1 << 64) - 8,
+                   b_base=offsets["b"] + 1),
+    ])
+    single = [
+        oracle.Job(name=f"{kind}_{operand}", **aperture, **{f"{operand}_base": address})
+        for operand in offsets
+        for kind, address in (("align", offsets[operand] + 1), ("wrap", (1 << 64) - 8),
+                              ("region", 0x11000000))
+    ]
+    single.extend(oracle.Job(name=f"overlap_{first}{second}", **aperture,
+                             **{f"{second}_base": offsets[first]})
+                  for first, second in itertools.combinations(offsets, 2))
+    compat = [
+        oracle.Job(name=f"wg{wg}_vgu{vgu}_trim{trim}_pipe{pipe}", h=4, w=9, cin=13, pad=1, n=9,
+                   wg_en=wg, vgu_en=vgu, trim_k=trim, dma_pipe=pipe, seed=20261202,
+                   stage_geom=None if wg else 0)
+        for wg, vgu, trim, pipe in itertools.product((0, 1), repeat=4)
+    ]
+    jobs = {"mixed_address": mixed, "single_address": single, "compat": compat}[campaign]
+    directory = build / campaign
+    directory.mkdir(parents=True, exist_ok=True)
+    shared = {"index": {}}
+    (directory / "campaign.txt").write_text(
+        "".join(f"{j.name}\n" for j in jobs), encoding="utf-8")
+    records = [oracle.emit_job(j, directory, True, shared) for j in jobs]
+    required = sorted({b for r in records for b in r["cov"]})
+    (directory / "required_bins.txt").write_text(
+        "".join(f"{b}\n" for b in required), encoding="utf-8")
+    (directory / "manifest.json").write_text(
+        json.dumps(records, indent=2) + "\n", encoding="utf-8")
+
+
+def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=90):
+    lib = build / (f"questa_pp{pp}" if sim == "questa" else f"vl_pp{pp}")
+    stem = f"replay_{sim}_{campaign}_pp{pp}_s{seed}_bp{bp}"
+    if case:
+        stem += f"_{case}"
+    plus = [f"+VEC=../{campaign}", f"+SEED={seed}", f"+BP={bp}"]
+    if case:
+        plus.append(f"+ONLY_JOB={case}")
+    if sim == "questa":
+        tcl = "onerror {quit -code 1}; "
+        if trace:
+            tcl += f"vcd file ../{stem}.vcd; vcd add /wg_tb_top/*; "
+        tcl += "run -all; quit -code 0"
+        access = ["-voptargs=+acc"] if trace else []
+        cmd = ["vsim", "-c", "-onfinish", "stop", "-l", f"{stem}.transcript", *access,
+               "wg_tb_top", *plus, "-do", tcl]
+    else:
+        if trace:
+            plus.append(f"+B3_TRACE=../{stem}.vcd")
+        cmd = ["wsl", "--cd", run_dv.wsl_path(lib), "-e", "timeout", f"{timeout}s", "./wg_tb", *plus]
+    code, log = run_dv.sh(cmd, lib, timeout + 10)
+    log_path = build / (stem + ".log")
+    log_path.write_text(log, encoding="utf-8")
+    marker = [m.group(1) for line in log.splitlines() if (m := run_dv.MARKER_RE.fullmatch(line.strip()))]
+    print(f"{log_path.name}: exit={code} {marker}", flush=True)
+    return code, marker, log
+
+
+def mixed_readbacks(build, log, case):
+    manifest = json.loads((build / "mixed_address/manifest.json").read_text(encoding="utf-8"))
+    expected = {row["name"]: row for row in manifest if case is None or case == row["name"]}
+    changes = {}
+    records = []
+    fields = {"ERROR_CODE": "err", "WG_REASON": "reason"}
+    for line in log.splitlines():
+        error = re.search(r"\bSB_ERR (.*)", line)
+        if error:
+            comparison = re.fullmatch(r"CHK_(ERROR_CODE|WG_REASON): got (\d+) expected (\d+)",
+                                      error.group(1).strip())
+            if not comparison:
+                raise ValueError(error.group(1))
+            field, seen, wanted = comparison.groups()
+            changes[fields[field]] = (int(seen), int(wanted))
+        job = re.search(r"\[job \d+ \S*/(\w+)\] (?:PASS|FAIL) \((\d+) errors,", line)
+        if job:
+            name, errors = job.groups()
+            ref = expected.pop(name)
+            if int(errors) != len(changes):
+                raise ValueError(f"{name}: unexpected scoreboard errors")
+            observation = {"name": name}
+            for field in fields.values():
+                wanted = ref[f"exp_{field}"]
+                seen, compared = changes.get(field, (wanted, wanted))
+                if compared != wanted:
+                    raise ValueError(f"{name}: unexpected comparison value for {field}")
+                observation.update({field: seen, f"expected_{field}": wanted})
+            records.append(observation)
+            changes.clear()
+    if expected or changes:
+        raise ValueError("incomplete mixed-address replay")
+    return records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-dir", type=Path, required=True)
+    parser.add_argument("--sim", required=True, choices=("questa", "verilator"))
+    parser.add_argument("--pp", required=True, type=int, choices=(0, 1))
+    parser.add_argument("--campaign", required=True,
+                        choices=("smoke", "full", "mixed_address", "single_address", "compat"))
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--bp", type=int, choices=(0, 1), default=1)
+    parser.add_argument("--case")
+    parser.add_argument("--trace", action="store_true")
+    args = parser.parse_args()
+    build = args.build_dir.resolve()
+    if args.campaign in ("mixed_address", "single_address", "compat"):
+        supplemental(build, args.campaign)
+    code, markers, log = replay(build, args.sim, args.pp, args.campaign, args.seed, args.bp,
+                              args.case, args.trace)
+    counters = run_dv.COUNTERS_RE.fullmatch(markers[0]) if len(markers) == 1 else None
+    if code or not counters or QUESTA_ERROR.search(log):
+        return 1
+    jobs, _, _, sva, _, hit, bins, seed, bp, pp = map(int, counters.groups())
+    if (seed, bp, pp) != (args.seed, args.bp, args.pp) or sva:
+        return 1
+    # Mixed address precedence is an observation for Gate 4.
+    if args.campaign == "mixed_address":
+        records = mixed_readbacks(build, log, args.case)
+        if jobs != len(records):
+            return 1
+        suffix = f"_{args.case}" if args.case else ""
+        name = f"mixed_{args.sim}_pp{pp}_s{seed}_bp{bp}{suffix}.json"
+        (build / name).write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+        return 0
+    if args.campaign in ("single_address", "compat") and not args.case:
+        required = (build / args.campaign / "required_bins.txt").read_text(encoding="utf-8")
+        manifest = json.loads((build / args.campaign / "manifest.json").read_text(encoding="utf-8"))
+        if jobs != len(manifest) or not hit == bins == len(required.splitlines()):
+            return 1
+    return int(not markers[0].startswith("B3_RESULT PASS "))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
