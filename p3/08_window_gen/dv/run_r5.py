@@ -196,6 +196,9 @@ def directed(build, artifacts):
                     negative,*_=compare_trace(a,b,bc_only=True,timed=False,control=True)
                     record(dict(sim=sim,pp=pp,case=stem,campaign="bc_address_order",passed=passed,
                                 ref_events=baseline,got_events=candidate,negative_detected=not negative))
+    return all((row["detected"] if row.get("tag") else row["passed"] and
+                row.get("negative_detected", True)) for row in rows)
+
 
 
 def git_sources(build, rev):
@@ -237,6 +240,28 @@ def legacy(build, artifacts):
 """,1)
         tb=tb.replace("  bit r5_measure = 0, r5_trace = 0;", "  bit r5_measure = 0, r5_trace = 0;\n"
                       "  int unsigned r5_trace_index;")
+        cap=int(not baseline)
+        probe = f"""
+    if ($test$plusargs("R5_LEGACY_PROBE")) begin
+      logic [31:0] probe_data;
+      logic [1:0] probe_resp;
+      csr_wr_s(X_CTRL, 32'h80, 4'hf, probe_resp);
+      csr_rd_s(X_CTRL, probe_data, probe_resp);
+      if (probe_resp != 0 ||
+          (probe_data[7] != (1'b{cap} ^ $test$plusargs("R5_PC_BAD_CAP"))))
+        sb_error("CHK_R5_LEGACY_ENABLE_PROBE");
+      csr_rd_s(X_CAP, probe_data, probe_resp);
+      if ((1'b{cap} && (probe_resp != 0 || probe_data != 1)) ||
+          (!1'b{cap} && probe_resp != 2'b10))
+        sb_error("CHK_R5_LEGACY_CAP_DECODE");
+      csr_rd_s(16'h25FC, probe_data, probe_resp);
+      if (probe_resp != 2'b10) sb_error("CHK_R5_ADJACENT_DECODE");
+      csr_wr_s(X_CTRL, 0, 4'hf, probe_resp);
+      $display("R5_CAP_PROBE implemented=%0d", {cap});
+    end
+"""
+        tb=tb.replace('    fd = open_r({vec, "/campaign.txt"});',
+                      probe+'    fd = open_r({vec, "/campaign.txt"});',1)
         top=root/"wg_tb_top.sv"
         top.write_text(tb,encoding="utf-8")
         adapter=subsystem.ADAPTER
@@ -262,6 +287,7 @@ def legacy(build, artifacts):
     old,new=out/"old",out/"new"
     ready=compile_side(old,True) and compile_side(new,False)
     rows=[]
+    probes=[]
     if ready:
         for bp in (0,1):
             for name in names:
@@ -273,7 +299,19 @@ def legacy(build, artifacts):
                 rows.append(dict(case=name,bp=bp,baseline=a["passed"],candidate=b["passed"],
                                  timed=exact,payload=payload,ref_events=ref,got_events=got,
                                  negative_detected=not negative))
-    (artifacts/"legacy.json").write_text(json.dumps(dict(compiled=ready,results=rows),indent=2)+"\n",encoding="utf-8")
+        for side in (old,new):
+            a,al=result(side,"questa",1,CAMPAIGN,names[0],tag="probe",
+                        extra=("+R5_LEGACY_PROBE",),bp=0)
+            b,bl=result(side,"questa",1,CAMPAIGN,names[0],tag="probe_negative",
+                        extra=("+R5_LEGACY_PROBE","+R5_PC_BAD_CAP"),bp=0)
+            probes.append(dict(side=side.name,passed=a["passed"] and "R5_CAP_PROBE" in al,
+                               negative_detected=not b["passed"] and "CHK_R5_LEGACY_ENABLE_PROBE" in bl))
+    data=dict(compiled=ready,results=rows,probes=probes)
+    (artifacts/"legacy.json").write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
+    return (ready and all(r["baseline"] and r["candidate"] and r["payload"] and
+                          r["timed"] and r["negative_detected"] for r in rows)
+            and all(r["passed"] and r["negative_detected"] for r in probes))
+
 
 
 def main():
@@ -284,11 +322,13 @@ def main():
     args=parser.parse_args()
     build, artifacts = args.matrix.resolve(), args.out.resolve()
     artifacts.mkdir(parents=True,exist_ok=True)
+    outcomes=[]
     if args.mode != "legacy":
-        directed(build,artifacts)
+        outcomes.append(directed(build,artifacts))
     if args.mode != "directed":
-        legacy(build,artifacts)
+        outcomes.append(legacy(build,artifacts))
+    return int(not all(outcomes))
 
 
-if __name__=="__main__":
-    main()
+if __name__ == "__main__":
+    raise SystemExit(main())
