@@ -356,6 +356,12 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
    if(val2_launch_w) engine_started_q <= 1'b1;
    else if(phase_d!=BUSY && phase_d!=QUIESCE && phase_d!=HOLD) engine_started_q <= 1'b0;
 
+   // Drop captured PK geometry once the job is over (DONE/ERROR acknowledged, reset or recovery);
+   // registered phase only, so the VAL2 comparators stay off these enables. A START below overrides.
+   if(phase_q==IDLE) begin
+    pk_en_o<=1'b0;pk_wout_o<=8'd0;pk_hout_q<=8'd0;pk_op_q<=2'd0;pk_row_words_o<=9'd0;
+   end
+
    // Stage 0 -> VAL_WG1 / VAL1 capture (owner_o is guaranteed 0 while phase_q==IDLE)
    if(start_req_w) begin
     m_o<=cfg_q[6];n_o<=cfg_q[7];k_o<=cfg_q[8];
@@ -427,7 +433,6 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
    if(reset_ack_i || recovery_ack_i || (srst_req_w && phase_d==IDLE)) begin
     wg_sts_reason_o<=2'd0;
     pk_sts_reason_o<=3'd0;
-    pk_en_o<=1'b0;pk_wout_o<=8'd0;pk_hout_q<=8'd0;pk_op_q<=2'd0;pk_row_words_o<=9'd0;
    end
 
    // VAL2 -> BUSY emits single-cycle start_o pulse (only when valid and neither isolated nor aborted)
