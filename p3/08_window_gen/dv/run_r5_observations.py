@@ -128,6 +128,7 @@ STAGED = r"""
       int unsigned before_ar, before_aw, before_comp;
       before_ar = ar_cnt; before_aw = aw_cnt; before_comp = comp_cnt;
       ctx_active = 1; ctx_reject = 1;
+      check_a_end = 0;  // An invalid geometry has no accepted A span.
       csr_wr(R_CONTROL, 32'd1);
       for (int poll = 0; poll < 32; poll++) begin
         csr_rd(R_STATUS, staged_status);

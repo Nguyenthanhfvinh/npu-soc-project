@@ -140,6 +140,9 @@ def compare_trace(reference, candidate, *, bc_only, timed, control=False):
             # Read and write order is specified within each channel. A stall can change arbitration.
             return [(typ,addr,n) for chan in ("AR","AW") for typ,_,addr,n,_ in events if typ == chan]
         t0 = events[0][1]
+        if not timed:
+            # Keep order within each channel without conflating memory stalls with payload order.
+            events.sort(key=lambda e: e[0])
         return [(typ,cyc-t0 if timed else 0,addr,n,last) for typ,cyc,addr,n,last in events]
     a, b = normalize(reference), normalize(candidate)
     if control and len(b)>1:
@@ -245,6 +248,17 @@ def legacy(build, artifacts):
         tb=(run_dv.DV/"tb/wg_tb_top.sv").read_text(encoding="utf-8")
         # Both sides omit the WG-specific initial probe and staged geometry readback.
         tb=re.sub(r"(?m)^\s*(?:csr_checks\(\)|csr_wr\(X_GEOM, geom\)|expect_rd\(X_GEOM, geom, .*?\));","",tb)
+        # Terminal WG_STS shares a source line with the standard status reads.
+        tb=tb.replace("csr_rd(X_STS, rs);", "")
+        # The pre-WG CSR bridge has a different setup duration. Align memory randomness
+        # at the accepted job edge so the physical baseline sees the same wait-state sequence.
+        tb=tb.replace("rs_ar <= xs(rs_ar); rs_r <= xs(rs_r);",
+                      "rs_ar <= obs_job_start ? (32'h9E37_79B9 ^ seed) : xs(rs_ar); "
+                      "rs_r <= obs_job_start ? (32'h85EB_CA6B ^ (seed << 3)) : xs(rs_r);")
+        tb=tb.replace("rs_aw <= xs(rs_aw); rs_w <= xs(rs_w); rs_b <= xs(rs_b);",
+                      "rs_aw <= obs_job_start ? (32'hC2B2_AE35 ^ (seed << 7)) : xs(rs_aw); "
+                      "rs_w <= obs_job_start ? (32'h27D4_EB2F ^ (seed << 11)) : xs(rs_w); "
+                      "rs_b <= obs_job_start ? (32'h1656_67B1 ^ (seed << 13)) : xs(rs_b);")
         tb=tb.replace("      if (r5_trace) begin", """      if (r5_trace) begin
         if (rvalid && rready) $display("R5_HP0 R %0d %016h %01h %0d", cyc, rdata, rresp, rlast);
         if (bvalid && bready) $display("R5_HP0 B %0d %01h %01h", cyc, bid, bresp);
