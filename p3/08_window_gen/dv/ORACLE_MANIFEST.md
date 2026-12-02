@@ -23,16 +23,16 @@ The protocol basis is the repository-pinned specification, ARM IHI 0022H (ID0401
 Run from repository root using Python 3.12.10 and NumPy 2.5.4.
 
 ```text
-python -B p3/08_window_gen/dv/oracle/wg_oracle.py p3/08_window_gen/dv/build/freeze --campaign smoke --check
-python -B p3/08_window_gen/dv/oracle/wg_oracle.py p3/08_window_gen/dv/build/freeze --campaign full --check
+python -B p3/08_window_gen/dv/oracle/wg_oracle.py p3/08_window_gen/dv/build/approved_fixes --campaign smoke --check
+python -B p3/08_window_gen/dv/oracle/wg_oracle.py p3/08_window_gen/dv/build/approved_fixes --campaign full --check
 ```
 
 The stimulus seed base is 20261201. Each job records its data seed and case parameters in `manifest.json`. Matching D2 pairs use the same data seed. The aggregate is SHA-256 of the ordered concatenation of the per-job file-digest maps serialized using `json.dumps(..., sort_keys=True)`. Each map identifies the descriptor, initial DDR image, scratch-A stream, source beat sequence and C expectation. The per-job `packed_a_sha256` hashes the normalized span, including specified zero holes. Its aggregate below hashes the concatenated nonempty manifest values in order as hexadecimal text.
 
 | Campaign | Jobs | Required job bins | Vector aggregate SHA-256 |
 |---|---:|---:|---|
-| smoke | 75 | 91 | `aaaebdc6161a244016a7f6b5f80df53dfc5d1f41c377d3d2a01cee568fa79b79` |
-| full | 239 | 270 | `13d4005d037128f321293014eb7919c802486f597d60b279479e42389cdae723` |
+| smoke | 75 | 91 | `bc7c83fdfb7978a818119355b0c99fd467f94c7bf6bb4f19e9c5186ca5560e45` |
+| full | 239 | 270 | `8b21874fcf872f24b248e6be49427ca3c07272caf8149ad0a9307b8bc1d5f32a` |
 
 | File or aggregate | Smoke SHA-256 | Full SHA-256 |
 |---|---|---|
@@ -40,4 +40,4 @@ The stimulus seed base is 20261201. Each job records its data seed and case para
 | Required bins | `d2f2e888e70da242cdf03660de4b5d7c6c15f4839641cf60c4faddb436f61ee3` | `e5fa46ba6256d1f25c75a1b023ecd98fd74a4e5b65fcb560b955499a810d39c4` |
 | Normalized Packed-A | `ef276a0ac208cc39ecd421ef4b79e738a409b9d61df824faccf62eaafd541e70` | `f83592e4a88bacd6a728c08cd48c1cb79bf3c975c4535b41c73988ef255f3eb7` |
 
-The freeze preserves the evidence for `b_after_suffix`. Its emitted DDR disagrees with the independent tensor at an address overwritten by the B guard. Treat this fixture as blocked for RTL qualification pending an approved correction and a new freeze. Fixed MNIST C uses comparison against the paired legacy job. VGU C compares valid bytes against the requantization reference. See the [Part 1 report](../reports/B3_PART1.md).
+The 2026-12-02 freeze changes only the `b_after_suffix/ddr.txt` record in each campaign. The DDR image is decoded after emission and compared byte for byte against the compact or normalized A, Packed-B, and initial C payloads, including alignment tails. The [historical fixtures](oracle/history/93ba0b1/README.md) preserve the original failing DDR and hashes. Fixed MNIST C uses comparison against the paired legacy job. VGU C compares valid bytes against the requantization reference.

@@ -260,11 +260,6 @@ def packed_b(wt, j):
 
 
 # ----------------------------------------------------------------------------- emission
-def words_of(buf):
-    buf = bytes(buf) + bytes(-len(buf) % 8)
-    return [int.from_bytes(buf[i:i + 8], "little") for i in range(0, len(buf), 8)]
-
-
 class Writer:
     def __init__(self, path):
         self.path, self.lines = path, []
@@ -278,19 +273,43 @@ class Writer:
         return hashlib.sha256(data).hexdigest()
 
 
-def region(ddr, base, payload, poison_tail=0):
-    for a in range(base - GUARD, base, 8):
-        ddr[a] = int.from_bytes(bytes([POISON_GUARD])*8, "little")
-    for i, w in enumerate(words_of(payload)):
-        ddr[base + 8*i] = w
-    end = base + rnd8(len(payload))
-    if poison_tail:                               # unused bytes of the last word
-        nb = len(payload) % 8
-        if nb:
-            last = bytearray(payload[len(payload) - nb:]) + bytes([poison_tail])*(8 - nb)
-            ddr[end - 8] = int.from_bytes(last, "little")
-    for a in range(end, end + GUARD, 8):
-        ddr[a] = int.from_bytes(bytes([POISON_GUARD])*8, "little")
+def ddr_words(regions):
+    """Publish all rounded operand allocations before adding surrounding guard words."""
+    ddr = {}
+    for base, payload, suffix in regions:
+        for offset in range(0, len(payload), 8):
+            addr = base + offset
+            if addr in ddr:
+                raise ValueError(f"overlapping DDR payload at 0x{addr:x}")
+            beat = payload[offset:offset + 8].ljust(8, bytes([suffix]))
+            ddr[addr] = int.from_bytes(beat, "little")
+
+    guard = int.from_bytes(bytes([POISON_GUARD])*8, "little")
+    for base, payload, _ in regions:
+        end = base + rnd8(len(payload))
+        for addr in range(base - GUARD, base, 8):
+            ddr.setdefault(addr, guard)
+        for addr in range(end, end + GUARD, 8):
+            ddr.setdefault(addr, guard)
+    return ddr
+
+
+def check_ddr(path, regions):
+    """Decode the emitted memory image and compare every live byte, including alignment tails."""
+    with path.open(encoding="utf-8") as stream:
+        words = {int(addr, 16): bytes.fromhex(value)[::-1]
+                 for addr, value in (line.split() for line in stream if line.strip())}
+    for base, payload, suffix in regions:
+        end = base + rnd8(len(payload))
+        for addr in range(base, end, 8):
+            offset = addr - base
+            valid = payload[offset:offset + 8]
+            expected = valid + bytes([suffix])*(8 - len(valid))
+            observed = words.get(addr)
+            if expected != observed:
+                actual = observed.hex() if observed is not None else "missing"
+                raise ValueError(f"{path.parent.name} DDR 0x{addr:08x}: "
+                                 f"expected {expected.hex()}, found {actual}")
 
 
 def emit_job(j, outdir, check, shared):
@@ -308,7 +327,7 @@ def emit_job(j, outdir, check, shared):
         wt = make_weights(j, rng) if j.cin and j.n else np.zeros((0,), np.int8)
     if x.size and wt.size:
         shared["last_x"], shared["last_wt"] = x, wt
-    ddr, digests = {}, {}
+    regions, digests = [], {}
     aw, srcb, cexp, cov = [], [], [], set()
     acc = None
     if legal_geom:
@@ -326,15 +345,15 @@ def emit_job(j, outdir, check, shared):
             amat = amat.transpose(0, 3, 1, 2).reshape(j.mt*8, j.q*64)[:j.m, :j.k].astype(np.int64)
             assert np.array_equal(amat @ wt.astype(np.int64), acc), j.name
         if j.wg_en:
-            region(ddr, j.a_base, x.reshape(-1).view(np.uint8).tobytes(), POISON_SUFFIX)
+            regions.append((j.a_base, x.tobytes(), POISON_SUFFIX))
             for y in range(j.h):                       # WG-F-01 rounded row spans
                 s, e = j.a_base + y*j.w*j.cin, j.a_base + (y + 1)*j.w*j.cin
                 srcb += list(range(s & ~7, rnd8(e), 8))
         else:
             span = ref if not j.a_bcast else b"".join(
                 ref[((mt*j.nt)*j.q)*512:((mt*j.nt)*j.q + j.q)*512] for mt in range(j.mt))
-            region(ddr, j.a_base, span)
-        region(ddr, j.b_base, packed_b(wt, j))
+            regions.append((j.a_base, span, 0))
+        regions.append((j.b_base, packed_b(wt, j), 0))
         # expected C
         if j.vgu_en:
             bias, m0, sh = vgu_coeffs(j, rng)
@@ -359,7 +378,7 @@ def emit_job(j, outdir, check, shared):
                 mt, nt = divmod(t, j.nt)
                 cbytes += accp[8*mt:8*mt + 8, 8*nt:8*nt + 8].astype("<i4").tobytes()
             cmask = bytearray([1])*len(cbytes)
-        region(ddr, j.c_base, bytes([POISON_C])*j.c_span)
+        regions.append((j.c_base, bytes([POISON_C])*j.c_span, 0))
         for i in range(0, j.c_span, 8):
             m = 0 if j.cnn_int8 else sum(cmask[i + b] << b for b in range(8))
             cexp.append((j.c_base + i, int.from_bytes(cbytes[i:i + 8], "little"), m))
@@ -367,7 +386,7 @@ def emit_job(j, outdir, check, shared):
     else:
         # nothing may be read or written; still give the regions recognisable content
         if x.size:
-            region(ddr, j.a_base & ~7, x.reshape(-1).view(np.uint8).tobytes()[:4096])
+            regions.append((j.a_base & ~7, x.tobytes()[:4096], 0))
         cov.add(f"err_code_{err}")
         cov.add(f"reason_{reason}")
     # files
@@ -400,10 +419,13 @@ def emit_job(j, outdir, check, shared):
         w.add(f"cov {b}")
     w.add("end 0")
     digests["job"] = w.close()
+    ddr = ddr_words(regions)
     w = Writer(d/"ddr.txt")
     for a in sorted(ddr):
         w.add(f"{a:x} {ddr[a]:016x}")
     digests["ddr"] = w.close()
+    if check:
+        check_ddr(d/"ddr.txt", regions)
     w = Writer(d/"exp_a.txt")
     for tag, word in aw:
         w.add(f"{tag:08x} {int.from_bytes(word, 'little'):016x}")

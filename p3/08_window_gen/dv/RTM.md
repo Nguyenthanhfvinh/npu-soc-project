@@ -18,7 +18,7 @@ Property IDs below are the numeric IDs in [wg_props.sv](tb/wg_props.sv). The ada
 | WG-C-03 | `CHK_ACTIONS` and `CHK_B_BYTES/SRC_BEATS` | Check terminal index and count. Private refills, per-cycle action index and performance counter reconciliation remain open. |
 | WG-I-01 | P0–7/P35–46/P54 and `csr_checks` | Reset, reserved bits, read-only fields, partial access and idle probe. Unsafe or unimplemented adjacent decode response and fallback to old hardware need explicit checks. |
 | WG-I-02 | P54, staged CSR reads, normal output and `CHK_BUSY_START_REJECT` | `restage_busy` checks staging and active C. Isolation START and exact next active descriptor/concurrency need further sequences. |
-| WG-V-01 | P23–25/P33 and inclusive span/error scoreboard | Aperture edge, rounded suffix, wrap, alignment and overlap. Legal adjacent-source fixture correction and additional B/C boundary cases open. |
+| WG-V-01 | P23–25/P33 and inclusive span/error scoreboard | Aperture edge, rounded suffix, wrap, alignment and overlap. Corrected legal adjacent-source fixture is frozen. Additional B/C boundary cases and DUT evidence remain open. |
 | WG-V-02 | P25/P33 and `CHK_REJECT_STATUS/IRQ/QUIET`, error and reason | 26 reject cases per campaign, including priority conflicts. Arbitration of combined wrap and cross-operand misalignment is open. |
 | WG-R-01 | P8–10/P31 and `CHK_ABORT_IDLE/DRAIN/NO_DONE` | Soft reset after 200 commits and restart. Phase-specific abort, response errors, malformed protocol and isolation sequences remain open. |
 | WG-R-02 | P28/P31, per-word/C oracle and `CHK_RECOVER_STS_CLEAR` | Back-to-back and post-reset complements at the same buffer. Monitor flush/epoch semantics need adapter validation. |
