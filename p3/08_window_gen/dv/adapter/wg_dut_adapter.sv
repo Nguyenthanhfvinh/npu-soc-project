@@ -85,7 +85,11 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_buffer_drain,
   output logic        obs_validate,
   output logic [64:0] obs_a_end,
-  output logic        obs_job_start
+  output logic        obs_job_start,
+  output logic        obs_isolate,
+  output logic        obs_pending_commit,
+  output logic [7:0]  obs_row_write_mask,
+  output logic        obs_row_publish
 );
   zedboard_npu_subsys u_subsys (
     .aclk(aclk),
@@ -201,6 +205,18 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   assign obs_validate = u_subsys.u_npu_wrapper.core.csr.phase_q == u_subsys.u_npu_wrapper.core.csr.VAL2;
   assign obs_a_end = u_subsys.u_npu_wrapper.core.csr.a_sum_v2_q;
   assign obs_job_start = u_subsys.u_npu_wrapper.core.mon_job_start_o;
+
+  assign obs_isolate = u_subsys.iso_req_w;
+  assign obs_pending_commit = u_subsys.u_npu_wrapper.core.u_window_gen.a_we_q;
+
+  wire [3:0] row_valid = u_subsys.u_npu_wrapper.core.u_window_gen.slot_valid_q;
+  logic [3:0] prev_rows;
+  always_ff @(posedge aclk) begin
+    if (!aresetn) prev_rows <= 0;
+    else prev_rows <= row_valid;
+  end
+  assign obs_row_write_mask = u_subsys.u_npu_wrapper.core.u_window_gen.lb_wbe_q;
+  assign obs_row_publish = |(row_valid & ~prev_rows);
 
 `ifdef VERILATOR
   initial begin

@@ -93,7 +93,11 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_buffer_drain,
   output logic        obs_validate,
   output logic [64:0] obs_a_end,
-  output logic        obs_job_start
+  output logic        obs_job_start,
+  output logic        obs_isolate,
+  output logic        obs_pending_commit,
+  output logic [7:0]  obs_row_write_mask,
+  output logic        obs_row_publish
 );
   // ---- AXI4-Lite: accept everything, answer OKAY / zero (STUB) ----
   logic aw_got, w_got;
@@ -147,6 +151,12 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   assign obs_validate = '0;
   assign obs_a_end = '0;
   assign obs_job_start = '0;
+
+  assign obs_isolate = '0;
+  assign obs_pending_commit = '0;
+
+  assign obs_row_write_mask = '0;
+  assign obs_row_publish = '0;
 
   wire unused_stub = &{1'b0, m_bid, m_bresp, m_bvalid, m_rid, m_rdata, m_rresp, m_rlast, m_rvalid,
                        s_axil_awaddr, s_axil_wdata, s_axil_wstrb, s_axil_araddr, ENABLE_PINGPONG};

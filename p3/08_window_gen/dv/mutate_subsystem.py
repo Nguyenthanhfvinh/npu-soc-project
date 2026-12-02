@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 
-from replay_subsystem import replay
+from replay_subsystem import replay, supplemental
 import run_dv
 from run_subsystem import pinned_sources, simulator_files
 
@@ -142,7 +142,7 @@ MUTATIONS = {
                     "restage_busy", "CHK_BUSY_START_REJECT|CHK_A_DATA", ("WG-I-02",)),
     "M30": Mutation(WG, "a_we_q && !abort_i && !sync_clear_i",
                     "a_we_q && !sync_clear_i",
-                    "epoch", "CHK_A_WE|commit after abort|CHK_EPOCH_CLEAR",
+                    "abort_sweep", "SVA_FAIL P_ABORT_NO_COMMIT",
                     ("WG-R-01",)),
     "M31": Mutation(CSR, "start_o <= val2_launch_w;",
                     "start_o <= val2_launch_w || (phase_q==VAL_WG1);",
@@ -155,6 +155,23 @@ MUTATIONS = {
                     "w_wg_cap_value[7:0] = 8'd0;",
                     "legacy_raw", "CHK_CSR_RESET_CAP", ("WG-I-01", "WG-S-01")),
 
+}
+ZB = "zedboard_npu_subsys.sv"
+NEGATIVE_CONTROLS = {
+    "READY_R": Mutation(
+        ZB, "assign m_axi_dma_rready = tm_owner_q ? tm_rready : npu_rready;",
+        "logic r_seen_q;\n always_ff @(posedge aclk or negedge aresetn) "
+        "if (!aresetn) r_seen_q <= 0; else if (m_axi_dma_rvalid) r_seen_q <= 1;\n"
+        " assign m_axi_dma_rready = (r_seen_q || !m_axi_dma_rvalid) && "
+        "(tm_owner_q ? tm_rready : npu_rready);",
+        "cin013", "SVA_FAIL P_LEGAL_R_READY", ()),
+    "READY_B": Mutation(
+        ZB, "assign m_axi_dma_bready = tm_owner_q ? tm_bready : npu_bready;",
+        "logic b_seen_q;\n always_ff @(posedge aclk or negedge aresetn) "
+        "if (!aresetn) b_seen_q <= 0; else if (m_axi_dma_bvalid) b_seen_q <= 1;\n"
+        " assign m_axi_dma_bready = (b_seen_q || !m_axi_dma_bvalid) && "
+        "(tm_owner_q ? tm_bready : npu_bready);",
+        "cin013", "SVA_FAIL P_LEGAL_B_READY", ()),
 }
 EPOCH = ("pat_a", "pat_a_inv", "abort_mid", "after_abort")
 
@@ -181,7 +198,7 @@ shift
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 cd "$scratch"
-OBJCACHE=ccache verilator --binary --timing --assert -j 4 -Wno-fatal -Wno-lint -Wno-style \
+OBJCACHE=ccache verilator --binary --timing --assert -j 2 -Wno-fatal -Wno-lint -Wno-style \
     -MAKEFLAGS "OPT_FAST=-O0 OPT_SLOW=-O0" \
     --top-module wg_tb_top -Mdir model -o wg_tb "$@"
 cp model/wg_tb "$dest/wg_tb"
@@ -201,14 +218,21 @@ def compile_mutation(sim, files, build, trace):
 
 
 def execute(sim, mutation_id, base, build, sources, timeout):
-    m = MUTATIONS[mutation_id]
+    m = (MUTATIONS | NEGATIVE_CONTROLS)[mutation_id]
     build = build / f"{sim}_{mutation_id}"
     build.mkdir(parents=True, exist_ok=True)
-    stage_vectors(base, build, m.case)
+    campaign = "abort_sweep" if m.case == "abort_sweep" else "full"
+    if campaign == "abort_sweep":
+        supplemental(build, campaign)
+        supplemental(base, campaign)
+    else:
+        stage_vectors(base, build, m.case)
     result = dict(id=mutation_id, sim=sim, witness=m.case, req=m.requirements,
                   seed=1, bp=1, pp=1)
-    case = None if m.case == "epoch" else m.case
-    if case:
+    case = None if m.case in ("epoch", "abort_sweep") else m.case
+    if campaign == "abort_sweep":
+        control = replay(base, sim, 1, campaign, 1, 1, timeout=timeout, tag=mutation_id)
+    elif case:
         control = replay(base, sim, 1, "full", 1, 1, case=case, timeout=timeout, tag=mutation_id)
     else:
         # Preserve the full campaign. Use the same selected sequence in a separate run directory.
@@ -230,7 +254,7 @@ def execute(sim, mutation_id, base, build, sources, timeout):
     files = simulator_files(sim, 1, [scratch if p == source else p for p in sources], build)
     if not compile_mutation(sim, files, build, trace=True):
         return dict(result, outcome="COMPILE_FAIL")
-    status, markers, log = replay(build, sim, 1, "full", 1, 1, case=case, trace=True, timeout=timeout)
+    status, markers, log = replay(build, sim, 1, campaign, 1, 1, case=case, trace=campaign != "abort_sweep" and mutation_id not in NEGATIVE_CONTROLS, timeout=timeout)
     evidence = next((line.strip() for line in log.splitlines() if re.search(m.detect, line)
                      and "ante=" not in line and "Loading" not in line), "")
     if evidence and status != 124:
@@ -247,10 +271,12 @@ def main():
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--build-dir", type=Path, required=True)
     parser.add_argument("--sim", choices=("questa", "verilator"), required=True)
-    parser.add_argument("--mutants", nargs="+", choices=MUTATIONS.keys(), default=list(MUTATIONS))
+    parser.add_argument("--mutants", nargs="+", choices=(MUTATIONS | NEGATIVE_CONTROLS).keys(), default=list(MUTATIONS))
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--timeout", type=int, default=90)
     args = parser.parse_args()
+    if not 1 <= args.jobs <= 2:
+        parser.error("use one or two simulator jobs")
     sources = pinned_sources()
     base, build = args.baseline.resolve(), args.build_dir.resolve()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:

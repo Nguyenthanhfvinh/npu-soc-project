@@ -55,7 +55,10 @@ module wg_tb_top;
 
   wire obs_b_we, obs_b_bank, obs_epoch_clear, obs_epoch_dirty, obs_abort, obs_hold;
   wire obs_tme_owner, obs_row_offer, obs_row_pending, obs_gather_second, obs_collect;
-  wire obs_buffer_drain, obs_validate, obs_job_start;
+  wire obs_buffer_drain, obs_validate, obs_job_start, obs_isolate, obs_pending_commit;
+  wire [7:0] obs_row_write_mask;
+  wire obs_row_publish;
+  bit r_legal = 0, b_legal = 0;
   wire [64:0] obs_a_end;
   wire [1:0] obs_b_valid;
   wire [31:0] obs_chunk;
@@ -96,7 +99,9 @@ module wg_tb_top;
     .obs_buffer_drain(obs_buffer_drain),
     .obs_validate(obs_validate),
     .obs_a_end(obs_a_end),
-    .obs_job_start(obs_job_start));
+    .obs_job_start(obs_job_start), .obs_isolate(obs_isolate),
+    .obs_pending_commit(obs_pending_commit),
+    .obs_row_write_mask(obs_row_write_mask), .obs_row_publish(obs_row_publish));
 
   // ---------------------------------------------------------------- job context
   logic        ctx_active = 0, ctx_reject = 0;
@@ -116,6 +121,7 @@ module wg_tb_top;
     .awqos(awqos), .arqos(arqos), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wstrb(wstrb),
     .wlast(wlast), .wvalid(wvalid), .wready(wready), .bvalid(bvalid), .bready(bready),
     .arvalid(arvalid), .arready(arready), .rvalid(rvalid), .rready(rready), .rlast(rlast), .irq(irq),
+    .r_legal(r_legal), .b_legal(b_legal), .abort_active(ctx_active && obs_abort),
     .bid(bid), .bresp(bresp), .rid(rid), .rdata(rdata), .rresp(rresp),
     .a_we(a_we), .a_bank(a_bank), .a_addr(a_addr), .a_data(a_data), .a_ready(a_ready),
     .a_ready_bank(a_ready_bank), .comp_start(comp_start), .comp_bank(comp_bank), .comp_busy(comp_busy),
@@ -166,6 +172,17 @@ module wg_tb_top;
   ar_t rq [$];
   int unsigned rbeat = 0;
   int unsigned fault_mode = 0, reset_phase = 0;
+  bit isolate_probe = 0;
+  int unsigned abort_pending_hits = 0;
+  int unsigned r_tme_hits = 0, b_tme_hits = 0, r_iso_hits = 0;
+  int unsigned legal_credit_hits [6];
+  always @(posedge clk) if (rstn) begin
+    if (obs_abort && obs_pending_commit) abort_pending_hits++;
+    if (rvalid && r_legal && obs_tme_owner) r_tme_hits++;
+    if (bvalid && b_legal && obs_tme_owner) b_tme_hits++;
+    if (rvalid && r_legal && obs_isolate) r_iso_hits++;
+    if (rd_out <= 4) legal_credit_hits[rd_out]++;
+  end
   localparam logic [31:0] TME_SRC = 32'h10C0_0000, TME_DST = 32'h10C1_0000;
   localparam int TME_BYTES = 4096;
   int unsigned tm_wait_cycles = 0;
@@ -175,6 +192,7 @@ module wg_tb_top;
   always @(posedge clk) begin
     if (!rstn) begin
       r_injected <= 0;
+      r_legal <= 0;
       arready <= 0; rvalid <= 0; rlast <= 0; rq.delete(); rbeat = 0; rd_out = 0;
     end else begin
       if (fault_mode == 0) r_injected <= 0;
@@ -190,7 +208,10 @@ module wg_tb_top;
         else rbeat++;
         rvalid <= 1'b0;
       end
-      if ((!rvalid || rready) && rq.size() > 0 && (bp == 0 || rs_r[2:0] != 3'd0)) begin
+      if ((!rvalid || rready) && rq.size() > 0 && (!isolate_probe || obs_isolate) &&
+          (bp == 0 || rs_r[2:0] != 3'd0)) begin
+        // The queue supplies ordered legal responses unless this burst is deliberately malformed.
+        r_legal <= (rbeat <= rq[0].len) && !(fault_mode == 6 && r_injected);
         rvalid <= 1'b1;
         rid    <= rq[0].id;
         rdata  <= rd_mem({32'd0, rq[0].addr} + 8*rbeat);
@@ -198,9 +219,9 @@ module wg_tb_top;
         rresp  <= 2'b00;
         if (!r_injected) begin
           case (fault_mode)
-            1: begin rid <= 2'd1; r_injected <= 1; end
-            2, 6: if (rq[0].len != 0) begin rlast <= 1; r_injected <= 1; end
-            3: if (rbeat == rq[0].len) begin rlast <= 0; r_injected <= 1; end
+            1: begin rid <= 2'd1; r_injected <= 1; r_legal <= 0; end
+            2, 6: if (rq[0].len != 0) begin rlast <= 1; r_injected <= 1; r_legal <= 0; end
+            3: if (rbeat == rq[0].len) begin rlast <= 0; r_injected <= 1; r_legal <= 0; end
             4: begin rresp <= 2'b10; r_injected <= 1; end
             default: begin end
           endcase
@@ -241,6 +262,7 @@ module wg_tb_top;
   always @(posedge clk) begin
     if (!rstn) begin
       b_injected <= 0;
+      b_legal <= 0;
       awready <= 0; bvalid <= 0; wq.delete(); bq.delete(); wq_n = 0; wbeat = 0;
     end else begin
       if (fault_mode == 0) b_injected <= 0;
@@ -270,6 +292,7 @@ module wg_tb_top;
       if (bvalid && bready) begin bvalid <= 1'b0; void'(bq.pop_front()); end
       if ((!bvalid || bready) && bq.size() > 0 && (bp == 0 || rs_b[1:0] != 2'd0)) begin
         bvalid <= 1'b1; bid <= bq[0]; bresp <= 2'b00;
+        b_legal <= 1;
         if (fault_mode == 5 && !b_injected) begin
           bresp <= 2'b10;
           b_injected <= 1;
@@ -314,7 +337,21 @@ module wg_tb_top;
   int unsigned a_stage_words[2], b_stage_words[2];
   bit [1:0] a_published = 0, b_published = 0, b_valid_prev = 0;
   bit clear_pending = 0;
-  int unsigned expected_k = 0;
+  int unsigned expected_k = 0, expected_row_bytes = 0;
+  int unsigned row_bytes_written = 0;
+  always @(posedge clk) begin
+    if (!rstn || !ctx_active || !job_wg || obs_epoch_clear || obs_abort || obs_isolate)
+      row_bytes_written = 0;
+    else begin
+      row_bytes_written += $countones(obs_row_write_mask);
+      if (obs_row_publish) begin
+        if (row_bytes_written != expected_row_bytes)
+          sb_error($sformatf("CHK_ROW_PUBLISH_BYTES: got %0d expected %0d",
+                            row_bytes_written, expected_row_bytes));
+        row_bytes_written = 0;
+      end
+    end
+  end
   bit trim_enabled = 0;
   bit check_a_end = 0;
   bit validated = 0;
@@ -658,7 +695,24 @@ module wg_tb_top;
     csr_rd(R_ERR, ec);
     csr_rd(R_IRQ_ST, irqs);
     if (irqs[0]) sb_error("CHK_FAULT_NO_DONE");
-    if (malformed) begin
+    if (fault_mode == 2) begin
+      if (st != 9 || !obs_hold || ec != 5 || !irqs[1] || aw_cnt != 0 || c_wr_bytes != 0)
+        sb_error($sformatf("CHK_TRUNCATED_SAFE_HOLD st=%0d error=%0d irq=%0d", st, ec, irqs));
+      csr_wr(R_CONTROL, 2);
+      csr_wr(16'h1000, 1);
+      repeat (8) begin
+        expect_rd(R_STATUS, 9, "CHK_TRUNCATED_STABLE_HOLD");
+        expect_rd(R_ERR, 5, "CHK_TRUNCATED_ERROR_LATCH");
+      end
+      expect_rd(R_IRQ_ST, 2, "CHK_TRUNCATED_ERROR_IRQ");
+      if (aw_cnt != 0 || c_wr_bytes != 0 || !obs_hold) sb_error("CHK_TRUNCATED_QUIET_HOLD");
+      $display("B3_TRUNCATED_HARD_RESET");
+      @(negedge clk);
+      rstn = 0;
+      repeat (4) @(negedge clk);
+      rstn = 1;
+      expect_rd(R_STATUS, ST_IDLE, "CHK_TRUNCATED_RESET_IDLE");
+    end else if (malformed) begin
       if (st != 9 || !obs_hold)
         sb_error($sformatf("CHK_PROTOCOL_HOLD: status=%0d hold=%b error=%0d", st, obs_hold, ec));
       csr_wr(R_CONTROL, 32'd2);
@@ -727,15 +781,18 @@ module wg_tb_top;
   task automatic run_job(input string d, input int idx);
     logic [31:0] st, ec, rs, act_idx, act_cnt, irqs, rd;
     logic [31:0] ctrl, geom;
-    int unsigned tmo, t0;
+    int unsigned tmo, t0, prior_abort_hits;
     bit reject, aborted, restaged;
     load_job(d);
     job_err = 0; jobs_run++;
+    prior_abort_hits = abort_pending_hits;
     reject = kv["exp_err"] != 0;
     fault_mode = kv.exists("fault_mode") ? int'(kv["fault_mode"]) : 0;
     reset_phase = kv.exists("reset_phase") ? int'(kv["reset_phase"]) : 0;
+    isolate_probe = kv.exists("isolate_probe");
     job_wg = kv["wg_en"];
     expected_k = kv["k"];
+    expected_row_bytes = kv["w"] * kv["cin"];
     trim_enabled = kv["trim_k"] != 0;
     check_a_end = kv["exp_err"] != 1 && kv["a_span"] != 0;
     j_a_base = kv["a_base"]; j_a_span = kv["a_span"]; j_b_base = kv["b_base"]; j_b_span = kv["b_span"];
@@ -784,8 +841,10 @@ module wg_tb_top;
         break;
       end
       @(posedge clk);
+      if (isolate_probe && ar_cnt != 0) break;
       if (!aborted && kv["abort_after"] != 0 && a_idx >= kv["abort_after"]) begin
         aborted = 1;
+        if (kv.exists("abort_delay")) repeat (kv["abort_delay"]) @(posedge clk);
         csr_wr(R_CONTROL, 32'h2);                              // soft reset mid-job (WG-R-01)
         sb_on = 0; after_abort = 1;
         break;
@@ -799,7 +858,25 @@ module wg_tb_top;
         if (rd == 0) sb_error("CHK_BUSY_START_REJECT: REJECT_STATUS stayed 0 after a busy START");
       end
     end
-    if (fault_mode != 0) begin
+    if (isolate_probe) begin
+      if (ar_cnt == 0) sb_error("CHK_ISOLATE_NO_OUTSTANDING_READ");
+      csr_wr(16'h1000, 32'd1);
+      for (int poll = 0; poll < 64; poll++) begin
+        csr_rd(16'h1004, rd);
+        if (rd[1]) break;
+      end
+      if (!rd[1]) sb_error("CHK_ISOLATE_READ_NOT_DRAINED");
+      csr_wr(16'h1000, 32'd2);
+      csr_rd(16'h1004, rd);
+      if (!rd[2]) sb_error("CHK_ISOLATE_RECOVER_ACK");
+      csr_wr(16'h1000, 32'd4);
+      expect_rd(R_STATUS, ST_IDLE, "CHK_ISOLATE_IDLE");
+      csr_rd(R_IRQ_ST, irqs);
+      if (irqs[0]) sb_error("CHK_ISOLATE_DONE");
+      csr_wr(R_IRQ_ST, 3);
+      isolate_probe = 0;
+      sb_on = 0; ctx_active = 0;
+    end else if (fault_mode != 0) begin
       fault_disposition();
       ctx_active = 0;
       sb_on = 0;
@@ -903,13 +980,15 @@ module wg_tb_top;
     if (job_err == 0) foreach (jcov[i]) begin
       if (cov_job.exists(jcov[i])) cov_job[jcov[i]]++; else cov_job[jcov[i]] = 1;
     end else job_fail++;
+    if (kv["abort_after"] != 0)
+      $display("B3_ABORT_PENDING %s hits=%0d", d, abort_pending_hits - prior_abort_hits);
     $display("[job %0d %s] %s (%0d errors, commits %0d/%0d, src %0d B, B %0d B, C %0d B)", idx, d,
              job_err ? "FAIL" : "PASS", job_err, a_idx, exp_tag.size(), src_bytes, b_bytes, c_wr_bytes);
   endtask
 
   // ---------------------------------------------------------------- campaign
   initial begin
-    string vec, name, only_job, req [$];
+    string vec, name, only_job, aux_vec, req [$];
     int fd, n, idx, unexercised, cov_hit;
     void'($value$plusargs("SEED=%d", seed));
     void'($value$plusargs("BP=%d", bp));
@@ -923,6 +1002,19 @@ module wg_tb_top;
     repeat (20) @(negedge clk);
     rstn = 1;
     repeat (20) @(posedge clk);
+    if ($value$plusargs("READY_AUX=%s", aux_vec)) begin
+      run_job({aux_vec, "/ready_tme"}, -2);
+      run_job({aux_vec, "/ready_isolate"}, -1);
+      $display("B3_READY_AUX jobs=%0d", jobs_run);
+      if (r_tme_hits == 0 || b_tme_hits == 0 || r_iso_hits == 0)
+        sb_error("CHK_READY_AUX_UNEXERCISED");
+      jobs_run = 0;
+      cov_job.delete();
+      @(negedge clk);
+      rstn = 0;
+      repeat (4) @(negedge clk);
+      rstn = 1;
+    end
     csr_checks();
     if ($test$plusargs("REQUIRE_COV") || $test$plusargs("LITE_STALLS")) begin
       lite_stalls();
@@ -942,6 +1034,10 @@ module wg_tb_top;
       $display("SVA %-28s ante=%0d fail=%0d", u_props.names[i], u_props.ante_cnt[i], u_props.fail_cnt[i]);
       if (u_props.required(i, bp != 0) && u_props.ante_cnt[i] == 0) unexercised++;
     end
+    $display("B3_READY_WITNESS tme_r=%0d tme_b=%0d iso_r=%0d abort_pending=%0d",
+             r_tme_hits, b_tme_hits, r_iso_hits, abort_pending_hits);
+    for (int credits = 0; credits <= 4; credits++)
+      $display("B3_READ_CREDIT %0d cycles=%0d", credits, legal_credit_hits[credits]);
     foreach (cov_dyn[k]) $display("COV %-30s %0d", k, cov_dyn[k]);
     cov_hit = 0;
     fd = open_r({vec, "/required_bins.txt"});

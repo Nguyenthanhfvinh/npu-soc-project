@@ -44,7 +44,7 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
   input logic        bvalid, bready, arvalid, arready, rvalid, rready, rlast,
   input logic [1:0]  bid, bresp, rid, rresp,
   input logic [63:0] rdata,
-  input logic        irq,
+  input logic        irq, r_legal, b_legal, abort_active,
   // scratch-A observation (adapter-bound, see wg_dut port list)
   input logic        a_we, a_bank,
   input logic [5:0]  a_addr,
@@ -58,7 +58,7 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
   input logic        csr_sample,
   input logic [31:0] csr_expected, csr_observed
 );
-  localparam int NP = 55;
+  localparam int NP = 58;
   int unsigned fails = 0;
   int unsigned ante_cnt [NP];
   int unsigned fail_cnt [NP];
@@ -236,6 +236,13 @@ module wg_props #(parameter bit ENABLE_PINGPONG = 1'b1) (
   `WG_P (53, P_HP0_RESP, rvalid || bvalid, (!rvalid || rresp != 2'b01) && (!bvalid || bresp != 2'b01))
   // NL: At a directed CSR readback, the observed value equals the workbook-derived expectation.
   `WG_P (54, P_CSR_READBACK, csr_sample, csr_observed === csr_expected)
+  // NL: A solicited ordered R offer from a protocol-compliant burst has READY high.
+  `WG_P (55, P_LEGAL_R_READY, rvalid && r_legal, rready)
+  // NL: A solicited ordered B offer after final W has READY high.
+  `WG_P (56, P_LEGAL_B_READY, bvalid && b_legal, bready)
+  // NL: An active abort suppresses every scratch-A commit at its sampling edge. WG-R-01.
+  `WG_P (57, P_ABORT_NO_COMMIT, abort_active, !a_we)
 endmodule
+
 `undef WG_P
 `undef WG_PN

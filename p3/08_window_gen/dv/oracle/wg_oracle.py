@@ -90,6 +90,8 @@ class Job:
     fault_mode: int = 0
     reset_phase: int = 0
     tme_overlap: int = 0
+    isolate_probe: int = 0
+    abort_delay: int = 0
     req: list = field(default_factory=list)
 
     # derived geometry (WG-T-02)
@@ -415,6 +417,10 @@ def emit_job(j, outdir, check, shared):
         w.add(f"fault_mode {j.fault_mode:x}")
     if j.reset_phase:
         w.add(f"reset_phase {j.reset_phase:x}")
+    if j.isolate_probe:
+        w.add("isolate_probe 1")
+    if j.abort_delay:
+        w.add(f"abort_delay {j.abort_delay:x}")
     if j.tme_overlap:
         w.add(f"tme_overlap {j.tme_overlap:x}")
     if j.cmp_with:

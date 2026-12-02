@@ -45,7 +45,7 @@ def simulator_files(sim, pp, sources, build):
 
 def campaign_runs(sim, pp, sources, manifests, build, timeout, seeds):
     compile_sim = run_dv.compile_questa if sim == "questa" else run_dv.compile_verilator
-    options = ["--trace"] if sim == "verilator" else []
+    options = ["--trace", "-j", "2", "-MAKEFLAGS", "OPT_FAST=-O0 OPT_SLOW=-O0"] if sim == "verilator" else []
     if not compile_sim(pp, simulator_files(sim, pp, sources, build), options, build):
         return [dict(sim=sim, pp=pp, campaign=c, bp=bp, seed=seed, result="NOT_RUN",
                      blocker="COMPILE_FAIL")
@@ -55,7 +55,7 @@ def campaign_runs(sim, pp, sources, manifests, build, timeout, seeds):
     for camp, manifest in manifests.items():
         for bp in (0, 1):
             for seed in seeds:
-                run = run_dv.run_one(sim, pp, camp, seed, bp, ["+REQUIRE_COV"], build, timeout)
+                run = run_dv.run_one(sim, pp, camp, seed, bp, ["+REQUIRE_COV", "+READY_AUX=../ready_aux"], build, timeout)
                 result = run_dv.assess_run(run, "rtl", manifest["jobs"], manifest["required_bins"])
                 if result == "PASS" and sim == "questa":
                     log = (build / run["log"]).read_text(encoding="utf-8")
@@ -93,8 +93,10 @@ def main():
             return 1
         manifests[camp] = manifest
 
+    from replay_subsystem import supplemental
+    supplemental(build, "ready_aux")
     simulators = ("questa", "verilator") if args.sim == "both" else (args.sim,)
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         pending = [pool.submit(campaign_runs, sim, pp, sources, manifests, build,
                                args.timeout, args.seeds) for sim in simulators for pp in (0, 1)]
         runs = [run for group in pending for run in group.result()]

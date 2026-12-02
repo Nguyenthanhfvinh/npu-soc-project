@@ -13,7 +13,7 @@ from run_subsystem import QUESTA_ERROR
 sys.path.insert(0, str(run_dv.DV / "oracle"))
 import wg_oracle as oracle
 
-SUPPLEMENTAL = ("mixed_address", "single_address", "compat", "faults", "resets", "tme")
+SUPPLEMENTAL = ("mixed_address", "single_address", "compat", "faults", "resets", "tme", "ready_aux", "abort_sweep")
 
 
 def supplemental(build, campaign, pp=1):
@@ -58,9 +58,17 @@ def supplemental(build, campaign, pp=1):
     recovery = oracle.Job(name="successor", **stress_shape, seed=20261203)
     faults = [job for fault in faults for job in
               (fault, oracle.Job(name=f"after_{fault.name}", **stress_shape, seed=recovery.seed))]
+    aux = [oracle.Job(name="ready_tme", **stress_shape, dma_pipe=1, tme_overlap=1),
+           oracle.Job(name="ready_isolate", **stress_shape, dma_pipe=1, isolate_probe=1)]
+    sweep = [oracle.Job(name=f"abort_{kind}_{delay}", h=7 if kind == "tail" else 8, w=width, cin=cin, n=9, pad=1,
+                        abort_after=start, abort_delay=delay)
+             for kind, width, cin, start in (("fast", 8, 16, 3), ("gather", 11, 13, 235),
+                                             ("tail", 9, 7, 932))
+             for delay in range(8)]
     jobs = {"mixed_address": mixed, "single_address": single, "compat": compat,
             "faults": faults, "resets": [*resets, recovery],
-            "tme": [oracle.Job(name="wg_tme", **stress_shape, tme_overlap=1, dma_pipe=1)]}[campaign]
+            "tme": [oracle.Job(name="wg_tme", **stress_shape, tme_overlap=1, dma_pipe=1)],
+            "ready_aux": aux, "abort_sweep": sweep}[campaign]
     directory = build / campaign
     directory.mkdir(parents=True, exist_ok=True)
     shared = {"index": {}}

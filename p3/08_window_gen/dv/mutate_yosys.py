@@ -10,7 +10,7 @@ from mutate_subsystem import WG, compile_mutation, stage_vectors
 from replay_subsystem import replay
 from run_subsystem import ADAPTER, RTL, pinned_sources, simulator_files
 
-CASE = "cin013"
+CASES = ("cin013", "g02_t1p1", "g18_t1p1", "g19_t1p1")
 
 
 def yosys(build, tail, log):
@@ -28,7 +28,9 @@ def check_leaf(build, sim, baseline, mutation=""):
     command = f"{mutation}; " if mutation else ""
     if yosys(build, command + f"write_verilog -sv -noattr {WG}", "export.log"):
         return dict(result="EXPORT_FAIL")
-    stage_vectors(baseline, build, CASE)
+    for case in CASES:
+        stage_vectors(baseline, build, case)
+    (build / "full/campaign.txt").write_text("\n".join(CASES) + "\n", encoding="utf-8")
     files = [netlist if p.name == WG else p for p in pinned_sources()]
     files = simulator_files(sim, 1, files, build)
     # The exported memory elements carry escaped names. Observe the same four tag words.
@@ -41,14 +43,20 @@ def check_leaf(build, sim, baseline, mutation=""):
     files[files.index(str(ADAPTER))] = str(scratch_adapter)
     if not compile_mutation(sim, files, build, trace=True):
         return dict(result="COMPILE_FAIL")
-    code, marker, log = replay(build, sim, 1, "full", 1, 1, case=CASE, trace=True)
-    if "CHK_A_DATA" in log or "CHK_A_COUNT" in log or "CHK_SRC_BEATS" in log:
-        result = "DETECTED"
-    elif code == 0 and len(marker) == 1 and marker[0].startswith("B3_RESULT PASS "):
-        result = "CLEAN"
-    else:
-        result = "UNRESOLVED"
-    return dict(result=result, native_exit=code, marker=marker)
+    runs = []
+    for case in CASES:
+        code, marker, log = replay(build, sim, 1, "full", 1, 1, case=case)
+        if any(check in log for check in ("CHK_A_DATA", "CHK_A_COUNT", "CHK_SRC_BEATS",
+                                          "CHK_ROW_PUBLISH_BYTES")):
+            result = "DETECTED"
+        elif code == 0 and len(marker) == 1 and marker[0].startswith("B3_RESULT PASS "):
+            result = "CLEAN"
+        else:
+            result = "UNRESOLVED"
+        runs.append(dict(case=case, result=result, native_exit=code, marker=marker))
+    outcomes = {r["result"] for r in runs}
+    result = "CLEAN" if outcomes == {"CLEAN"} else "DETECTED" if "DETECTED" in outcomes else "UNRESOLVED"
+    return dict(result=result, cases=runs)
 
 
 def main():
