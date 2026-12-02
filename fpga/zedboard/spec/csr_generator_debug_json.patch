@@ -1,0 +1,120 @@
+diff --git a/CSR_Generation.py b/CSR_Generation.py
+index 3daa48fe9c2a8320e0d8f6694d604599253172ae..0db6f241bbd5cd85d8ed2fed05ebb9abe7cfd797 100644
+--- a/CSR_Generation.py
++++ b/CSR_Generation.py
+@@ -36,4 +36,5 @@
+ import argparse
+ import getpass
++import json
+ import os
+ import re
+@@ -833,58 +834,48 @@ class sfr:
+ 
+     def gen_json(self):
+-        reg_json = ''
+-        bracket_o = "{"
+-        bracket_c = "}"
+-        for r in self.reg_list:
+-            bit_json = ''
+-            reg_json += f'''        {bracket_o}
+-        "Register Name": "{r.name}",
+-        "Offset": "{r.offset}",
+-        "Repeat Mode": "{getattr(r, 'repeat_mode', 'NONE')}",
+-        "Count or Default": "{getattr(r, 'count_default', 1)}",
+-        "Offset Stride": "{getattr(r, 'offset_stride', 0)}",
+-        "Maximum Count": "{getattr(r, 'max_count', 1)}",
+-        "Reset Value": "{r.reset}",
+-        "Descriprtion": "{r.description}",
+-        "Bits": ['''
+-            for b in r.bit:
+-                bit_json += f'''
+-            {bracket_o}
+-                "Bit Name": "{b.name}",
+-                "Bit Type": "{b.type}",
+-                "Bit Field": "{b.field}",
+-                "Reset Value": "{b.reset_val}",
+-                "Description": "{b.description}"
+-            {bracket_c},'''
+-            reg_json += bit_json[:-1] + f"\n{' ' * 10}]\n" + f"{' ' * 8}{bracket_c},\n"
+-
+-        reg_json = reg_json[:-2]
+-        self.json = f'''    {bracket_o}
+-    "Project": "APB-CSR-Generator",
+-    "Module": "JSON debug file",
+-    "Function": "Used to check the configuration after generation",
+-    "Author": "{self.author}",
+-    "Generator": "{getpass.getuser()}",
+-    "Generator version": "{VERSION}",
+-    "Page": "VLSI Technology",
+-    "Table - Configuration": [
+-    {bracket_o}
+-        "Module Name": "{self.module_name}",
+-        "Address Width": "{self.addr_wd}",
+-        "Data Width": "{self.data_wd}",
+-        "Protocol": "{self.protocol_name}",
+-        "Asynchronous": "{self.async_option}",
+-        "Strobe Mode": "{self.config.get('strobe_mode', 'HONOR')}",
+-        "AXI Outstanding Mode": "{self.config.get('outstanding_mode', 'N/A')}",
+-        "AXI Read Depth": "{self.config.get('rd_depth', 'N/A')}",
+-        "AXI Write Depth": "{self.config.get('wr_depth', 'N/A')}",
+-        "AHB Endian": "{self.config.get('ahb_endian', 'N/A')}",
+-        "Register Event Sideband": "{int(self.reg_event_sideband)}"
+-    {bracket_c}
+-    ],
+-    "Table - Register Definition": [
+-{reg_json}
+-    ]
+-{bracket_c}'''
++        registers = []
++        for reg in self.reg_list:
++            bits = [{
++                "Bit Name": bit.name,
++                "Bit Type": bit.type,
++                "Bit Field": bit.field,
++                "Reset Value": str(bit.reset_val),
++                "Description": str(bit.description),
++            } for bit in reg.bit]
++            registers.append({
++                "Register Name": reg.name,
++                "Offset": reg.offset,
++                "Repeat Mode": getattr(reg, "repeat_mode", "NONE"),
++                "Count or Default": str(getattr(reg, "count_default", 1)),
++                "Offset Stride": str(getattr(reg, "offset_stride", 0)),
++                "Maximum Count": str(getattr(reg, "max_count", 1)),
++                "Reset Value": str(reg.reset),
++                "Descriprtion": str(reg.description),
++                "Bits": bits,
++            })
++
++        self.json = json.dumps({
++            "Project": "APB-CSR-Generator",
++            "Module": "JSON debug file",
++            "Function": "Used to check the configuration after generation",
++            "Author": self.author,
++            "Generator": getpass.getuser(),
++            "Generator version": str(VERSION),
++            "Page": "VLSI Technology",
++            "Table - Configuration": [{
++                "Module Name": self.module_name,
++                "Address Width": str(self.addr_wd),
++                "Data Width": str(self.data_wd),
++                "Protocol": self.protocol_name,
++                "Asynchronous": str(self.async_option),
++                "Strobe Mode": self.config.get("strobe_mode", "HONOR"),
++                "AXI Outstanding Mode": self.config.get("outstanding_mode", "N/A"),
++                "AXI Read Depth": str(self.config.get("rd_depth", "N/A")),
++                "AXI Write Depth": str(self.config.get("wr_depth", "N/A")),
++                "AHB Endian": self.config.get("ahb_endian", "N/A"),
++                "Register Event Sideband": str(int(self.reg_event_sideband)),
++            }],
++            "Table - Register Definition": registers,
++        }, indent=4)
+ 
+     def gen_rtl(self):
+@@ -1369,5 +1360,5 @@ def main():
+     debug_path = out + "/Debug"
+     os.makedirs(debug_path, exist_ok=True)
+-    with open(debug_path + '/debug.json', 'w') as f:
++    with open(debug_path + '/debug.json', 'w', encoding='utf-8') as f:
+         f.write(s.json)
+     print("End of the CSR generation! Thank you.")
