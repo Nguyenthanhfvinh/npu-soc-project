@@ -1,0 +1,117 @@
+// ============================================================================================
+//  COMPILE-ONLY STUB.  NOT A MODEL OF THE WINDOW GENERATOR.  NEVER COUNTS AS EVIDENCE.
+// ============================================================================================
+// Purpose: let the B3 testbench compile and elaborate standalone (Questa, Verilator) before
+// the B2 RTL exists. It exposes the SPEC-level port list the testbench drives: the
+// zedboard_npu_subsys AXI4-Lite slave / AXI4 HP0 master / IRQ ports plus the scratch-A
+// observation ports that the Part 2 adapter (adapter/wg_dut_adapter.sv) binds to the real
+// design. The stub answers AXI4-Lite with OKAY and read data 0 and never issues DMA, so every
+// legal job must FAIL against it. run_*: "stub" mode expects B3_RESULT FAIL (negative control
+// showing the testbench is not vacuous).
+`timescale 1ns/1ps
+module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
+  input  logic        aclk,
+  input  logic        aresetn,
+  input  logic [15:0] s_axil_awaddr,
+  input  logic        s_axil_awvalid,
+  output logic        s_axil_awready,
+  input  logic [31:0] s_axil_wdata,
+  input  logic [3:0]  s_axil_wstrb,
+  input  logic        s_axil_wvalid,
+  output logic        s_axil_wready,
+  output logic [1:0]  s_axil_bresp,
+  output logic        s_axil_bvalid,
+  input  logic        s_axil_bready,
+  input  logic [15:0] s_axil_araddr,
+  input  logic        s_axil_arvalid,
+  output logic        s_axil_arready,
+  output logic [31:0] s_axil_rdata,
+  output logic [1:0]  s_axil_rresp,
+  output logic        s_axil_rvalid,
+  input  logic        s_axil_rready,
+  output logic [1:0]  m_awid,
+  output logic [31:0] m_awaddr,
+  output logic [7:0]  m_awlen,
+  output logic [2:0]  m_awsize,
+  output logic [1:0]  m_awburst,
+  output logic        m_awlock,
+  output logic [3:0]  m_awcache,
+  output logic [2:0]  m_awprot,
+  output logic [3:0]  m_awqos,
+  output logic        m_awvalid,
+  input  logic        m_awready,
+  output logic [63:0] m_wdata,
+  output logic [7:0]  m_wstrb,
+  output logic        m_wlast,
+  output logic        m_wvalid,
+  input  logic        m_wready,
+  input  logic [1:0]  m_bid,
+  input  logic [1:0]  m_bresp,
+  input  logic        m_bvalid,
+  output logic        m_bready,
+  output logic [1:0]  m_arid,
+  output logic [31:0] m_araddr,
+  output logic [7:0]  m_arlen,
+  output logic [2:0]  m_arsize,
+  output logic [1:0]  m_arburst,
+  output logic        m_arlock,
+  output logic [3:0]  m_arcache,
+  output logic [2:0]  m_arprot,
+  output logic [3:0]  m_arqos,
+  output logic        m_arvalid,
+  input  logic        m_arready,
+  input  logic [1:0]  m_rid,
+  input  logic [63:0] m_rdata,
+  input  logic [1:0]  m_rresp,
+  input  logic        m_rlast,
+  input  logic        m_rvalid,
+  output logic        m_rready,
+  output logic        irq_o,
+  // scratch-A observation (SPEC WG-A-03/04; bound to the design by the Part 2 adapter)
+  output logic        obs_a_we,          // one scratch-A word committed this cycle
+  output logic        obs_a_bank,        // physical scratch bank of the commit
+  output logic [5:0]  obs_a_addr,        // word address u inside the bank
+  output logic [63:0] obs_a_data,        // committed word, lane i = bits 8i+7..8i
+  output logic        obs_a_ready,       // bank marked complete for compute
+  output logic        obs_a_ready_bank,
+  output logic        obs_comp_start,    // COMPUTE launch
+  output logic        obs_comp_bank,     // A bank read by that launch
+  output logic        obs_comp_busy      // compute is reading obs_comp_bank
+);
+  // ---- AXI4-Lite: accept everything, answer OKAY / zero (STUB) ----
+  logic aw_got, w_got;
+  assign s_axil_awready = !aw_got && !s_axil_bvalid;
+  assign s_axil_wready  = !w_got  && !s_axil_bvalid;
+  assign s_axil_bresp   = 2'b00;
+  assign s_axil_rresp   = 2'b00;
+  assign s_axil_rdata   = 32'd0;
+  assign s_axil_arready = !s_axil_rvalid;
+  always_ff @(posedge aclk) begin
+    if (!aresetn) begin
+      aw_got <= 1'b0; w_got <= 1'b0; s_axil_bvalid <= 1'b0; s_axil_rvalid <= 1'b0;
+    end else begin
+      if (s_axil_awvalid && s_axil_awready) aw_got <= 1'b1;
+      if (s_axil_wvalid && s_axil_wready)   w_got  <= 1'b1;
+      if ((aw_got || (s_axil_awvalid && s_axil_awready)) && (w_got || (s_axil_wvalid && s_axil_wready))
+          && !s_axil_bvalid) begin
+        s_axil_bvalid <= 1'b1; aw_got <= 1'b0; w_got <= 1'b0;
+      end
+      if (s_axil_bvalid && s_axil_bready) s_axil_bvalid <= 1'b0;
+      if (s_axil_arvalid && s_axil_arready) s_axil_rvalid <= 1'b1;
+      else if (s_axil_rvalid && s_axil_rready) s_axil_rvalid <= 1'b0;
+    end
+  end
+  // ---- AXI4 master: idle (STUB) ----
+  assign {m_awid, m_awaddr, m_awlen, m_awlock, m_awcache, m_awprot, m_awqos, m_awvalid} = '0;
+  assign m_awsize = 3'd3; assign m_awburst = 2'b01;
+  assign {m_wdata, m_wstrb, m_wlast, m_wvalid} = '0;
+  assign {m_arid, m_araddr, m_arlen, m_arlock, m_arcache, m_arprot, m_arqos, m_arvalid} = '0;
+  assign m_arsize = 3'd3; assign m_arburst = 2'b01;
+  assign m_bready = 1'b1;
+  assign m_rready = 1'b1;
+  assign irq_o = 1'b0;
+  assign {obs_a_we, obs_a_bank, obs_a_addr, obs_a_data, obs_a_ready, obs_a_ready_bank} = '0;
+  assign {obs_comp_start, obs_comp_bank, obs_comp_busy} = '0;
+  wire unused_stub = &{1'b0, m_bid, m_bresp, m_bvalid, m_rid, m_rdata, m_rresp, m_rlast, m_rvalid,
+                       s_axil_awaddr, s_axil_wdata, s_axil_wstrb, s_axil_araddr, ENABLE_PINGPONG};
+endmodule
