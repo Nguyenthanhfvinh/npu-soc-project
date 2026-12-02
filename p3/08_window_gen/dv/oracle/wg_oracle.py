@@ -87,6 +87,9 @@ class Job:
     cmp_with: str = ""           # C bytes must equal those of this earlier job
     stage_geom: int = None       # wg_geom value written before START (default: the geometry)
     note: str = ""
+    fault_mode: int = 0
+    reset_phase: int = 0
+    tme_overlap: int = 0
     req: list = field(default_factory=list)
 
     # derived geometry (WG-T-02)
@@ -124,8 +127,8 @@ class Job:
 def expected_error(j):
     """(ERROR_CODE, wg_sts.reason) of SPEC WG-V-01/02 for the job, (0, 0) when legal.
 
-    Ordering follows WG-V-02 literally: geometry/dimension/mode/action (1) first, then alignment
-    (2) and wrap (3) in A,B,C order, overlap (4), aperture/region (9). The geometry reason takes
+    WG-V-02 checks geometry first, then alignment (2) before wrap (3) within each
+    operand in A, B, C order, then overlap (4) and aperture/region (9). The geometry reason takes
     the first applicable cause: zero dimension / Hout<1 / Wout<8, then row capacity, then GEMM
     M/K mismatch. ABI limit failures with a matching geometry are code 1 with reason clear
     (conservative reading, OPEN-02 in reports/B3_PART1.md).
@@ -145,10 +148,9 @@ def expected_error(j):
     if reason or abi_bad or vgu_bad or fixed_bad:
         return ERR_GEOM, reason
     spans = [(j.a_base, j.a_span), (j.b_base, j.b_span), (j.c_base, j.c_span)]
-    for base, _ in spans:
+    for base, size in spans:
         if base % 8:
             return ERR_ALIGN, R_CLEAR
-    for base, size in spans:
         if base + size - 1 >= 1 << 64:
             return ERR_WRAP, R_CLEAR
     for x in range(3):
@@ -409,12 +411,23 @@ def emit_job(j, outdir, check, shared):
                 n_cexp=len(cexp))
     for kk, v in vals.items():
         w.add(f"{kk} {v & 0xFFFFFFFFFFFFFFFF:x}")
+    if j.fault_mode:
+        w.add(f"fault_mode {j.fault_mode:x}")
+    if j.reset_phase:
+        w.add(f"reset_phase {j.reset_phase:x}")
+    if j.tme_overlap:
+        w.add(f"tme_overlap {j.tme_overlap:x}")
     if j.cmp_with:
         w.add(f"cmp_with {shared['index'][j.cmp_with]:x}")
-    if j.vgu_en and legal_geom:
-        bias, m0, sh = shared["vgu"]
-        for n in range(j.n):
-            w.add(f"vgu_coef {n:x} {int(bias[n]) & 0xFFFFFFFF:x} {int(m0[n]):x} {int(sh[n]):x}")
+    if j.vgu_en:
+        if legal_geom:
+            bias, m0, sh = shared["vgu"]
+            for n in range(j.n):
+                w.add(f"vgu_coef {n:x} {int(bias[n]) & 0xFFFFFFFF:x} {int(m0[n]):x} {int(sh[n]):x}")
+        else:
+            # Valid coefficients isolate the intended descriptor rejection.
+            for n in range(min(j.n, 32)):
+                w.add(f"vgu_coef {n:x} 0 40000000 1f")
     for b in sorted(cov):
         w.add(f"cov {b}")
     w.add("end 0")
