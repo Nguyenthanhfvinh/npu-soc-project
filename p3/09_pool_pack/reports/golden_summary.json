@@ -16,7 +16,7 @@
  },
  "source_sha256": {
   "p3/09_pool_pack/golden.py": "f849c7af152ee76cb4c50e36385cb99dfb81cf843da91bea7292df22a0773be5",
-  "p3/09_pool_pack/check_golden.py": "938c84d453d3d90884a5882c1db993957aeb915441f93cd771d7cc6e94f5e47f",
+  "p3/09_pool_pack/check_golden.py": "cdebca37c9e0da2470acd9dbcd3f793e0f1ff617e255269a0557b5fff3be018f",
   "p3/09_pool_pack/fw_capture_pool.c": "77842db68e06d6444e59e0b0af517f29574161c5ac6c273ca6ed24eb9fd9b88c",
   "p3/08_window_gen/golden.py": "7029d4c727ea81ee45d7882aafac243801f3cb418830edd3fb3e27951a0e91e4",
   "p3/05_cifar10_vgu/raw_baseline/baseline.c": "5638fd733b98d206af434df390e4e2a1870e0e3828ac8c798e3c32b111fb7bb2",
@@ -1278,5 +1278,35 @@
   "reject_ok": true,
   "pass_": true
  },
- "seconds": 54.3
+ "negative_controls": {
+  "seed": 20261202,
+  "results": {
+   "baseline": {
+    "relu": false,
+    "signed": false
+   },
+   "unsigned_compare": {
+    "relu": false,
+    "signed": true
+   },
+   "single_slot": {
+    "relu": false,
+    "signed": true
+   },
+   "lane_1_2_swap": {
+    "relu": true,
+    "signed": true
+   },
+   "channel_group_swap": {
+    "relu": true,
+    "signed": true
+   },
+   "pair_lane_swap_equivalent": {
+    "relu": false,
+    "signed": false
+   }
+  },
+  "pass_": true
+ },
+ "seconds": 65.3
 }

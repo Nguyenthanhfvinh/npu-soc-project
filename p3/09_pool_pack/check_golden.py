@@ -19,6 +19,8 @@ Checks for the tensor, layout and output requirements in SPEC.md:
   4. Generic shapes: seeded random legal geometries (non-square, M tails, row-straddling tiles,
      signed values for activation NONE) against reference_pool(); square shapes also through the
      firmware pool2(); the MNIST 26x26x8 output shape; and a list of shapes that must be rejected.
+  5. Negative controls: mutated copies of the hardware model (unsigned compare, one row slot, lane
+     and channel-group reordering) must be detected; a swap inside a horizontal pair must not be.
 The work directory receives the firmware build, harness executable and binary records. Only the
 JSON summary is meant to be committed.
 """
@@ -251,6 +253,61 @@ def check_generic(exe, work, count, seed):
                 pass_=fails == 0 and reject_ok)
 
 
+def negative_controls(seed):
+    """Mutate the hardware model and require the reference comparison to notice.
+
+    Shapes: CIFAR pool1 with ReLU-range data, and signed/straddling generic shapes. Returns per
+    mutation which population detected it. The pair-lane swap is equivalent by construction
+    (max is commutative) and must NOT be detected."""
+    rng = np.random.default_rng(seed)
+    relu = [G.CIFAR_POOLS["pool1"][0]]
+    signed = [G.MNIST_POOL, G.PoolGeometry(4, 12, 24), G.PoolGeometry(10, 20, 32)]
+    data = {}
+    for g in relu + signed:
+        lo = 0 if g in relu else -128
+        data[g] = [rng.integers(lo, 128, size=(g.hout, g.wout, g.n), dtype=np.int8) for _ in range(3)]
+
+    def detected(shapes):
+        bad = 0
+        for g in shapes:
+            for y in data[g]:
+                try:
+                    bad += G.pool_job(y, g)[0] != G.reference_pool(y, g).tobytes()
+                except AssertionError:
+                    bad += 1
+        return bad > 0
+
+    orig_max, orig_stream, orig_slots = G._max8, G.vgu_tile_stream, G.SLOTS
+
+    def reorder(fn):
+        return lambda y, g: [(mt, nt, fn(w)) for mt, nt, w in orig_stream(y, g)]
+
+    def swap_groups(y, g):
+        s = orig_stream(y, g)
+        return [(mt, nt, s[mt*g.nt + (g.nt - 1 - nt)][2]) for mt, nt, _ in s]
+
+    mutations = {
+        "unsigned_compare": ("max", lambda a, b: np.maximum(np.frombuffer(a, np.uint8),
+                                                            np.frombuffer(b, np.uint8)).tobytes()),
+        "single_slot": ("slots", 1),
+        "lane_1_2_swap": ("stream", reorder(lambda w: [w[0], w[2], w[1]] + w[3:])),
+        "channel_group_swap": ("stream", swap_groups),
+        "pair_lane_swap_equivalent": ("stream", reorder(lambda w: [w[1], w[0]] + w[2:])),
+    }
+    out = {"baseline": dict(relu=detected(relu), signed=detected(signed))}
+    for name, (kind, val) in mutations.items():
+        if kind == "max": G._max8 = val
+        if kind == "slots": G.SLOTS = val
+        if kind == "stream": G.vgu_tile_stream = val
+        try:
+            out[name] = dict(relu=detected(relu), signed=detected(signed))
+        finally:
+            G._max8, G.vgu_tile_stream, G.SLOTS = orig_max, orig_stream, orig_slots
+    expect = {"baseline": False, "pair_lane_swap_equivalent": False}
+    ok = all((r["relu"] or r["signed"]) == expect.get(k, True) for k, r in out.items())
+    return dict(seed=seed, results=out, pass_=ok)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ref", type=Path)
@@ -276,18 +333,19 @@ def main():
         for name, (g, src, dst, _) in G.CIFAR_POOLS.items():
             cifar[f"{tag}.{name}"] = check_layer(exe, name, t[src], t[dst], t["flatten"], a.work, tag)
     generic = check_generic(exe, a.work, a.random, a.seed)
+    negative = negative_controls(a.seed)
     sources = {str(p.relative_to(ROOT)).replace("\\", "/"): sha(p.read_bytes()) for p in
                [HERE / "golden.py", HERE / "check_golden.py", HERE / "fw_capture_pool.c",
                 WG_DIR / "golden.py", PKG / "raw_baseline/baseline.c", PKG / "reference.py",
                 SW / "zedboard_npu_driver.c"]}
-    ok = all(v["pass_"] for v in cifar.values()) and generic["pass_"]
+    ok = all(v["pass_"] for v in cifar.values()) and generic["pass_"] and negative["pass_"]
     summary = dict(status="PASS" if ok else "FAIL", compiler=compiler, python=sys.version.split()[0],
                    numpy=np.__version__, pinned_inputs=pinned, source_sha256=sources,
-                   cifar=cifar, generic=generic, seconds=round(time.time() - t0, 1))
+                   cifar=cifar, generic=generic, negative_controls=negative, seconds=round(time.time() - t0, 1))
     a.summary.parent.mkdir(parents=True, exist_ok=True)
     a.summary.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print(summary["status"], {k: v["pass_"] for k, v in cifar.items()}, "generic", generic["pass_"],
-          f"{summary['seconds']} s")
+          "negative", negative["pass_"], f"{summary['seconds']} s")
     return 0 if ok else 1
 
 
