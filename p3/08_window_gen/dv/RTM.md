@@ -12,7 +12,7 @@ Property IDs below are the numeric IDs in [wg_props.sv](tb/wg_props.sv). The ada
 | WG-A-03 | P26/P29/P32, per-stage ordered scratch write comparisons and total commit count | Both bank modes and all final vk sizes in full. Compute-side hole read and exact ready boundary still need an observation. |
 | WG-A-04 | P27–30 and P34 | Alternate-bank overlap, ready precedes launch, and duplicate ready check. B readiness, latched consume identity, accumulator clear, final C B-response ordering remain open. |
 | WG-F-01 | P15/P17/P23 and `CHK_SRC_BEATS/ROW_ORDER` | Rounded source beat multiset, aligned span and page witnesses. Exact private command boundaries and accepted R attribution remain open. |
-| WG-F-02 | P8–24 and P47–53, C range and C/guard reconstruction | HP0 transfer attributes and write exclusion. Exact baseline B/C address order, tensor mover exclusion and injected protocol faults remain open. |
+| WG-F-02 | P8–24, P47–53 and P55–56, C range and C/guard reconstruction | HP0 transfer attributes, write exclusion, TME contention and legal response readiness. Exact baseline B/C address order remains open. See the lead-approved legal-response exclusion below. |
 | WG-C-01 | P54 and legacy A read bytes and C output | Reset default, probe and RAW→WG→RAW. Legacy trace/timing and FC parity remain open. |
 | WG-C-02 | P24/P54, `CHK_B_BYTES/C_DATA/DIFF_C` and reject scoreboard | Raw, VGU and fixed modes, paired D2 and mixed settings. Full output/option cross, VGU unused bytes, fixed independent oracle and invalid coefficient case remain open. |
 | WG-C-03 | `CHK_ACTIONS` and `CHK_B_BYTES/SRC_BEATS` | Check terminal index and count. Private refills, per-cycle action index and performance counter reconciliation remain open. |
@@ -20,8 +20,8 @@ Property IDs below are the numeric IDs in [wg_props.sv](tb/wg_props.sv). The ada
 | WG-I-02 | P54, staged CSR reads, normal output and `CHK_BUSY_START_REJECT` | `restage_busy` checks staging and active C. Isolation START and exact next active descriptor/concurrency need further sequences. |
 | WG-V-01 | P23–25/P33 and inclusive span/error scoreboard | Aperture edge, rounded suffix, wrap, alignment and overlap. Corrected legal adjacent-source fixture is frozen. Additional B/C boundary cases and DUT evidence remain open. |
 | WG-V-02 | P25/P33 and `CHK_REJECT_STATUS/IRQ/QUIET`, error and reason | 26 reject cases per campaign, including priority conflicts. Arbitration of combined wrap and cross-operand misalignment is open. |
-| WG-R-01 | P8–10/P31 and `CHK_ABORT_IDLE/DRAIN/NO_DONE` | Soft reset after 200 commits and restart. Phase-specific abort, response errors, malformed protocol and isolation sequences remain open. |
-| WG-R-02 | P28/P31, per-word/C oracle and `CHK_RECOVER_STS_CLEAR` | Back-to-back and post-reset complements at the same buffer. Monitor flush/epoch semantics need adapter validation. |
+| WG-R-01 | P8–10, P31, P47–48 and P55–57, plus abort, fault and recovery scoreboards | Phase resets, soft abort, SLVERR and malformed RID/RLAST with isolation recovery. Truncated early RLAST requires safe HOLD and hard reset. Correct successors exercise legal R/B after recovery. Unsolicited response injection remains open. |
+| WG-R-02 | P28/P31/P57, per-word/C oracle and recovery scoreboards | Back-to-back and post-abort complements at the same buffer. Post-fault and post-reset successors independently check scratch/C scoring and legal R/B receipt. |
 | WG-S-01 | CSR probe and expected synthetic C values at the subsystem boundary | Firmware capability fallback, staging each real layer, FC and complete image tests remain open. |
 | WG-S-02 | Descriptor/options readbacks before START and static DDR fixture | Driver barriers, CPU ownership and prep-time accounting require system evidence. |
 | WG-P-01 | P24 and source/B/write byte counts in synthetic jobs | B-D11 matched full workloads, performance metrics and B-D12 routing evidence are NOT_RUN. |
@@ -42,5 +42,7 @@ The Part 1 checker is the property source in this commit. It includes 20 Lite ch
 | 19 | A3.2.2 and A3.4.3. WLAST matches the accepted AW length. |
 | 22, 53 | A7.2 exclusive access and A3.4.5 responses. Non-exclusive profile. |
 | 23–25 | WG-F-01/02 and WG-V-01/02 profile bounds and quiet rejection. |
+
+P55 and P56 assert READY on legal solicited offers. A malformed offer invalidates both channels' legal-response classification until acknowledged recovery or hard reset. SLVERR with correct framing is a legal AXI response. The lead excludes legal-response stall antecedents from the matrix gate. P47 and P48 remain active for all stalls. The fault suite checks the observed malformed-drain R stall directly. R3 formal evidence is bounded at depth 16 for both NPU modes and proves TME on the two-state model. [Lead decision](../GATE_B_DECISIONS.md)
 
 Bring the adapter up without reading RTL behavioral logic into the oracle. Use only integration metadata for binding and record any mismatches with the immutable stimulus and expected outputs.
