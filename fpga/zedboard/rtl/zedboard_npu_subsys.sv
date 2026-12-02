@@ -103,9 +103,12 @@ module zedboard_npu_subsys #(
  wire ctrl_wg_sel = (csr_addr[11:0] == 12'h600) ||
                     (csr_addr[11:0] == 12'h604) ||
                     (csr_addr[11:0] == 12'h608);
+ wire ctrl_pk_sel = (csr_addr[11:0] == 12'h700) ||
+                    (csr_addr[11:0] == 12'h704) ||
+                    (csr_addr[11:0] == 12'h708);
  wire ctrl_sel = ext_sel && ((csr_addr[11:0] == 12'h000) ||
                              (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580) ||
-                             ctrl_wg_sel);
+                             ctrl_wg_sel || ctrl_pk_sel);
  logic ctrl_req_q, aw_sent_q, w_sent_q, ar_sent_q;
  wire ctrl_coeff_sel = ext_sel && (csr_addr[11:0] >= 12'h400 && csr_addr[11:0] < 12'h580);
  wire ctrl_busy_lock = ctrl_coeff_sel && csr_write && !ctrl_req_q && ((status_w == 32'd1) || (status_w == 32'd9));
@@ -116,6 +119,10 @@ module zedboard_npu_subsys #(
  wire opt_cnn_int8, opt_vgu_en, opt_vgu_relu, opt_wg_en, opt_wg_pad, perf_clear_pulse;
  wire [7:0] opt_wg_w, opt_wg_h, opt_wg_cin;
  wire [1:0] wg_sts_reason_w;
+ wire opt_pk_en;
+ wire [7:0] opt_pk_wout, opt_pk_hout;
+ wire [1:0] opt_pk_op;
+ wire [2:0] pk_sts_reason_w;
  wire [31:0][31:0] vgu_bias_w, vgu_m0_w;
  wire [31:0][7:0]  vgu_shift_w;
  wire opt_a_bcast_q;
@@ -311,6 +318,11 @@ module zedboard_npu_subsys #(
   .wg_cin_i         (opt_wg_cin),
   .wg_pad_i         (opt_wg_pad),
   .wg_sts_reason_o  (wg_sts_reason_w),
+  .pk_en_i          (opt_pk_en),
+  .pk_wout_i        (opt_pk_wout),
+  .pk_hout_i        (opt_pk_hout),
+  .pk_op_i          (opt_pk_op),
+  .pk_sts_reason_o  (pk_sts_reason_w),
   .comp_active_o    (comp_active_w),
   .job_start_o      (job_start_w),
   .job_done_o       (job_done_w),
@@ -346,17 +358,20 @@ module zedboard_npu_subsys #(
   .i_axi_arvalid(ctrl_arvalid), .o_axi_arready(ctrl_arready), .i_axi_araddr(csr_addr[11:0]),
   .i_axi_arprot(3'd0), .o_axi_rvalid(ctrl_rvalid), .i_axi_rready(ctrl_req_q && !csr_write),
   .o_axi_rdata(ctrl_rdata), .o_axi_rresp(ctrl_rresp),
-  .o_zed_ctrl_wg_en(opt_wg_en),
+  .o_zed_ctrl_pk_en(opt_pk_en), .o_zed_ctrl_wg_en(opt_wg_en),
   .o_zed_ctrl_vgu_relu(opt_vgu_relu), .o_zed_ctrl_vgu_en(opt_vgu_en), .o_zed_ctrl_cnn_int8(opt_cnn_int8),
   .o_zed_ctrl_dma_pipe(opt_dma_q[1]), .o_zed_ctrl_trim_k(opt_dma_q[0]),
   .o_zed_ctrl_perf_clear(perf_clear_pulse), .i_hw_clr_zed_ctrl_perf_clear(perf_clear_pulse),
   .o_zed_ctrl_a_broadcast(opt_a_bcast_q),
   .o_vgu_bias_bias(vgu_bias_w), .o_vgu_m0_m0(vgu_m0_w), .o_vgu_shift_shift(vgu_shift_w),
   .o_wg_geom_pad(opt_wg_pad), .o_wg_geom_cin(opt_wg_cin), .o_wg_geom_h(opt_wg_h), .o_wg_geom_w(opt_wg_w),
-  .i_wg_cap_version(8'h01), .i_wg_sts_reason(wg_sts_reason_w));
+  .i_wg_cap_version(8'h01), .i_wg_sts_reason(wg_sts_reason_w),
+  .o_pk_geom_op(opt_pk_op), .o_pk_geom_hout(opt_pk_hout), .o_pk_geom_wout(opt_pk_wout),
+  .i_pk_cap_max_channels(8'd32), .i_pk_cap_max_wout(8'd128), .i_pk_cap_version(8'h01),
+  .i_pk_sts_reason(pk_sts_reason_w));
 
  wire ext_fire_first = ext_csr_valid && !ctrl_sel && !ext_ready_q;
- // tm_sel (0x2100..0x21FF) is disjoint from ctrl_sel (0x2000, 0x2400..0x257F, 0x2600..0x2608);
+ // tm_sel (0x2100..0x21FF) is disjoint from ctrl_sel (0x2000, 0x2400..0x257F, 0x2600..0x2608, 0x2700..0x2708);
  // keep ctrl_sel off the TME register-enable timing cone.
  assign tm_reg_valid = ext_csr_valid && tm_sel && !ext_ready_q;
 

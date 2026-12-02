@@ -92,6 +92,7 @@ def main():
             ZB / "rtl/npu_axi_dma.sv",
             ZB / "rtl/npu_window_linebuf.sv",
             ZB / "rtl/npu_window_gen.sv",
+            ZB / "rtl/npu_pool_pack.sv",
             ZB / "rtl/npu_isolation_guard.sv",
             ZB / "rtl/npu_top.sv",
         ]
