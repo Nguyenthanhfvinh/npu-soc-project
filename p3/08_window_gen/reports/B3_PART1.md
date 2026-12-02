@@ -2,6 +2,8 @@
 
 Baseline `a586fde`, Gate B approved 2026-12-01. The testbench and expected values were prepared without opening B2 RTL. The only DUT compiled or simulated was the explicitly inert specification-interface stub. Gate 3/3b property review and Gate 4/5 remain pending.
 
+This report records the original `93ba0b1` state and commands. The 2026-12-02 [approved corrections and replay](B3_PART1_FIXES.md) supersede OPEN-01 and OPEN-03.
+
 ## Deliverables
 
 - [Oracle manifest](../dv/ORACLE_MANIFEST.md) pins the approved sources, stimulus and expected results. The full campaign sweeps Cin=1…128, both padding modes, Wout=8 and rejected Wout=7, M-tile row crossings, B-D7 error and reason priorities, and D2 off/on with matching data.
