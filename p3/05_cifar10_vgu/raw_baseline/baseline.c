@@ -23,6 +23,7 @@ struct layer {
 enum { MODE_RAW = 0, MODE_VGU = 1 };
 enum { DMA_AUTO = 0, DMA_OFF = 2, DMA_ON = 4 };
 enum { WG_OFF = 0, WG_ON = 8 };
+enum { PK_OFF = 0, PK_ON = 16 };
 #define DMA_PAIR (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE)
 /* Run status, reported in the control block (board) or the exit code (host). */
 enum {
@@ -41,6 +42,8 @@ enum {
     ST_NO_DMA_PAIR = 15,   /* explicit on request requires both capability bits */
     ST_NO_WG = 16,         /* WG explicitly requested on a bitstream without WG v1 capability */
     ST_WG_GEOM = 17,       /* WG geometry write or readback failed; detail = driver code */
+    ST_NO_PK = 18,         /* PK explicitly requested on a bitstream without PK v1 capability */
+    ST_PK_GEOM = 19,       /* PK geometry write or readback failed; detail = driver code */
 };
 
 struct stages { uint64_t cfg, prep, gemm, post, pool; };
@@ -67,6 +70,7 @@ static uint8_t *cursor;
 static struct header h;
 static unsigned g_mode;
 static unsigned g_wg;
+static unsigned g_pk;
 static uint32_t g_detail;
 
 static void emit(const void *data, size_t size) {
@@ -83,12 +87,19 @@ static int use_wg(const struct layer *l) {
            groups8(l->hw) * groups8(l->cin) <= 16u &&
            l->m == l->hw * l->hw && l->k == 9u * l->cin;
 }
+/* PK-S-01: pooled VGU layers inside the PK-T-03 envelope; everything else keeps the ARM path. */
+static int use_pk(const struct layer *l) {
+    return g_pk && use_vgu(l) && l->pool && l->hw >= 8u && l->hw <= 128u && !(l->hw & 1u) &&
+           l->m == l->hw * l->hw && l->m <= 1024u && l->n >= 8u && l->n <= 32u && !(l->n & 7u);
+}
 static uint32_t job_mode_bits(const struct layer *l) {
     uint32_t bits = use_vgu(l) ? (ZB_EXT_VGU_EN | (l->relu ? ZB_EXT_VGU_RELU : 0u)) : 0u;
     if (use_wg(l)) bits |= ZB_EXT_WG_EN;
+    if (use_pk(l)) bits |= ZB_EXT_PK_EN;
     return bits;
 }
 static uint32_t c_span(const struct layer *l) {
+    if (use_pk(l)) return l->m * l->n / 4u;
     return groups8(l->m) * groups8(l->n) * (use_vgu(l) ? 64u : 256u);
 }
 
@@ -159,6 +170,15 @@ static void stage_compact_input(const struct layer *l, const int8_t *x) {
     zb_npu_write_barrier();
 }
 
+/* C-D9: bulk copy of a pooled tensor from uncached C (64-bit reads, size a multiple of 8). */
+static void copy_pooled(int8_t *out, uint32_t bytes) {
+    const volatile uint64_t *c = zb_phys_ptr(ZB_DMA_C_BUF);
+    for (uint32_t i = 0; i < bytes; i += 8u) {
+        uint64_t word = c[i / 8u];
+        memcpy(out + i, &word, 8);
+    }
+}
+
 static int8_t requant_relu(int32_t acc, const struct layer *l, unsigned n) {
     int64_t biased = (int64_t)acc + l->bias[n];
     if (biased <= 0) return 0;
@@ -222,6 +242,10 @@ static int configure(const struct layer *l, int diagnostic, uint32_t *readback) 
         int rc = zb_npu_set_wg_geom(l->hw, l->hw, l->cin, 1u);
         if (rc) { g_detail = (uint32_t)rc; return ST_WG_GEOM; }
     }
+    if (use_pk(l)) {
+        int rc = zb_npu_set_pk_geom(l->hw, l->hw, ZB_PK_OP_MAX2X2);
+        if (rc) { g_detail = (uint32_t)rc; return ST_PK_GEOM; }
+    }
     uint32_t want = h.options | job_mode_bits(l);
     uint32_t got = zb_npu_set_ext(false, want, false);
     if (got != want) { g_detail = got; return ST_MODE_READBACK; }
@@ -272,7 +296,9 @@ static int infer(const int8_t *input, int diagnostic, int first) {
         if (diagnostic && !guard_ok(l)) return ST_DMA_GUARD;
         mark = zb_timer_ticks();
         int8_t *out = activation[bank];
-        if (use_vgu(l)) {
+        if (use_pk(l)) {
+            /* The C span is already the pooled NHWC tensor: no unpack, no ARM pool. */
+        } else if (use_vgu(l)) {
             unpack_c8(l, out);
         } else {
             for (unsigned row = 0; row < l->m; ++row) {
@@ -292,6 +318,20 @@ static int infer(const int8_t *input, int diagnostic, int first) {
         uint64_t end = zb_timer_ticks();
         t->post = end - mark;
         if (!l->m0) s.e2e = end - begin;
+        if (use_pk(l)) {
+            /* PK-S-02: a WG consumer stages straight from C inside its prep timer (C-D8); any other
+             * consumer (FC, non-WG conv) gets a cached copy charged to this layer's pool timer. */
+            x = (const int8_t *)c;
+            if (j + 1 == JOB_COUNT || !use_wg(&layers[j + 1])) {
+                mark = zb_timer_ticks();
+                copy_pooled(out, c_span(l));
+                t->pool = zb_timer_ticks() - mark;
+                x = out;
+                bank ^= 1;
+            }
+            if (diagnostic) emit((const void *)c, c_span(l));
+            continue;
+        }
         if (diagnostic) {
             /* Raw jobs export the logical INT32 accumulator, VGU jobs the whole packed C span. */
             if (use_vgu(l)) emit(c, c_span(l));
@@ -314,17 +354,19 @@ static int infer(const int8_t *input, int diagnostic, int first) {
             if (diagnostic) emit(x, l->m*l->n/4);
         }
     }
-    if (g_wg) (void)zb_npu_set_ext(false, h.options, false);
+    if (g_wg || g_pk) (void)zb_npu_set_ext(false, h.options, false);
     if (!diagnostic) emit(&s, sizeof(s));
     return ST_OK;
 }
 
 /* Prepare the identity header, validate the requested mode and load the model once. */
 static int setup(unsigned count, unsigned request, uint8_t *output) {
-    unsigned policy = request & ~(1u | WG_ON);
+    unsigned policy = request & ~(1u | WG_ON | PK_ON);
     if (policy != DMA_AUTO && policy != DMA_OFF && policy != DMA_ON) return ST_BAD_CONTROL;
     g_mode = request & 1u;
     g_wg   = (request & WG_ON) != 0u;
+    g_pk   = (request & PK_ON) != 0u;
+    if (g_pk && g_mode != MODE_VGU) return ST_BAD_CONTROL;   /* pooling needs the INT8 VGU output */
     zb_platform_early_init();
     if (zb_npu_init(false)) return ST_NPU_INIT;
     struct zb_npu_perf perf;
@@ -340,6 +382,7 @@ static int setup(unsigned count, unsigned request, uint8_t *output) {
     bool has_pair = (h.caps & DMA_PAIR) == DMA_PAIR;
     if (policy == DMA_ON && !has_pair) { g_detail = h.caps; return ST_NO_DMA_PAIR; }
     if (g_wg && !zb_npu_has_wg()) { g_detail = zb_npu_wg_version(); return ST_NO_WG; }
+    if (g_pk && !zb_npu_has_pk()) { g_detail = zb_npu_pk_cap(); return ST_NO_PK; }
     uint32_t selected = has_pair && policy != DMA_OFF ? DMA_PAIR : 0u;
     h.options = zb_npu_set_ext(false, selected, true);
     zb_npu_read_ident(&h.npu_id, &h.abi, &h.ext_id);
@@ -359,6 +402,16 @@ static int setup(unsigned count, unsigned request, uint8_t *output) {
     return ST_OK;
 }
 
+/* Diagnostic record: a PK job has no unpooled tensor, so its packed span and convN.out are absent. */
+static size_t diag_bytes(void) {
+    size_t n = g_mode ? DIAG_BYTES_VGU : DIAG_BYTES_RAW;
+    for (unsigned j = 0; j < JOB_COUNT; ++j) {
+        const struct layer *l = &layers[j];
+        if (use_pk(l)) n -= groups8(l->m) * groups8(l->n) * 64u + l->m * l->n;
+    }
+    return n;
+}
+
 static int run_all(const int8_t *inputs, unsigned count, int diagnostic, uint8_t *output,
                    uint32_t *image) {
     for (unsigned i = 0; i < count; ++i) {
@@ -373,8 +426,7 @@ static int run_all(const int8_t *inputs, unsigned count, int diagnostic, uint8_t
     /* job_ext is known only after image 0; rewrite the header in place. */
     memcpy(output, &h, sizeof(h));
     size_t size = cursor - output;
-    if (size != sizeof(h) + count*(diagnostic ? (g_mode ? DIAG_BYTES_VGU : DIAG_BYTES_RAW)
-                                              : sizeof(struct sample))) return ST_SIZE;
+    if (size != sizeof(h) + count*(diagnostic ? diag_bytes() : sizeof(struct sample))) return ST_SIZE;
     return ST_OK;
 }
 
@@ -386,21 +438,25 @@ static int8_t input_data[BOARD_COUNT * INPUT_BYTES];
 static uint8_t result[sizeof(struct header) + DIAG_COUNT * DIAG_BYTES_RAW +
                       BOARD_COUNT * sizeof(struct sample)];
 int main(int argc, char **argv) {
-    if ((argc < 5 || argc > 7) || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
+    if ((argc < 5 || argc > 8) || (strcmp(argv[1], "diagnostic") && strcmp(argv[1], "board")) ||
         (strcmp(argv[2], "raw") && strcmp(argv[2], "vgu"))) {
-        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT [auto|on|off [wg_off|wg_on]]\n", argv[0]);
+        fprintf(stderr, "usage: %s diagnostic|board raw|vgu INPUT OUTPUT [auto|on|off [wg_off|wg_on [pk_off|pk_on]]]\n", argv[0]);
         return ST_BAD_CONTROL;
     }
     int diagnostic = !strcmp(argv[1], "diagnostic");
     unsigned mode = strcmp(argv[2], "vgu") ? MODE_RAW : MODE_VGU;
     unsigned policy = DMA_AUTO;
-    unsigned wg = WG_OFF;
+    unsigned wg = WG_OFF, pk = PK_OFF;
     if (argc >= 6) {
         if (!strcmp(argv[5], "off")) policy = DMA_OFF;
         else if (!strcmp(argv[5], "on")) policy = DMA_ON;
         else if (strcmp(argv[5], "auto")) return ST_BAD_CONTROL;
     }
-    if (argc == 7) {
+    if (argc == 8) {
+        if (!strcmp(argv[7], "pk_on")) pk = PK_ON;
+        else if (strcmp(argv[7], "pk_off")) return ST_BAD_CONTROL;
+    }
+    if (argc >= 7) {
         if (!strcmp(argv[6], "wg_on")) wg = WG_ON;
         else if (strcmp(argv[6], "wg_off")) return ST_BAD_CONTROL;
     }
@@ -410,7 +466,7 @@ int main(int argc, char **argv) {
         return 3;
     fclose(file);
     uint32_t image = 0;
-    int rc = setup(count, mode | policy | wg, result);
+    int rc = setup(count, mode | policy | wg | pk, result);
     if (!rc) rc = run_all(input_data, count, diagnostic, result, &image);
     if (rc) {
         fprintf(stderr, "status=%d detail=0x%08x image=%u\n", rc, (unsigned)g_detail, (unsigned)image);

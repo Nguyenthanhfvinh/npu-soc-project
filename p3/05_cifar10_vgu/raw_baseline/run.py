@@ -21,13 +21,16 @@ STAGES = ("cfg", "prep", "gemm", "post", "pool")
 MODES = {"raw": 0, "vgu": 1}
 DMA_POLICIES = {"auto": 0, "off": 2, "on": 4}  # OR with control word 3, mode in bit 0
 WG_POLICIES = {"off": 0, "on": 8}             # OR with control word 3, bit 3
+PK_POLICIES = {"off": 0, "on": 16}            # OR with control word 3, bit 4 (vgu mode only)
 DMA_PAIR = 0x0c
 WG_EN_BIT = 0x80
+PK_EN_BIT = 0x100
 NPU_IDENT = (0x4E505530, 0x00010000, 0x5A454431)
 STATUS = {0: "OK", 2: "BAD_CONTROL", 3: "INPUT_READ", 4: "NPU_INIT", 5: "EXT_STATE", 6: "JOB_ERROR",
           7: "RECORD_SIZE", 8: "OUTPUT_WRITE", 9: "VGU_UNSUPPORTED", 10: "BAD_VGU_PARAMS",
           11: "VGU_PARAM_LOAD", 12: "MODE_READBACK", 13: "VGU_PARAM_READBACK", 14: "DMA_GUARD",
-          15: "DMA_PAIR_UNSUPPORTED", 16: "WG_UNSUPPORTED", 17: "WG_GEOM_ERROR"}
+          15: "DMA_PAIR_UNSUPPORTED", 16: "WG_UNSUPPORTED", 17: "WG_GEOM_ERROR",
+          18: "PK_UNSUPPORTED", 19: "PK_GEOM_ERROR"}
 
 
 class RunError(RuntimeError):
@@ -64,7 +67,14 @@ def expected_packed(logical, m, n):
     return grid.reshape(count, mt, 8, nt, 8).transpose(0, 1, 3, 2, 4).reshape(count, -1)
 
 
-def check_header(payload, mode, count, meta, result, dma_policy="auto", wg="off"):
+def pk_layers(contract, pk):
+    """Layers whose job pools inline: a VGU convolution followed by a max-pool tensor."""
+    names = [t["boundary"] for t in contract["tensors"]]
+    return {a.split(".")[0]: b for a, b in zip(names, names[1:])
+            if a.endswith(".out") and b.startswith("pool")} if pk == "on" else {}
+
+
+def check_header(payload, mode, count, meta, result, dma_policy="auto", wg="off", pooled=()):
     (magic, processed, pl_hz, options, load, run_mode, caps, npu_id, abi, ext_id, jobs,
      *rest) = HEADER.unpack_from(payload)
     job_ext, model_sha, fw_sha = rest[:8], rest[8].hex(), rest[9].hex()
@@ -73,7 +83,8 @@ def check_header(payload, mode, count, meta, result, dma_policy="auto", wg="off"
     want_dma = DMA_PAIR if meta.get("dma_policy_control") and dma_policy != "off" and has_pair else 0
     want_ext = [want_dma |
                 (int(a["vgu_mode_bits"], 16) if mode == "vgu" else 0) |
-                (WG_EN_BIT if wg == "on" and a["post"].startswith("vgu") else 0)
+                (WG_EN_BIT if wg == "on" and a["post"].startswith("vgu") else 0) |
+                (PK_EN_BIT if a["layer"] in pooled else 0)
                 for a in alloc]
     checks = {
         "magic": magic == RUN_MAGIC, "count": processed == count, "pl_hz": pl_hz == 100000000,
@@ -96,11 +107,12 @@ def check_header(payload, mode, count, meta, result, dma_policy="auto", wg="off"
         raise ValueError(f"run header check failed: {', '.join(bad)}")
 
 
-def analyze(payload, pas, mode, meta, contract, gold, reference, out, result, dma_policy="auto", wg="off"):
+def analyze(payload, pas, mode, meta, contract, gold, reference, out, result, dma_policy="auto", wg="off", pk="off"):
     names = [j["layer"] for j in contract["gemm"]]
     classes = contract["gemm"][-1]["N"]
     count = len(gold["test_indices"][pas])
-    check_header(payload, mode, count, meta, result, dma_policy, wg)
+    pooled = pk_layers(contract, pk)
+    check_header(payload, mode, count, meta, result, dma_policy, wg, pooled)
     parity = result["parity"] = {}
     if pas == "diagnostic":
         rows = np.frombuffer(payload, dtype="u1", offset=HEADER.size).reshape(count, -1)
@@ -111,6 +123,8 @@ def analyze(payload, pas, mode, meta, contract, gold, reference, out, result, dm
             layer = t["boundary"].split(".")[0]
             job = jobs.get(layer)
             name = pas+"."+t["boundary"]+".bin"
+            if layer in pooled and t["boundary"] != pooled[layer]:
+                continue  # inline pooling: only the poolN.out span reaches DDR
             if mode == "vgu" and t["boundary"].endswith(".acc") and job["post"].startswith("vgu"):
                 # No raw accumulator exists on the VGU path: the slot holds the packed C span.
                 end = pos + job["c_bytes_vgu"]
@@ -176,7 +190,7 @@ def run_status(log, returncode):
     return info
 
 
-def run(build, reference, out, mode, xsdb, dma_policy="auto", hardware=None, wg="off"):
+def run(build, reference, out, mode, xsdb, dma_policy="auto", hardware=None, wg="off", pk="off"):
     meta = read(build/"build.json")
     if meta.get("app") != "bench":
         raise ValueError("build is not the CIFAR-10 benchmark")
@@ -186,6 +200,8 @@ def run(build, reference, out, mode, xsdb, dma_policy="auto", hardware=None, wg=
         raise ValueError("selected firmware build does not support the requested DMA policy")
     if wg not in WG_POLICIES:
         raise ValueError("unknown wg policy")
+    if pk not in PK_POLICIES or (pk == "on" and mode != "vgu"):
+        raise ValueError("pk needs vgu mode")
     hw = hardware or HW
     gold = read(WORKLOAD/"reports/goldens.json")
     contract = read(WORKLOAD/"reports/derived.json")
@@ -228,16 +244,22 @@ def run(build, reference, out, mode, xsdb, dma_policy="auto", hardware=None, wg=
             key = "diagnostic_record_" + mode if pas == "diagnostic" else None
             record_bytes = (meta["records"][key] if key else
                             4*contract["gemm"][-1]["N"] + 16 + 8*len(STAGES)*len(contract["gemm"]))
+            if key:
+                jobs = {j["layer"]: j for j in contract["gemm"]}
+                record_bytes -= sum(jobs[n]["c_bytes_vgu"] + jobs[n]["M"]*jobs[n]["N"]
+                                    for n in pk_layers(contract, pk))
             size = HEADER.size + len(gold["test_indices"][pas]) * record_bytes
-            control = MODES[mode] | (DMA_POLICIES[dma_policy] if meta.get("dma_policy_control") else 0) | WG_POLICIES[wg]
+            control = MODES[mode] | (DMA_POLICIES[dma_policy] if meta.get("dma_policy_control") else 0) | WG_POLICIES[wg] | PK_POLICIES[pk]
             cmd = [xsdb, HERE/"profile.tcl", bit, out/"ps7_init.tcl", out/exe.name, meta["done_pc"],
                    inp, str(int(pas == "diagnostic")), str(control), str(size), dest]
         else:
             cmd = [out/exe.name, pas, mode, inp, dest]
             if meta.get("dma_policy_control"):
                 cmd.append(dma_policy)
-                if wg == "on":
-                    cmd.append("wg_on")
+                if wg == "on" or pk == "on":
+                    cmd.append("wg_" + wg)
+                if pk == "on":
+                    cmd.append("pk_on")
         phase["command"] = [str(item) for item in cmd]
         write(out/"summary.json", report)
         log = out/(pas+".log")
@@ -249,7 +271,7 @@ def run(build, reference, out, mode, xsdb, dma_policy="auto", hardware=None, wg=
             report["result"] = "FAILED"
             write(out/"summary.json", report)
             raise RunError(f"{pas} pass failed: {phase['status']}")
-        analyze(dest.read_bytes(), pas, mode, meta, contract, gold, reference, out, phase, dma_policy, wg)
+        analyze(dest.read_bytes(), pas, mode, meta, contract, gold, reference, out, phase, dma_policy, wg, pk)
         effective = dict(a_broadcast=False, trim_k=bool(phase["ext_ctrl"] & 4),
                          dma_pipe=bool(phase["ext_ctrl"] & 8))
         if report.setdefault("gemm_options", effective) != effective:
@@ -273,7 +295,8 @@ if __name__ == "__main__":
     parser.add_argument("--xsdb", help="program the board and capture both passes")
     parser.add_argument("--dma-options", choices=DMA_POLICIES, default="auto")
     parser.add_argument("--wg", choices=WG_POLICIES, default="off")
+    parser.add_argument("--pk", choices=PK_POLICIES, default="off")
     parser.add_argument("--hardware", type=Path, help="staged board handoff with hash-pinned implementation.json")
     args = parser.parse_args()
     run(args.build.resolve(), args.reference.resolve(), args.out.resolve(), args.mode, args.xsdb,
-        args.dma_options, args.hardware, args.wg)
+        args.dma_options, args.hardware, args.wg, args.pk)
