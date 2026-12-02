@@ -34,6 +34,12 @@ module npu_platform_wrapper #(
  input logic [31:0][31:0] vgu_m0_i = '0,
  input logic [31:0][7:0]  vgu_shift_i = '0,
  input wire [1:0] dma_opt_i,
+ input logic wg_en_i = 1'b0,
+ input logic [7:0] wg_w_i = 8'd0,
+ input logic [7:0] wg_h_i = 8'd0,
+ input logic [7:0] wg_cin_i = 8'd0,
+ input logic wg_pad_i = 1'b0,
+ output wire [1:0] wg_sts_reason_o,
  output wire comp_active_o,job_start_o,job_done_o,read_pending_o,write_pending_o
 );
  (* async_reg="true" *) logic [1:0] reset_release;
@@ -115,6 +121,8 @@ module npu_platform_wrapper #(
   .mon_csrindex_o(action_index_o),.mon_actioncount_o(action_count_o),
   .a_broadcast_i(a_broadcast_i),.dma_opt_i(dma_opt_i),.cnn_int8_i(cnn_int8_i),
   .vgu_en_i(vgu_en_i),.vgu_relu_i(vgu_relu_i),.vgu_bias_i(vgu_bias_i),.vgu_m0_i(vgu_m0_i),.vgu_shift_i(vgu_shift_i),
+  .wg_en_i(wg_en_i),.wg_w_i(wg_w_i),.wg_h_i(wg_h_i),.wg_cin_i(wg_cin_i),.wg_pad_i(wg_pad_i),
+  .mon_wg_sts_reason_o(wg_sts_reason_o),.mon_wg_en_o(),.mon_wg_row_dma_o(),
   .mon_dma_pipe_o(dma_pipe),
   .mon_comp_active_o(comp_active_o),.mon_job_start_o(job_start_o),.mon_job_done_o(job_done_o),
   .araddr_o(u_araddr),.awaddr_o(u_awaddr),.arlen_o(u_arlen),.awlen_o(u_awlen),

@@ -21,6 +21,7 @@ module npu_controller #(parameter bit ENABLE_PINGPONG=1'b1) (
  output logic [3:0] rows_o,cols_o,output logic [6:0] valid_k_o,
  output logic clear_o,last_k_o,last_tile_o,
  output logic [1:0] n_tile_o,
+ output logic [7:0] m_tile_o,
  output logic wr_bank_o,rd_bank_o,bg_busy_o,bg_advance_o
 );
  localparam logic [2:0] IDLE=3'd0,OFFER=3'd1,OWNED=3'd2,HOLD=3'd3,DRAIN=3'd4;
@@ -56,6 +57,7 @@ module npu_controller #(parameter bit ENABLE_PINGPONG=1'b1) (
  assign last_k_o  = (kind_o < 3'd3) && last_k_q;
  assign last_tile_o = last_tile_q;
  assign n_tile_o  = n_tile_q[1:0];
+ assign m_tile_o  = m_tile_q[7:0];
 
  assign wr_bank_o = ENABLE_PINGPONG && chunk_o[0];
  assign rd_bank_o = ENABLE_PINGPONG && rd_bank_q;

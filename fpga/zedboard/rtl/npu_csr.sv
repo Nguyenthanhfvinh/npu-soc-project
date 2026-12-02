@@ -26,7 +26,17 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  output logic cnn_int8_o, a_broadcast_o, vgu_en_o, vgu_relu_o,
  output logic [31:0][31:0] vgu_bias_o,
  output logic [31:0][30:0] vgu_m0_o,
- output logic [31:0][5:0]  vgu_shift_o
+ output logic [31:0][5:0]  vgu_shift_o,
+ input  logic       wg_en_i  = 1'b0,
+ input  logic [7:0] wg_w_i   = 8'd0,
+ input  logic [7:0] wg_h_i   = 8'd0,
+ input  logic [7:0] wg_cin_i = 8'd0,
+ input  logic       wg_pad_i = 1'b0,
+ output logic       wg_en_o,
+ output logic [7:0] wg_w_o, wg_h_o, wg_cin_o, wg_wout_o,
+ output logic       wg_pad_o,
+ output logic [10:0] wg_row_bytes_o,
+ output logic [1:0] wg_sts_reason_o
 );
  wire unused_vgu_shift_hi = |{vgu_shift_i[0][7:6],  vgu_shift_i[1][7:6],  vgu_shift_i[2][7:6],  vgu_shift_i[3][7:6],
                               vgu_shift_i[4][7:6],  vgu_shift_i[5][7:6],  vgu_shift_i[6][7:6],  vgu_shift_i[7][7:6],
@@ -36,8 +46,9 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
                               vgu_shift_i[20][7:6], vgu_shift_i[21][7:6], vgu_shift_i[22][7:6], vgu_shift_i[23][7:6],
                               vgu_shift_i[24][7:6], vgu_shift_i[25][7:6], vgu_shift_i[26][7:6], vgu_shift_i[27][7:6],
                               vgu_shift_i[28][7:6], vgu_shift_i[29][7:6], vgu_shift_i[30][7:6], vgu_shift_i[31][7:6]};
- localparam logic [2:0] IDLE=3'd0,BUSY=3'd1,DONE=3'd2,ERROR=3'd3,QUIESCE=3'd4,HOLD=3'd5,VAL1=3'd6,VAL2=3'd7;
- logic [2:0] phase_q,phase_d;
+ localparam logic [3:0] IDLE=4'd0,BUSY=4'd1,DONE=4'd2,ERROR=4'd3,QUIESCE=4'd4,HOLD=4'd5,VAL1=4'd6,VAL2=4'd7,
+                        VAL_WG1=4'd8,VAL_WG2=4'd9;
+ logic [3:0] phase_q,phase_d;
  logic [31:0] cfg_q[0:8],cfg_d[0:8];
  logic [31:0] irq_en_q,irq_en_d,irq_q,irq_d,err_q,err_d,reject_q,reject_d;
  logic [31:0] jobs_q,jobs_d,count_q,count_d,index_q,index_d;
@@ -47,12 +58,18 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  logic [12:0] tiles_v1_q, a_tiles_v1_q;
  logic [6:0]  chunks_v1_q;
  logic [7:0]  apt_v1_q;
- logic [20:0] c_last_off_v1_q;
  logic        dim_bad_v1_q;
 
  logic        dim_bad_v2_q;
  logic [19:0] action_total_v2_q;
  logic [64:0] a_sum_v2_q,b_sum_v2_q,c_sum_v2_q;
+
+ // WG-only registered validation pipeline (B-D10: keeps bypass cycle count and VAL2 path untouched)
+ logic [15:0] wg_hw_prod_q;
+ logic [7:0]  wg_hout_q;
+ logic        wg_bad_geom_q, wg_bad_cap_q;
+ logic [23:0] wg_a_last_off_q;
+ logic [1:0]  wg_reason_v1_q, wg_reason_v2_q;
 
  // Stage 0 combinational decode from cfg_q
  wire [63:0] abase_w = {cfg_q[1],cfg_q[0]};
@@ -64,8 +81,6 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  wire [12:0] tiles_w   = 13'(m_tiles_w) * 13'(n_tiles_w);
  wire [12:0] a_tiles_w = a_broadcast_i ? 13'(m_tiles_w) : tiles_w;
  wire [7:0]  apt_w     = (8'(chunks_w)<<1) + 8'(chunks_w) + 8'd2;
- wire [20:0] c_last_off_w = vgu_en_i ? {2'b00, tiles_w - 13'd1, 6'h3f} :
-                            cnn_int8_i ? 21'd5439 : {tiles_w - 13'd1, 8'hff};
  wire        dim_bad_w = (cfg_q[6]==0 || cfg_q[6]>1024 || cfg_q[7]==0 || cfg_q[7]>256 || cfg_q[8]==0 || cfg_q[8]>4096);
  logic       vgu_param_bad_w;
  always_comb begin
@@ -84,15 +99,46 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
   assign vgu_shift_o[gc] = vgu_shift_i[gc][5:0];
  end
 
+ // WG-only Stage 1 combinational geometry checks (VAL_WG1 -> VAL_WG2)
+ wire        wg_hout_ok_w   = wg_pad_o ? (wg_h_o >= 8'd1) : (wg_h_o >= 8'd3);
+ wire        wg_wout_ok_w   = wg_pad_o ? (wg_w_o >= 8'd8) : (wg_w_o >= 8'd10);
+ wire [7:0]  wg_hout_w      = wg_pad_o ? wg_h_o : (wg_h_o - 8'd2);
+ wire [7:0]  wg_wout_w      = wg_pad_o ? wg_w_o : (wg_w_o - 8'd2);
+ wire [5:0]  wg_w_grp_w     = 6'(wg_w_o[7:3]) + 6'(|wg_w_o[2:0]);
+ wire [5:0]  wg_cg_w        = 6'(wg_cin_o[7:3]) + 6'(|wg_cin_o[2:0]);
+ wire [10:0] wg_row_words_w = 11'(wg_w_grp_w) * 11'(wg_cg_w);
+ wire [15:0] wg_hw_prod_w   = 16'(wg_h_o) * 16'(wg_w_o);
+ wire [10:0] wg_row_bytes_w = 11'(wg_w_o) * 11'(wg_cin_o);
+
+ // WG-only Stage 2 combinational M/K match & compact source last offset (VAL_WG2 -> VAL1)
+ wire [15:0] wg_m_exp_w     = 16'(wg_hout_q) * 16'(wg_wout_o);
+ wire [11:0] wg_k_exp_w     = {1'b0, wg_cin_o, 3'b000} + {4'd0, wg_cin_o};
+ logic [1:0] wg_reason_w;
+ always_comb begin
+  if (wg_bad_geom_q)
+   wg_reason_w = 2'd1;
+  else if (wg_bad_cap_q)
+   wg_reason_w = 2'd2;
+  else if ((m_o != {16'd0, wg_m_exp_w}) || (k_o != {20'd0, wg_k_exp_w}))
+   wg_reason_w = 2'd3;
+  else
+   wg_reason_w = 2'd0;
+ end
+ wire [23:0] wg_a_last_w    = ((24'(wg_hw_prod_q) * 24'(wg_cin_o)) - 24'd1) | 24'd7;
+
  // Stage 1 combinational arithmetic (VAL1 -> VAL2)
  wire [19:0] action_total_v1_w   = 20'(tiles_v1_q) * 20'(apt_v1_q);
  wire [18:0] a_tile_chunks_m1_w  = (19'(a_tiles_v1_q) * 19'(chunks_v1_q)) - 19'd1;
  wire [18:0] b_tile_chunks_m1_w  = (19'(tiles_v1_q)   * 19'(chunks_v1_q)) - 19'd1;
  wire [27:0] a_last_off_w        = {a_tile_chunks_m1_w, 9'h1ff};
+ wire [27:0] a_last_off_sel_w    = wg_en_o ? {4'd0, wg_a_last_off_q} : a_last_off_w;
  wire [27:0] b_last_off_w        = {b_tile_chunks_m1_w, 9'h1ff};
- wire [64:0] a_sum_v1_w          = {1'b0, a_o} + 65'(a_last_off_w);
+ wire [64:0] a_sum_v1_w          = {1'b0, a_o} + 65'(a_last_off_sel_w);
  wire [64:0] b_sum_v1_w          = {1'b0, b_o} + 65'(b_last_off_w);
- wire [64:0] c_sum_v1_w          = {1'b0, c_o} + 65'(c_last_off_v1_q);
+ wire [12:0] c_tiles_m1_v1_w     = tiles_v1_q - 13'd1;
+ wire [20:0] c_last_off_v1_w     = vgu_en_o ? {2'b00, c_tiles_m1_v1_w, 6'h3f} :
+                                   cnn_int8_o ? 21'd5439 : {c_tiles_m1_v1_w, 8'hff};
+ wire [64:0] c_sum_v1_w          = {1'b0, c_o} + 65'(c_last_off_v1_w);
 
  // Stage 2 combinational range/overlap checks (VAL2 -> BUSY/ERROR)
  wire [63:0] a_last_v2 = a_sum_v2_q[63:0];
@@ -112,7 +158,7 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  assign monitor_status_o=status_word;assign monitor_error_o=err_q;assign monitor_pending_o=irq_q;
  assign monitor_mask_o=irq_en_q;assign monitor_reject_o=reject_q;
  assign idle_o=(phase_q==IDLE);
- assign busy_o=(phase_q==BUSY || phase_q==VAL1 || phase_q==VAL2 || phase_q==QUIESCE || phase_q==HOLD);
+ assign busy_o=(phase_q==BUSY || phase_q==VAL_WG1 || phase_q==VAL_WG2 || phase_q==VAL1 || phase_q==VAL2 || phase_q==QUIESCE || phase_q==HOLD);
  assign quiesce_o=(phase_q==QUIESCE || phase_q==HOLD);
  assign fault_hold_o=(phase_q==HOLD);
  assign irq_o=|(irq_en_q & irq_q);
@@ -123,7 +169,7 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
  always_comb begin
   case(phase_q)
    IDLE:status_word=16;
-   BUSY,VAL1,VAL2:status_word=1;
+   BUSY,VAL_WG1,VAL_WG2,VAL1,VAL2:status_word=1;
    DONE:status_word=2;
    ERROR:status_word=4;
    default:status_word=9;
@@ -185,12 +231,16 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
   jobs_d=jobs_q;count_d=count_q;index_d=index_q;
   for(integer i=0;i<9;i++) cfg_d[i]=cfg_q[i];
 
-  // Pipeline progression for VAL1 -> VAL2 -> ERROR / QUIESCE / BUSY:
-  // - Never silently drop an accepted job back to IDLE on isolate_i during VAL1/VAL2.
+  // Pipeline progression for (VAL_WG1 -> VAL_WG2 ->) VAL1 -> VAL2 -> ERROR / QUIESCE / BUSY:
+  // - Never silently drop an accepted job back to IDLE on isolate_i during validation.
   // - Invalid jobs still report ERROR (matching 1-cycle P4 CSR priority).
-  // - Valid jobs isolated during VAL1/VAL2 enter QUIESCE (STATUS=9) without pulsing start_o,
+  // - Valid jobs isolated during validation enter QUIESCE (STATUS=9) without pulsing start_o,
   //   holding ownership until RECOVER (recovery_ack_i) or non-isolated SOFT_RESET.
-  if(phase_q==VAL1) begin
+  if(phase_q==VAL_WG1) begin
+   phase_d=VAL_WG2;
+  end else if(phase_q==VAL_WG2) begin
+   phase_d=VAL1;
+  end else if(phase_q==VAL1) begin
    phase_d=VAL2;
   end else if(phase_q==VAL2) begin
    if(validation_error!=0) begin
@@ -209,12 +259,12 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
      if(wdata_i==32'd1) begin
       if(phase_q!=IDLE || isolate_i) reject_d=reject_q|32'd1;
       else begin
-       index_d=0;count_d=0;phase_d=VAL1;
+       index_d=0;count_d=0;phase_d=wg_en_i ? VAL_WG1 : VAL1;
       end
      end
      if(wdata_i==32'd2 && phase_q!=HOLD) begin
       if(((phase_q==BUSY || (phase_q==QUIESCE && (engine_started_q || isolate_i))) && !engine_busy_retiring_w) ||
-         ((phase_q==VAL1 || (phase_q==VAL2 && validation_error==0)) && (isolate_i || iso_seen_q))) begin
+         ((phase_q==VAL_WG1 || phase_q==VAL_WG2 || phase_q==VAL1 || (phase_q==VAL2 && validation_error==0)) && (isolate_i || iso_seen_q))) begin
        phase_d=QUIESCE;
       end else begin
        phase_d=IDLE;irq_en_d=0;irq_d=0;err_d=0;reject_d=0;jobs_d=0;count_d=0;index_d=0;
@@ -250,7 +300,10 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
    phase_q<=IDLE;irq_en_q<=0;irq_q<=0;err_q<=0;reject_q<=0;jobs_q<=0;count_q<=0;index_q<=0;
    start_o<=0;soft_reset_q<=0;iso_seen_q<=0;engine_started_q<=0;
    m_o<=0;n_o<=0;k_o<=0;a_o<=0;b_o<=0;c_o<=0;a_broadcast_o<=0;cnn_int8_o<=0;vgu_en_o<=0;vgu_relu_o<=0;
-   tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;c_last_off_v1_q<=0;dim_bad_v1_q<=0;
+   wg_en_o<=0;wg_w_o<=0;wg_h_o<=0;wg_cin_o<=0;wg_wout_o<=0;wg_pad_o<=0;wg_row_bytes_o<=0;wg_sts_reason_o<=0;
+   wg_hw_prod_q<=0;wg_hout_q<=0;wg_bad_geom_q<=0;wg_bad_cap_q<=0;
+   wg_a_last_off_q<=0;wg_reason_v1_q<=0;wg_reason_v2_q<=0;
+   tiles_v1_q<=0;a_tiles_v1_q<=0;chunks_v1_q<=0;apt_v1_q<=0;dim_bad_v1_q<=0;
    dim_bad_v2_q<=0;action_total_v2_q<=0;a_sum_v2_q<=0;b_sum_v2_q<=0;c_sum_v2_q<=0;
    for(integer i=0;i<9;i++) cfg_q[i]<=0;
   end else begin
@@ -262,13 +315,13 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
                    !engine_busy_retiring_w && !fault_i;
 
    if(start_req_w) iso_seen_q <= 1'b0;
-   else if(phase_q==VAL1 && isolate_i) iso_seen_q <= 1'b1;
-   else if(phase_d!=VAL1 && phase_d!=VAL2) iso_seen_q <= 1'b0;
+   else if((phase_q==VAL_WG1 || phase_q==VAL_WG2 || phase_q==VAL1) && isolate_i) iso_seen_q <= 1'b1;
+   else if(phase_d!=VAL_WG1 && phase_d!=VAL_WG2 && phase_d!=VAL1 && phase_d!=VAL2) iso_seen_q <= 1'b0;
 
    if(val2_launch_w) engine_started_q <= 1'b1;
    else if(phase_d!=BUSY && phase_d!=QUIESCE && phase_d!=HOLD) engine_started_q <= 1'b0;
 
-   // Stage 0 -> VAL1 capture (owner_o is guaranteed 0 while phase_q==IDLE)
+   // Stage 0 -> VAL_WG1 / VAL1 capture (owner_o is guaranteed 0 while phase_q==IDLE)
    if(start_req_w) begin
     m_o<=cfg_q[6];n_o<=cfg_q[7];k_o<=cfg_q[8];
     a_o<=abase_w;b_o<=bbase_w;c_o<=cbase_w;
@@ -276,14 +329,36 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
     cnn_int8_o<=cnn_int8_i;
     vgu_en_o<=vgu_en_i;
     vgu_relu_o<=vgu_relu_i;
+    wg_en_o<=wg_en_i;
+    wg_w_o<=wg_w_i;
+    wg_h_o<=wg_h_i;
+    wg_cin_o<=wg_cin_i;
+    wg_pad_o<=wg_pad_i;
+    wg_sts_reason_o<=2'd0;
+    wg_reason_v1_q<=2'd0;
+    wg_reason_v2_q<=2'd0;
     tiles_v1_q<=tiles_w;
     a_tiles_v1_q<=a_tiles_w;
     chunks_v1_q<=chunks_w;
     apt_v1_q<=apt_w;
-    c_last_off_v1_q<=c_last_off_w;
     dim_bad_v1_q<=dim_bad_w || (cnn_int8_i && vgu_en_i) ||
                    (cnn_int8_i && (cfg_q[6]!=32'd676 || cfg_q[7]!=32'd8 || cfg_q[8]!=32'd9)) ||
                    (vgu_en_i && (cfg_q[7]>32'd32 || vgu_param_bad_w));
+   end
+
+   // WG-only validation stages (VAL_WG1 -> VAL_WG2 -> VAL1)
+   if(phase_q==VAL_WG1) begin
+    wg_hw_prod_q<=wg_hw_prod_w;
+    wg_row_bytes_o<=wg_row_bytes_w;
+    wg_wout_o<=wg_wout_w;
+    wg_hout_q<=wg_hout_w;
+    wg_bad_geom_q<=(wg_h_o == 8'd0 || wg_w_o == 8'd0 || wg_cin_o == 8'd0 || !wg_hout_ok_w || !wg_wout_ok_w);
+    wg_bad_cap_q<=(wg_row_words_w > 11'd16);
+   end
+   if(phase_q==VAL_WG2) begin
+    wg_a_last_off_q<=wg_a_last_w;
+    wg_reason_v1_q<=wg_reason_w;
+    dim_bad_v1_q<=dim_bad_v1_q || (wg_reason_w != 2'd0);
    end
 
    // VAL1 -> VAL2 capture
@@ -293,6 +368,15 @@ module npu_csr #(parameter logic [63:0] BASE=0) (
     a_sum_v2_q<=a_sum_v1_w;
     b_sum_v2_q<=b_sum_v1_w;
     c_sum_v2_q<=c_sum_v1_w;
+    wg_reason_v2_q<=wg_en_o ? wg_reason_v1_q : 2'd0;
+   end
+
+   // Record WG geometry reason on VAL2 rejection; clear on soft/hard recovery
+   if(phase_q==VAL2 && validation_error!=0) begin
+    wg_sts_reason_o<=wg_reason_v2_q;
+   end
+   if(reset_ack_i || recovery_ack_i || (srst_req_w && phase_d==IDLE)) begin
+    wg_sts_reason_o<=2'd0;
    end
 
    // VAL2 -> BUSY emits single-cycle start_o pulse (only when valid and neither isolated nor aborted)
