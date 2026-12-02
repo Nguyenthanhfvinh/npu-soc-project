@@ -12,7 +12,7 @@ SHA-256 of UTF-8 text with LF line endings, or exact bytes for the workbook.
 | `p3/08_window_gen/ARCHITECTURE.md` | `45cd5315d0059d4cd26bec3359b70eb382406a9aa3516976d0e28430f0d2c510` |
 | `p3/08_window_gen/VERIFICATION.md` | `89149c2d5f918da2bd80b0f6aa48f951afb99c15d8df42e514614a7ba2c42457` |
 | `p3/08_window_gen/golden.py` | `7029d4c727ea81ee45d7882aafac243801f3cb418830edd3fb3e27951a0e91e4` |
-| `p3/08_window_gen/GATE_B_DECISIONS.md` | `bc824286fce02fec588d9710a6fbbcbada51666734d91bb7ee72a7efd7b6519e` |
+| `p3/08_window_gen/GATE_B_DECISIONS.md` | `b3ee8a9f6fdcc6581a76eb4af2696602cf03738e3f0faab9a547a6df967a63e8` |
 | `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` (`WG_B1_PROPOSAL`) | `e1e665ebd8875821601ff84d47aa9f98c80d9bfa118fc79bcf646b69b673177b` |
 | `p3/05_cifar10_vgu/SPEC.md` (requantization) | `e91adcc4a20c646729f29d62b32d2a2c2a93908e71a2de32b432d8a6ab6ed99f` |
 

@@ -159,14 +159,14 @@ MUTATIONS = {
 ZB = "zedboard_npu_subsys.sv"
 NEGATIVE_CONTROLS = {
     "READY_R": Mutation(
-        ZB, "assign m_axi_dma_rready = tm_owner_q ? tm_rready : npu_rready;",
+        ZB, "assign m_axi_dma_rready  = tm_owner_q ? tm_rready  : npu_rready;",
         "logic r_seen_q;\n always_ff @(posedge aclk or negedge aresetn) "
         "if (!aresetn) r_seen_q <= 0; else if (m_axi_dma_rvalid) r_seen_q <= 1;\n"
         " assign m_axi_dma_rready = (r_seen_q || !m_axi_dma_rvalid) && "
         "(tm_owner_q ? tm_rready : npu_rready);",
         "cin013", "SVA_FAIL P_LEGAL_R_READY", ()),
     "READY_B": Mutation(
-        ZB, "assign m_axi_dma_bready = tm_owner_q ? tm_bready : npu_bready;",
+        ZB, "assign m_axi_dma_bready  = tm_owner_q ? tm_bready  : npu_bready;",
         "logic b_seen_q;\n always_ff @(posedge aclk or negedge aresetn) "
         "if (!aresetn) b_seen_q <= 0; else if (m_axi_dma_bvalid) b_seen_q <= 1;\n"
         " assign m_axi_dma_bready = (b_seen_q || !m_axi_dma_bvalid) && "
@@ -224,7 +224,8 @@ def execute(sim, mutation_id, base, build, sources, timeout):
     campaign = "abort_sweep" if m.case == "abort_sweep" else "full"
     if campaign == "abort_sweep":
         supplemental(build, campaign)
-        supplemental(base, campaign)
+        if not (base / campaign / "manifest.json").exists():
+            supplemental(base, campaign)
     else:
         stage_vectors(base, build, m.case)
     result = dict(id=mutation_id, sim=sim, witness=m.case, req=m.requirements,
