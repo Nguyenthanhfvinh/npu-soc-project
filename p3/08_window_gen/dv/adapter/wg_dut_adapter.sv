@@ -79,6 +79,13 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_hold,
   output logic        obs_tme_owner,
   output logic        obs_row_offer,
+  output logic        obs_priv_fire,
+  output logic [63:0] obs_priv_addr,
+  output logic [9:0]  obs_priv_bytes,
+  output logic [31:0] obs_action_index,
+  output logic        obs_job_done,
+  output logic        obs_rd_pending,
+  output logic [31:0] obs_drop_r, obs_drop_b,
   output logic        obs_row_pending,
   output logic        obs_gather_second,
   output logic        obs_collect,
@@ -205,6 +212,16 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   assign obs_validate = u_subsys.u_npu_wrapper.core.csr.phase_q == u_subsys.u_npu_wrapper.core.csr.VAL2;
   assign obs_a_end = u_subsys.u_npu_wrapper.core.csr.a_sum_v2_q;
   assign obs_job_start = u_subsys.u_npu_wrapper.core.mon_job_start_o;
+
+  assign obs_priv_fire = u_subsys.u_npu_wrapper.core.wg_dma_cmd_valid &&
+                         u_subsys.u_npu_wrapper.core.dma_ready;
+  assign obs_priv_addr = u_subsys.u_npu_wrapper.core.wg_dma_cmd_addr;
+  assign obs_priv_bytes = u_subsys.u_npu_wrapper.core.wg_dma_cmd_bytes;
+  assign obs_action_index = u_subsys.u_npu_wrapper.core.mon_csrindex_o;
+  assign obs_job_done = u_subsys.job_done_w;
+  assign obs_rd_pending = u_subsys.rd_pend_w;
+  assign obs_drop_r = u_subsys.sup_r_w;
+  assign obs_drop_b = u_subsys.sup_b_w;
 
   assign obs_isolate = u_subsys.iso_req_w;
   assign obs_pending_commit = u_subsys.u_npu_wrapper.core.u_window_gen.a_we_q;

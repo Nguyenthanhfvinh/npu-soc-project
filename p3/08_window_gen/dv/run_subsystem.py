@@ -74,6 +74,7 @@ def main():
                         default=("smoke", "full"))
     parser.add_argument("--sim", choices=("questa", "verilator", "both"), default="both")
     parser.add_argument("--seeds", type=int, nargs="+", default=(1, 2, 3))
+    parser.add_argument("--jobs", type=int, choices=(1, 2), default=2)
     parser.add_argument("--timeout", type=float, default=600)
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds) or len(args.seeds) < 3 or any(
@@ -96,7 +97,7 @@ def main():
     from replay_subsystem import supplemental
     supplemental(build, "ready_aux")
     simulators = ("questa", "verilator") if args.sim == "both" else (args.sim,)
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = [pool.submit(campaign_runs, sim, pp, sources, manifests, build,
                                args.timeout, args.seeds) for sim in simulators for pp in (0, 1)]
         runs = [run for group in pending for run in group.result()]

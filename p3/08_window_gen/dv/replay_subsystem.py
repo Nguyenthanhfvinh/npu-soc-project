@@ -82,7 +82,7 @@ def supplemental(build, campaign, pp=1):
         json.dumps(records, indent=2) + "\n", encoding="utf-8")
 
 
-def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=90, tag=None):
+def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=90, tag=None, extra=()):
     lib = build / (f"questa_pp{pp}" if sim == "questa" else f"vl_pp{pp}")
     stem = f"replay_{sim}_{campaign}_pp{pp}_s{seed}_bp{bp}"
     if case:
@@ -90,6 +90,7 @@ def replay(build, sim, pp, campaign, seed, bp, case=None, trace=False, timeout=9
     if tag:
         stem += f"_{tag}"
     plus = [f"+VEC=../{campaign}", f"+SEED={seed}", f"+BP={bp}"]
+    plus.extend(extra)
     if case:
         plus.append(f"+ONLY_JOB={case}")
     if sim == "questa":

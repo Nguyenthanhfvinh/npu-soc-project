@@ -87,6 +87,13 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
   output logic        obs_hold,
   output logic        obs_tme_owner,
   output logic        obs_row_offer,
+  output logic        obs_priv_fire,
+  output logic [63:0] obs_priv_addr,
+  output logic [9:0]  obs_priv_bytes,
+  output logic [31:0] obs_action_index,
+  output logic        obs_job_done,
+  output logic        obs_rd_pending,
+  output logic [31:0] obs_drop_r, obs_drop_b,
   output logic        obs_row_pending,
   output logic        obs_gather_second,
   output logic        obs_collect,
@@ -160,4 +167,12 @@ module wg_dut #(parameter bit ENABLE_PINGPONG = 1'b1) (
 
   wire unused_stub = &{1'b0, m_bid, m_bresp, m_bvalid, m_rid, m_rdata, m_rresp, m_rlast, m_rvalid,
                        s_axil_awaddr, s_axil_wdata, s_axil_wstrb, s_axil_araddr, ENABLE_PINGPONG};
+  assign obs_priv_fire = 0;
+  assign obs_priv_addr = 0;
+  assign obs_priv_bytes = 0;
+  assign obs_action_index = 0;
+  assign obs_job_done = 0;
+  assign obs_rd_pending = 0;
+  assign obs_drop_r = 0;
+  assign obs_drop_b = 0;
 endmodule

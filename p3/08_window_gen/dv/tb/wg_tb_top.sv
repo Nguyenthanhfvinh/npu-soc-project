@@ -58,23 +58,29 @@ module wg_tb_top;
   wire obs_buffer_drain, obs_validate, obs_job_start, obs_isolate, obs_pending_commit;
   wire [7:0] obs_row_write_mask;
   wire obs_row_publish;
-  bit r_offer_clean = 0;
+  wire obs_priv_fire, obs_job_done, obs_rd_pending;
+  wire [63:0] obs_priv_addr;
+  wire [9:0] obs_priv_bytes;
+  wire [31:0] obs_action_index, obs_drop_r, obs_drop_b;
+  bit r_offer_clean = 0, r_extra = 0, b_extra = 0;
+  wire malformed_b_offer = bvalid && b_extra;
   bit response_history_dirty = 0, response_recovered = 0;
   wire malformed_r_offer = rvalid && !r_offer_clean;
-  wire r_legal = r_offer_clean && !response_history_dirty;
-  wire b_legal = !response_history_dirty && !malformed_r_offer;
+  wire r_legal = r_offer_clean && !response_history_dirty && !malformed_b_offer;
+  wire b_legal = !response_history_dirty && !malformed_r_offer && !malformed_b_offer;
   int unsigned legal_r_offers = 0, legal_b_offers = 0;
-  int unsigned dirty_r_stalls = 0;
+  int unsigned dirty_r_stalls = 0, dirty_b_stalls = 0;
   bit check_recovery_successor = 0;
 
   // Taint both response channels from the first malformed offer until recovery.
   always @(posedge clk) begin
     if (!rstn || response_recovered) response_history_dirty <= 0;
-    else if (malformed_r_offer) response_history_dirty <= 1;
+    else if (malformed_r_offer || malformed_b_offer) response_history_dirty <= 1;
     if (rstn) begin
       if (rvalid && r_legal) legal_r_offers++;
       if (bvalid && b_legal) legal_b_offers++;
       if (rvalid && !rready && !r_legal) dirty_r_stalls++;
+      if (bvalid && !bready && !b_legal) dirty_b_stalls++;
     end
   end
   wire [64:0] obs_a_end;
@@ -112,6 +118,9 @@ module wg_tb_top;
     .obs_tme_owner(obs_tme_owner),
     .obs_row_offer(obs_row_offer),
     .obs_row_pending(obs_row_pending),
+    .obs_priv_fire(obs_priv_fire), .obs_priv_addr(obs_priv_addr), .obs_priv_bytes(obs_priv_bytes),
+    .obs_action_index(obs_action_index), .obs_job_done(obs_job_done), .obs_rd_pending(obs_rd_pending),
+    .obs_drop_r(obs_drop_r), .obs_drop_b(obs_drop_b),
     .obs_gather_second(obs_gather_second),
     .obs_collect(obs_collect),
     .obs_buffer_drain(obs_buffer_drain),
@@ -190,6 +199,8 @@ module wg_tb_top;
   ar_t rq [$];
   int unsigned rbeat = 0;
   int unsigned fault_mode = 0, reset_phase = 0;
+  string r5_control = "";
+  longint unsigned kv [string];
   bit isolate_probe = 0;
   int unsigned abort_pending_hits = 0;
   int unsigned r_tme_hits = 0, b_tme_hits = 0, r_iso_hits = 0;
@@ -210,7 +221,7 @@ module wg_tb_top;
   always @(posedge clk) begin
     if (!rstn) begin
       r_injected <= 0;
-      r_offer_clean <= 0;
+      r_offer_clean <= 0; r_extra <= 0;
       arready <= 0; rvalid <= 0; rlast <= 0; rq.delete(); rbeat = 0; rd_out = 0;
     end else begin
       if (fault_mode == 0) r_injected <= 0;
@@ -220,16 +231,20 @@ module wg_tb_top;
         rd_out++; if (rd_out > rd_out_max) rd_out_max = rd_out;
       end
       if (rvalid && rready) begin
-        if (rlast && !(fault_mode == 6 && rbeat < rq[0].len)) begin
+        if (!r_extra && rlast && !(fault_mode == 6 && rbeat < rq[0].len)) begin
           void'(rq.pop_front()); rbeat = 0; rd_out--;
         end
-        else rbeat++;
+        else if (!r_extra) rbeat++;
         rvalid <= 1'b0;
       end
-      if ((!rvalid || rready) && rq.size() > 0 && (!isolate_probe || obs_isolate) &&
+      if (fault_mode == 7 && ctx_active && !r_injected && !rvalid) begin
+        rvalid <= 1; r_offer_clean <= 0; r_extra <= 1; r_injected <= 1;
+        rid <= 0; rdata <= 0; rresp <= 0; rlast <= 1;
+      end else if ((!rvalid || rready) && rq.size() > 0 && (!isolate_probe || obs_isolate) &&
           (bp == 0 || rs_r[2:0] != 3'd0)) begin
         // The queue supplies ordered legal responses unless this burst is deliberately malformed.
         r_offer_clean <= (rbeat <= rq[0].len);
+        r_extra <= 0;
         rvalid <= 1'b1;
         rid    <= rq[0].id;
         rdata  <= rd_mem({32'd0, rq[0].addr} + 8*rbeat);
@@ -276,13 +291,16 @@ module wg_tb_top;
   ar_t wq [$];
   logic [1:0] bq [$];
   int unsigned wq_n = 0, wbeat = 0;
+  int unsigned b_bad_offers = 0, b_final_wait = 0;
+  bit r5_final_b = 0;
   assign wready = (wq_n > 0) && (bp == 0 || rs_w[1:0] != 2'd0);
   always @(posedge clk) begin
     if (!rstn) begin
-      b_injected <= 0;
+      b_injected <= 0; b_extra <= 0; b_bad_offers <= 0; b_final_wait <= 0;
       awready <= 0; bvalid <= 0; wq.delete(); bq.delete(); wq_n = 0; wbeat = 0;
     end else begin
-      if (fault_mode == 0) b_injected <= 0;
+      if (fault_mode == 0) begin b_injected <= 0; b_bad_offers <= 0; end
+      if (!ctx_active) b_final_wait <= 0;
       rs_aw <= xs(rs_aw); rs_w <= xs(rs_w); rs_b <= xs(rs_b);
       if (awvalid && awready) begin
         wq.push_back('{id: awid, addr: awaddr, len: awlen}); aw_cnt++;
@@ -306,8 +324,23 @@ module wg_tb_top;
           bq.push_back(wq[0].id); void'(wq.pop_front()); wbeat = 0;
         end else wbeat++;
       end
-      if (bvalid && bready) begin bvalid <= 1'b0; void'(bq.pop_front()); end
-      if ((!bvalid || bready) && bq.size() > 0 && (bp == 0 || rs_b[1:0] != 2'd0)) begin
+      if (r5_control == "b_stability" && b_extra && bvalid && !bready)
+        bid <= bid ^ 1;
+      if (bvalid && bready) begin
+        bvalid <= 0;
+        if (!b_extra) void'(bq.pop_front());
+      end
+      if ((!bvalid || bready) &&
+          ((fault_mode == 8 && ctx_active && !b_injected) ||
+           (fault_mode == 9 && (b_bad_offers == 1 ||
+             (b_bad_offers == 0 && awvalid && awready))))) begin
+        bvalid <= 1; b_extra <= 1; b_injected <= 1;
+        bid <= 0; bresp <= 0; b_bad_offers <= b_bad_offers + 1;
+      end else if ((!bvalid || bready) && bq.size() > 0 && r5_final_b &&
+                   c_wr_bytes == kv["exp_c_bytes"] && b_final_wait < 20) begin
+        b_final_wait <= b_final_wait + 1;
+      end else if ((!bvalid || bready) && bq.size() > 0 && (bp == 0 || rs_b[1:0] != 2'd0)) begin
+        b_extra <= 0;
         bvalid <= 1'b1; bid <= bq[0]; bresp <= 2'b00;
         if (fault_mode == 5 && !b_injected) begin
           bresp <= 2'b10;
@@ -619,7 +652,6 @@ module wg_tb_top;
   endtask
 
   // ---------------------------------------------------------------- vector loading
-  longint unsigned kv [string];
   string           jcov [$];
   logic [31:0]     vgu_b [32], vgu_m [32], vgu_s [32];
   longint unsigned c_addr [$];
@@ -705,7 +737,7 @@ module wg_tb_top;
   task automatic fault_disposition();
     logic [31:0] st, ec, irqs, iso;
     bit malformed;
-    malformed = fault_mode <= 3 || fault_mode == 6;
+    malformed = fault_mode <= 3 || fault_mode == 6 || fault_mode == 9;
     if (!(r_injected || b_injected)) sb_error("CHK_FAULT_NOT_INJECTED");
     csr_rd(R_STATUS, st);
     csr_rd(R_ERR, ec);
@@ -800,12 +832,81 @@ module wg_tb_top;
     csr_wr(16'h2108, 2);
   endtask
 
+  bit r5_measure = 0, r5_trace = 0;
+  int unsigned r5_row, r5_rows, r5_row_bytes, r5_start, r5_total, r5_rd, r5_overlap;
+  int unsigned r5_prior_index;
+  longint unsigned r5_next;
+  bit r5_live, r5_prior_private, r5_final_seen;
+
+  always @(posedge clk) begin : p_r5_observe
+    longint unsigned row_end, address;
+    if (!rstn || !ctx_active) begin
+      r5_live = 0; r5_prior_private = 0; r5_final_seen = 0;
+    end else begin
+      if (r5_trace) begin
+        if (arvalid && arready)
+          $display("R5_HP0 AR %0d %08h %0d", cyc, araddr, arlen);
+        if (awvalid && awready)
+          $display("R5_HP0 AW %0d %08h %0d", cyc, awaddr, awlen);
+        if (wvalid && wready)
+          $display("R5_HP0 W %0d %016h %02h %0d", cyc, wdata, wstrb, wlast);
+      end
+      if (r5_measure) begin
+        if (obs_job_start) begin
+          r5_live = 1; r5_start = cyc;
+          r5_rd = 0; r5_overlap = 0;
+          r5_row = 0; r5_next = j_a_base;
+        end else if (r5_live) begin
+          if (obs_rd_pending) begin
+            r5_rd++;
+            if (comp_busy) r5_overlap++;
+          end
+          if (obs_job_done) begin
+            r5_total = cyc - r5_start;
+            r5_live = 0;
+          end
+        end
+        if (obs_priv_fire) begin
+          row_end = (j_a_base + (r5_row + 1) * r5_row_bytes + 7) & ~64'd7;
+          address = obs_priv_addr + (r5_control == "row" ? 8 : 0);
+          if (r5_row >= r5_rows || address != r5_next || obs_priv_bytes == 0 ||
+              obs_priv_bytes > 512 || obs_priv_bytes[2:0] != 0 ||
+              address + obs_priv_bytes > row_end)
+            sb_error("CHK_R5_PRIVATE_ROW");
+          r5_next += longint'(obs_priv_bytes);
+          if (r5_next == row_end) begin
+            r5_row++;
+            r5_next = (j_a_base + r5_row * r5_row_bytes) & ~64'd7;
+          end
+        end
+        if (r5_prior_private && obs_row_pending &&
+            (obs_action_index != r5_prior_index + (r5_control == "action_index" ? 1 : 0)))
+          sb_error("CHK_R5_PRIVATE_INDEX");
+        r5_prior_private = obs_row_pending;
+        r5_prior_index = obs_action_index;
+      end
+      if (r5_final_b) begin
+        if ((obs_job_done || (r5_control == "final_b" && b_final_wait == 1)) &&
+            !r5_final_seen && !(bvalid && bready && !b_extra &&
+              b_final_wait >= 20 && bresp == 0))
+          sb_error("CHK_R5_DONE_BEFORE_B");
+        if (bvalid && bready && !b_extra && b_final_wait >= 20 && bresp == 0)
+          r5_final_seen = 1;
+      end
+    end
+  end
+
   // ---------------------------------------------------------------- one job
   task automatic run_job(input string d, input int idx);
     logic [31:0] st, ec, rs, act_idx, act_cnt, irqs, rd;
     logic [31:0] ctrl, geom;
     int unsigned tmo, t0, prior_abort_hits, prior_legal_r, prior_legal_b, prior_dirty_stalls;
-    bit reject, aborted, restaged, recovery_control;
+    bit reject, aborted, restaged, recovery_control, discarded_response;
+    int unsigned prior_drop_r, prior_drop_b, prior_dirty_b;
+    discarded_response = 0;
+    prior_drop_r = obs_drop_r;
+    prior_drop_b = obs_drop_b;
+    prior_dirty_b = dirty_b_stalls;
     recovery_control = check_recovery_successor;
     check_recovery_successor = 0;
     prior_legal_r = legal_r_offers;
@@ -815,6 +916,10 @@ module wg_tb_top;
     job_err = 0; jobs_run++;
     prior_abort_hits = abort_pending_hits;
     reject = kv["exp_err"] != 0;
+    r5_final_b = kv.exists("r5_final_b");
+    r5_measure = kv.exists("r5_measure");
+    r5_rows = int'(kv["h"]);
+    r5_row_bytes = int'(kv["w"] * kv["cin"]);
     fault_mode = kv.exists("fault_mode") ? int'(kv["fault_mode"]) : 0;
     reset_phase = kv.exists("reset_phase") ? int'(kv["reset_phase"]) : 0;
     isolate_probe = kv.exists("isolate_probe");
@@ -858,6 +963,15 @@ module wg_tb_top;
     t0 = cyc; aborted = 0; restaged = 0;
     while (!irq && (fault_mode == 0 || !obs_hold) && (cyc - t0) < tmo) begin
       @(negedge clk);
+      if (kv.exists("r5_action_probe") && !reject && ar_cnt > 0) begin
+        csr_rd(R_ACT_CNT, rd);
+        if (rd != kv["exp_actions"] + (r5_control == "action_limit" ? 1 : 0))
+          sb_error("CHK_R5_ACTION_LIMIT");
+        $display("R5_ACTION_ACCEPT actions=%0d", rd);
+        csr_wr(R_CONTROL, 32'h2);
+        aborted = 1; sb_on = 0; after_abort = 1;
+        break;
+      end
       if (!aborted && reset_witness(reset_phase)) begin
         $display("B3_RESET_PHASE %0d cycle=%0d", reset_phase, cyc);
         aborted = 1;
@@ -886,6 +1000,17 @@ module wg_tb_top;
         if (rd == 0) sb_error("CHK_BUSY_START_REJECT: REJECT_STATUS stayed 0 after a busy START");
       end
     end
+    if (fault_mode == 7 || fault_mode == 8) begin
+      // The boundary must discard an uncredited response without accepting it as job data.
+      if (fault_mode == 7 && (obs_drop_r - prior_drop_r != (r5_control == "unsolicited_r" ? 0 : 1) || !r_injected))
+        sb_error("CHK_UNSOLICITED_R_DISCARD");
+      if (fault_mode == 8 && (obs_drop_b - prior_drop_b != (r5_control == "unsolicited_b" ? 0 : 1) || !b_injected))
+        sb_error("CHK_UNSOLICITED_B_DISCARD");
+      $display("R5_UNSOLICITED r_drop=%0d b_drop=%0d hold=%b",
+               obs_drop_r - prior_drop_r, obs_drop_b - prior_drop_b, obs_hold);
+      fault_mode = 0;
+      discarded_response = 1;
+    end
     if (isolate_probe) begin
       if (ar_cnt == 0) sb_error("CHK_ISOLATE_NO_OUTSTANDING_READ");
       csr_wr(16'h1000, 32'd1);
@@ -905,11 +1030,15 @@ module wg_tb_top;
       isolate_probe = 0;
       sb_on = 0; ctx_active = 0;
     end else if (fault_mode != 0) begin
-      if (fault_mode <= 3 || fault_mode == 6) begin
+      if (fault_mode <= 3 || fault_mode == 6 || fault_mode == 9) begin
         if (!response_history_dirty) sb_error("CHK_MALFORMED_HISTORY_NOT_LATCHED");
         check_recovery_successor = 1;
       end
       fault_disposition();
+      if (fault_mode == 9) begin
+        if (dirty_b_stalls == prior_dirty_b) sb_error("CHK_DIRTY_B_STALL_UNEXERCISED");
+        $display("R5_DIRTY_B_STALL %0d", dirty_b_stalls - prior_dirty_b);
+      end
       if (fault_mode == 1 && dirty_r_stalls == prior_dirty_stalls)
         sb_error("CHK_DIRTY_R_STALL_UNEXERCISED");
       if (check_recovery_successor)
@@ -942,9 +1071,24 @@ module wg_tb_top;
       if (!irq) sb_error($sformatf("CHK_TIMEOUT: no interrupt within %0d cycles", tmo));
       csr_rd(R_STATUS, st); csr_rd(R_ERR, ec); csr_rd(X_STS, rs); csr_rd(R_IRQ_ST, irqs);
       csr_rd(R_ACT_IDX, act_idx); csr_rd(R_ACT_CNT, act_cnt);
+      if (r5_measure) begin
+        expect_rd(16'h2008, r5_total, "CHK_R5_LAST_TOTAL");
+        expect_rd(16'h2010, r5_rd + (r5_control == "perf" ? 1 : 0), "CHK_R5_LAST_RD");
+        expect_rd(16'h2018, r5_overlap, "CHK_R5_LAST_OVERLAP");
+        if (r5_live || r5_row != r5_rows || r5_rd == 0)
+          sb_error("CHK_R5_PRIVATE_OR_PERF_UNEXERCISED");
+        $display("R5_PERF total=%0d rd=%0d overlap=%0d rows=%0d",
+                 r5_total, r5_rd, r5_overlap, r5_row);
+      end
+      if (r5_final_b && (!r5_final_seen || b_final_wait < 20))
+        sb_error("CHK_R5_FINAL_B_UNEXERCISED");
       repeat (20) @(posedge clk);
       ctx_active = 0; sb_on = 0;
       if (reject) begin
+        if (kv.exists("r5_action_probe"))
+          $display("R5_ACTION_REJECT error=%0d reason=%0d", ec, rs);
+        if ((r5_control == "coefficient" && kv.exists("r5_bad_coef")) ||
+            (r5_control == "span" && kv.exists("r5_span"))) kv["exp_err"] = 0;
         if (st != ST_ERROR) sb_error($sformatf("CHK_REJECT_STATUS: STATUS %0d expected ERROR", st));
         if (ec != kv["exp_err"]) sb_error($sformatf("CHK_ERROR_CODE: got %0d expected %0d", ec, kv["exp_err"]));
         if (rs != kv["exp_reason"]) sb_error($sformatf("CHK_WG_REASON: got %0d expected %0d", rs, kv["exp_reason"]));
@@ -1008,6 +1152,13 @@ module wg_tb_top;
         if (restaged) expect_rd(X_GEOM, 32'h0001_0101, "CHK_RESTAGE_HELD_FOR_NEXT_START");
       end
     end
+    if (discarded_response) begin
+      csr_wr(R_CONTROL, 32'h2);
+      expect_rd(R_STATUS, ST_IDLE, "CHK_UNSOLICITED_RESET_IDLE");
+      @(negedge clk); response_recovered = 1;
+      @(negedge clk); response_recovered = 0;
+      check_recovery_successor = 1;
+    end
     if (recovery_control) begin
       if (response_history_dirty || legal_r_offers == prior_legal_r ||
           legal_b_offers == prior_legal_b) sb_error("CHK_RECOVERED_RESPONSE_CLASS");
@@ -1044,6 +1195,8 @@ module wg_tb_top;
     repeat (20) @(negedge clk);
     rstn = 1;
     repeat (20) @(posedge clk);
+    r5_trace = $test$plusargs("R5_TRACE");
+    void'($value$plusargs("R5_CONTROL=%s", r5_control));
     if ($value$plusargs("READY_AUX=%s", aux_vec)) begin
       run_job({aux_vec, "/ready_tme"}, -2);
       run_job({aux_vec, "/ready_isolate"}, -1);
