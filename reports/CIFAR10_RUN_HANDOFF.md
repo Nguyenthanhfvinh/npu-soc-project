@@ -1,4 +1,37 @@
-# CIFAR-10 on ZedBoard — upgrade status
+# CIFAR-10 on ZedBoard — current handoff
+
+## Current status — 4 December 2026
+
+This section supersedes the 1 December planning status below. It summarizes published records; no simulation, implementation or physical board run was executed during this documentation update (**NOT_RUN in this update**).
+
+| Milestone | Recorded evidence |
+|---|---|
+| VGU and D2 | [VGU qualification](../p3/05_cifar10_vgu/reports/vgu_qualification.md) and [D2 qualification](../p3/05_cifar10_vgu/reports/d2_qualification.md) |
+| Window generator | [Gate 4](../p3/08_window_gen/GATE4_DECISIONS.md) and [system qualification](../p3/08_window_gen/reports/B_SYSQUAL.md) |
+| Pool and pack | [Gate 4](../p3/09_pool_pack/GATE4_DECISIONS.md) and [system qualification](../p3/09_pool_pack/reports/C_SYSQUAL.md) |
+| Phase E integration | [Summary](../p3/10_integration/E_SUMMARY.md) and [regression](../p3/10_integration/REGRESSION.md), including reused evidence and skipped runs |
+| Final FPGA implementation | Final 4 December section of [VIVADO_FINAL](../p3/10_integration/VIVADO_FINAL.md): 100 MHz, setup +0.170 ns, hold +0.024 ns, 22,999 Slice LUTs, 16,640 FFs, 4 RAMB36, 14 DSPs, DRC 0; endpoint queries and artifact hashes recorded |
+
+The final route entry supersedes earlier failed/deferred attempts. The successful block-design build was launched by the lead from an ordinary terminal; follow that launch requirement for future block-design builds on this host.
+
+### Next work, in dependency order
+
+1. **Lead decision: A2 scope.** Choose 26 loads (shipping C cell), 29 loads (also D2-off C cell), or 32 loads (also optional WG-off C cell), extending the 23-load base in [Phase E plan, Section 5](../p3/10_integration/PLAN.md).
+2. **Lead decision: O5.** Confirm where the 2,048-byte `pool2` copy is charged in the ARM stage timers before assessing PK-P-01. See [C2 results](../p3/09_pool_pack/reports/C2_RESULTS.md).
+3. **A2 preparation.** Reconcile [A2.md](../p3/06_upgrade_profile/A2.md), [diagnostic.tcl](../p3/06_upgrade_profile/diagnostic.tcl) and the existing [pk_pair.py](../p3/06_upgrade_profile/pk_pair.py) with the selected scope and final digests. The integration summary's earlier instruction to add `pk_pair.py` must be read against this existing file; its presence does not establish completed preparation.
+4. **Human Gate 5 review.** Present the prepared campaign and unresolved limitations for explicit sign-off. Existing Gate B/C/4 decisions do not approve Gate 5.
+5. **Physical board campaign.** After per-load authorization, capture matched latency and ARM pooling time and evaluate the approved criteria. Physical CIFAR-10 latency remains **NOT_RUN**.
+
+### Evidence boundaries
+
+- Nine complete cross-block scenarios in [PLAN Section 3](../p3/10_integration/PLAN.md) remain NOT_RUN under recorded lead decisions.
+- The regression distinguishes new runs, prior evidence and skipped items. The partial 7-of-8 chained MNIST replay is not a full pass.
+- The 11.21 → 4.54 → 4.14 ms/image sequence combines simulated PL cycles with calibrated ARM time; it is not a physical CIFAR-10 board measurement.
+- November MNIST board results remain a separate baseline. FPGA implementation does not constitute ASIC timing closure or tapeout sign-off.
+
+## Historical handoff — 1 December 2026
+
+The following branch-local status is retained for provenance and is superseded by the current section above.
 
 Updated 2026-12-01 (UTC+7). All work below is simulation, host or synthesis evidence. Physical board runs and every JTAG load still need separate authorization. Gate B was **APPROVED** on 2026-12-01 (two-control traffic criterion).
 

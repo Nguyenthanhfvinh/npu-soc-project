@@ -1,10 +1,15 @@
-# Tài liệu nên đọc — 21/11/2026
+# Tài liệu nên đọc / Documentation guide — 04/12/2026
+
+> Hiện tại: CIFAR-10 đã tích hợp VGU, window generator và pool/pack. Final route ngày 04/12 đã có kết quả và hash artifact; A2, Gate 5 và phép đo CIFAR-10 trên board còn mở. Xem [tiến trình hiện tại](PROJECT_STATUS_REPORT.md) và [handoff](reports/CIFAR10_RUN_HANDOFF.md). Đoạn bên dưới mô tả baseline tháng 11.
 
 > Cập nhật 22/11/2026: đã chạy board 100 MHz, selftest 185/185 và MNIST 10.000 ảnh. MLP 97,45%, CNN 97,59%; speedup 3,89× / 1,38×. Regression P2–P4 và ZedBoard chạy lại 22/11: PASS; gói IP `npu_zynq:1.1` đã đóng gói lại với RTL v2. [Trạng thái và nguồn hiện hành](PROJECT_STATUS_REPORT.md). Các số liệu/bảng/bản xuất cũ bên dưới giữ ngày và phạm vi gốc, không thay kết quả mới.
 
 | Mục đích | Tài liệu hiện hành |
 |---|---|
-| B1: tạo cửa sổ tích chập 3×3 trực tiếp từ NHWC, chờ duyệt kiến trúc | [Đặc tả](p3/08_window_gen/SPEC.md) · [Quyết định Gate B](p3/08_window_gen/GATE_B_DECISIONS.md) |
+| CIFAR-10 integration and remaining board work | [Phase E](p3/10_integration/E_SUMMARY.md) · [Final implementation](p3/10_integration/VIVADO_FINAL.md) · [Handoff](reports/CIFAR10_RUN_HANDOFF.md) |
+| Window generator: specification and recorded gates | [Specification](p3/08_window_gen/SPEC.md) · [Gate B](p3/08_window_gen/GATE_B_DECISIONS.md) · [Gate 4](p3/08_window_gen/GATE4_DECISIONS.md) |
+| Pool/pack: specification and qualification | [Specification](p3/09_pool_pack/SPEC.md) · [System qualification](p3/09_pool_pack/reports/C_SYSQUAL.md) |
+| Explore recorded PE operations and waveforms offline | [Systolic trace viewer](demos/systolic_viewer/README.md) |
 | Trạng thái project và các gate còn mở | [Báo cáo trạng thái](PROJECT_STATUS_REPORT.md) |
 | Kết quả MNIST và selftest trên ZedBoard | [Đánh giá board](fpga/zedboard/reports/board_run/BOARD_EVALUATION_20261120.md) |
 | Mở app, chạy lại và kiểm tra benchmark | [Hướng dẫn demo](demos/README.md) |

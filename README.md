@@ -4,6 +4,7 @@
   <a href="#trace-viewer">Try the demo</a> ·
   <a href="#results">Explore the results</a> ·
   <a href="#architecture">Understand the hardware</a> ·
+  <a href="#project-progress">Track progress</a> ·
   <a href="#build-and-verify">Build and verify</a>
 </p>
 
@@ -47,6 +48,10 @@ The extension adds convolution window generation, an inline vector unit (VGU), a
 | Post-route FPGA implementation | **+0.170 ns** worst setup slack at 100 MHz. The design uses 22,999 slice LUTs, 16,640 FFs, 4 RAMB36 and 14 DSPs. [Final implementation report](p3/10_integration/VIVADO_FINAL.md) |
 
 ## Architecture
+
+![Baseline NPU on ZedBoard: ARM control, AXI DMA, ping-pong operand memories, 8×8 compute array and result writeback](reports/do_an_npu/has_assets/so_do/01_kien_truc_NPU.png)
+
+*Baseline GEMM data path. The CIFAR-10 extension adds window generation before compute and VGU/pool processing before writeback; the table below describes the extended path.*
 
 | Stage | Role in the data path |
 | --- | --- |
@@ -156,6 +161,20 @@ subdirectory. [Build script](fpga/zedboard/scripts/build_zedboard_soc.tcl) · [F
   [Pool and pack gate decision](p3/09_pool_pack/GATE4_DECISIONS.md) · [Integration decisions](p3/10_integration/E_SUMMARY.md)
 
 </details>
+
+## Project progress
+
+**Status reviewed: 4 December 2026.** This table summarizes published evidence; this documentation update does not rerun hardware validation. [Project status](PROJECT_STATUS_REPORT.md) · [CIFAR-10 next steps](reports/CIFAR10_RUN_HANDOFF.md)
+
+| Milestone | Recorded progress | Remaining work |
+| --- | --- | --- |
+| MNIST FPGA baseline | Physical board measurements and 185/185 self-test checks recorded in November | Keep this baseline separate from CIFAR-10 results |
+| CIFAR-10 integration | VGU, window generator and pool/pack integrated; qualification and lead decisions recorded | Nine cross-block scenarios remain NOT_RUN |
+| Final FPGA implementation | 4 December route: setup +0.170 ns, hold +0.024 ns, DRC 0; endpoint queries and artifact hashes recorded | Stage the exact artifacts for A2 |
+| CIFAR-10 board campaign | Measurement plan available; physical latency NOT_RUN | Select 26/29/32 loads, resolve the `pool2` timer attribution, complete A2 preparation and Gate 5 |
+| Offline trace viewer | Recorded 3×3 and 8×8 baseline traces with scalar scheduling comparison | Use the pinned baseline for trace verification; the viewer is not a CPU latency benchmark |
+
+**Tiến trình hiện tại.** Phần tích hợp CIFAR-10 và build FPGA đã có báo cáo; phép đo CIFAR-10 trên board vẫn chưa thực hiện. Tiếp theo cần chốt số lượt nạp A2, xác định cách tính thời gian sao chép `pool2`, chuẩn bị đúng artifact và trình Gate 5. Số đo MNIST thuộc chiến dịch board trước đó; thời gian CIFAR-10 hiện là kết quả mô hình.
 
 ## Limits and next board measurement
 

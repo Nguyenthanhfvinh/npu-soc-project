@@ -1,4 +1,24 @@
-# Trạng thái NPU SoC — 22/11/2026
+# Trạng thái NPU SoC — 04/12/2026
+
+## Current progress / Tiến trình hiện tại
+
+Rà soát tài liệu ngày 04/12/2026 theo bản tích hợp đã xuất bản trên GitHub. Các kết quả dưới đây là **bằng chứng được lưu từ các lần chạy trước**; lần cập nhật tài liệu này không chạy lại simulator, synthesis, implementation hoặc board (**NOT_RUN**). Không có gate nào được tự phê duyệt.
+
+| Workstream | Recorded evidence | Open work |
+|---|---|---|
+| CIFAR-10 integration | VGU, window generator and pool/pack integrated; lead decisions recorded in [Phase E](p3/10_integration/E_SUMMARY.md) | Nine complete cross-block scenarios remain NOT_RUN; reused and skipped runs are listed in [REGRESSION](p3/10_integration/REGRESSION.md) |
+| Final FPGA route | Final 04 December entry in [VIVADO_FINAL](p3/10_integration/VIVADO_FINAL.md): PASS, 100 MHz, setup +0.170 ns, hold +0.024 ns, 22,999 Slice LUTs, 16,640 FFs, 4 RAMB36, 14 DSPs, DRC 0 | BIT/XSA/ps7_init hashes recorded; stage matching files before A2 |
+| CIFAR-10 performance | [C_SYSQUAL](p3/09_pool_pack/reports/C_SYSQUAL.md) models 11.21 → 4.54 → 4.14 ms/image across successive configurations | Physical latency NOT_RUN; model estimates are not board measurements |
+| Board preparation | [A2](p3/06_upgrade_profile/A2.md) and [integration plan](p3/10_integration/PLAN.md) define remaining work | Select 26/29/32 loads, resolve O5 (`pool2` timer attribution), reconcile scripts and digests, obtain Gate 5 and per-load authorization |
+| Trace viewer | [Offline viewer](demos/systolic_viewer/README.md): recorded 3×3 and 8×8 baseline traces and scalar GEMM comparison | Source-hash checks require the pinned baseline; viewer validation NOT_RUN in this update |
+
+**Điểm tiếp tục:** [CIFAR-10 handoff](reports/CIFAR10_RUN_HANDOFF.md). Final route và truy vấn endpoint đã hoàn thành theo phần cuối `VIVADO_FINAL.md`; các đoạn “deferred” trước đó trong báo cáo Phase E là lịch sử. Build block-design trên máy này phải do lead khởi chạy từ terminal thông thường theo ghi nhận trong báo cáo.
+
+## Historical baseline / Baseline ngày 22/11/2026
+
+Các số liệu và trạng thái PASS bên dưới giữ phạm vi chiến dịch tháng 11; không xác nhận lại RTL CIFAR-10 hiện tại.
+
+Giới hạn nguồn khi rà soát 04/12: đường dẫn lịch sử `fpga/zedboard/sim/questa/build_run.log` bên dưới không có trong checkout này. Không thể kiểm chứng lại tuyên bố 132 assertion từ log đó trong lần rà soát này (**NOT_RUN**); tham chiếu gốc được giữ để truy tìm bằng chứng.
 
 Ngày 22/11 đã chạy lại trên WSL các regression P2-05, P3-01, P3-02, P3-03, P3-04 và regression ZedBoard (đều PASS), đóng gói lại và validate IP Vivado. Không chạy lại board.
 
@@ -35,4 +55,4 @@ Selftest board: 185 PASS, 0 FAIL, 43 SLVERR abort bắt đúng, 3 IRQ đúng k�
 - VCU118 được nhắc trong tài liệu lịch sử nhưng thư mục fpga/vcu118 không có trong workspace hiện tại; chưa xác minh artifact.
 - Cần qualification CDC/RDC/reset, độ bền dài hạn và đồng bộ bản xuất tài liệu. Kiểm thử hữu hạn không bao phủ mọi chuỗi giao dịch.
 
-Prototype FPGA và demo MNIST đã có bằng chứng chạy thật. Các suite P2–P4 và ZedBoard hiện đều PASS khi `--check`; IP `npu_zynq:1.1` đã khớp RTL v2. ASIC chưa sẵn sàng tapeout. Benchmark RTL CVA6 cũ có nền tảng và phạm vi đo riêng, không trộn với board ARM.
+Prototype FPGA và demo MNIST đã có bằng chứng chạy thật. Theo record ngày 22/11, các suite P2–P4 và ZedBoard đều PASS khi `--check`; IP `npu_zynq:1.1` khớp RTL v2 tại baseline đó. ASIC chưa sẵn sàng tapeout. Benchmark RTL CVA6 cũ có nền tảng và phạm vi đo riêng, không trộn với board ARM.
