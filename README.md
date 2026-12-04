@@ -1,10 +1,34 @@
 # NPU SoC Starter Kit
 
-This project implements an INT8 convolutional neural network accelerator in board-independent
-RTL with AXI control and DMA interfaces. An 8×8 systolic NPU performs matrix multiplication.
-An inline vector unit (VGU), a convolution window generator, and a max-pool and pack unit
-move work from the CPU into the accelerator. The reference prototype integrates the NPU
-with the ARM processor on a Zynq-7020 ZedBoard.
+An **8×8 INT8 systolic accelerator** for CNN inference, from SystemVerilog RTL and
+software reference models to a Zynq-7020 ZedBoard prototype. The ARM processor
+submits matrix multiplication jobs over AXI4-Lite. The NPU fetches operands by DMA
+and accumulates signed products in INT32. The CIFAR-10 extension adds convolution
+window generation, inline vector processing, and max-pool and pack.
+
+[Explore the demo](demos/systolic_viewer/) · [Hardware architecture](reports/do_an_npu/NPU_IP_HAS_v1.0.md) · [Board results](fpga/zedboard/reports/board_run/README.md) · [Build and run](#getting-started)
+
+## See a matrix product happen
+
+Download or clone the repository and open `demos/systolic_viewer/index.html` in a browser.
+The viewer runs offline with two recorded RTL traces. Start with **3×3** to see a dot
+product build up in one PE. Switch to **8×8**, select **C[7,7]**, and step through
+edges **186–193** to watch its eight products accumulate to **−6521**.
+
+| Preset | Active PEs | Multiply–accumulates | Active RTL window |
+| --- | ---: | ---: | --- |
+| 3×3 | 9 | 27 | Edges 171–178 |
+| 8×8 | 64 | 512 | Edges 171–193 |
+
+Choose **Compare with scalar GEMM** to follow the same inputs through a conventional
+three-loop multiplication. Each comparison step pairs one scalar MAC with one RTL
+edge. The two schedules produce identical outputs. Physical inference measurements
+are reported separately below. [Viewer controls and trace provenance](demos/systolic_viewer/README.md)
+
+**Hướng dẫn nhanh.** Sau khi tải repo, mở `demos/systolic_viewer/index.html`, chọn
+ô C và bấm **Next** để theo dõi từng nhịp trên waveform. Chọn **Jump to array finish**
+trong chế độ so sánh để xem tại thời điểm mảng hoàn tất, cách nhân tuần tự đã tính
+được bao nhiêu phép MAC.
 
 ## Project status
 
@@ -52,7 +76,7 @@ Physical end-to-end latency remains unmeasured.
 | [p3/](p3/) | Workload references, CIFAR-10 extensions, and integration evidence |
 | [p4/](p4/) | Baseline synthesizable RTL, assertions, and platform integration |
 | [fpga/zedboard/](fpga/zedboard/) | Integrated RTL, ARM firmware, board constraints, and build scripts |
-| [demos/](demos/) | MNIST application and accelerator benchmarks |
+| [demos/](demos/) | Offline systolic viewer, MNIST application, and accelerator benchmarks |
 | [ip_package/](ip_package/) | Packaged Vivado IP and integration examples |
 | [reports/](reports/) | Architecture documentation and historical verification records |
 
