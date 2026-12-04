@@ -1,20 +1,20 @@
 flowchart TB
     FAULT["Protocol fault / external target watchdog"]
-    HOLD["FAULT_HOLD: giữ owner và buffer lifetime; không DONE"]
-    REQ["Isolation REQUEST: chặn admission mới, giữ frame đã expose"]
-    DRAIN{"Target và boundary có thể drain sạch?"}
-    RESET["Reset target/response domain; retire generation; chặn old commits/replays"]
-    CLEAN["Queue/gasket sạch + commit fence ACK + không commit"]
-    QUAL["Qualification qua các sample clock liên tiếp"]
+    HOLD["FAULT_HOLD: retain owner and buffer lifetime; no DONE"]
+    REQ["Isolation REQUEST: block new admissions, hold exposed frames"]
+    DRAIN{"Can target and boundary drain cleanly?"}
+    RESET["Reset target/response domain; retire generation; block old commits/replays"]
+    CLEAN["Clean queue/gasket + commit fence ACK + no pending commit"]
+    QUAL["Qualification across consecutive sample clocks"]
     ACK["Hardware ISOLATED_ACK"]
-    REC["HAL gửi RECOVER; core recovery ACK khi còn isolated"]
-    REL["HAL thấy RECOVER_ACK rồi gửi RELEASE"]
-    IDLE["IDLE: cấp lại ownership cho job mới"]
-    WAIT["Chờ / báo recovery chưa đạt; timeout không tạo ACK"]
+    REC["HAL sends RECOVER; core recovery ACK while isolated"]
+    REL["HAL observes RECOVER_ACK then sends RELEASE"]
+    IDLE["IDLE: restore ownership for new jobs"]
+    WAIT["Wait / report recovery not met; timeout does not produce ACK"]
     FAULT --> HOLD --> REQ --> DRAIN
-    DRAIN -->|"Có"| CLEAN
-    DRAIN -->|"Treo hoặc drain không tin cậy"| RESET
+    DRAIN -->|"Yes"| CLEAN
+    DRAIN -->|"Hung or untrusted drain"| RESET
     RESET --> CLEAN
     CLEAN --> QUAL --> ACK --> REC --> REL --> IDLE
-    QUAL -->|"Điều kiện chưa đủ"| WAIT
+    QUAL -->|"Conditions not met"| WAIT
     WAIT --> CLEAN

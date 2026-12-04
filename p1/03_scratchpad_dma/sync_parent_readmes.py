@@ -9,14 +9,14 @@ import re
 
 STATUS = 'R1 — Python verified (29/29 tests; AXI/RTL pending)'
 NEXT = 'P1-04 — CSR, Controller & Interrupt'
-BAD_STATUS = re.compile(r'(?i)(chưa\s+triển\s+khai|chưa\s+có\s+thiết\s+kế|not\s+(?:started|implemented|done)|not\s+yet|to\s+do|todo|pending|planned|chưa\s+bắt\s+đầu)')
+BAD_STATUS = re.compile(r'(?i)(not\s+(?:started|implemented|done)|no\s+design\s+yet|not\s+yet|to\s+do|todo|pending|planned)')
 P103 = re.compile(r'(?i)P1[-_ ]?03\b')
-NEXT_PATTERN = re.compile(r'(?i)(next(?:\s+step)?|tiếp\s+theo)')
+NEXT_PATTERN = re.compile(r'(?i)(next(?:\s+step)?)')
 DRAFT_RANGE = re.compile(
-    r'(?i)P1[-_ ]?03(?=\s+đến\s+P1[-_ ]?05\s+hiện\s+chỉ\s+có\s+README\s+định\s+hướng)'
+    r'(?i)P1[-_ ]?03(?=\s+to\s+P1[-_ ]?05\s+currently\s+have\s+only\s+guidance\s+READMEs)'
 )
 NEXT_LINE = re.compile(
-    r'(?i)^(\s*(?:[-*]\s+)?(?:\*\*)?(?:next(?:\s+step)?|tiếp\s+theo)'
+    r'(?i)^(\s*(?:[-*]\s+)?(?:\*\*)?(?:next(?:\s+step)?)'
     r'(?:\*\*)?\s*:\s*)(.*)$'
 )
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')

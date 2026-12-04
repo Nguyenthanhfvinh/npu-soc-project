@@ -59,22 +59,22 @@ def main():
         if sha((ROOT/path).read_bytes()) != expected:
             raise ValueError('Result record changed: '+path)
         selected.add(path)
-    intro = '''# Tổng hợp tài liệu NPU SoC — 18/11/2026
+    intro = '''# NPU SoC documentation compilation — 18 November 2026
 
-Bản tổng hợp để upload/đọc liền mạch, lấy nguyên nội dung từ tài liệu hiện hành.
-Ngày cập nhật dùng Asia/Bangkok; timestamp thực thi trong record giữ UTC.
+A compilation for uploading/reading in one piece, taking the content verbatim from the current documents.
+Update dates use Asia/Bangkok; execution timestamps in records stay in UTC.
 
-- **R2 (VCU118 / Cheshire):** ping-pong A/B, COMPUTE chồng LOAD chunk kế. Full SoC FPGA 100 MHz đạt
-  setup +0,066 ns, hold +0,011 ns và CPU gate đúng checkpoint (chưa xuất bitstream VCU118).
-- **ZedBoard Zynq-7020 (`xc7z020clg484-1`, PS + PL 100 MHz):** nhánh `fpga/zedboard` tối ưu vi kiến trúc
-  nâng tần số từ 33,3 MHz lên **100,0 MHz** cho cả wrapper OOC (+0,561 ns WNS) và toàn SoC PS+PL
-  (+0,269 ns WNS, +0,029 ns WHS, 12 448 LUT = 23,40%, 10 439 FF = 9,81%, 3 RAMB36E1, 3 DSP48E1),
-  đã xuất đầy đủ `.bit`, `.xsa`, `.elf` và vượt qua toàn bộ regression P4/SVA/MNIST (chờ log JTAG thực tế).
-- **ASIC (Nangate45):** EQY/PDR 648/648 partition PASS; slow setup và fast hold còn OPEN; chưa foundry sign-off.
+- **R2 (VCU118 / Cheshire):** ping-pong A/B, COMPUTE overlapping the LOAD of the next chunk. Full SoC FPGA 100 MHz achieved
+  setup +0.066 ns, hold +0.011 ns and the CPU gate for the exact checkpoint (VCU118 bitstream not yet exported).
+- **ZedBoard Zynq-7020 (`xc7z020clg484-1`, PS + PL 100 MHz):** the `fpga/zedboard` branch optimized the microarchitecture,
+  raising the frequency from 33.3 MHz to **100.0 MHz** for both the wrapper OOC (+0.561 ns WNS) and the full PS+PL SoC
+  (+0.269 ns WNS, +0.029 ns WHS, 12,448 LUT = 23.40%, 10,439 FF = 9.81%, 3 RAMB36E1, 3 DSP48E1),
+  exported the complete `.bit`, `.xsa`, `.elf` and passed the full P4/SVA/MNIST regression (awaiting actual JTAG logs).
+- **ASIC (Nangate45):** EQY/PDR 648/648 partitions PASS; slow setup and fast hold remain OPEN; no foundry sign-off yet.
 
-Các hợp đồng P0–P3 và đoạn lịch sử R1 giữ đúng phạm vi gốc; không dùng số
-lịch sử thay kết quả hiện tại. Audit JSON cũ giữ hash của bản xuất bản trước R2.
-Các liên kết tương đối hoạt động đầy đủ hơn khi giải nén gói ZIP cùng thư mục.
+The P0–P3 contracts and the R1 history sections keep their original scope; historical
+figures are not used in place of current results. The old audit JSON keeps the hashes of the publication before R2.
+Relative links work more completely when the ZIP package is extracted into one directory.
 
 '''
     parts = [intro]
@@ -88,38 +88,38 @@ Các liên kết tương đối hoạt động đầy đủ hơn khi giải nén
             path, sep, anchor = target.partition('#')
             return ']('+posixpath.normpath(posixpath.join(parent, path))+(sep+anchor if sep else '')+')'
         source = re.sub(r'\]\(([^)]+)\)', link, source)
-        parts.append(f'\n\n---\n\n# Phần {index} — {name}\n\nNguồn gốc: `{name}`.\n\n'+source)
+        parts.append(f'\n\n---\n\n# Part {index} — {name}\n\nSource: `{name}`.\n\n'+source)
     combined = '\n'.join(parts).encode('utf-8')
     (OUT/'DOCS_TONG_HOP.md').write_bytes(combined)
-    guide = '''# Bộ tài liệu NPU SoC để upload
+    guide = '''# NPU SoC documentation set for upload
 
-Cập nhật 18/11/2026, Asia/Bangkok. Giải nén trước khi mở HTML hoặc các liên kết.
+Updated 18 November 2026, Asia/Bangkok. Extract before opening the HTML or following links.
 
-## Chọn file để upload
+## Choosing files to upload
 
-- Nếu chỉ upload một file văn bản cho AI: `DOCS_TONG_HOP.md` (10 tài liệu chính, gồm cả ZedBoard 100 MHz).
-- Nếu cần gửi toàn bộ bộ tài liệu: gửi nguyên file ZIP này.
-- Báo cáo/spec tiếng Việt: `reports/do_an_npu/NPU_IP_HAS_v1.0.pdf` (53 trang),
-  có bản `.docx`, `.md`, `.html` cùng thư mục và hình trong `has_assets/`.
-- Đặc tả tiếng Anh: `doc/NPU_HAS_v0.2.pdf` (30 trang), có `.docx` và `spec.md`.
-  Tên file giữ v0.2 để tương thích liên kết; nội dung là draft v0.5 ngày 18/11.
-- Triển khai tối ưu 100 MHz trên ZedBoard Zynq-7020: `fpga/zedboard/README.md` và `fpga/zedboard/reports/`.
-- Kết quả hiện tại: `PROJECT_STATUS_REPORT.md`.
+- To upload a single text file to an AI: `DOCS_TONG_HOP.md` (10 main documents, including ZedBoard 100 MHz).
+- To send the whole documentation set: send this ZIP file as is.
+- Vietnamese report/spec: `reports/do_an_npu/NPU_IP_HAS_v1.0.pdf` (53 pages),
+  with `.docx`, `.md` and `.html` versions in the same directory and figures in `has_assets/`.
+- English specification: `doc/NPU_HAS_v0.2.pdf` (30 pages), with `.docx` and `spec.md`.
+  The file name keeps v0.2 for link compatibility; the content is draft v0.5 of 18 November.
+- Optimized 100 MHz implementation on ZedBoard Zynq-7020: `fpga/zedboard/README.md` and `fpga/zedboard/reports/`.
+- Current results: `PROJECT_STATUS_REPORT.md`.
 - Benchmark: `reports/benchmark_20261111/README.md`.
-- Nguồn/hash và kiểm tra tài liệu: `reports/DOCUMENTATION_SOURCES.json`,
+- Sources/hashes and documentation checks: `reports/DOCUMENTATION_SOURCES.json`,
   `reports/DOCUMENTATION_CHECKS.json`, `UPLOAD_MANIFEST.json`.
 
-## Phạm vi gói
+## Package scope
 
-Gồm tài liệu Markdown hiện hành, Word/PDF/HTML, hình, nguồn nhỏ và record JSON
-được bản HAS trích dẫn. Giữ cấu trúc đường dẫn repository để thuận tiện truy vết.
-Không gồm toàn bộ môi trường mô phỏng, build FPGA/ASIC, checkpoint, bitstream `.bit` lớn, GDS hoặc
-toolchain; gói này không đủ để tái chạy toàn dự án hay kiểm toàn bộ freshness.
-Một số record dẫn tiếp đến log/artifact chỉ có trong repository gốc.
+Includes the current Markdown documents, Word/PDF/HTML, figures, small sources and the JSON records
+cited by the HAS. The repository path structure is kept for easy tracing.
+Does not include the full simulation environment, FPGA/ASIC builds, checkpoints, large `.bit` bitstreams, GDS or
+toolchains; this package is not enough to rerun the whole project or check all freshness.
+Some records point further to logs/artifacts that only exist in the original repository.
 
-Các tài liệu milestone/review giữ mốc lịch sử và không thay kết quả R2/ZedBoard hiện tại.
-`PROJECT_STATUS_AUDIT.json` là audit cũ trước R2, được giữ nguyên, không phải
-xác nhận freshness của bản báo cáo mới. P0–P3 HAS/MAS giữ hợp đồng baseline.
+The milestone/review documents keep their historical dates and do not replace the current R2/ZedBoard results.
+`PROJECT_STATUS_AUDIT.json` is the old audit from before R2, kept unchanged; it does not
+confirm the freshness of the new report. The P0–P3 HAS/MAS keep the baseline contract.
 '''.encode('utf-8')
     entries = {name: (ROOT/name).read_bytes() for name in sorted(selected)}
     entries['DOCS_TONG_HOP.md'] = combined

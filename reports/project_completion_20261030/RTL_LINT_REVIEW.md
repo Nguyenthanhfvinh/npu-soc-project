@@ -1,43 +1,42 @@
-# Lint RTL top ASIC — 30/10/2026
+# ASIC Top RTL Lint Review — 30 October 2026
 
-Đã chạy Verilator 5.032 `--lint-only -Wall -Wno-fatal -DSYNTHESIS` trên
-toàn bộ `p4/rtl/*.sv` với top `npu_asic_top`. Mã trả về 0, input/tool hash
-không đổi; mọi warning được giữ nguyên tại [rtl_lint.log](rtl_lint.log),
-command/version inputs trong [RTL_LINT_EXECUTION.json](RTL_LINT_EXECUTION.json).
-`-Wno-fatal` cho phép xuất hết warning, không có nghĩa warning được nghiệm thu.
+Executed Verilator 5.032 `--lint-only -Wall -Wno-fatal -DSYNTHESIS` across
+all `p4/rtl/*.sv` sources with top module `npu_asic_top`. Return code was 0 with unchanged input and tool hashes;
+all warnings are retained verbatim in [rtl_lint.log](rtl_lint.log), with exact command and version metadata
+recorded in [RTL_LINT_EXECUTION.json](RTL_LINT_EXECUTION.json).
+`-Wno-fatal` ensures every warning is emitted rather than waiving or signing off warnings.
 
-| Warning | Số | Phân loại và phạm vi |
+| Warning | Count | Classification and Scope |
 | --- | --- | --- |
-| PINCONNECTEMPTY | 40 | Các output monitor/không dùng của wrapper/top và output tùy chọn của RAMB36; không phải input thiếu driver |
-| GENUNNAMED | 6 | Generate block chưa đặt tên trong array/skew; vấn đề naming/maintainability |
-| UNUSEDSIGNAL | 28 | Tín hiệu hoặc phần bit không được dùng trong cấu hình elaborated này; danh sách vị trí được giữ trong log |
-| SYNCASYNCNET | 1 | Reset cũng tham gia enable SRAM: cần qualification reset riêng, chưa đóng bằng lint |
+| PINCONNECTEMPTY | 40 | Unconnected monitor/unused wrapper/top outputs and optional RAMB36 outputs; zero undriven inputs |
+| GENUNNAMED | 6 | Unnamed generate blocks in array/skew modules; naming/maintainability item |
+| UNUSEDSIGNAL | 28 | Signals or bit slices unused in this elaborated configuration; exact locations preserved in the log |
+| SYNCASYNCNET | 1 | Reset signal also participates in synchronous SRAM read enable; requires dedicated reset/RDC qualification not closed by lint |
 
-Warning cuối nối tới `npu_scratchpad`: validity/visibility dùng reset bất đồng
-bộ, còn `rce_i=ce_i && rst_ni` điều khiển synchronous read của SRAM. Storage
-không reset; wrapper chặn write/read khi reset. Đây là hợp đồng hiện tại,
-không tự suy ra pulse width hoặc reset release/RDC an toàn ở công nghệ đích.
-Không sửa RTL hoặc tắt warning để làm sạch log trong lượt này.
+The `SYNCASYNCNET` warning traces to `npu_scratchpad`: ownership/visibility registers use asynchronous
+reset, while `rce_i = ce_i && rst_ni` gates synchronous SRAM reads. Because storage arrays have no bulk reset,
+the wrapper blocks reads and writes during reset assertion. While intentional under the current RTL contract,
+lint alone does not prove minimum reset pulse width or safe reset release/RDC in a target ASIC technology.
+Neither RTL nor warning flags were altered to artificially silence the log in this pass.
 
-Không có warning latch, multiple-driver, combinational-loop hoặc width trong
-lượt chạy cụ thể này. Kết quả chỉ là static lint cho ASIC top TECH=0 dưới
-`SYNTHESIS`; không thay functional assertions, formal mapping, lint cấu hình
-RAMB36E2 TECH=1, CDC/RDC toàn SoC hoặc nghiệm thu trên bo.
+Zero latch, multiple-driver, combinational-loop, or bit-width warnings occurred in
+this configuration. These results cover static lint on `npu_asic_top` (`SRAM_TECH=0`) under
+`SYNTHESIS` only and do not substitute for functional assertions, formal mapping proofs, `RAMB36E2` (`SRAM_TECH=1`)
+lint, full-SoC CDC/RDC sign-off, or hardware testing.
 
-## Lượt mapped wrapper TECH=1 bổ sung
+## Supplemental Mapped Wrapper (`SRAM_TECH=1`) Lint Pass
 
-Đã chạy riêng fixture cùng interface với `npu_asic_top`, đổi parameter
-SRAM_TECH sang 1 và thêm `glbl` với GSR/GTS=0 đúng mô hình startup tĩnh của
-harness HAL hiện có. Fixture sinh ở `asic/build/lint_mapped_fixture.sv`,
-không thay RTL/model gốc. Dùng `--timing` như build HAL thực để giữ delay
-trong model UNISIM. Hai lỗi setup ban đầu (thiếu `glbl`, thiếu `--timing`)
-được lưu riêng, không đổi thành PASS.
+A separate lint fixture matching the `npu_asic_top` interface was run with parameter
+`SRAM_TECH=1` plus `glbl` (`GSR/GTS=0`) mirroring the static startup model of the existing
+HAL verification harness. Generated at `asic/build/lint_mapped_fixture.sv` without modifying
+baseline RTL or UNISIM models, it runs with `--timing` matching the HAL Verilator build so UNISIM
+delays are preserved. Two initial setup errors (missing `glbl` and missing `--timing`) were archived
+separately rather than overwritten as PASS.
 
-Lượt cuối trả mã 0, có **272 warning**, giữ nguyên trong
-[rtl_mapped_lint.log](rtl_mapped_lint.log) và
+The completed run exited with code 0 and emitted **272 warnings**, retained verbatim in
+[rtl_mapped_lint.log](rtl_mapped_lint.log) and
 [RTL_MAPPED_LINT_EXECUTION.json](RTL_MAPPED_LINT_EXECUTION.json).
-Các warning MULTIDRIVEN ở array `mem`/`memp` thuộc model RAMB36E2 có nhiều
-process init/dual-port; các warning width, delay, blocking assignment cũng
-phải đọc theo vị trí trong model. Chưa coi mọi warning này là đã waiver.
-Scope là elaboration/lint mapped wrapper với startup tĩnh; không phải
-kiểm clock/reset/startup hoặc lint toàn Cheshire/DDR PHY.
+`MULTIDRIVEN` warnings on `mem`/`memp` arrays originate inside the dual-port/init processes of the vendor `RAMB36E2` behavioral
+model; width, delay, and blocking-assignment warnings must likewise be inspected by source location inside the model
+and are not blanket-waived here. Scope is limited to elaboration and static lint of the mapped wrapper under static startup,
+not clock/reset/GSR startup verification or full Cheshire/DDR PHY lint.

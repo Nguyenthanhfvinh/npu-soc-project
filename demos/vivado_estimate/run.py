@@ -55,29 +55,29 @@ def check(out):
 
 def summary(out, d):
     impl=d['implementation']
-    rows=['# Ước tính NPU trên Vivado', '',
-          f'Chạy mới: {d["started_utc"]}; Vivado {impl["vivado_version"]}.',
-          'Part VCU118: `xcvu9p-flga2104-2L-e`. Top `npu_platform_wrapper`, NPU riêng ở chế độ out-of-context.', '',
-          '| Tài nguyên | Dùng | Có trên FPGA | Tỷ lệ |', '|---|---:|---:|---:|']
+    rows=['# NPU estimate in Vivado', '',
+          f'Fresh run: {d["started_utc"]}; Vivado {impl["vivado_version"]}.',
+          'Part VCU118: `xcvu9p-flga2104-2L-e`. Top `npu_platform_wrapper`, standalone NPU in out-of-context mode.', '',
+          '| Resource | Used | Available on FPGA | Utilization |', '|---|---:|---:|---:|']
     for key,label in [('lut','CLB LUT'),('ff','FF'),('dsp','DSP'),('ramb36','RAMB36'),('bram_tiles','BRAM tile')]:
         r=d['resources'][key]
         rows.append(f'| {label} | {r["used"]:g} | {r["available"]:g} | {r["percent"]:.2f}% |')
-    rows += ['', f'- Clock mục tiêu: **100 MHz (10 ns)**.',
+    rows += ['', f'- Target clock: **100 MHz (10 ns)**.',
              f'- Setup WNS: **{impl["setup_slack_ns"]:+.3f} ns**; hold WHS: **{impl["hold_slack_ns"]:+.3f} ns**.',
-             f'- DRC error: **{impl["drc_errors"]}**; blackbox: **{impl["blackboxes"]}**; route hoàn tất.',
-             '- Các số LUT lấy từ `CLB LUTs` trong report_utilization, đã tính cách pack LUT của Vivado; không đếm số cell LUT theo tên.', '',
-             'Mảng 8×8 có trần lý thuyết 6,4 GMAC/s tại 100 MHz (12,8 GOP/s nếu một MAC tính là hai phép toán).',
-             'Đây không phải throughput end-to-end. Benchmark firmware hiện có đo GEMM 32×32×128: CPU 15,339 ms, CPU+NPU 2,446 ms tại clock mô hình 100 MHz, nhanh hơn 6,27×.',
-             'Không đổi clock benchmark theo slack của thiết kế NPU riêng để suy speedup toàn SoC.', '',
-             '## Phạm vi ước tính', '',
-             'Bao gồm NPU, CSR, DMA, isolation wrapper và ba scratchpad FPGA; không bao gồm CPU CVA6, interconnect SoC, DDR MIG, clock wizard hoặc pin board.',
-             'Interface budget giả định 1 ns input/output; reset bất đồng bộ được false-path ở ranh giới và đồng bộ nhả reset trong wrapper.',
-             'Đạt 100 MHz ở NPU riêng không thay thế timing toàn SoC hoặc đo trên bo. Không xuất/nạp bitstream.',
-             'Report power_vectorless.txt chỉ dùng hoạt động mặc định do Vivado ước tính, bao gồm static power của cả FPGA; không phải công suất NPU đo thực hay công suất tăng thêm khi gắn NPU.', '',
-             '## Mở lại', '', 'Từ thư mục workspace:', '', '```powershell',
+             f'- DRC error: **{impl["drc_errors"]}**; blackbox: **{impl["blackboxes"]}**; routing complete.',
+             '- LUT counts come from `CLB LUTs` in report_utilization and account for Vivado\'s LUT packing; LUT cells are not counted by name.', '',
+             'The 8×8 array has a theoretical ceiling of 6.4 GMAC/s at 100 MHz (12.8 GOP/s if one MAC counts as two operations).',
+             'This is not end-to-end throughput. The existing firmware benchmark measures GEMM 32×32×128: CPU 15.339 ms, CPU+NPU 2.446 ms at the 100 MHz model clock, 6.27× faster.',
+             'The benchmark clock is not changed based on the slack of the standalone NPU design to infer a full-SoC speedup.', '',
+             '## Estimate scope', '',
+             'Includes the NPU, CSR, DMA, isolation wrapper and three FPGA scratchpads; excludes the CVA6 CPU, SoC interconnect, DDR MIG, clock wizard and board pins.',
+             'The interface budget assumes 1 ns input/output; the asynchronous reset is false-pathed at the boundary and its release is synchronized inside the wrapper.',
+             'Meeting 100 MHz on the standalone NPU does not replace full-SoC timing or a board measurement. No bitstream is generated or loaded.',
+             'The power_vectorless.txt report uses only Vivado\'s default estimated activity and includes the static power of the whole FPGA; it is neither a measured NPU power nor the incremental power of adding the NPU.', '',
+             '## Reopen', '', 'From the workspace folder:', '', '```powershell',
              r'.\NPU_SoC_P0_Starter_Kit\demos\vivado_estimate\run.cmd gui', '```', '',
              f'Checkpoint routed: `{out / "npu_routed.dcp"}`.',
-             'Báo cáo chi tiết: routed_utilization.txt, routed_hierarchy.txt, timing.txt, setup_paths.txt, drc.txt, methodology.txt, power_vectorless.txt.', '']
+             'Detailed reports: routed_utilization.txt, routed_hierarchy.txt, timing.txt, setup_paths.txt, drc.txt, methodology.txt, power_vectorless.txt.', '']
     (out/'ESTIMATE.md').write_text('\n'.join(rows),encoding='utf-8')
 
 def build():

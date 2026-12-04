@@ -1,140 +1,126 @@
-# Đợt xử lý dự án 30/10/2026
+# Project Completion Campaign — 30 October 2026
 
 <!-- CURRENT_20261118 -->
-**Hiện hành 18/11/2026:** [kết quả và record R2 + ZedBoard](../../PROJECT_STATUS_REPORT.md).
-R2 toàn SoC VCU118 WNS +0,066 ns, hold +0,011 ns, DRC/blackbox 0, CPU gate đúng candidate PASS (chưa xuất bitstream VCU118); Wrapper OOC +1,209/+0,028 ns.
-Nhánh [ZedBoard Zynq-7020 PS+PL 100 MHz](../../fpga/zedboard/README.md) đạt setup +0,269 ns, hold +0,029 ns, DRC 0, đã xuất `.bit`/`.xsa`/`.elf` (chờ log JTAG thực tế).
-ASIC R2 128 800 cell; extracted TT +5,412118462/+0,001536882 ns; DRC 0; EQY/PDR
-648/648 partition PASS; slow setup −5,909521040 ns, fast hold −0,038408888 ns OPEN.
-Các diễn biến và số R1/tháng 10 bên dưới là lịch sử; tên lượt floorplan `r2` tháng 10 không chỉ revision ping-pong R2.
+**Current as of 18 November 2026:** [R2 + ZedBoard results and records](../../PROJECT_STATUS_REPORT.md).
+R2 full-SoC VCU118 WNS +0.066 ns, hold +0.011 ns, DRC/blackbox 0, candidate-matched CPU gate PASS (VCU118 bitstream not yet generated); OOC Wrapper +1.209/+0.028 ns.
+The [ZedBoard Zynq-7020 PS+PL 100 MHz](../../fpga/zedboard/README.md) branch achieved setup +0.269 ns, hold +0.029 ns, DRC 0, and generated `.bit`/`.xsa`/`.elf` (awaiting physical JTAG logs at the 18 November milestone).
+R2 ASIC: 128,800 cells; extracted TT +5.412118462/+0.001536882 ns; DRC 0; EQY/PDR
+648/648 partitions PASS; slow setup −5.909521040 ns, fast hold −0.038408888 ns OPEN.
+The R1 and October developments and figures below are historical; the October floorplan run suffix `r2` does not denote ping-pong revision R2.
 
-Trạng thái: **ĐÃ HOÀN TẤT CÁC LƯỢT CHẠY MỞ RỘNG TRÊN MÁY CỤC BỘ (01/11 VÀ 02/11/2026)**. Người dùng chọn hoàn tất tối đa trên máy;
-chưa có bo VCU118 hoặc PDK/tool ASIC chính thức. Các điều kiện cần phần
-cứng/PDK không được tính là đã nghiệm thu.
+Status: **LOCAL EXTENDED COMPLETION RUNS FINISHED (1 NOVEMBER AND 2 NOVEMBER 2026)**. The user elected to complete all locally verifiable gates;
+neither a physical VCU118 board nor a commercial foundry PDK/toolchain is available locally, so hardware- and PDK-dependent gates remain unclosed.
 
-**ASIC canonical fresh V4 đã PASS baseline học thuật TT**, extracted timing,
-GDS và full-chip DRC 0 marker. Ba PVT cùng RC đã đo: SS setup và FF hold còn
-vi phạm; chưa có ba-corner PASS. Lượt proof gộp RAM và lượt proof theo word RAM/PE (`eqy_words_20261101`) ngày 01/11 đều đã chốt
-UNPROVEN; lượt sau đó **`eqy_complete_cuts_20261101` đã PASS full DUT
-EQY/SBY/ABC-PDR (`PASS_EQY_PDR`, 517/517 partition)**. FPGA CUT=1 locality
-**`closure_queue_locality_explore_20261101` đạt `PASS_CONSTRAINED_TIMING`**
-(WNS +0,004 ns, TNS 0, hold +0,010 ns, DRC 0, skew 14/14) tại 100 MHz. Ngày 02/11/2026,
-toàn bộ CPU regression suite (223 boot, 200 mạng, 2 300 so tensor mỗi mode, thường và -O)
-đã hoàn tất PASS trên đúng checkpoint này và hoàn thành attestation Vivado
-`closure_queue_locality_verified_20261102`, đóng gate CPU (`requires_full_soc_validation=False`);
-gate FPGA chính thức đạt **`PASS_ROUTED_TIMING_DRC`**. Retry locality CUT=0 (`closure_baseline_locality_r1_20261101`) và screening SS (`SLOW_MAPPING_20261101.json`) đều đã hoàn tất. Chưa có nghiệm
-thu toàn SoC hoặc nghiệm thu trên bo.
+**Canonical fresh ASIC V4 PASSED the educational TT baseline**, extracted timing,
+GDS streamout, and full-chip DRC with 0 markers. Three single-RC PVT corners were measured: SS setup and FF hold still
+violate timing, so three-corner closure remains open. Both the coalesced-RAM proof attempt and the per-RAM-word/PE proof attempt (`eqy_words_20261101`) on 1 November were sealed as
+UNPROVEN, after which **`eqy_complete_cuts_20261101` PASSED full-DUT
+EQY/SBY/ABC-PDR (`PASS_EQY_PDR`, 517/517 partitions)**. On FPGA, CUT=1 locality candidate
+**`closure_queue_locality_explore_20261101` achieved `PASS_CONSTRAINED_TIMING`**
+(WNS +0.004 ns, TNS 0, hold +0.010 ns, DRC 0, bus-skew 14/14) at 100 MHz. On 2 November 2026,
+the full CPU regression suite (223 boots, 200 networks, 2,300 tensor comparisons per mode in normal and `-O`)
+completed PASS against this exact checkpoint alongside Vivado attestation
+`closure_queue_locality_verified_20261102`, closing the candidate CPU gate (`requires_full_soc_validation=False`)
+and advancing the official FPGA build gate to **`PASS_ROUTED_TIMING_DRC`**. Both the CUT=0 locality retry (`closure_baseline_locality_r1_20261101`) and SS mapping screening (`SLOW_MAPPING_20261101.json`) also completed. Physical full-SoC
+and board sign-off remain open.
 
-## Tiếp tục ngày 01/11/2026
+## 1 November 2026 Continuation
 
-Bộ hồ sơ/PDF đã chốt trước đợt này được giữ tại
-[archive trước tiếp tục](before_continuation_20261101/ARTIFACTS.json).
-Publication và Word/PDF đã được tái tạo sau khi các producer mới hoàn tất.
+The pre-continuation dossier and PDF exports were preserved in
+[pre-continuation archive](before_continuation_20261101/ARTIFACTS.json),
+and the publication plus Word/PDF deliverables were regenerated once all new producers completed.
 
-- Đã chạy thực tế `closure_baseline_locality_20261101`: kiểm nguồn và reset
-  proof PASS, normalize đủ 64 macro, giữ CUT=0/10 ns/3 RAM NPU/0 blackbox.
-  Vivado dừng trước placement do `report_utilization -pblocks` chỉ nhận một
-  pblock. Đã sửa hai lệnh thành report riêng CVA6/UI, giữ attempt lỗi ở
+- Executed `closure_baseline_locality_20261101`: source and reset-proof checks
+  PASSED, all 64 reset macros were normalized, preserving CUT=0, 10 ns period, 3 NPU BRAMs, and 0 blackboxes.
+  Vivado halted prior to placement because `report_utilization -pblocks` accepts only a single
+  pblock; fixed by splitting into separate CVA6 and UI utilization commands while archiving the failed attempt in
   [archive](locality_attempt1_20261101/ARTIFACTS.json).
-- Full DUT proof `eqy_full_outputs_20261101` đã chốt UNPROVEN sau timeout RAM; driver được
-  khởi tạo bằng tiến trình ẩn độc lập với phiên chat. Không dùng record
-  UNPROVEN trước đó làm proof PASS.
-- Retry `closure_baseline_locality_r1_20261101` đã hoàn tất route (WNS `-1.295 ns`, TNS `-2085.086 ns`, Hold WHS `+0.010 ns`, DRC `0`, bus-skew `14/14` PASS; setup OPEN), tiếp theo
-  là screening mapping SS riêng với RTL/clock không đổi ([SLOW_MAPPING_20261101.json](SLOW_MAPPING_20261101.json)) không ghi đè baseline TT.
-- Lượt proof gộp RAM đã tạo đủ 386 partition; boundary cũ đã PASS nhưng
-  partition RAM A timeout 300 giây. Đã dừng và chốt UNPROVEN đúng mã 1,
-  archive tại `eqy_attempt17_grouped_20261101`. Recipe mới chia riêng word
-  RAM/PE, 51 test ASIC/mode PASS; lượt full DUT mới `eqy_words_20261101` đã chạy thực tế, vượt qua `read_gold`, `read_gate`, `combine` nhưng dừng ở bước `partition` do chạm trần RAM 8 GiB (`std::bad_alloc`, `returncode=-6`) và chốt `UNPROVEN` tại [eqy_words_20261101_state.json](eqy_words_20261101_state.json).
-- Phương án locality từ CUT=1 đã niêm phong: lượt đầu
-  `closure_queue_locality_20261101` dừng trước placement vì `opt_design` xóa
-  property `CUT_OUP_POP_INP_GNT` (giữ là lượt lỗi); sau khi kiểm thêm
-  `FILE_NAME` của overlay CUT=1, `closure_queue_locality_r1_20261101` route
-  xong WNS −0,016 ns/TNS −0,029 ns/2 endpoint; post-route Explore
-  `closure_queue_locality_explore_20261101` đạt **WNS +0,004 ns, TNS 0,
-  0 endpoint, hold +0,010 ns, DRC/blackbox 0, skew 14/14 PASS**.
-  Ngày 02/11/2026, toàn bộ CPU regression suite đã hoàn tất PASS trên đúng
-  checkpoint và hoàn thành attestation `closure_queue_locality_verified_20261102`
-  (`PASS_ROUTED_TIMING_DRC`); không xuất bitstream. Xem
+- Full-DUT proof `eqy_full_outputs_20261101` was sealed as UNPROVEN after a RAM partition timeout; its driver ran
+  as a detached background process independent of the chat session, never promoting prior UNPROVEN records to PASS.
+- Retry `closure_baseline_locality_r1_20261101` completed routing (WNS `-1.295 ns`, TNS `-2085.086 ns`, Hold WHS `+0.010 ns`, DRC `0`, bus-skew `14/14` PASS; setup OPEN), followed by
+  standalone SS synthesis screening at unchanged RTL/clock ([SLOW_MAPPING_20261101.json](SLOW_MAPPING_20261101.json)) without overwriting the TT baseline.
+- The coalesced-RAM EQY run generated all 386 partitions and discharged previously failing boundaries before timing out at 300 seconds on A-RAM,
+  halting cleanly with exit code 1 as UNPROVEN (`eqy_attempt17_grouped_20261101`). Switching to per-word
+  RAM/PE cuts passed 51/51 ASIC tests/mode; full-DUT run `eqy_words_20261101` finished `read_gold`, `read_gate`, and `combine` before hitting the 8 GiB RAM cap during `partition` (`std::bad_alloc`, `returncode=-6`), sealed as `UNPROVEN` in [eqy_words_20261101_state.json](eqy_words_20261101_state.json).
+- Locality flow from the sealed CUT=1 checkpoint: initial attempt
+  `closure_queue_locality_20261101` halted prior to placement because `opt_design` stripped the
+  `CUT_OUP_POP_INP_GNT` property (retained as a failed attempt); after additionally checking the CUT=1 overlay
+  `FILE_NAME`, `closure_queue_locality_r1_20261101` routed to
+  WNS −0.016 ns / TNS −0.029 ns / 2 failing endpoints, and post-route Explore
+  `closure_queue_locality_explore_20261101` closed timing at **WNS +0.004 ns, TNS 0,
+  0 failing endpoints, hold +0.010 ns, DRC/blackbox 0, bus-skew 14/14 PASS**.
+  On 2 November 2026, the full CPU regression suite passed on this exact checkpoint,
+  completing attestation `closure_queue_locality_verified_20261102`
+  (`PASS_ROUTED_TIMING_DRC`) without bitstream export; see
   [TIMING_RESUME_RESULTS.md](../../fpga/vcu118/reports/TIMING_RESUME_RESULTS.md).
-- Full DUT `eqy_complete_cuts_20261101`: 517/517 partition PDR PASS, 469
-  vector state, 72 cổng top, 36 output amendment, 52 test ASIC/mode PASS;
-  phạm vi functional sau async2sync, không phải sign-off vật lý. Xem
+- Full-DUT `eqy_complete_cuts_20261101`: 517/517 PDR partitions PASS across 469
+  state vectors, 72 top ports, 36 amended outputs, and 52/52 ASIC control tests/mode PASS
+  (functional post-`async2sync` scope, not physical sign-off); see
   [EQY_REVIEW.md](EQY_REVIEW.md).
-- [Chuỗi ban đầu](LOCAL_SEQUENCE_20261101.json),
-  [retry và screening SS](RETRY_SEQUENCE_20261101.json),
-  [trạng thái proof gộp RAM](eqy_full_outputs_20261101_state.json),
-  [chuỗi proof theo word](WORD_PROOF_SEQUENCE_20261101.json).
+- Sequence records: [initial sequence](LOCAL_SEQUENCE_20261101.json),
+  [retry and SS screening](RETRY_SEQUENCE_20261101.json),
+  [coalesced-RAM proof state](eqy_full_outputs_20261101_state.json),
+  [per-word proof sequence](WORD_PROOF_SEQUENCE_20261101.json).
 
-## Kết quả đã chốt trước đợt tiếp tục
+## Results Sealed Prior to the 1 November Continuation
 
-Baseline diode trước rebuild giữ ở `asic_before_rebuild/ARTIFACTS.json`.
-Lượt tối ưu đồng thời TT/SS/FF chèn 50 422 hold buffer nhưng vẫn cảnh báo
-hold và route chưa hoàn tất; dừng trước timeout, giữ source/checkpoint/record
-ở `asic_rebuild_attempt3/ARTIFACTS.json`. Fresh V4 dùng TT, margin 0,0 ns,
-budget 20%; giữ guard GROUND rỗng và legalize/check đủ 26 diode.
+The pre-rebuild diode baseline is archived in `asic_before_rebuild/ARTIFACTS.json`.
+A simultaneous TT/SS/FF multi-corner optimization trial inserted 50,422 hold buffers while still reporting hold
+warnings prior to route completion; it was halted before timeout and archived in
+`asic_rebuild_attempt3/ARTIFACTS.json`. Canonical fresh V4 targets TT with 0.0 ns margin and 20% budget,
+preserving an empty `GROUND` guard net and legalizing/verifying all 26 antenna diodes.
 
-- Đã chạy lại P2-05/P3-01/P3-02/P3-03 thay cho cập nhật hash thủ công.
-  Delivery metadata đã đồng bộ và VP đã chạy lại PASS sau thay đổi manifest.
-- Đã xuất bản audit tổng: 20 freshness và 2 gate integrity FPGA PASS,
-  giữ riêng trạng thái timing/board chưa nghiệm thu và đồng bộ toàn bộ record.
-- Đã tiếp nhận thử nghiệm 26 diode ANTENNA_X1 từ route thực, kiểm ancestry,
-  giữ bản trước sửa tại `asic/reports/archive_pre_antenna_diode_20261029`.
-  Đã chạy lại extracted timing và GDS streamout; full-chip DRC PASS, 0 marker.
-  `asic/summarize.py --write` đã xác nhận baseline học thuật PASS.
-- CPU CUT=1 `closure_queue_full` đã **PASS cả thường và `-O`**: mỗi mode
-  223 boot, 200 mạng, 2 300 so tensor, skip 0, cùng corpus baseline. Chỉ gắn
-  với checkpoint này, không chuyển sang candidate khác. Timing vẫn OPEN.
-- EQY/SBY/ABC-PDR: recipe loại alias trùng bit và chỉ ghép decode control nhỏ
-  đã có 25 control/mode PASS. Lượt trước chia xong ở peak 6,55 GB nhưng PDR
-  timeout; giữ UNPROVEN. Recipe giữ đủ định nghĩa output tổ hợp, gồm recovery phụ thuộc input,
-  và tiền xử lý ABC `dc2; dch` trên full DUT bị ngắt ở bước `partition` và giữ `UNPROVEN`; 49 test ASIC/mode PASS, **chưa có LEC PASS**.
-  Xem [EQY_REVIEW.md](EQY_REVIEW.md) và [EQY_RUN_STATE.json](EQY_RUN_STATE.json).
-- `closure_queue_postphys_20261030` đã route xong: WNS -0,378 ns,
-  TNS -438,138 ns, 4 403 endpoint lỗi; hold +0,001 ns, DRC/blackbox 0,
-  bus-skew 14/14 PASS. Setup OPEN tại 100 MHz.
-- `closure_queue_resume_explore_20261030` đã route xong: WNS -0,455 ns,
-  TNS -506,510 ns, 4 040 endpoint lỗi; hold +0,001 ns, DRC/blackbox 0,
-  bus-skew 14/14 PASS. Execution r2 bị ngắt vẫn giữ trạng thái lỗi.
-- Driver locality CUT=0 từ baseline gốc đã sẵn sàng: gom CVA6 và UI spill
-  theo vị trí MIG RAM thực. Source readiness và 47 test FPGA/mode PASS;
-  **chưa placement/route**. Giữ mục tiêu 100 MHz.
-- Lượt fresh TT V4 đã route xong, router violation 0; extracted TT setup
-  +5,620430502 ns, hold +0,002034872 ns và TNS 0 tại 10 ns. Đã chèn 2 235
-  hold buffer, legalize đủ 26 diode, xuất GDS; full-chip DRC đã PASS 0 marker.
-  Freshness baseline PASS. Ba PVT cùng RC đã đo xong: TT PASS; SS setup
-  −5,418829094 ns, FF hold −0,036755239 ns nên `TIMING_OPEN_THREE_PVT_SAME_RC`. Model/provenance TT/SS/FF đã kiểm;
-  các vi phạm SS trong diagnostic CTS không được đổi thành extracted PASS.
-  [ASIC_REBUILD_STATE.json](ASIC_REBUILD_STATE.json),
-  [ASIC_REBUILD_V4_EXECUTION.json](ASIC_REBUILD_V4_EXECUTION.json).
-- Đã chạy inspection CDC và reset cone trên postphys: cảnh báo CDC-10 tới
-  PRE tầng đầu reset MIG; nguồn là OR giữa sys_reset và VIO. Có record/hash,
-  không tạo waiver hoặc CDC/RDC PASS. Xem CONSTRAINTS_REVIEW.md.
-- Lint TECH=0 và mapped TECH=1 đều hoàn tất mã 0 với warning giữ nguyên;
-  xem [RTL_LINT_REVIEW.md](RTL_LINT_REVIEW.md). Toàn bộ 49 control ASIC/mode
-  thường và -O PASS sau thay đổi matcher/configuration.
-- Đã tái kiểm source/output/log của hai inspection và hai lint record thường/-O:
-  735 file khớp, không bỏ producer. Đây chỉ là integrity; [lệnh kiểm](check_auxiliary.py).
-- Audit ASIC đã tránh quét các cây toolchain/build bị loại và chỉ cache hash
-  trong một lệnh với kiểm inode/size/mtime/ctime. Inventory được đối chiếu
-  thuật toán cũ cho cả bốn stage; 7 test thường/`-O` PASS. Lượt audit toàn
-  artifact mới PASS trong 71,39 s; lượt collector trước đó mất 601,59 s.
-  Đây là thời gian công cụ kiểm chứng, không phải hiệu năng NPU.
-- Publisher tổng đã bổ sung tham chiếu ASIC và CPU CUT=1 theo đúng
-  checkpoint. 15 test publisher thường/`-O` PASS, gồm từ chối summary stale,
-  claim tapeout và dùng kết quả CPU của sibling. Đã xuất bản lại sau khi
-  chốt các producer để niêm phong toàn bộ bằng chứng.
+- Reran P2-05, P3-01, P3-02, and P3-03 from scratch rather than patching hashes by hand;
+  delivery metadata was synchronized and the VP reran PASS after manifest updates.
+- Published the consolidated audit: 20 legacy freshness checks plus 2 FPGA integrity gates PASS,
+  explicitly keeping unclosed timing/board gates separate while synchronizing all records.
+- Integrated the 26-diode (`ANTENNA_X1`) repair on the routed layout, verified checkpoint ancestry,
+  archived the pre-repair design in `asic/reports/archive_pre_antenna_diode_20261029`,
+  reran extracted STA and GDS streamout, and passed full-chip DRC with 0 markers;
+  `asic/summarize.py --write` confirmed `PASS_EDUCATIONAL_BASELINE`.
+- CUT=1 CPU regression on `closure_queue_full` **PASSED in both normal and `-O` modes**:
+  223 boots, 200 networks, 2,300 tensor comparisons, and 0 skips per mode on the identical baseline corpus,
+  bound strictly to that checkpoint while setup timing remained OPEN.
+- EQY/SBY/ABC-PDR: bit-alias-filtered small-decode recipe passed 25/25 controls/mode; an 8 GiB run partitioned at 6.55 GB peak before PDR timeout (kept UNPROVEN);
+  full-output consumer amendment with `dc2; dch` preprocessing was interrupted during `partition` and kept `UNPROVEN` (49/49 ASIC tests/mode PASS, **no LEC PASS yet** at the 30 October milestone;
+  see [EQY_REVIEW.md](EQY_REVIEW.md) and [EQY_RUN_STATE.json](EQY_RUN_STATE.json)).
+- `closure_queue_postphys_20261030` completed routing: WNS -0.378 ns,
+  TNS -438.138 ns, 4,403 failing setup endpoints, hold +0.001 ns, DRC/blackbox 0,
+  bus-skew 14/14 PASS (setup OPEN at 100 MHz).
+- `closure_queue_resume_explore_20261030` completed routing: WNS -0.455 ns,
+  TNS -506.510 ns, 4,040 failing setup endpoints, hold +0.001 ns, DRC/blackbox 0,
+  bus-skew 14/14 PASS; interrupted run `r2` retains its aborted status.
+- Prepared the CUT=0 locality driver from the stock baseline, clustering CVA6 and UI spill logic
+  near physical MIG RAM columns (source readiness and 47/47 FPGA unit tests/mode PASS;
+  **not yet placed/routed** at 30 October, keeping the 100 MHz target).
+- Fresh TT V4 completed routing with 0 router violations, extracted TT setup
+  +5.620430502 ns, hold +0.002034872 ns, TNS 0 at 10 ns, 2,235 inserted
+  hold buffers, 26 legalized diodes, GDS streamout, and full-chip DRC PASS (0 markers).
+  Baseline freshness PASSED. Single-RC three-PVT STA reported TT PASS alongside SS setup
+  −5.418829094 ns and FF hold −0.036755239 ns (`TIMING_OPEN_THREE_PVT_SAME_RC`), with TT/SS/FF corner models/provenance verified and
+  diagnostic CTS SS violations never misreported as extracted PASS
+  ([ASIC_REBUILD_STATE.json](ASIC_REBUILD_STATE.json),
+  [ASIC_REBUILD_V4_EXECUTION.json](ASIC_REBUILD_V4_EXECUTION.json)).
+- Executed read-only CDC and reset-cone inspections on `postphys`, tracing CDC-10 on the first-stage MIG reset `PRE` pin
+  to an OR gate combining `sys_reset` and VIO (hash-sealed without waivers or CDC/RDC sign-off; see [CONSTRAINTS_REVIEW.md](CONSTRAINTS_REVIEW.md)).
+- Completed Verilator lint for both `SRAM_TECH=0` and mapped `SRAM_TECH=1` with exit code 0 and unedited warning logs
+  ([RTL_LINT_REVIEW.md](RTL_LINT_REVIEW.md)), passing 49/49 ASIC control tests/mode in normal and `-O` modes.
+- Reverified source/output/log hashes across all three CDC/cone inspections and two lint records in normal and `-O` modes:
+  735 files matched with zero dropped producers (integrity check only; [checker script](check_auxiliary.py)).
+- Optimized ASIC evidence hashing to skip excluded toolchain/build trees and cache digests within a single invocation
+  guarded by `(st_dev, st_ino, st_size, st_mtime_ns, st_ctime_ns)`, matching the legacy inventory across all four stages (7/7 tests PASS in normal/`-O`)
+  and reducing full-artifact audit runtime from 601.59 s to 71.39 s (verification tool runtime, not NPU hardware performance).
+- Extended the top-level publisher to bind ASIC baseline and checkpoint-matched CUT=1 CPU evidence,
+  passing 15/15 publisher tests in normal/`-O` modes (rejecting stale summaries, premature tapeout claims, and sibling checkpoint mismatches) before republishing to seal all evidence.
 
-Record thực thi nằm trong [REFERENCE_EXECUTION.json](REFERENCE_EXECUTION.json)
-và [ASIC_EXECUTION.json](ASIC_EXECUTION.json). Ngày của kết quả lấy từ record;
-thời điểm cập nhật tài liệu không thay thế ngày chạy.
+Execution records reside in [REFERENCE_EXECUTION.json](REFERENCE_EXECUTION.json)
+and [ASIC_EXECUTION.json](ASIC_EXECUTION.json); result dates come from execution records rather than documentation edit timestamps.
 
-Review tĩnh đã xác định đúng ba port I/O cảnh báo và các nhóm CDC còn mở
-(JTAG unknown và một crossing unsafe), kèm constraint/source và điều kiện
-đóng tiếp tại [CONSTRAINTS_REVIEW.md](CONSTRAINTS_REVIEW.md). Không thêm
-false path hoặc delay tùy ý để xóa cảnh báo.
+Static review documented all three I/O port warnings and open CDC groups
+(JTAG unknown crossings and one unsafe crossing) with exact source/constraint provenance and closure criteria in
+[CONSTRAINTS_REVIEW.md](CONSTRAINTS_REVIEW.md), without adding arbitrary false paths or synthetic I/O delays.
 
-Phần còn cần ngoài môi trường hiện tại: boot/đo trên VCU118, qualification
-reset/retirement DDR vật lý, PDK/library/corner chính thức và các gate
-foundry sign-off; đầu vào cần bàn giao được ghi trong
-[EXTERNAL_QUALIFICATION.md](EXTERNAL_QUALIFICATION.md). Báo cáo rà soát trước xử lý ở
+Work remaining outside the local environment covers physical VCU118 boot/measurement, physical DDR
+reset/retirement qualification, licensed foundry PDK/library/corner views, and full foundry sign-off gates;
+handoff prerequisites are detailed in [EXTERNAL_QUALIFICATION.md](EXTERNAL_QUALIFICATION.md), and the initial pre-remediation audit is archived in
 [REVIEW.md](../project_review_20261030/REVIEW.md).

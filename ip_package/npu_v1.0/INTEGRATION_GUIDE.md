@@ -1,10 +1,10 @@
 # npu v1.0 — IP package and integration guide
 
 <!-- CURRENT_20261118 -->
-**Hiện hành 18/11/2026:** [kết quả và record R2 + ZedBoard](../../PROJECT_STATUS_REPORT.md).
-- **VCU118 (`xcvu9p`, 100 MHz):** R2 toàn SoC FPGA WNS +0,066 ns, hold +0,011 ns, DRC/blackbox 0; CPU gate đúng candidate PASS; Wrapper OOC +1,209/+0,028 ns (chưa tạo bitstream VCU118).
-- **ZedBoard (`xc7z020clg484-1`, Zynq-7020 PS + PL, 100 MHz):** nhánh tối ưu vi kiến trúc [`fpga/zedboard`](../../fpga/zedboard/README.md) nâng tần số từ 33,3 MHz lên **100,0 MHz** trên cả OOC (+0,561 ns WNS) và toàn SoC PS+PL (build v2 20/11: +0,533 ns WNS, +0,035 ns WHS, 12 744 LUT = 23,95%, 10 650 FF = 10,01%, 3 RAMB36E1, 3 DSP48E1), xuất `.bit`, `.xsa` và firmware ARM Cortex-A9 `.elf`, đã chạy trên board thật ngày 20/11 (selftest 185/185, MNIST 10 000 ảnh bit-exact).
-Gói IP này đóng gói bản RTL R2 chuẩn (`p4/rtl`); bản tối ưu chuyên biệt Artix-7 `-1` nằm ở `fpga/zedboard/`.
+**Current as of 18 November 2026:** [R2 + ZedBoard results and records](../../PROJECT_STATUS_REPORT.md).
+- **VCU118 (`xcvu9p`, 100 MHz):** R2 full-SoC FPGA WNS +0.066 ns, hold +0.011 ns, DRC/blackbox 0; CPU gate on the correct candidate PASS; Wrapper OOC +1.209/+0.028 ns (no VCU118 bitstream generated yet).
+- **ZedBoard (`xc7z020clg484-1`, Zynq-7020 PS + PL, 100 MHz):** the microarchitecture optimization branch [`fpga/zedboard`](../../fpga/zedboard/README.md) raises the frequency from 33.3 MHz to **100.0 MHz** both OOC (+0.561 ns WNS) and for the full PS+PL SoC (v2 build of 20 November: +0.533 ns WNS, +0.035 ns WHS, 12,744 LUT = 23.95%, 10,650 FF = 10.01%, 3 RAMB36E1, 3 DSP48E1), produces the `.bit`, `.xsa` and the ARM Cortex-A9 firmware `.elf`, and has run on the real board on 20 November (selftest 185/185, MNIST 10,000 images bit-exact).
+This IP package packages the standard R2 RTL (`p4/rtl`); the Artix-7 `-1` specialized optimized version is in `fpga/zedboard/`.
 
 Output-stationary 8×8 INT8 GEMM accelerator (INT8 × INT8 → raw INT32, K_TILE = 64, ABI 1.0 with
 25 CSRs) packaged from the NPU SoC V0 project. This is an **evaluation package for the project

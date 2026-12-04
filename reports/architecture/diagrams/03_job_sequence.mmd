@@ -7,37 +7,37 @@ sequenceDiagram
     participant BUF as A/B two-bank SRAM + C
     participant PE as Compute / collector
     participant PLIC as PLIC
-    CPU->>MEM: Pack A/B vào uncached DMA window
+    CPU->>MEM: Pack A/B into uncached DMA window
     CPU->>CSR: A/B/C, M/N/K, IRQ mask; fence; START
-    CSR->>CTL: Validate + snapshot hợp lệ
-    loop Mỗi output tile
-        CTL->>DMA: READ_A / READ_B chunk 0 vào bank 0
-        DMA->>MEM: AR; nhận R / RLAST / RRESP
-        DMA->>BUF: Nạp đủ operand chunk
-        loop Mỗi K chunk q
+    CSR->>CTL: Validate + valid snapshot
+    loop Each output tile
+        CTL->>DMA: READ_A / READ_B chunk 0 into bank 0
+        DMA->>MEM: AR; receive R / RLAST / RRESP
+        DMA->>BUF: Load full operand chunk
+        loop Each K chunk q
             CTL->>PE: COMPUTE q, bank q mod 2, valid_k
             par Compute chunk q
                 PE->>BUF: Sync read bank q mod 2
                 BUF-->>PE: A/B vectors, lane skew, registered hops
-                PE-->>CTL: Compute done sau full-mesh drain
-            and Prefetch nếu q+1 còn trong tile
-                CTL->>DMA: READ_A / READ_B q+1 vào bank còn lại
+                PE-->>CTL: Compute done after full-mesh drain
+            and Prefetch if q+1 remains in tile
+                CTL->>DMA: READ_A / READ_B q+1 into alternate bank
                 DMA->>MEM: AR; R / RLAST / RRESP
-                DMA->>BUF: Ghi bank khác compute, kiểm lỗi
+                DMA->>BUF: Write bank opposite compute, check errors
                 DMA-->>CTL: Load done + quiesced
             end
-            Note over CTL,PE: Chỉ đổi bank đọc sau compute done; abort/lỗi phải drain compute nền
+            Note over CTL,PE: Switch read bank only after compute done; abort/error must drain background compute
         end
-        CTL->>PE: COLLECT sau chunk cuối
+        CTL->>PE: COLLECT after final chunk
         PE->>BUF: 32 packed C writes
         CTL->>DMA: WRITE_C 256 B
-        DMA->>MEM: AW/W độc lập; đợi B hợp lệ
-        Note over DMA,MEM: Completion target model có commit fence; DDR MIG vật lý còn OPEN
+        DMA->>MEM: Independent AW/W; wait for valid B
+        Note over DMA,MEM: Target model completion includes commit fence; physical DDR MIG remains OPEN
     end
-    CTL->>CSR: job_done sau WRITE_C cuối
-    CSR->>PLIC: DONE sticky, IRQ nếu enable
+    CTL->>CSR: job_done after final WRITE_C
+    CSR->>PLIC: Sticky DONE, IRQ if enabled
     PLIC-->>CPU: MEIP / trap
     CPU->>PLIC: Claim 58
-    CPU->>CSR: Đọc status/error, fence, W1C
+    CPU->>CSR: Read status/error, fence, W1C
     CPU->>PLIC: Complete 58
     CPU->>MEM: Fence, unpack C, CPU post-processing

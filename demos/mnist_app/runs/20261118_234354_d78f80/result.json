@@ -865,6 +865,6 @@
     "input_sha256": "f5f0af131e13a1c32f11460be0896d2956d6dc2b4f471ca78b1a554058e280b5"
   },
   "input_sha256": "f5f0af131e13a1c32f11460be0896d2956d6dc2b4f471ca78b1a554058e280b5",
-  "error": "Đã hủy phép đo.",
+  "error": "Measurement cancelled.",
   "finished_utc": "2026-11-18T16:43:55.867970+00:00"
 }

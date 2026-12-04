@@ -195,17 +195,17 @@ def run():
         records[key] = dict(path=path, sha256=p.sha(root/path),
                             started_utc=d['started_utc'], finished_utc=d['finished_utc'])
     docs=documentation(root)
-    (out/'REVIEW_REPORT.md').write_text('''# Thu hẹp validation CSR — kết quả hiện hành
+    (out/'REVIEW_REPORT.md').write_text('''# CSR validation narrowing — current results
 
-Giữ ABI, MMIO decode, START/snapshot và latency. Lockstep thường/-O,
-exhaustive arithmetic, SAT thành phần, kiểm tra chu kỳ CPU và routed timing
-đều PASS. Các phép kiểm không thay thế full-SoC hoặc board sign-off.
+ABI, MMIO decode, START/snapshot and latency are kept. Normal/-O lockstep,
+exhaustive arithmetic, component SAT, CPU cycle checks and routed timing
+all PASS. These checks do not replace full-SoC or board sign-off.
 
-Xem [timing](TIMING_REPORT.md), [gate](verification.json),
-[proof](composed_verification.json) và [lockstep](lockstep_verification.json).
-Đầu vào cố định cho kiểm thử tương đương nằm trong
+See [timing](TIMING_REPORT.md), [gate](verification.json),
+[proof](composed_verification.json) and [lockstep](lockstep_verification.json).
+The fixed inputs for the equivalence tests are in
 [tools/csr_width/reference](../../tools/csr_width/reference/README.md).
-Chỉ duy trì report hiện hành; không tạo bản sao report trước mỗi lần biên tập.
+Only the current report is maintained; no copy of the report is made before each edit.
 ''',encoding='utf-8')
     gate=dict(status='PASS_CSR_WIDTH_ABI_LATENCY_TIMING',started_utc=started,finished_utc=p.now(),
         structure=invariants,implementation=impl,before_implementation=expected['timing_before'],

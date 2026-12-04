@@ -16,18 +16,18 @@ def verified_simulator(check_snapshots=False):
     build=HERE/'rtl_build'
     manifest_path=build/'manifest.json'
     if not manifest_path.is_file():
-        raise ValueError('Thiếu clean RTL build; chạy build_verified_simulator.py trong Ubuntu WSL.')
+        raise ValueError('Missing clean RTL build; run build_verified_simulator.py in Ubuntu WSL.')
     manifest=json.loads(manifest_path.read_text())
     if manifest['status']!='PASS_CLEAN_RTL_BUILD' or manifest['project_sources_sha256']!=project_inputs():
-        raise ValueError('RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.')
+        raise ValueError('The RTL/driver build has changed; rebuild the simulator before measuring.')
     binary=build/'npu_cheshire'
     if sha(binary)!=manifest['binary_sha256']:
-        raise ValueError('Simulator binary không khớp clean build.')
+        raise ValueError('Simulator binary does not match the clean build.')
     for name,digest in manifest['generated_sources_sha256'].items():
         if Path(name).name!=name or sha(build/name)!=digest:
-            raise ValueError('Nguồn monitor/harness đã đổi: '+name)
+            raise ValueError('Monitor/harness source has changed: '+name)
     if sha(build/'build.log')!=manifest['build_log_sha256']:
-        raise ValueError('Build log đã đổi.')
+        raise ValueError('Build log has changed.')
     if check_snapshots:
         for original,relative in manifest['source_snapshots'].items():
             path=(HERE/relative).resolve()

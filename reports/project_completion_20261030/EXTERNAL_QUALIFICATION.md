@@ -1,42 +1,40 @@
-# Phạm vi nghiệm thu sau khi hoàn tất trên máy
+# External Qualification Scope Beyond Local Completion
 
-Người dùng xác nhận ngày 30/10/2026 chưa có bo VCU118 hoặc PDK/tool ASIC
-chính thức. Các record mô phỏng, implementation và baseline học thuật phải
-giữ đúng phạm vi này.
+On 30 October 2026, the user confirmed that neither a physical VCU118 board nor a commercial foundry PDK/toolchain
+is available locally. All simulation, implementation, and educational ASIC baseline records must
+be interpreted strictly within this scope.
 
-| Mục | Điều kiện và đầu vào để nghiệm thu tiếp |
+| Area | Prerequisites and Inputs for External Qualification |
 | --- | --- |
-| VCU118 thực tế | Bo có nguồn/clock/JTAG phù hợp; bitstream đã qua gate; ELF cùng fixture; kiểm clock lock, MIG calibration, CSR/DMA/IRQ và suy luận trên bo |
-| DDR isolation/recovery vật lý | Hợp đồng reset/retirement/commit và response suppression tại MIG/DDR endpoint; chứng minh không còn late write/response trước khi giải phóng buffer |
-| Hiệu năng hệ thống | Workload/packing/CPU operators thống nhất, CPU-only baseline cùng phạm vi, timer/counter và quy trình đo bandwidth/latency/power; tách simulation khỏi phép đo bo |
-| Công nghệ ASIC đích | PDK/library/corner được phép dùng, technology/cell LEF và GDS, RC extraction rules và constraints theo môi trường tích hợp |
-| Sign-off | DRC/LVS/antenna decks, schematic/CDL/SPICE và pad/ESD contract tương thích; multi-corner/reset/test-mode STA, IR/EM theo nguồn/công suất đã xác định |
-| DFT và memory test | Quyết định test architecture, scan/test cell và protocol, ATPG/memory-test flow phù hợp công nghệ đích |
-| SRAM nếu chọn macro | Verilog, Liberty, LEF/GDS và license; xác nhận synchronous read, CE hold, byte mask và collision semantics. Baseline hiện tại dùng standard-cell memory |
+| Physical VCU118 hardware | Powered/clocked VCU118 with JTAG; gate-verified bitstream; fixture-matched ELF; verification of clock lock, MIG calibration, CSR/DMA/IRQ, and on-board inference |
+| Physical DDR isolation/recovery | Endpoint reset/retirement/commit contract and response suppression in the MIG/DDR subsystem; proof that no late writes or stale responses occur after buffer release |
+| System performance | Unified workloads, packing, and CPU operators; matched-scope CPU-only baseline; hardware timers/counters and bandwidth/latency/power measurement methodology separating simulation from hardware |
+| Target ASIC technology | Licensed foundry PDK/libraries/corners, technology/cell LEF and GDS, RC extraction rule decks, and integration-level timing constraints |
+| Sign-off | Foundry DRC/LVS/antenna decks, matching schematics/CDL/SPICE, and pad/ESD contracts; multi-corner/reset/test-mode STA, and IR/EM analysis under characterized power/supply profiles |
+| DFT and memory test | Test architecture specification, scan/test cells and protocols, and ATPG/MBIST flows matched to the target node |
+| Compiled SRAM macros (if adopted) | Verilog, Liberty, LEF/GDS, and licensing; confirmation of synchronous read latency, CE hold, byte masks, and read/write collision semantics (the current baseline uses standard-cell memory) |
 
-Nền tảng ORFS được pin ở revision
-`7bf5a814e47c54ec6c64692b464d398184d99891` cung cấp một standard-cell Liberty
-`NangateOpenCellLibrary_typical.lib` trong
-[thư mục library của revision đó](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/7bf5a814e47c54ec6c64692b464d398184d99891/flow/platforms/nangate45/lib).
-Các file `fakeram45_*` cùng thư mục là reference model. SRAM chế tạo cần bộ
-model/library đã qualification; multi-corner sign-off cần Liberty/RC corner
-có provenance và qualification tương ứng.
+The ORFS platform pinned at revision
+`7bf5a814e47c54ec6c64692b464d398184d99891` supplies a single standard-cell Liberty file,
+`NangateOpenCellLibrary_typical.lib`, in
+[that revision's library directory](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/7bf5a814e47c54ec6c64692b464d398184d99891/flow/platforms/nangate45/lib).
+The sibling `fakeram45_*` files are academic reference models; manufacturable silicon SRAM requires
+foundry-qualified macro views, and multi-corner sign-off requires qualified multi-PVT Liberty and RC corners
+with traceable provenance.
 
-Đợt 30/10 bổ sung ba Liberty TT/SS/FF thực từ bộ test Nangate45 của
-OpenROAD, pin từng Git blob và SHA-256 trong
-`asic/toolchain/nangate45_corners/provenance.json`. Bộ model kiểm cell/pin,
-logic/sequential declarations và nhiệt độ/điện áp; TT tương thích chính xác
-với characterization chuẩn sau khi bỏ đúng TAPCELL vật lý không dùng.
-Ba điểm là TT 1,10 V/25 °C, SS 0,95 V/125 °C, FF 1,25 V/0 °C.
-`asic/check_pvt.py` đo lại cùng routed netlist trên ba Liberty và cùng SPEF.
-Model PASS không thay thế STA PASS; kết quả timing lấy từ `asic/reports/pvt.json`
-khi lượt thực thi hoàn tất. Cùng RC và steady-state functional mode chưa
-đủ cho multi-RC/multi-mode hoặc foundry qualification.
+The 30 October completion pass added three characterization-based Nangate45 TT/SS/FF Liberty files from the
+OpenROAD test suite, pinning each Git blob and SHA-256 digest in
+`asic/toolchain/nangate45_corners/provenance.json`. Automated checks verify cell/pin inventories,
+combinational/sequential declarations, and operating voltage/temperature headers; TT matches the stock
+characterization exactly once unused physical-only `TAPCELL` entries are excluded.
+The three operating points are TT 1.10 V / 25 °C, SS 0.95 V / 125 °C, and FF 1.25 V / 0 °C.
+`asic/check_pvt.py` re-evaluates the identical routed netlist and single extracted SPEF across all three Liberty corners.
+Passing corner-model checks does not imply STA closure—actual timing results are recorded in `asic/reports/pvt.json`
+upon execution completion—and single-SPEF steady-state functional STA does not substitute for multi-RC, multi-mode, or foundry sign-off.
 
-Mọi chứng minh equivalence phải đọc cùng giả định và mô hình undef/reset.
-Kết quả mapping không thay thế initial/reset synchronization hoặc
-equivalence của physical ECO/scan.
-DRC FreePDK45 học thuật sạch cũng không thay thế foundry sign-off.
+Every formal equivalence claim must be read alongside its explicit assumptions and undef/reset model.
+Gate-mapping equivalence does not prove initial power-up/reset synchronization or cover post-route physical ECO/scan insertion,
+nor does zero-marker academic FreePDK45 DRC substitute for foundry sign-off.
 
-Các mục này là điều kiện nghiệm thu tiếp theo. PASS được xác định bằng
-execution record, kiểm tra artifact/source và review đúng phạm vi.
+The items above define the external qualification boundary; local PASS claims rest strictly on
+sealed execution records, source/artifact hash checks, and scope-bounded engineering reviews.

@@ -1,60 +1,60 @@
-# Báo cáo kỹ thuật NPU SoC V0 — tài liệu nền cho đồ án
+# NPU SoC V0 Engineering Report — Project Reference Document
 
 <!-- CURRENT_20261118 -->
-**Hiện hành 22/11/2026:** [kết quả và record R2 + ZedBoard](../PROJECT_STATUS_REPORT.md).
-- **Sửa lỗi sau đánh giá (22/11):** gói IP `npu_zynq:1.1` đóng gói lại với RTL v2 và validate đạt +0,533/+0,035 ns, DRC 0; `validate_ip.tcl` không còn thoát mã 0 khi timing/DRC trượt. Driver ZedBoard có timeout 2 s ở chế độ IRQ (Global Timer đánh thức WFI), đã qua regression mô phỏng. P2-05, P3-01…P3-04 và regression ZedBoard chạy lại trên WSL đều PASS. Isolation trên ZedBoard chỉ xác nhận biên HP0 idle, chưa tới DDR (ADR-003).
-- **VCU118 (`xcvu9p`, 100 MHz):** R2 toàn SoC FPGA WNS +0,066 ns, hold +0,011 ns, DRC/blackbox 0; CPU gate đúng candidate PASS. Wrapper OOC +1,209/+0,028 ns setup/hold (chưa tạo bitstream VCU118).
-- **ZedBoard (`xc7z020clg484-1`, Zynq-7020 PS + PL, 100 MHz):** Từ kết quả khả thi ban đầu trên RTL chưa pipeline (`-12,075 ns` @ 100 MHz, chỉ đạt 33,3 MHz), nhánh tối ưu [`fpga/zedboard`](../fpga/zedboard/README.md) (pipeline CSR 3 chặng bảo toàn Isolation, khử 7 DSP nhân địa chỉ ở controller, nhân bản thanh ghi theo hàng PE, pipeline BRAM/MAC, LUTRAM gasket, cầu nối AXI4-Lite đăng ký và bộ đếm chu kỳ `+0x2000`) đã đạt **100,0 MHz** trên cả OOC wrapper (WNS `+0,561 ns`, hold `+0,086 ns`) và **toàn SoC PS + PL** (build v2 20/11: WNS **`+0,533 ns`**, hold **`+0,035 ns`**, DRC 0; 12 744 LUT = 23,95 %, 10 650 FF = 10,01 %, 3 RAMB36E1, 3 DSP48E1; bản v1 18/11: +0,269 ns, 12 448 LUT), xuất hoàn chỉnh `.bit`, `.xsa` và firmware ARM Cortex-A9 `.elf`, và đã chạy trên board thật ngày 20/11: selftest 185/185, MNIST 10 000 ảnh bit-exact (MLP 97,45 %, CNN 97,59 %).
-- **ASIC Nangate45 R2:** 128 800 cell; extracted TT +5,412118462/+0,001536882 ns; DRC 0; EQY/PDR 648/648 partition PASS; slow setup −5,909521040 ns, fast hold −0,038408888 ns OPEN.
-Các diễn biến và số R1/tháng 10 bên dưới giữ vai trò lịch sử thiết kế.
+**Current as of 22 November 2026:** [R2 + ZedBoard results and records](../PROJECT_STATUS_REPORT.md).
+- **Post-review fixes (22 November):** IP package `npu_zynq:1.1` repackaged with RTL v2 and validated at +0.533/+0.035 ns, DRC 0; `validate_ip.tcl` no longer exits with code 0 when timing or DRC fails. The ZedBoard driver includes a 2 s timeout in IRQ mode (Global Timer wakes WFI) and passed simulation regression. P2-05, P3-01…P3-04, and ZedBoard regressions rerun on WSL all PASS. Isolation on ZedBoard confirms only the idle HP0 boundary, not DDR retirement (ADR-003).
+- **VCU118 (`xcvu9p`, 100 MHz):** R2 full-SoC FPGA WNS +0.066 ns, hold +0.011 ns, DRC/blackbox 0; candidate-matched CPU gate PASS. OOC wrapper +1.209/+0.028 ns setup/hold (VCU118 bitstream not yet generated).
+- **ZedBoard (`xc7z020clg484-1`, Zynq-7020 PS + PL, 100 MHz):** Starting from the initial feasibility baseline on unpipelined RTL (`−12.075 ns` @ 100 MHz, reaching only 33.3 MHz), the optimized [`fpga/zedboard`](../fpga/zedboard/README.md) branch (3-stage CSR pipeline preserving isolation, removal of 7 address-multiply DSPs in the controller, per-PE-row control register replication, BRAM/MAC pipelining, LUTRAM gasket, registered AXI4-Lite bridge, and `+0x2000` cycle counters) achieved **100.0 MHz** on both the OOC wrapper (WNS `+0.561 ns`, hold `+0.086 ns`) and the **full PS + PL SoC** (v2 build on 20 November: WNS **`+0.533 ns`**, hold **`+0.035 ns`**, DRC 0; 12,744 LUT = 23.95%, 10,650 FF = 10.01%, 3 RAMB36E1, 3 DSP48E1; v1 build on 18 November: +0.269 ns, 12,448 LUT), produced complete `.bit`, `.xsa`, and ARM Cortex-A9 `.elf` firmware artifacts, and executed on physical hardware on 20 November: selftest 185/185, 10,000 MNIST images bit-exact (MLP 97.45%, CNN 97.59%).
+- **Nangate45 R2 ASIC:** 128,800 cells; extracted TT +5.412118462/+0.001536882 ns; DRC 0; EQY/PDR 648/648 partitions PASS; slow setup −5.909521040 ns, fast hold −0.038408888 ns OPEN.
+The R1 and October developments and figures below serve as design history.
 
-**Bổ sung 30/10/2026:** [hồ sơ xử lý sau rà soát](project_completion_20261030/STATUS.md)
-ghi các lần chạy mới, sửa freshness/audit, route sửa antenna và các gate FPGA
-đang tiếp tục. Baseline ASIC học thuật đã chạy lại DRC full-chip với 0 marker
-và extracted typical-corner STA đạt. Phần lịch sử thiết kế dưới đây giữ mốc
-kỹ thuật ban đầu; không dùng nó thay thế record hiện hành của ASIC/FPGA.
+**Addendum on 30 October 2026:** [post-review completion dossier](project_completion_20261030/STATUS.md)
+records subsequent runs, freshness/audit fixes, antenna-repair routing, and continuing
+FPGA gates. The educational ASIC baseline reran full-chip DRC with 0 markers
+and met extracted typical-corner STA. The design history sections below preserve the
+initial technical milestones; do not substitute them for the current ASIC/FPGA records.
 
-Phạm vi tổng hợp: kết quả đến **21/10/2026**, từ P0 đến RTL/firmware simulation
-và implementation wrapper P4. Trạng thái và timestamp audit hiện hành xem
-[PROJECT_STATUS_REPORT.md](../PROJECT_STATUS_REPORT.md) và
+Synthesis scope: results up to **21 October 2026**, from P0 through RTL/firmware simulation
+and P4 wrapper implementation. For current audit status and timestamps, see
+[PROJECT_STATUS_REPORT.md](../PROJECT_STATUS_REPORT.md) and
 [PROJECT_STATUS_AUDIT.json](../PROJECT_STATUS_AUDIT.json).
 
-Tài liệu này ghi quá trình thực hiện, quyết định, vấn đề và dẫn chứng để viết
-báo cáo đồ án. Các giai đoạn dưới đây là thứ tự phát triển theo dependency;
-không phải bảng chấm công hoặc lịch bắt đầu/kết thúc suy đoán.
+This document records the engineering progression, design decisions, issues encountered, and evidence for writing
+the project report. The stages below represent dependency-ordered development phases,
+not a timesheet or an inferred start/end schedule.
 
-## 1. Mục tiêu, phạm vi và kết quả chính
+## 1. Objectives, Scope, and Key Results
 
-Mục tiêu là xây NPU GEMM INT8 được CVA6 trong Cheshire điều khiển qua MMIO,
-tự DMA dữ liệu và kết hợp CPU post-processing để chạy MLP/CNN. Phạm vi số học
-của core là signed INT8 × INT8 → raw signed INT32; bias/ReLU/requant không nằm
-trong core. Cách tách này giữ một hợp đồng GEMM dùng chung qua golden, VP và RTL.
+The objective is to build an INT8 GEMM NPU controlled via MMIO by CVA6 inside Cheshire,
+with autonomous DMA data movement and CPU post-processing to run MLP and CNN workloads. The core arithmetic
+scope is signed INT8 × INT8 → raw signed INT32; bias, ReLU, and requantization reside outside
+the core. This partitioning preserves a single shared GEMM contract across the golden model, VP, and RTL.
 
-Sản phẩm đã xây gồm đặc tả V0/HAS/MAS, mô hình tham chiếu và tích hợp Python,
-golden độc lập, vector, quantized C11 operators, trained artifacts, SystemC/TLM
-LT VP, RTL NPU, wrapper/isolation, HAL, firmware RV64 và các runner kiểm chứng.
-IP Cheshire/CVA6/PLIC và UNISIM được dùng từ nguồn pin; không coi các IP này là
-khối tự thiết kế của đồ án. Revision và nguồn pin ở mục 8.
+Deliverables built include the V0/HAS/MAS specifications, Python reference and integration models,
+an independent golden model, test vectors, quantized C11 operators, trained artifacts, a SystemC/TLM
+LT VP, NPU RTL, platform wrapper/isolation logic, HAL, RV64 firmware, and verification runners.
+Cheshire/CVA6/PLIC IPs and UNISIM models are consumed from pinned upstream sources and are not claimed as
+custom-designed blocks of this project. Revisions and source pins are listed in Section 8.
 
-Đã chứng minh bằng mô phỏng RTL rằng firmware trên CVA6/Cheshire có thể lập job,
-chờ ngắt, đọc C, xử lý CPU và chạy hai mạng trained khớp golden. Wrapper NPU
-đã route đạt 100 MHz trong flow OOC. Full-SoC FPGA/board acceptance vẫn mở.
+RTL simulation demonstrates that firmware running on CVA6/Cheshire submits jobs,
+waits for interrupts, reads C, performs CPU post-processing, and runs two trained networks matching the golden model. The NPU wrapper
+routes at 100 MHz in the OOC flow. Full-SoC FPGA and board acceptance remain open in this baseline scope.
 
-## 2. Kiến trúc và luồng dữ liệu
+## 2. Architecture and Dataflow
 
-Phần này là bản diễn giải kiến trúc để đưa vào báo cáo. Công thức packing,
-edge timing và ví dụ đầy đủ ở [Kiến trúc và nguyên lý flow](architecture/ARCHITECTURE_AND_FLOW.md),
-kèm bốn sơ đồ Mermaid có file nguồn riêng trong `reports/architecture/diagrams/`.
+This section provides the architectural narrative for the report. Complete packing formulas,
+edge-level timing, and worked examples appear in [Architecture and Operating Flow](architecture/ARCHITECTURE_AND_FLOW.md),
+accompanied by four Mermaid diagrams with standalone sources in `reports/architecture/diagrams/`.
 
-### 2.1. Ranh giới CPU, interconnect và NPU
+### 2.1. CPU, Interconnect, and NPU Boundaries
 
-Sơ đồ dưới mô tả ranh giới trong cấu hình mô phỏng SoC đã kiểm chứng:
+The diagram below illustrates the boundaries in the verified SoC simulation configuration:
 
 ```mermaid
 flowchart LR
-    CPU["CVA6: firmware RV64 + HAL"] -->|"MMIO"| FAB["Cheshire interconnect"]
+    CPU["CVA6: RV64 firmware + HAL"] -->|"MMIO"| FAB["Cheshire interconnect"]
     FAB --> CSR["CSR ABI 1.0 + controller"]
-    CSR --> COMP["A/B SRAM → feeder/skew → array 8×8 → collector/C SRAM"]
+    CSR --> COMP["A/B SRAM → feeder/skew → 8×8 array → collector/C SRAM"]
     CSR --> DMA["AXI DMA"]
     COMP <--> DMA
     DMA <--> ISO["Isolation gasket + supervisor"]
@@ -65,31 +65,31 @@ flowchart LR
     CPU -->|"REQUEST / RECOVER / RELEASE"| ISO
 ```
 
-Một output tile chạy READ_A → READ_B → COMPUTE cho từng K chunk; sau chunk cuối
-chạy COLLECT → WRITE_C. R2 overlap COMPUTE q với READ_A/READ_B q+1 vào bank kia;
-chỉ đổi bank đọc sau compute done. Accumulator chỉ clear đầu output tile và giữ qua các
-chunk. Stage phải được handshake mới tạo công việc; payload và owner giữ khi
-stall. DONE phải đợi lần ghi C cuối hoàn tất thành công.
+Each output tile executes READ_A → READ_B → COMPUTE for every K chunk, followed after the final chunk
+by COLLECT → WRITE_C. R2 overlaps COMPUTE q with READ_A/READ_B q+1 into the alternate bank,
+switching read banks only after compute done. Accumulators clear only at the start of an output tile and persist across
+chunks. A stage creates work only upon handshake; payload and ownership hold across
+stalls. DONE waits until the final C write completes without error.
 
-| Khối | Trách nhiệm | Nguồn chính |
+| Block | Responsibility | Primary source |
 | --- | --- | --- |
 | CSR/controller | Validation, snapshot, START/BUSY, W1C/IRQ, sequencer/reset | [CSR](../p4/rtl/npu_csr.sv), [controller](../p4/rtl/npu_controller.sv) |
-| Compute | MAC INT8→INT32, skew, enabled-edge timing, accumulator | [Compute](../p4/rtl/npu_compute.sv), [array](../p4/rtl/npu_array.sv), [PE](../p4/rtl/npu_pe.sv) |
-| Buffer/collector | R2 A/B mỗi SRAM 2 bank × 512 B, C 256 B; byte masks, 32 packed writes | [Scratchpad](../p4/rtl/npu_scratchpad.sv), [SRAM macro](../p4/rtl/npu_sram_macro.sv), [collector](../p4/rtl/npu_collector.sv) |
-| DMA/boundary | Beat-level AXI, burst/page, AW/W độc lập, response/ownership | [DMA](../p4/rtl/npu_axi_dma.sv), [gasket](../p4/rtl/npu_axi_isolation.sv) |
+| Compute | INT8→INT32 MAC, skew, enabled-edge timing, accumulators | [Compute](../p4/rtl/npu_compute.sv), [array](../p4/rtl/npu_array.sv), [PE](../p4/rtl/npu_pe.sv) |
+| Buffer/collector | R2 A/B each 2 banks × 512 B SRAM, C 256 B; byte masks, 32 packed writes | [Scratchpad](../p4/rtl/npu_scratchpad.sv), [SRAM macro](../p4/rtl/npu_sram_macro.sv), [collector](../p4/rtl/npu_collector.sv) |
+| DMA/boundary | Beat-level AXI, burst/page splitting, independent AW/W, response/ownership | [DMA](../p4/rtl/npu_axi_dma.sv), [gasket](../p4/rtl/npu_axi_isolation.sv) |
 | Recovery | Qualified isolation ACK, commit fence, target reset/generation | [Platform wrapper](../p4/rtl/npu_platform_wrapper.sv), [queued target](../p4/soc_boot/npu_ddr_queued_target.sv), [reset supervisor](../p4/soc_boot/npu_target_reset_supervisor.sv) |
-| Firmware | MMIO/fence, packing, ISR/PLIC, C11 operators và tensor comparison | [HAL](../platform/cheshire_v0/npu_hal.c), [main](../platform/cheshire_v0/firmware/main.c), [crt0](../platform/cheshire_v0/firmware/crt0.S) |
+| Firmware | MMIO/fence, packing, ISR/PLIC, C11 operators, and tensor comparison | [HAL](../platform/cheshire_v0/npu_hal.c), [main](../platform/cheshire_v0/firmware/main.c), [crt0](../platform/cheshire_v0/firmware/crt0.S) |
 
-CPU không điều khiển từng phép MAC. CPU chuẩn bị packed DDR images và submit
-một job qua CSR. NPU controller tự đi qua các tile/chunk/stage; chỉ terminal
-DONE/ERROR mới báo cho software. MMIO là control plane; AXI DMA là data plane;
-PLIC là interrupt plane. CPU không truy cập trực tiếp A/B/C SRAM nội bộ qua CSR.
+The CPU does not orchestrate individual MACs. It prepares packed DDR images and submits
+a single job via CSRs. The NPU controller steps autonomously through tiles, chunks, and stages; only terminal
+DONE/ERROR events notify software. MMIO is the control plane; AXI DMA is the data plane;
+PLIC is the interrupt plane. The CPU never accesses internal A/B/C SRAMs directly through CSRs.
 
-### 2.2. Từ logical matrix đến packed tile/chunk
+### 2.2. From Logical Matrices to Packed Tiles and Chunks
 
-Với C=A×B, output chia thành tile 8×8. K chia thành chunk tối đa 64. Tile order
-là M-tile ngoài, N-tile trong; chunk tăng dần. Một A word 64 bit chứa tám hàng
-tại cùng k, một B word chứa tám cột tại cùng k. Địa chỉ controller sinh:
+For C=A×B, the output is partitioned into 8×8 tiles, and K is partitioned into chunks of at most 64. Tile order
+is outer M-tile, inner N-tile, with chunks ascending. Each 64-bit A word packs eight rows
+at the same k, and each B word packs eight columns at the same k. Controller-generated addresses are:
 
 ```text
 T = ceil(M/8)*ceil(N/8); Q = ceil(K/64)
@@ -98,357 +98,357 @@ B_stage = B_BASE + (tile*Q + chunk)*512
 C_stage = C_BASE + tile*256
 ```
 
-DMA nạp đủ 512 B A/B dù chunk cuối ngắn; compute chỉ đọc valid K. Tail M/N
-mask lane ngoài kích thước. Collector ghi đủ 256 B packed C, còn CPU unpack
-chỉ lấy M×N INT32. Layout này lặp A qua N tiles và lặp B qua M tiles;
-V0 chưa có operand reuse/double buffering giữa các output tile.
+DMA always loads a full 512 B for A and B even when the final chunk is shorter; compute reads only valid K words. M/N tails
+mask out-of-bounds lanes. The collector writes the full 256 B packed C tile, while CPU unpacking
+extracts only M×N INT32 elements. This layout repeats A across N tiles and repeats B across M tiles;
+V0 does not implement cross-tile operand reuse or inter-tile double buffering.
 
-Ví dụ 17×19×65 có T=9, Q=2. Mỗi tile chạy tám stage, tổng 72:
+For example, 17×19×65 yields T=9, Q=2. Each tile executes eight stages, totaling 72:
 `RA0 → RB0 → COMP0 → RA1 → RB1 → COMP1 → COLLECT → WRITE_C`.
-A/B mỗi allocation 9 216 B; C 2 304 B. Stage/action khác số burst và số MAC.
+A and B each occupy 9,216 B; C occupies 2,304 B. Stage/action counts are distinct from AXI burst counts and MAC counts.
 
-### 2.3. Bên trong systolic array
+### 2.3. Inside the Systolic Array
 
-A đi sang phải, B đi xuống qua các PE registered. A row i được skew i enabled
-edge, B column j được skew j edge, để token cùng k gặp nhau tại PE(i,j) vào
-thời điểm tương đối `k+i+j`. PE giữ accumulator tại chỗ, cộng signed INT8
-product đã sign-extend vào INT32: đây là output-stationary.
+A flows right and B flows down across registered PEs. A row i is skewed by i enabled
+edges and B column j is skewed by j enabled edges so tokens sharing the same k meet at PE(i,j) at
+relative time `k+i+j`. Each PE holds its accumulator in place, adding the sign-extended INT8
+product into INT32: an output-stationary dataflow.
 
-A/B SRAM độc lập, mỗi buffer cấp tám INT8/edge; không phải một read port dùng
-chung. Sau acceptance COMPUTE có một synchronous-read PRIME edge, K hợp lệ và
-14 edge full-mesh drain. Tail M/N không rút ngắn drain. CE hold phải giữ đồng
-thời RAM response, feeder/skew, forwarding/valid, counter và accumulator.
+Independent A and B SRAMs each supply eight INT8 values per enabled edge rather than sharing a single
+read port. Following COMPUTE acceptance, execution comprises one synchronous-read PRIME edge, valid K edges, and
+14 full-mesh drain edges. M/N tails do not shorten the drain. Holding CE low simultaneously freezes
+RAM responses, feeder/skew registers, forwarding/valid bits, counters, and accumulators.
 
-RTL clear accumulator tại COMPUTE đầu tiên của tile. Cờ clear ở READ_A đầu
-tile là descriptor/ownership contract; không phải một lệnh MAC-clear riêng.
-Chunk sau flush forwarding-valid nhưng giữ partial sums. Khi chunk cuối xong,
-collector ghi 32 word C, rồi DMA mới đọc C để WRITE_C. Lịch giữa các stage là
-serialized; pipeline đồng thời chỉ nằm bên trong compute và các handshake.
+The RTL clears accumulators on the first COMPUTE of each tile. The clear flag on the tile's first READ_A
+is a descriptor/ownership contract, not a separate MAC-clear command.
+Subsequent chunks flush forwarding-valid bits while preserving partial sums. Once the final chunk completes,
+the collector writes 32 C words before DMA reads C for WRITE_C. Inter-stage scheduling in V0/R1 is
+serialized; concurrent pipelining resides within compute and stage handshakes (with R2 overlapping chunk prefetch).
 
-### 2.4. Command/completion và trình tự job
+### 2.4. Command/Completion and Job Sequence
 
-1. HAL kiểm buffer/range và ghi địa chỉ, M/N/K khi IDLE; fence rồi START.
-2. CSR validation/snapshot thành công tạo START pulse; controller phát READ_A.
-3. Với mỗi chunk, nhận LOAD_A/LOAD_B completion thành công rồi mới COMPUTE.
-   SRAM có thể đã nhận prefix theo beat; prefix của LOAD lỗi không được dùng.
-4. COMPUTE done của chunk cuối cho phép COLLECT. COLLECT done chỉ chứng minh
-   C SRAM xong, chưa phải DDR C đã được ghi.
-5. WRITE_C phải hoàn tất các burst và final B hợp lệ; tile cuối mới tạo job_done.
-6. CSR giữ sticky pending, PLIC source 58 tạo MEIP. ISR claim → đọc error/status,
-   fence/W1C ở NPU → complete PLIC → mret. CPU unpack và post-process để chạy layer sau.
+1. The HAL validates buffers/ranges and writes base addresses and M/N/K while IDLE, then executes a fence and writes START.
+2. Successful CSR validation/snapshot generates a START pulse; the controller issues READ_A.
+3. For each chunk, successful LOAD_A and LOAD_B completions are required before COMPUTE launches.
+   SRAM may have received beat-level prefixes; prefixes from failed LOAD stages are never consumed.
+4. COMPUTE done on the final chunk enables COLLECT. COLLECT done proves only that
+   C SRAM has been written, not that DDR C has been updated.
+5. WRITE_C must complete all bursts including a valid final B response; only the final tile raises job_done.
+6. CSR latches sticky pending bits and PLIC source 58 asserts MEIP. The ISR claims source 58 → reads error/status,
+   executes fence/W1C on the NPU → completes PLIC → executes mret. The CPU unpacks and post-processes results for the next layer.
 
-Controller dùng OFFER/OWNED để phân biệt stage đang mời nhận và stage đã có
-engine sở hữu. Payload giữ khi stall; index chỉ tăng khi completion đúng,
-thành công/quiesced và không abort. START khi BUSY không tạo job mới.
+The controller uses OFFER/OWNED states to distinguish an offered stage awaiting acceptance from one owned
+by an execution engine. Payloads hold across stalls; indices advance only on matching,
+successful/quiesced, non-aborted completions. Writing START while BUSY does not launch a second job.
 
-### 2.5. DMA, reset và an toàn dữ liệu
+### 2.5. DMA, Reset, and Data Safety
 
-DMA dùng beat 8 B; burst=min(bytes còn lại/8, 16, số beat còn tới biên 4 KiB).
-AW/W độc lập; giữ WDATA/WLAST khi stalled. Gasket buffer đủ write burst trước
-khi expose ra fabric và giữ normal B cho tới endpoint commit-idle. DDR target
-mô phỏng phát B sau array retirement. Bảo đảm này phải được nối thật trên board.
+DMA transfers 8 B beats with `burst = min(remaining_bytes/8, 16, beats_to_4KiB_boundary)`.
+AW and W operate independently, holding WDATA/WLAST steady under stall. The isolation gasket buffers a full write burst before
+exposing it to the fabric and withholds normal B responses until endpoint commit-idle. The simulated DDR target
+issues B after array retirement. Equivalent guarantees must be wired on physical board targets.
 
-RRESP/BRESP lỗi frame đúng cho phép drain phần đã giao rồi báo ERROR. Protocol
-fault như RLAST sai làm mất căn cứ quiescence, giữ FAULT_HOLD và owner. Soft
-reset không rút VALID hoặc xóa owner tùy ý; timeout không tự giải phóng buffer.
-Recovery phải theo REQUEST → qualified ACK → RECOVER → RECOVER_ACK → RELEASE,
-có retirement/reset/generation guard ở endpoint. Beat đã commit không rollback;
-inference lỗi bị invalid. Chi tiết sequence và từng lớp completion ở tài liệu flow.
+Properly framed error RRESP/BRESP responses drain already-issued transfers before reporting ERROR. Protocol
+faults such as malformed RLAST invalidate quiescence assumptions, holding FAULT_HOLD and buffer ownership. Soft
+reset never arbitrarily retracts VALID or clears ownership; software timeouts never release buffers on their own.
+Recovery must follow REQUEST → qualified ACK → RECOVER → RECOVER_ACK → RELEASE,
+backed by endpoint retirement/reset/generation guards. Committed beats are not rolled back;
+a faulted inference output is invalid. Full sequences and completion layers are detailed in the flow document.
 
-## 3. Các quyết định thiết kế cần trình bày
+## 3. Key Design Decisions
 
-| Quyết định | Cách chọn trong V0 và ý nghĩa |
+| Decision | V0 Selection and Rationale |
 | --- | --- |
-| Array 8×8, output-stationary | Giữ 64 accumulator INT32; cộng dồn qua K chunk; xử lý tail M/N bằng packing/mask |
-| K_TILE = 64, valid-K | A/B mỗi buffer 512 B; chunk cuối chỉ tính K hợp lệ, không tự tính đủ 64 slot |
-| Core raw INT32 | CPU chịu bias, requant, activation và pool; ABI/core không đổi khi thêm mạng mẫu |
-| Action cap | `T=ceil(M/8)*ceil(N/8)`, `Q=ceil(K/64)`, `S=T*(3Q+2)`; S≤65 536 ngoài các giới hạn M/N/K |
-| SRAM synchronous | Một enabled-edge read latency; CE thấp giữ response/state; A/B/C dùng 3 RAMB36E2 trong flow Xilinx |
-| AXI DMA | Data 64 bit, căn 8 B, INCR, tối đa 16 beat, không qua 4 KiB; một outstanding burst; AW/W độc lập |
-| MMIO | ABI 1.0/25 CSR; full-word writes, pre-edge STATUS, set-dominant W1C, snapshot khi nhận START |
-| DMA uncached | Carve-out `[0x80400000,0x80800000)`; không cached alias; fence không thay clean/invalidate |
-| Reset/recovery | Soft reset giữ offer/owner; malformed response giữ FAULT_HOLD; timeout không tạo isolation ACK |
+| 8×8 output-stationary array | Holds 64 INT32 accumulators; accumulates across K chunks; handles M/N tails via packing and valid masks |
+| K_TILE = 64, valid-K | A/B buffers are 512 B per bank; the final chunk processes only valid K elements rather than padding compute to 64 |
+| Raw INT32 core | CPU handles bias, requantization, activation, and pooling; ABI and core remain unchanged when adding workload topologies |
+| Action cap | `T=ceil(M/8)*ceil(N/8)`, `Q=ceil(K/64)`, `S=T*(3Q+2)`; S≤65,536 enforced in addition to individual M/N/K bounds |
+| Synchronous SRAM | One-enabled-edge read latency; holding CE low freezes responses/state; A/B/C map to 3 RAMB36E2 macros in the Xilinx flow |
+| AXI DMA | 64-bit data, 8 B alignment, INCR, max 16 beats, no 4 KiB crossing; single outstanding burst; independent AW/W |
+| MMIO | ABI 1.0 / 25 CSRs; full-word writes, pre-edge STATUS reads, set-dominant W1C, snapshot on START acceptance |
+| Uncached DMA | Carve-out `[0x80400000,0x80800000)`; no cached alias; memory fences do not substitute for cache clean/invalidate |
+| Reset/recovery | Soft reset preserves offer/owner; malformed responses hold FAULT_HOLD; timeouts do not synthesize isolation ACK |
 
-Ví dụ action boundary: 128×256×2 688 đạt đúng 65 536; tăng K lên 2 689 làm
-Q tăng, sinh 67 072 action và bị loại. Tổ hợp cực đại 1 024×256×4 096 sinh
-794 624 action. Vì vậy không suy từ “đúng giới hạn M/N/K” thành “job hợp lệ”.
+Action-cap boundary example: 128×256×2,688 yields exactly 65,536 actions; increasing K to 2,689 increments
+Q, producing 67,072 actions, which is rejected. The maximum individual dimension tuple 1,024×256×4,096 yields
+794,624 actions. Consequently, satisfying individual M/N/K limits alone does not imply a valid job.
 
-Phần integer quantization tuân theo [approved contract](../p3/02_quantized_mlp_cnn/APPROVED_CONTRACT.md):
-zero-point = 0; per-tensor; network weights `[-127,127]`; activation INT8 đầy đủ;
-bias INT32 trước requant; half-away-from-zero; clamp INT8 rồi ReLU/pool.
-Final logits giữ INT32, argmax hòa chọn index nhỏ nhất. `(M0,S)` trong artifact
-là nguồn bit-exact, không tái tính từ float khi inference. Giới hạn weights
-của mạng không thu hẹp tập signed INT8 mà core/P3-01 hỗ trợ.
+Integer quantization follows the [approved contract](../p3/02_quantized_mlp_cnn/APPROVED_CONTRACT.md):
+zero-point = 0; per-tensor scaling; network weights in `[-127,127]`; full-range INT8 activations;
+INT32 bias addition prior to requantization; round half-away-from-zero; INT8 clamp followed by ReLU/pooling.
+Final logits remain INT32, with argmax ties resolved toward the lowest index. `(M0,S)` parameters stored in artifacts
+are the bit-exact authority and are never recomputed from floating point at inference time. Restricting network weights
+to `[-127,127]` does not narrow the full signed INT8 range supported by the core and P3-01.
 
-## 4. Quá trình phát triển và đầu ra từng bước
+## 4. Development Progression and Stage Deliverables
 
-| Bước | Công việc và đầu ra | Điều kiện chuyển bước |
+| Stage | Work and Deliverables | Exit Criteria |
 | --- | --- | --- |
-| P0 | Chốt scope V0, limits, numeric/CPU split và requirement IDs | Có baseline để các model dùng chung |
-| P1 | HAS, systolic reference, packing/planner, CSR/IRQ và budget | Numerical/packing/control crosscheck có bằng chứng |
-| P2 | Chốt ABI, enabled-edge compute, beat DMA, FSM/reset; live integration | Engine thật trong model đi xuyên CSR → DMA → compute → C/IRQ |
-| P3-01 | Golden GEMM độc lập và vector/CSR fixtures | Không lấy DUT làm oracle cho chính nó |
-| P3-02 | Quantization, synthetic networks, independent C11 CPU path | So mọi tensor trung gian, không chỉ final argmax |
-| P3-03 | SystemC/TLM LT VP, Release và Debug+UBSan | Cùng ABI/vector và parity với golden |
-| P3-04 | Huấn luyện MNIST, calibration và held-out evaluation | Artifacts pin; trained tensor/logit parity giữa backend |
-| P4 RTL | CSR/compute/DMA/controller, SVA, SRAM macro, wrapper/HAL | Actual RTL replay và synthesis checks |
-| SoC simulation | Apply overlays; boot RV64 trên CVA6/Cheshire; IRQ, fault/reset/DDR queues | CPU instruction/ISR và trained networks thực sự chạy |
-| Implementation | Route wrapper XCVU9P, xử lý critical path CSR | Timing 100 MHz PASS, không đổi ABI hoặc cycle |
+| P0 | Freeze V0 scope, limits, numeric/CPU split, and requirement IDs | Shared baseline established across all models |
+| P1 | HAS, systolic reference, packing/planner, CSR/IRQ, and performance budget | Numerical, packing, and control crosschecks backed by evidence |
+| P2 | Freeze ABI, enabled-edge compute, beat-level DMA, FSM/reset; live integration | Live model engines traverse CSR → DMA → compute → C/IRQ end-to-end |
+| P3-01 | Independent golden GEMM and vector/CSR fixtures | DUT is never used as its own oracle |
+| P3-02 | Quantization, synthetic networks, independent C11 CPU path | Every intermediate tensor checked, not only final argmax |
+| P3-03 | SystemC/TLM LT VP in Release and Debug+UBSan | Shared ABI/vectors and bit-exact parity with golden |
+| P3-04 | MNIST training, calibration, and held-out evaluation | Pinned artifacts; trained tensor/logit parity across backends |
+| P4 RTL | CSR/compute/DMA/controller, SVA, SRAM macros, wrapper/HAL | Actual RTL replay and synthesis checks |
+| SoC simulation | Apply overlays; boot RV64 on CVA6/Cheshire; IRQ, fault/reset/DDR queues | Real CPU instructions/ISR and trained networks execute |
+| Implementation | Route XCVU9P wrapper, resolve CSR critical path | 100 MHz timing PASS with zero ABI or cycle changes |
 
-Các mốc này không thay bảng timestamp thực thi. Bảng timestamp nguyên bản ở
-mục 4 của status và record từng suite; suite refresh có thể lồng nhau.
+These milestones do not replace execution timestamp tables. Authoritative timestamps reside in
+Section 4 of the status report and per-suite JSON records; suite refreshes may nest in time.
 
-## 5. Vấn đề đã gặp, nguyên nhân và cách xử lý
+## 5. Issues Encountered, Root Causes, and Resolutions
 
-| Vấn đề | Nguyên nhân / ảnh hưởng | Xử lý và dẫn chứng |
+| Issue | Root Cause / Impact | Resolution and Evidence |
 | --- | --- | --- |
-| Baseline P0 cũ lệch V0 | K≤2 048 và fused output không khớp raw INT32/K≤4 096 | [P0 active reference](../p0/reference/README.md) đồng bộ; structured P0/P1 regression |
-| Manifest/log không đầy đủ | Không đủ fingerprint hoặc metadata để biết kết quả còn khớp source | 9/9 active manifests; log có optimization, UTC, skip, SHA-256; [cleanup audit](technical_cleanup_20261018/p0_p1_regression.json) |
-| Deadlock AW/W | Chờ AW handshake mới phát WVALID không đáp ứng slave chờ WVALID | Điều khiển AW/W độc lập, test AW trước W/W trước AW/đồng thời; [P2-03 fixes](../p2/03_axi_dma/REVIEW_FIXES_R1.md) |
-| Trace checker nhận giao dịch chưa xong | Thiếu BRESP/RLAST có thể bị hiểu là pass | Kiểm complete mặc định, address geometry và early response; [P2-03 fixes](../p2/03_axi_dma/REVIEW_FIXES_R1.md) |
-| Completion stale/reset ownership | Callback cũ có thể đụng handshake/job mới; reset sớm làm mất owner | FSM token/epoch, giữ offer/owner qua reset; [live INT report](../p2/04_controller_fsm_reset/LIVE_INTEGRATION_REPORT.md) là bằng chứng milestone, protocol hiện hành ở platform |
-| Windows WinError 4551 | Application Control chặn C executable/DLL tạm, khiến chuỗi host tests BLOCKED | Chạy native Linux trong WSL; [record hiện hành](../p3/02_quantized_mlp_cnn/reports/verification.json) |
-| Synthetic-only evaluation | Tensors giả chỉ kiểm chức năng, không cho accuracy mạng trained | MNIST training/artifacts và 100 held-out/model; [training record](../p3/04_trained_workloads/artifacts/training.json) |
-| PLIC source 58 không tồn tại ở cấu hình gốc | PLIC gốc có 58 nguồn, chỉ index 0..57 | Overlay lên 64 nguồn/hai context; claim/complete source 58 đã chạy trong RTL/CPU |
-| RLAST sai/target treo | Không thể suy drain sạch chỉ bằng số beat hoặc timeout | FAULT_HOLD, qualified reset/retirement guard, replay suppression; [CPU suite](../p4/soc_boot/README.md) |
-| Vivado thiếu xcvu9p | Không tạo được project đúng target khi chưa cài device support | Đã bổ sung UltraScale+ và route đúng part; kết quả thiếu device là lịch sử |
-| CSR setup fail | Số học shape/action/span 64 bit tạo critical path validation đến snapshot enable | Thu hẹp theo bound, giữ address/carry; xem mục 6 và [timing report](csr_width_20261021/TIMING_REPORT.md) |
-| SAT đơn khối timeout | Bài toán multiplier/address validation tổng hợp quá nặng trong limit 120 s | Chia proof quotient/address/invalid và exhaustive arithmetic; không tính attempt timeout là PASS |
+| Legacy P0 baseline drift from V0 | K≤2,048 and fused output conflicted with raw INT32 and K≤4,096 | Synchronized [P0 active reference](../p0/reference/README.md); structured P0/P1 regression |
+| Incomplete manifests/logs | Insufficient fingerprints or metadata to prove results matched current sources | 9/9 active manifests; logs record optimization, UTC, skips, and SHA-256; [cleanup audit](technical_cleanup_20261018/p0_p1_regression.json) |
+| AW/W deadlock | Waiting for AW handshake before asserting WVALID deadlocks slaves awaiting WVALID first | Independent AW/W control; tested AW-before-W, W-before-AW, and simultaneous arrival; [P2-03 fixes](../p2/03_axi_dma/REVIEW_FIXES_R1.md) |
+| Trace checker accepted incomplete transactions | Missing BRESP/RLAST could pass unchecked | Enabled completion checking by default, plus address geometry and early-response checks; [P2-03 fixes](../p2/03_axi_dma/REVIEW_FIXES_R1.md) |
+| Stale completions / reset ownership | Stale callbacks could collide with new handshakes/jobs; premature reset lost ownership | FSM token/epoch tracking, retaining offer/owner across reset; [live INT report](../p2/04_controller_fsm_reset/LIVE_INTEGRATION_REPORT.md) is milestone evidence, current protocol in platform |
+| Windows WinError 4551 | Application Control blocked temporary C executables/DLLs, leaving host test chains BLOCKED | Executed natively under Linux in WSL; [current record](../p3/02_quantized_mlp_cnn/reports/verification.json) |
+| Synthetic-only evaluation | Synthetic tensors test functionality without measuring trained-network accuracy | Added MNIST training/artifacts and 100 held-out images/model; [training record](../p3/04_trained_workloads/artifacts/training.json) |
+| PLIC source 58 absent in stock config | Stock PLIC configured 58 sources, indexing only 0..57 | Applied overlay expanding PLIC to 64 sources/two contexts; source 58 claim/complete verified in RTL/CPU |
+| Malformed RLAST / hung target | Clean drain cannot be inferred from beat counts or timeouts alone | Added FAULT_HOLD, qualified reset/retirement guard, and replay suppression; [CPU suite](../p4/soc_boot/README.md) |
+| Vivado missing xcvu9p | Target project creation failed before UltraScale+ device support was installed | Installed UltraScale+ device support and routed on exact part; missing-device run retained only as history |
+| CSR setup timing failure | 64-bit shape/action/span arithmetic created a critical path from validation to snapshot enable | Narrowed internal widths to exact bounds while keeping 64-bit addresses/carry; see Section 6 and [timing report](csr_width_20261021/TIMING_REPORT.md) |
+| Monolithic SAT timeout | Combined multiplier and address validation miter timed out at 120 s | Decomposed proof into quotient, address/priority, invalid-dimension SAT, and exhaustive RTL arithmetic; timed-out SAT is never counted as PASS |
 
-Sửa lỗi đọc không commit prefix sai vào compute. Lỗi ghi có thể để lại partial C;
-không rollback các beat đã commit, nhưng toàn inference bị invalid và không phát DONE.
-Đây là semantics cần mô tả rõ khi viết phần xử lý lỗi.
+Read errors prevent committing corrupted prefixes to compute. Write errors may leave partial C data in memory;
+committed beats are not rolled back, but the entire inference is marked invalid and DONE is never asserted.
+These semantics must be stated explicitly when documenting error handling.
 
-## 6. Tối ưu CSR và bằng chứng không đổi hành vi
+## 6. CSR Width Optimization and Behavioral Equivalence Evidence
 
-Chỉ thu hẹp số học nội bộ: ceil(M/8) 8 bit, ceil(N/8) 6 bit, tiles 13 bit,
-K chunks 7 bit, action product 20 bit. Product phải chứa cả 794 624 ứng viên
-trước khi kiểm cap, không được cắt còn 17 bit chỉ vì job nhận tối đa 65 536.
-A/B length 28 bit chứa tối đa 2^27 B; C length 21 bit chứa tối đa 2^20 B.
-Dimension vẫn kiểm đủ 32 bit để loại high-bit alias. Địa chỉ giữ uint64;
-cộng 65 bit lấy carry overflow, dùng chung inclusive ends cho các kiểm tiếp theo.
+Only internal validation widths were narrowed: ceil(M/8) to 8 bits, ceil(N/8) to 6 bits, tiles to 13 bits,
+K chunks to 7 bits, and action product to 20 bits. The product width must accommodate all 794,624 candidate actions
+before cap comparison and cannot be truncated to 17 bits merely because accepted jobs cap at 65,536.
+A/B byte length uses 28 bits (up to 2^27 B); C byte length uses 21 bits (up to 2^20 B).
+Dimensions are still checked across all 32 input bits to prevent high-bit aliasing. Addresses remain uint64,
+using 65-bit addition for overflow carry and sharing inclusive end addresses across downstream checks.
 
-Port/parameter, MMIO decode, START/snapshot `always_ff` giữ nguyên; state update
-chỉ thay biểu thức action count đã đối chiếu tương đương. Không thêm pipeline.
+Module ports/parameters, MMIO decode, and the START/snapshot `always_ff` block are untouched; state update logic
+changes only the proven-equivalent action-count expression. Zero pipeline stages were added.
 
-| Mức bằng chứng | Phạm vi mỗi mode |
+| Evidence Tier | Scope per Mode |
 | --- | --- |
-| Baseline directed | 2 225 ca biên dimension/cap/address/priority |
-| Exhaustive arithmetic | 262 144 tổ hợp tile/chunk trên chính RTL cũ/mới |
-| Baseline random jobs | 512 job |
-| Baseline arbitrary cycles | 1 000 000 chu kỳ bus ngẫu nhiên |
-| Tổng baseline | 264 881 job, 4 443 455 clock; JSON `directed_jobs` chứa cả exhaustive/random job |
-| Follow-up | 561 ca biên + 40 000 random jobs, bốn seed; 527 293 clock |
-| Direct function check | SVA `gold.validation_error == narrow.validation_error` trên mỗi cạnh; public outputs so trước/sau cạnh |
-| CPU parity | 223 execution/mode giữ nguyên mọi observable/cycle; firmware.bin và ELF ALLOC/entry không đổi |
+| Baseline directed | 2,225 dimension/cap/address/priority boundary cases |
+| Exhaustive arithmetic | 262,144 tile/chunk combinations replayed on actual old/new RTL |
+| Baseline random jobs | 512 jobs |
+| Baseline arbitrary cycles | 1,000,000 random bus cycles |
+| Baseline total | 264,881 jobs, 4,443,455 clocks; JSON `directed_jobs` aggregates directed, exhaustive, and random jobs |
+| Follow-up | 561 boundary cases + 40,000 random jobs across four seeds; 527,293 clocks |
+| Direct function check | SVA `gold.validation_error == narrow.validation_error` on every clock edge; public outputs compared pre- and post-edge |
+| CPU parity | 223 executions/mode preserve every observable and cycle count; `firmware.bin` and ELF ALLOC sections/entry unchanged |
 
-Mỗi seed follow-up phải có đủ kết quả 0, 1, 2, 3, 4, 9; kiểm cả job nhận lẫn
-job bị từ chối. Formal thành phần kiểm quotient cho raw dimensions, address/error
-priority và invalid dimensions; không tuyên bố unbounded sequential proof toàn SoC.
-ELF toàn file có thể khác `.strtab` không load; không gọi đó là thay firmware chạy.
-Nguồn, seed, invocation và SHA-256: [validation report](csr_width_20261021/followup/VALIDATION_EQUIVALENCE_REPORT.md).
+Every follow-up seed is required to hit validation outcomes 0, 1, 2, 3, 4, and 9, exercising both accepted and
+rejected jobs. Decomposed formal proofs verify raw-dimension quotients, address/error
+priority, and invalid dimensions; they do not claim unbounded whole-SoC sequential equivalence.
+Whole-file ELF hashes may differ in non-loadable `.strtab` metadata, which does not alter the executed firmware image.
+Sources, seeds, invocations, and SHA-256 digests: [validation report](csr_width_20261021/followup/VALIDATION_EQUIVALENCE_REPORT.md).
 
-## 7. Phương pháp thực nghiệm và cách đọc kết quả
+## 7. Experimental Methodology and Result Interpretation
 
-Golden numerical/packing độc lập là oracle. CPU C11 operators cài riêng để tránh
-so một hàm với chính nó. Các backend phải dùng output layer trước làm input layer
-sau và so từng tensor/logit, không chỉ nhãn cuối. Trained artifacts không được
-huấn luyện lại trong inference runner.
+Independent numerical and packing golden models serve as the oracle. C11 CPU operators are implemented separately to avoid
+comparing a function against itself. Every backend feeds each layer's actual output into the next layer
+and checks every intermediate tensor and logit, not just the final predicted class. Trained artifacts are frozen and never
+retrained inside inference runners.
 
-Trained MNIST: 60 000 ảnh train, MLP 8 epochs, CNN 6 epochs, NumPy Adam;
-calibration dùng 512 ảnh train. Evaluation cố định 100 ảnh test/model, 10/class,
-không dùng để train/calibrate/chọn scale. MLP đúng 99/100, CNN 97/100. Mỗi
-backend chạy 200 networks/400 GEMM/2 300 intermediate tensors mỗi mode.
-Đây là accuracy subset; bit-exact parity và accuracy là hai tiêu chí khác nhau.
+Trained MNIST setup: 60,000 training images, 8 MLP epochs, 6 CNN epochs, NumPy Adam;
+calibration uses 512 training images. Evaluation uses a fixed held-out subset of 100 test images/model (10 per class),
+excluded from training, calibration, and scale selection. MLP scores 99/100 and CNN scores 97/100. Each
+backend executes 200 networks / 400 GEMMs / 2,300 intermediate tensors per mode.
+This is a subset accuracy check; bit-exact parity and statistical accuracy are distinct criteria.
 
-| Tầng thực nghiệm | Bằng chứng tiêu biểu | Không được suy thành |
+| Experimental Layer | Representative Evidence | Must Not Be Extrapolated As |
 | --- | --- | --- |
-| Python/C11 | Contracts, numerical/packing/control, unit/cross-stage tests | Timing hay IRQ phần cứng |
-| SystemC/TLM LT | ABI/network parity; Release và Debug+UBSan | AXI cycle-accurate hoặc pin-level DDR |
-| RTL generic | 70 executions/mode, 12 SVA groups, 4 cover hit | Proof mọi schedule hoặc board validation |
-| HAL-driven RTL | Wrapper/PLIC/SRAM, 20 vector/7 reject/2 recovery/200 networks | CPU instructions đã thực thi trong suite này |
-| CVA6/Cheshire RTL | 223 boot/mode; fence/WFI/MRET/PLIC ISR và trained inference thực sự chạy | Production ROM/BSP hoặc FPGA boot |
-| Vivado wrapper OOC | Routed setup/hold/utilization dưới constraint đã nêu | Timing/resources của toàn Cheshire hoặc DDR board |
+| Python/C11 | Contracts, numerical/packing/control checks, unit/cross-stage tests | Hardware timing or physical IRQ behavior |
+| SystemC/TLM LT | ABI/network parity in Release and Debug+UBSan | Cycle-accurate AXI or pin-level DDR timing |
+| Generic RTL | 70 executions/mode, 12 SVA groups, 4 cover hits | Unbounded schedule proof or board validation |
+| HAL-driven RTL | Wrapper/PLIC/SRAM, 20 vectors / 7 rejects / 2 recoveries / 200 networks | Real CPU instruction execution in this standalone suite |
+| CVA6/Cheshire RTL | 223 boots/mode; fence/WFI/MRET/PLIC ISR and trained inference execute | Production ROM/BSP or physical FPGA boot |
+| Vivado wrapper OOC | Routed setup/hold/utilization under stated constraints | Full-Cheshire SoC timing/utilization or board DDR closure |
 
-Sau tối ưu CSR, Vivado routed WNS −0.207 → +0.885 ns; TNS −40.448 → 0.000 ns;
-334 → 0 setup failing endpoints; hold WHS +0.027 ns. LUT 11 216 → 10 680;
-FF 6 055 → 6 038; DSP 23 → 7; RAMB36E2 giữ 3. Cùng clock 10.000 ns/100 MHz,
-boundary budget 1 ns và external-reset false path. Không nới constraint để bỏ
-critical path. Raw reports và checkpoint ở [Vivado result](csr_width_20261021/TIMING_REPORT.md).
+After CSR width optimization, Vivado routed WNS improved from −0.207 to +0.885 ns; TNS from −40.448 to 0.000 ns;
+setup failing endpoints from 334 to 0; hold WHS is +0.027 ns. LUTs dropped from 11,216 to 10,680;
+FFs from 6,055 to 6,038; DSPs from 23 to 7; RAMB36E2 remained at 3. All runs use the same 10.000 ns / 100 MHz clock,
+1 ns boundary budget, and external-reset false path. Constraints were never relaxed to hide
+critical paths. Raw reports and checkpoints: [Vivado result](csr_width_20261021/TIMING_REPORT.md).
 
-Yosys estimate hiện là 12 698 LUT, 6 462 FF, 74 DSP48E2, 3 RAMB36E2;
-đó là flow khác, không trộn với routed Vivado utilization. Cảnh báo methodology
-về wide multiplier, asynchronous drivers, IO min/max và HD.CLK_SRC còn được ghi
-trong timing report để review khi xây full-SoC top.
+Separate Yosys synthesis estimates report 12,698 LUT, 6,462 FF, 74 DSP48E2, and 3 RAMB36E2;
+because that is a distinct synthesis flow, do not mix those figures with routed Vivado utilization. Methodology warnings
+regarding wide multipliers, asynchronous drivers, identical min/max IO delays, and `HD.CLK_SRC` remain documented
+in the timing report for review during full-SoC top-level integration.
 
-Cycle firmware gồm boot/CPU/ISR, pack/unpack, NPU, bus/DDR model và cả việc so
-tensor với golden. Bus MB/s lấy beat count × 8 B chia thời gian giả định 100 MHz.
-Không dùng số này làm DDR silicon bandwidth, latency inference production hoặc
-speedup. Muốn kết luận speedup cần baseline CPU cùng bài toán/phạm vi đo.
+Simulated firmware cycle counts include boot/CPU/ISR overhead, pack/unpack, NPU execution, the bus/DDR model, and golden
+tensor comparison. Simulated bus MB/s divides `beat_count × 8 B` by simulated time at a nominal 100 MHz.
+Do not cite these numbers as silicon DDR bandwidth, production inference latency, or
+end-to-end speedup. Claiming speedup requires a CPU-only baseline measured over the identical problem and scope.
 
-## 8. Môi trường, source pin và cách tái lập
+## 8. Environment, Source Pins, and Reproducibility
 
-| Thành phần | Cấu hình / nguồn truy vết |
+| Component | Configuration / Traceable Source |
 | --- | --- |
-| Verification host | Native WSL2/Linux; Python 3.14.4; GCC/G++ C11/C++ host path |
-| RTL tools | Verilator 5.032, Yosys 0.52; version trong [P4 record](../p4/reports/verification.json) |
-| VP | CMake/SystemC/TLM; Release và Debug+UBSan trong [P3-03 record](../p3/03_systemc_tlm_vp/reports/verification.json) |
+| Verification host | Native WSL2/Linux; Python 3.14.4; GCC/G++ C11/C++ host toolchain |
+| RTL tools | Verilator 5.032, Yosys 0.52; versions recorded in [P4 record](../p4/reports/verification.json) |
+| VP | CMake/SystemC/TLM; Release and Debug+UBSan in [P3-03 record](../p3/03_systemc_tlm_vp/reports/verification.json) |
 | RV64 firmware | `riscv64-unknown-elf-gcc`, `rv64imac_zicsr_zifencei`, ABI `lp64`; [build script](../tools/soc_milestone/build_boot.py) |
-| FPGA flow | Vivado 2025.1 trên Windows, gọi qua WSL interop; target `xcvu9p-flga2104-2L-e` |
+| FPGA flow | Vivado 2025.1 on Windows, invoked via WSL interop; target `xcvu9p-flga2104-2L-e` |
 | Cheshire | `292d2c091ffed3e194b0f437b5b3460813905e26` |
 | CVA6 | `4c02b24fe7c04690f626776a92274da24f80d1da` |
 | AXI | `78831b6feba265d5ee2683bbf42b4150f8a35c43` |
 
-Pin và upstream source attribution ở [platform profile](../platform/cheshire_v0/profile.json).
-Dataset/training provenance, hash và attribution ở [P3-04](../p3/04_trained_workloads/README.md)
-và [training.json](../p3/04_trained_workloads/artifacts/training.json).
-Đồ án cần ghi nguồn IP/dataset/tool riêng với phần thiết kế và kiểm chứng tự làm.
+Upstream pins and source attributions are recorded in [platform profile](../platform/cheshire_v0/profile.json).
+Dataset/training provenance, hashes, and attributions are in [P3-04](../p3/04_trained_workloads/README.md)
+and [training.json](../p3/04_trained_workloads/artifacts/training.json).
+Project reports must distinguish third-party IP, dataset, and tool sources from custom design and verification work.
 
-Để kiểm số liệu trước khi viết, chạy trong WSL từ root:
+To verify recorded figures read-only before writing, run in WSL from the repository root:
 
 ```bash
 python tools/csr_width/publish.py --check
 python -O tools/csr_width/publish.py --check
 ```
 
-Để chạy lại sau thay đổi RTL: refresh input dependencies trước, rồi platform
-contract → `p4/run_verification.py --run` →
+To rerun after an RTL change: refresh upstream input dependencies first, then run platform
+contracts → `p4/run_verification.py --run` →
 `p4/platform_integration/run_verification.py --run` →
-`p4/soc_boot/run_verification.py --run`. Equivalence/formal và Vivado chạy riêng;
-sau đó publisher kiểm freshness và liên kết audit. Đừng chạy lại toàn corpus chỉ
-để đổi cách trình bày tài liệu. `--check` không phải lượt regression mới.
+`p4/soc_boot/run_verification.py --run`. Equivalence/formal proofs and Vivado run separately,
+followed by the publisher checking freshness and audit bindings. Never rerun the entire corpus merely
+to reword documentation. `--check` is not a new regression execution.
 
-Mọi kết quả dùng trong bảng phải kèm record/log, mode, timestamp UTC, scope và
-hash. Thư mục `soc_boot_20261018` có các execution ngày 21/10; tên mốc thư mục
-không phải thời gian chạy. Chỉ duy trì report hiện hành; log thực thi và đầu vào
-kiểm thử tương đương được giữ để tái lập kết quả.
+Every figure cited in tables must carry its backing record/log, mode, UTC timestamp, scope, and
+hash. The `soc_boot_20261018` directory holds executions run on 21 October; milestone directory names
+are not execution timestamps. Only current reports are maintained; execution logs and fixed
+equivalence inputs are retained for reproducibility.
 
-## 9. Giới hạn và công việc tiếp theo
+## 9. Limitations and Future Work
 
-Bộ [FPGA VCU118 toàn SoC](../fpga/vcu118/README.md) đã được bổ sung riêng để
-không thay đổi nguồn của suite CPU mô phỏng. Nó tái sử dụng DDR4 MIG và wrapper
-AXI/CDC của Cheshire đã pin, đổi SoC clock sang 100 MHz và giữ CPU/NPU trong
-reset tới khi clock lock và calibration được đồng bộ. Xem
-[record hiện hành](../fpga/vcu118/reports/verification.json) và
-[báo cáo build](../fpga/vcu118/reports/EXECUTION_SUMMARY.md) để phân biệt kết quả
-synthesis, routed timing và phần còn mở.
+A standalone [full-SoC VCU118 FPGA build](../fpga/vcu118/README.md) was added separately so the
+simulated CPU suite sources remain untouched. It reuses pinned Cheshire DDR4 MIG and AXI/CDC
+wrappers, sets the SoC clock to 100 MHz, and holds CPU/NPU in
+reset until clock lock and calibration synchronize. See the
+[current record](../fpga/vcu118/reports/verification.json) and
+[build summary](../fpga/vcu118/reports/EXECUTION_SUMMARY.md) to distinguish
+synthesis, routed timing, and open items.
 
-Lượt tối ưu ngày 24/10 giữ nguyên RTL/ABI/latency: route ban đầu WNS -0.406 ns,
-postroute -0.358 ns; thử placement `ExtraTimingOpt` cho kết quả xấu hơn
-(-1.197 ns), còn `AggressiveFanoutOpt` từ checkpoint tốt cải thiện đến -0.333 ns.
-Ở lượt này còn 1 906 endpoint setup lỗi, chưa xuất bitstream đạt acceptance.
-Path giới hạn phân bố ở AXI atomics, CPU cache/issue/FPU và NPU CSR; không thể
-dùng kết quả timing wrapper OOC để công bố toàn SoC đạt 100 MHz.
+The 24 October optimization pass preserved RTL/ABI/latency: initial route achieved WNS -0.406 ns and
+post-route -0.358 ns; `ExtraTimingOpt` placement degraded WNS to
+-1.197 ns, whereas `AggressiveFanoutOpt` from the best checkpoint improved WNS to -0.333 ns
+with 1,906 failing setup endpoints remaining and no accepted bitstream generated.
+Limiting paths span AXI atomics, CPU cache/issue/FPU, and NPU CSRs; OOC wrapper
+timing cannot be used to claim 100 MHz closure for the full SoC.
 
-Đã ràng buộc và đo đủ 10 bus con trỏ Gray SoC/MIG ở giới hạn skew 3 ns;
-report 14 constraint gồm thêm bốn bus debug-hub đều đạt, slack nhỏ nhất
-+2.913 ns. Các gate coverage/reset/CDC còn mở được ghi riêng trong báo cáo build.
-Proof FDCPE → FDCE/FDPE dưới điều kiện một ngõ async inactive đã PASS bằng
-simulation và quy nạp. Ngày 26/10 đã áp dụng ECO trên checkpoint riêng: 63 FDCE
-và một FDPE thay 64 macro reset-vector CVA6, giữ INIT/polarity và kiểm trực tiếp
-kết nối. Lượt [route bảo toàn](../fpga/vcu118/reports/closure_reset_preserve_execution.json)
-đã route đủ 246 547 net, DRC zero; `no_clock` giảm 2→0 và endpoint nội bộ chưa
-constrain giảm 63→0. Setup vẫn -0.333 ns, hold +0.001 ns; đây chưa phải gate
-timing hoặc reset/CDC vật lý PASS.
+All 10 Gray-pointer buses between the SoC and MIG were constrained and measured under a 3 ns bus-skew bound;
+all 14 reported constraints (including four debug-hub buses) passed with a minimum slack of
++2.913 ns. Open coverage/reset/CDC gates are tracked separately in the build summary.
+FDCPE → FDCE/FDPE reduction under a tied-inactive asynchronous pin passed both
+simulation and formal induction. On 26 October, an ECO on a dedicated checkpoint replaced 64 CVA6 reset-vector macros with 63 FDCEs
+and one FDPE while preserving INIT/polarity and auditing connectivity directly. The
+[preserved-reset route](../fpga/vcu118/reports/closure_reset_preserve_execution.json)
+routed all 246,547 nets with zero DRC errors, reducing `no_clock` from 2→0 and unconstrained internal
+endpoints from 63→0. Setup remained -0.333 ns and hold +0.001 ns; this does not yet close
+timing or physical reset/CDC sign-off.
 
-Lượt [Explore tiếp tục từ refine](../fpga/vcu118/reports/closure_explore_execution.json)
-ngày 26/10 có WNS -0.322 ns, TNS -328.332 ns, 1 892 endpoint setup lỗi. Runner
-tiếp tục mới nhận cả checkpoint `refine` và các candidate đã hoàn tất, giữ riêng
-từng kết quả và kiểm hash trước/sau. Runner bitstream cũng chọn trong các
-candidate đạt đầy đủ timing/routing/DRC và 14 constraint bus skew. Các lượt bị
-dừng được ghi [lý do riêng](../fpga/vcu118/reports/closure_attempt_notes.json),
-không thay thế bằng chứng implementation đã hoàn tất.
+The [Explore continuation from refine](../fpga/vcu118/reports/closure_explore_execution.json)
+on 26 October reached WNS -0.322 ns, TNS -328.332 ns, and 1,892 failing setup endpoints. The updated
+continuation runner accepts both `refine` and completed candidate checkpoints, isolating
+each result and verifying hashes before and after. The bitstream runner likewise selects only among
+candidates meeting full timing, routing, DRC, and all 14 bus-skew constraints. Interrupted attempts
+are logged in [attempt notes](../fpga/vcu118/reports/closure_attempt_notes.json) and never
+substitute for completed implementation evidence.
 
-Sau reset, `closure_reset_replicate` có WNS -0.322 ns, TNS -328.520 ns,
-1 893 endpoint setup lỗi, hold +0.001 ns; coverage clock nội bộ vẫn zero.
-Biến thể AXI riêng bật `CUT_OUP_POP_INP_GNT=1` trên B-status queue để cắt
-đường tổ hợp pop→grant. Kiểm thử queue đã PASS 50 035 chu kỳ; khi queue đầy,
-backpressure có thể thêm một chu kỳ, nên không dùng bằng chứng CPU baseline
-để xác nhận biến thể này. Lượt `closure_queue_full` đã hoàn tất synthesis/place/route
-từ toàn RTL trong project riêng: WNS -0.394 ns, TNS -695.250 ns,
-5 294 endpoint setup lỗi; hold +0.006 ns, DRC/blackbox zero, route đủ
-243 397 net và cả 14 constraint bus skew đạt (slack nhỏ nhất +2.806 ns).
-Đây là kết quả timing chưa đạt, không phải implementation PASS.
-Ngày 27/10/2026, lượt `closure_queue_spread_ui_r2` được khởi chạy từ
-checkpoint normalized đã niêm phong, dùng SSI/UI locality và giữ 10 ns.
-Lượt r1 trước đó bị ngắt, không có acceptance hoặc routed checkpoint cuối;
-bằng chứng trung gian được giữ nguyên. Xem
-[bảng so sánh đang cập nhật](../fpga/vcu118/reports/TIMING_RESUME_RESULTS.md).
-Khi candidate đạt timing/hold/DRC, cần chạy đầy đủ corpus CPU thường/-O
-và gắn hash overlay/checkpoint vào gate trước khi xuất bitstream. Các lượt ghép
-netlist OOC không đạt đã được loại khỏi tập candidate được phép xuất.
+After reset replication, `closure_reset_replicate` achieved WNS -0.322 ns, TNS -328.520 ns,
+1,893 failing setup endpoints, and hold +0.001 ns, keeping internal clock coverage violations at zero.
+A dedicated AXI variant enables `CUT_OUP_POP_INP_GNT=1` on the B-status queue to break the
+combinational pop→grant path. Standalone queue testing passed 50,035 cycles; because full-queue
+backpressure can add one cycle, baseline CPU evidence is not reused to validate
+this variant. `closure_queue_full` completed full-RTL synthesis/place/route
+in an isolated project: WNS -0.394 ns, TNS -695.250 ns,
+5,294 failing setup endpoints, hold +0.006 ns, zero DRC/blackbox errors, all
+243,397 nets routed, and all 14 bus-skew constraints met (minimum slack +2.806 ns).
+This remains an open timing result, not an implementation PASS.
+On 27 October 2026, `closure_queue_spread_ui_r2` launched from the
+sealed normalized checkpoint using SSI/UI locality at a 10 ns period.
+The preceding r1 attempt was interrupted without final acceptance or a routed checkpoint;
+intermediate artifacts are retained as-is. See the
+[live comparison table](../fpga/vcu118/reports/TIMING_RESUME_RESULTS.md).
+Once a candidate closes setup/hold/DRC, the full normal/`-O` CPU corpus must run
+and bind overlay/checkpoint hashes into the gate before bitstream generation. Unaccepted
+OOC netlist-stitching trials are excluded from exportable candidates.
 
-Lượt synthesis đầu phát hiện PLIC 64 nguồn nhưng vector interrupt chỉ có 59 bit.
-Cấu hình FPGA nối đủ `NumExtPlicIntrs`, buộc các nguồn ngoài chưa dùng về 0;
-NPU vẫn ở source 58. Không đổi ABI hoặc số học NPU. Attachment mới kiểm MMIO,
-GEMM packed, stall và IRQ/W1C bằng RTL thực ở cả thường/-O.
+Initial synthesis caught a 64-source PLIC driven by a 59-bit interrupt vector.
+The FPGA attachment now wires all `NumExtPlicIntrs` bits, tying unused external sources to 0 while keeping the
+NPU on source 58 with zero ABI or arithmetic changes. The attachment verifies MMIO,
+packed GEMM, stalls, and IRQ/W1C on actual RTL in both normal and `-O` modes.
 
-DDR4 MIG không lộ tín hiệu array-retirement/reset-generation như target model
-của testbench CPU. Vì vậy completion thường chỉ dựa trên R/B thật; physical
-isolation ACK vẫn khóa và target-reset extension trả lỗi. Không dùng trạng thái
-AXI idle, timeout hay calibration để giả làm proof cho phép tái sử dụng buffer.
-Đây là khác biệt giữa môi trường board và queued DDR model cần trình bày rõ
-trong phần giới hạn đồ án.
+DDR4 MIG does not expose internal array-retirement or reset-generation signals equivalent to the
+CPU testbench target model. Normal completions therefore rely on physical R/B channels, while physical
+isolation ACK stays tied off and the target-reset extension returns an error. AXI idle state,
+timeouts, or calibration status are never treated as proof permitting buffer reuse.
+This distinction between physical board memory and the queued DDR simulation model must be stated clearly
+among project limitations.
 
-| Gate còn mở | Sản phẩm / bằng chứng cần có để đóng |
+| Open Gate | Deliverable / Evidence Required to Close |
 | --- | --- |
-| Full-Cheshire FPGA | Top BSP/clock/pin/DDR thật; build/route toàn SoC; timing và resource reports |
-| Physical DDR recovery | Commit fence tại retirement thật, target/response-domain reset và epoch guard trong board DDR controller |
-| Boot VCU118 | ROM/BSP, DDR initialization, bitstream và log boot/ISR/inference trên board |
-| Verification rộng hơn | Xử lý các upstream assertion macro đang ASSERTS_OFF; mở rộng proof toàn fabric/liveness theo scope chốt |
-| Hiệu năng thực | Đo cycles/latency/bandwidth trên board; tách chi phí harness; baseline CPU tương đương |
-| Accuracy rộng hơn | Evaluation toàn test set nếu cần kết luận ngoài subset 100 ảnh/model |
+| Full-Cheshire FPGA | Real board BSP/clock/pin/DDR top; full-SoC build/route; timing and utilization reports |
+| Physical DDR recovery | Commit fence at physical retirement, target/response-domain reset, and epoch guard in the board DDR controller |
+| VCU118 boot | ROM/BSP, DDR initialization, bitstream, and physical boot/ISR/inference logs |
+| Broader verification | Address upstream assertion macros currently under ASSERTS_OFF; expand whole-fabric/liveness proofs per frozen scope |
+| Physical performance | Measure cycles/latency/bandwidth on hardware; separate harness overhead; benchmark against an equivalent CPU baseline |
+| Full-dataset accuracy | Evaluate across the full 10,000-image test set when claiming accuracy beyond the 100-image/model subset |
 
-ACK isolation phải dựa trên queue/gasket/reset trạng thái thật. Timeout không
-chứng minh an toàn. Fixed ID = 0 không phân biệt response giả mang epoch hiện
-hành chèn sau trusted guard. Proof hiện tại có abstraction/bounded scope; không
-phải proof chống mọi Byzantine fabric hoặc proof vật lý DRAM.
+Isolation ACK must derive from genuine queue, gasket, and reset state. Timeouts never
+prove safety. Fixed ID = 0 cannot distinguish forged responses carrying the current
+epoch injected downstream of the trusted guard. Existing proofs operate within bounded/abstracted scopes and do not
+claim protection against arbitrary Byzantine fabrics or physical DRAM faults.
 
-### 9.1. Triển khai và tối ưu 100 MHz trên ZedBoard Zynq-7020 (18/11/2026)
+### 9.1. 100 MHz Implementation and Optimization on ZedBoard Zynq-7020 (18 November 2026)
 
-Khi tổng hợp thẳng RTL R2 baseline (`p4/rtl`) lên chip Artix-7 speed grade `-1`
-của ZedBoard (`xc7z020clg484-1`, [record khả thi](zedboard_feasibility/implementation.json)),
-thiết kế chỉ đạt **33,3 MHz** (WNS `+3,401 ns`; trượt `−12,075 ns` ở 100 MHz và `−0,213 ns` ở 40 MHz).
-Phân tích critical path xác định 5 nút thắt tổ hợp nối tiếp trên tiến trình 28 nm `-1`:
-(1) chuỗi kiểm tra hợp lệ CSR `M/N/K` + nhân kích thước + cộng 65-bit + kiểm tra chồng lấp trong 1 chu kỳ (~22,6 ns);
-(2) 7 bộ nhân DSP tính địa chỉ `stage_addr = base + index × bytes` trong `npu_controller`;
-(3) fanout cao của tín hiệu clear/active/flush tới 64 PE × 32 bit kèm đường đọc đồng bộ `RAMB36E1` đi thẳng vào bộ nhân cộng `npu_pe`;
-(4) buffer ghi 16 beat bằng mảng FF rời rạc trong `npu_axi_isolation` và decode tổ hợp `recover_req_o`;
-(5) nhánh Regbus zero-wait đi xuyên từ cầu nối AXI4-Lite tới `npu_csr`.
+Synthesizing the unmodified R2 baseline RTL (`p4/rtl`) directly onto the ZedBoard's Artix-7 `-1` speed-grade
+device (`xc7z020clg484-1`, [feasibility record](zedboard_feasibility/implementation.json))
+reached only **33.3 MHz** (WNS `+3.401 ns`; failing by `−12.075 ns` at 100 MHz and `−0.213 ns` at 40 MHz).
+Critical-path analysis identified five cascaded combinational bottlenecks on 28 nm `-1` silicon:
+(1) single-cycle CSR `M/N/K` validation + dimension multiplication + 65-bit addition + overlap checking (~22.6 ns);
+(2) seven DSP multipliers computing `stage_addr = base + index × bytes` inside `npu_controller`;
+(3) high-fanout clear/active/flush control signals driving 64 PEs × 32 bits alongside synchronous `RAMB36E1` read outputs feeding directly into `npu_pe` MACs;
+(4) discrete flip-flop 16-beat write buffering in `npu_axi_isolation` plus combinational `recover_req_o` decode; and
+(5) a zero-wait Regbus path traversing directly from the AXI4-Lite bridge into `npu_csr`.
 
-Nhánh [`fpga/zedboard/`](../fpga/zedboard/README.md) giải quyết triệt để cả 5 nút thắt mà không đụng tới RTL đóng băng `p4/rtl/`:
-- **CSR pipeline 3 chặng (`IDLE → VAL1 → VAL2 → BUSY/ERROR`):** tách kiểm tra biên/căn lề, tính tích kích thước không dùng phép nhân (`{tile_chunks - 1, 9'h1ff}`) và kiểm tra tràn/chồng lấp/vùng RAM theo trang 4 KiB thành các tầng thanh ghi độc lập.
-- **Controller không bộ nhân (0 DSP):** thay toàn bộ phép nhân địa chỉ bằng thanh ghi tích lũy cộng dồn (`+512` B cho A/B chunk, `+256` B cho C tile) và hỗ trợ cờ `OPT_A_BROADCAST` tái sử dụng ma trận `A` qua các cột `N-tile`. Tiết kiệm toàn bộ 7 DSP của controller và giảm 75,8% LUT khối điều khiển.
-- **Pipeline mảng Systolic & BRAM:** bổ sung thanh ghi đệm sau cổng đọc `RAMB36E1` (`a_pipe_q`/`b_pipe_q`), tách tích số 16-bit (`prod_q`) khỏi thanh ghi cộng dồn 32-bit trong từng `npu_pe` (kéo dài drain thêm 1 chu kỳ thành `valid_k + 16`), và nhân bản thanh ghi điều khiển riêng cho từng hàng trong 8 hàng PE để triệt tiêu routing fanout.
-- **Tối ưu Gasket & Regbus Slice:** ánh xạ `wbuf` sang Distributed LUTRAM (`ram_style = "distributed"`), đăng ký kênh `W` ngõ ra và chèn 2-stage Regbus slice + cầu nối AXI4-Lite đăng ký (`zedboard_axil_bridge`).
-- **Tích hợp toàn SoC Zynq-7020 PS + PL (`fpga/zedboard/vivado/` & `sw/`):** nối ARM Cortex-A9 PS7 `FCLK_CLK0 = 100.0 MHz`, `M_AXI_GP0` (`0x43C0_0000` ABI 1.0, `0x43C0_1000` Isolation, `0x43C0_2000` `ZED1` extension + bộ đếm chu kỳ phần cứng 100 MHz), `S_AXI_HP0` 64-bit DDR3 (vùng DMA Non-Cacheable `0x1000_0000` 16 MiB), ngắt `IRQ_F2P[0]` (GIC ID 61) và 8 đèn LED trạng thái (`LD0..LD7`).
+The [`fpga/zedboard/`](../fpga/zedboard/README.md) branch eliminates all five bottlenecks without altering the frozen `p4/rtl/` baseline:
+- **3-stage CSR validation pipeline (`IDLE → VAL1 → VAL2 → BUSY/ERROR`):** splits range/alignment checks, multiplier-free byte-span computation (`{tile_chunks - 1, 9'h1ff}`), and 4 KiB page-based overflow/overlap/RAM-window checks into dedicated register stages.
+- **Multiplier-free controller (0 DSPs):** replaces all address multiplications with incremental accumulators (`+512` B per A/B chunk, `+256` B per C tile) and adds `OPT_A_BROADCAST` to reuse matrix `A` across `N-tile` columns, eliminating all 7 controller DSPs and cutting controller LUTs by 75.8%.
+- **Systolic array and BRAM pipelining:** inserts pipeline registers after `RAMB36E1` read ports (`a_pipe_q`/`b_pipe_q`), splits the 16-bit product register (`prod_q`) from the 32-bit accumulator inside each `npu_pe` (extending drain by 1 cycle to `valid_k + 16`), and replicates control registers per PE row across all 8 rows to eliminate routing fanout.
+- **Gasket and Regbus slice optimization:** maps `wbuf` to Distributed LUTRAM (`ram_style = "distributed"`), registers the outbound `W` channel, and inserts a 2-stage Regbus slice plus a registered AXI4-Lite bridge (`zedboard_axil_bridge`).
+- **Full Zynq-7020 PS + PL SoC integration (`fpga/zedboard/vivado/` & `sw/`):** connects ARM Cortex-A9 PS7 `FCLK_CLK0 = 100.0 MHz`, `M_AXI_GP0` (`0x43C0_0000` ABI 1.0, `0x43C0_1000` Isolation, `0x43C0_2000` `ZED1` extension + 100 MHz hardware cycle counters), 64-bit `S_AXI_HP0` DDR3 (16 MiB Non-Cacheable DMA region at `0x1000_0000`), `IRQ_F2P[0]` (GIC ID 61), and 8 status LEDs (`LD0..LD7`).
 
-| Cấu hình trên `xc7z020clg484-1` | Tần số | Setup WNS | Hold WHS | Slice LUT | FF | RAMB36E1 | DSP48E1 | Sản phẩm |
+| Configuration on `xc7z020clg484-1` | Frequency | Setup WNS | Hold WHS | Slice LUT | FF | RAMB36E1 | DSP48E1 | Deliverable |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Baseline chưa pipeline (OOC) | 100,0 MHz | −12,075 ns | +0,100 ns | 10 996 | 6 056 | 3 | 9 | Không đạt timing |
-| **NPU Wrapper tối ưu (OOC)** | **100,0 MHz** | **+0,561 ns** | **+0,086 ns** | **10 784** | **8 355** | **3** | **3** | [ooc_100mhz/implementation.json](../fpga/zedboard/reports/ooc_100mhz/implementation.json) |
-| Toàn SoC Zynq PS + PL, v1 (18/11) | 100,0 MHz | +0,269 ns | +0,029 ns | 12 448 (23,40%) | 10 439 (9,81%) | 3 (2,14%) | 3 (1,36%) | baseline ([soc_100mhz_v1_baseline/implementation.json](../fpga/zedboard/reports/soc_100mhz_v1_baseline/implementation.json)) |
-| **Toàn SoC Zynq PS + PL, v2 (20/11, hiện hành)** | **100,0 MHz** | **+0,533 ns** | **+0,035 ns** | **12 744 (23,95%)** | **10 650 (10,01%)** | **3 (2,14%)** | **3 (1,36%)** | `.bit`, `.xsa`, `.elf`, đã chạy board ([soc_100mhz/implementation.json](../fpga/zedboard/reports/soc_100mhz/implementation.json)) |
+| Unpipelined baseline (OOC) | 100.0 MHz | −12.075 ns | +0.100 ns | 10,996 | 6,056 | 3 | 9 | Timing not met |
+| **Optimized NPU Wrapper (OOC)** | **100.0 MHz** | **+0.561 ns** | **+0.086 ns** | **10,784** | **8,355** | **3** | **3** | [ooc_100mhz/implementation.json](../fpga/zedboard/reports/ooc_100mhz/implementation.json) |
+| Full Zynq PS + PL SoC, v1 (18 November) | 100.0 MHz | +0.269 ns | +0.029 ns | 12,448 (23.40%) | 10,439 (9.81%) | 3 (2.14%) | 3 (1.36%) | baseline ([soc_100mhz_v1_baseline/implementation.json](../fpga/zedboard/reports/soc_100mhz_v1_baseline/implementation.json)) |
+| **Full Zynq PS + PL SoC, v2 (20 November, current)** | **100.0 MHz** | **+0.533 ns** | **+0.035 ns** | **12,744 (23.95%)** | **10,650 (10.01%)** | **3 (2.14%)** | **3 (1.36%)** | `.bit`, `.xsa`, `.elf`, executed on board ([soc_100mhz/implementation.json](../fpga/zedboard/reports/soc_100mhz/implementation.json)) |
 
-Toàn bộ 9 nhóm regression P4/SVA, testbench phân hệ AXI-Lite/AXI4 + `OPT_A_BROADCAST` và ứng dụng C bare-metal 100 ảnh MNIST (`MLP 99/100`, `CNN 97/100`, 0 sai khác bit) đều đạt `PASS` ([verification.json](../fpga/zedboard/reports/verification.json)). Ngày 20/11 bản v2 đã chạy trên ZedBoard thật: selftest 185/185, MNIST 10 000 ảnh bit-exact; xem [đánh giá board](../fpga/zedboard/reports/board_run/BOARD_EVALUATION_20261120.md).
+All 9 P4/SVA regression groups, the AXI-Lite/AXI4 + `OPT_A_BROADCAST` subsystem testbench, and the 100-image MNIST bare-metal C application (`MLP 99/100`, `CNN 97/100`, 0 bit mismatches) achieved `PASS` ([verification.json](../fpga/zedboard/reports/verification.json)). On 20 November, build v2 executed on the physical ZedBoard: selftest 185/185 and 10,000 MNIST images bit-exact; see [board evaluation](../fpga/zedboard/reports/board_run/BOARD_EVALUATION_20261120.md).
 
-## 10. Gợi ý bố cục báo cáo đồ án và hình/bảng cần lấy
+## 10. Suggested Project Report Outline and Recommended Figures/Tables
 
-| Chương đề xuất | Nội dung | Tài liệu/hình/bảng dùng làm căn cứ |
+| Proposed Chapter | Content | Supporting Documents / Figures / Tables |
 | --- | --- | --- |
-| 1. Đặt vấn đề và mục tiêu | GEMM acceleration, scope CPU/NPU, giới hạn V0 | Baseline P0 và mục 1–3 tài liệu này |
-| 2. Kiến trúc hệ thống | Cheshire/CVA6, ZedBoard Zynq-7020, array/dataflow, memory/DMA/CSR | [MAS](../p2/05_soc_integration_verification/P2_05_NPU_SOC_MAS_V0.md), [fpga/zedboard](../fpga/zedboard/README.md), sơ đồ mục 2 |
-| 3. Thiết kế và triển khai | RTL blocks, tối ưu pipeline 100 MHz, quantization/CPU path, HAL, reset/isolation | Mục 3–6, mục 9.1, source map, [SVA mapping](../p4/ASSERTION_MAPPING.md) |
-| 4. Phương pháp kiểm chứng | Golden độc lập, test matrix, random/boundary, fault injection, formal scope | [Traceability](../p2/05_soc_integration_verification/REQUIREMENTS_TRACEABILITY.md), [verification plan](../p2/05_soc_integration_verification/VERIFICATION_PLAN.md), validation report |
-| 5. Kết quả và đánh giá | Bit-exact/accuracy subset, timing/utilization VCU118 & ZedBoard, cycle với giới hạn đo | Status mục 1–5, raw JSON/log và timing report |
-| 6. Kết luận và hướng phát triển | Kết quả thực sự đạt; board execution/ASIC sign-off gates chưa đóng | [PROJECT_STATUS_REPORT.md](../PROJECT_STATUS_REPORT.md) và mục 9 tài liệu này |
+| 1. Problem Statement and Objectives | GEMM acceleration, CPU/NPU partitioning, V0 bounds | P0 baseline and Sections 1–3 of this document |
+| 2. System Architecture | Cheshire/CVA6, ZedBoard Zynq-7020, array/dataflow, memory/DMA/CSR | [MAS](../p2/05_soc_integration_verification/P2_05_NPU_SOC_MAS_V0.md), [fpga/zedboard](../fpga/zedboard/README.md), Section 2 diagrams |
+| 3. Design and Implementation | RTL blocks, 100 MHz pipeline optimizations, quantization/CPU path, HAL, reset/isolation | Sections 3–6, Section 9.1, source map, [SVA mapping](../p4/ASSERTION_MAPPING.md) |
+| 4. Verification Methodology | Independent golden model, test matrix, random/boundary tests, fault injection, formal scope | [Traceability](../p2/05_soc_integration_verification/REQUIREMENTS_TRACEABILITY.md), [verification plan](../p2/05_soc_integration_verification/VERIFICATION_PLAN.md), validation report |
+| 5. Results and Evaluation | Bit-exact/subset accuracy, VCU118 & ZedBoard timing/utilization, cycle metrics with measurement bounds | Status Sections 1–5, raw JSON/logs, and timing reports |
+| 6. Conclusion and Future Work | Verified achievements vs. open VCU118 board/ASIC sign-off gates | [PROJECT_STATUS_REPORT.md](../PROJECT_STATUS_REPORT.md) and Section 9 of this document |
 
-Các hình nên có: kiến trúc tổng; lịch tile/K chunk và skew; stage/ownership;
-AW/W độc lập; reset/isolation sequence; pipeline MLP/CNN; critical path trước/sau.
-Các bảng nên có: contract V0; memory map; test/requirement traceability; danh sách
-lỗi và cách sửa; parity/accuracy; utilization/timing và phạm vi đo cycle/bandwidth.
+Recommended figures: top-level SoC architecture; tile/K-chunk schedule and lane skew; stage/ownership handshake;
+independent AW/W channels; reset/isolation sequence; MLP/CNN execution pipeline; before/after critical path.
+Recommended tables: V0 contract; memory map; requirement-to-test traceability; bug and resolution log;
+parity/accuracy summary; utilization/timing and cycle/bandwidth measurement scope.
 
-Khi kết luận, mô tả đúng: “NPU và firmware đã chạy end-to-end trên mô phỏng RTL
-CVA6/Cheshire; toàn SoC Cheshire/VCU118 đạt timing 100 MHz sau route; nhánh ZedBoard
-Zynq-7020 PS+PL đạt 100 MHz (+0,533 ns WNS) và đã chạy trên board thật: MNIST 10 000 ảnh bit-exact, MLP 97,45 %, CNN 97,59 %.”
-Khi trích kết quả board, dẫn kèm log JTAG/UART tương ứng trong `fpga/zedboard/reports/board_run/`.
+State conclusions accurately: "The NPU and firmware run end-to-end in CVA6/Cheshire RTL simulation;
+the full Cheshire/VCU118 SoC meets 100 MHz routed timing; and the ZedBoard Zynq-7020 PS+PL branch
+meets 100 MHz (+0.533 ns WNS) and has executed on physical hardware: 10,000 MNIST images bit-exact, MLP 97.45%, CNN 97.59%."
+When citing hardware board results, reference the corresponding JTAG/UART logs in `fpga/zedboard/reports/board_run/`.

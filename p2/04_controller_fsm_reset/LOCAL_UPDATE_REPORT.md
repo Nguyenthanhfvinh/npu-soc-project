@@ -1,32 +1,32 @@
-# Báo cáo cập nhật P2-04 R1 vào project
+# P2-04 R1 project update report
 
-Nguồn: `C:/Users/vinh/Downloads/NPU_SoC_P2_04_Controller_FSM_Reset_V0_R1`. Đã cập nhật riêng thư mục `p2/04_controller_fsm_reset/`, giữ source P1 và P2-01/02/03 hiện có.
+Source: `C:/Users/vinh/Downloads/NPU_SoC_P2_04_Controller_FSM_Reset_V0_R1`. Only the `p2/04_controller_fsm_reset/` directory was updated; the existing P1 and P2-01/02/03 sources were kept.
 
-**Tài liệu lịch sử của lần nhập R1.** Sau lần nhập này, [P2-04 Live Integration](LIVE_INTEGRATION_REPORT.md) đã được triển khai: 9/9 INT thường và -O, discovery 51/51. Gate Python từng để mở bên dưới đã đóng trong phạm vi live report; các gate RTL/isolation vật lý vẫn mở.
+**Historical document for the R1 import.** After this import, [P2-04 Live Integration](LIVE_INTEGRATION_REPORT.md) was implemented: 9/9 INT in normal and -O modes, discovery 51/51. The Python gate left open below has been closed within the scope of the live report; the RTL/physical isolation gates remain open.
 
-## Nội dung đã cập nhật
+## What was updated
 
-- Nhập model, 42 unit test, MAS, Mermaid, checklist và báo cáo sửa R1 từ gói cung cấp; không sửa logic model hoặc test của R1.
-- Xác nhận bốn sửa lỗi: completion stale không nuốt handshake mới; giữ pending VALID qua soft reset; giữ ownership trong FAULT_HOLD đến recovery gate; tách acknowledge W1C khỏi reset để giữ IRQ mask/rejection đúng phạm vi.
-- Kiểm tra manifest nguồn: root 34 mục, module 30 mục, R0 13 mục đều khớp. Cả 11 file P2-04 cũ trong project trùng archive R0 đi kèm, nên bản cũ được bảo toàn nguyên byte.
-- Giữ metadata R1 gốc trong archive; cập nhật README cha theo R1 42+5, thay thông tin R0/25 test còn sót trong gợi ý README của gói nguồn.
-- Sửa đường dẫn checklist từ tên JSON giả định `abi_v1.json` sang file thực tế `spec/npu_csr_abi.json`; cập nhật tình trạng truy cập source tại project.
-- Tái sinh log unit/crosscheck và manifest local. Các tên log cũ ở reports/ là bản sao kết quả R1 mới; log R0 gốc nằm trong archive.
+- Imported the model, 42 unit tests, MAS, Mermaid, checklist and R1 fix report from the supplied package; the R1 model and test logic were not changed.
+- Confirmed four fixes: a stale completion does not swallow a new handshake; pending VALID is kept across soft reset; ownership is kept in FAULT_HOLD until the recovery gate; the W1C acknowledge is separated from reset so the IRQ mask/rejection keep the correct scope.
+- Checked the source manifests: root 34 entries, module 30 entries and R0 13 entries all match. All 11 old P2-04 files in the project are identical to the accompanying R0 archive, so the old version is preserved byte for byte.
+- Kept the original R1 metadata in the archive; updated the parent READMEs to R1 42+5, replacing leftover R0/25-test information in the source package's README suggestions.
+- Corrected the checklist path from the assumed JSON name `abi_v1.json` to the actual file `spec/npu_csr_abi.json`; updated the source access status in the project.
+- Regenerated the unit/crosscheck logs and the local manifest. The old log names in reports/ are copies of the new R1 results; the original R0 logs are in the archive.
 
-## Kiểm thử đã chạy tại project
+## Tests run in the project
 
-| Bộ kiểm thử | Thường | -O | Skip |
+| Test suite | Normal | -O | Skip |
 |---|---:|---:|---:|
 | P2-04 unit | 42/42 | 42/42 | 0 |
-| P2-04 so full tuple với P1-03 | 5/5 | 5/5 | 0 |
+| P2-04 full tuple comparison with P1-03 | 5/5 | 5/5 | 0 |
 | P2-01 Python/C | 28/28 | 28/28 | 0 |
 | P2-02 | 38/38 | 38/38 | 0 |
 | P2-03 | 63/63 | 63/63 | 0 |
 
-P1-03 crosscheck gồm FC, CNN, tail, K tối đa và một nhóm 32 shape xác định. ABI generator và báo cáo P2-03 `--check` khớp file đã lưu. Log được lưu trong `reports/`; các package trước vẫn giữ source, log và manifest của chúng.
+The P1-03 crosscheck covers FC, CNN, tail, maximum K and a deterministic group of 32 shapes. The ABI generator and the P2-03 report `--check` match the saved files. Logs are saved in `reports/`; the earlier packages keep their own sources, logs and manifests.
 
-## Trạng thái tại thời điểm nhập R1 (đã có cập nhật live)
+## Status at the time of the R1 import (since updated by live integration)
 
-Tại thời điểm nhập, R1 là FSM sự kiện độc lập; baseline P2-01/02/03 chưa nối FSM mới vào data path. Gate này sau đó được đóng bằng controller_fsm_live_integration.py dùng trực tiếp CSRController, TileWave, DMASession và ImageMemory; không thay thế FSM/DMA. Xem live report cho traceability INT-01…INT-09 và giới hạn recovery stimulus.
+At the time of the import, R1 was a standalone event FSM; the P2-01/02/03 baseline had not yet connected the new FSM to the data path. This gate was later closed by controller_fsm_live_integration.py, which uses CSRController, TileWave, DMASession and ImageMemory directly; it does not replace the FSM/DMA. See the live report for INT-01…INT-09 traceability and the limits of the recovery stimulus.
 
-`report_verified_isolation(True)` vẫn là stimulus mô phỏng, không phải cơ chế isolation phần cứng. RTL, reset vật lý, outstanding recovery, cache/IRQ và FPGA timing chưa được kiểm chứng. P2-05 tiếp tục chờ, chưa được triển khai trong thay đổi đóng gate Python này.
+`report_verified_isolation(True)` is still a simulated stimulus, not a hardware isolation mechanism. RTL, physical reset, outstanding recovery, cache/IRQ and FPGA timing have not been verified. P2-05 is still pending and was not implemented in this change that closes the Python gate.

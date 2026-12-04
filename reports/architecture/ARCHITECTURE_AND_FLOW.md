@@ -1,59 +1,59 @@
-# Kiến trúc và nguyên lý hoạt động NPU SoC V0
+# NPU SoC V0 Architecture and Operating Flow
 
-Tài liệu giải thích implementation hiện hành, đối chiếu RTL và firmware đến
-**18/11/2026**. Dùng cho phần thiết kế và nguyên lý hoạt động của đồ án.
-[Status tổng](../../PROJECT_STATUS_REPORT.md),
-[triển khai ZedBoard 100 MHz](../../fpga/zedboard/README.md),
-[báo cáo quá trình thực hiện](../PROJECT_ENGINEERING_REPORT.md) và
-[audit trước R2](../../PROJECT_STATUS_AUDIT.json) là nơi tra kết quả kiểm chứng.
+This document explains the active implementation cross-referenced against RTL and firmware through
+**18 November 2026**, serving as the design and operating-principles reference for the project report.
+Consult the [overall status](../../PROJECT_STATUS_REPORT.md),
+[ZedBoard 100 MHz implementation](../../fpga/zedboard/README.md),
+[engineering progression report](../PROJECT_ENGINEERING_REPORT.md), and
+[pre-R2 audit](../../PROJECT_STATUS_AUDIT.json) for verification records.
 
-Các sơ đồ mô tả cấu hình RTL simulation đang có. Trên VCU118, wrapper OOC và
-toàn SoC R2 đạt timing 100 MHz ngày 16/11 (WNS +0,066 ns, hold +0,011 ns), CPU gate
-đúng checkpoint PASS (chưa xuất bitstream VCU118). Trên **ZedBoard Zynq-7020 (`xc7z020clg484-1`)**,
-nhánh tối ưu vi kiến trúc `fpga/zedboard` đạt **100,0 MHz** cho cả wrapper OOC (+0,561 ns WNS)
-và toàn SoC PS+PL (build v2 20/11: +0,533 ns WNS, +0,035 ns WHS, 23,95% LUT, 3 DSP48E1, 3 RAMB36E1), đã xuất
-`.bit`, `.xsa` và firmware ARM Cortex-A9 `.elf`, và đã chạy trên board thật (selftest 185/185, MNIST 10 000 ảnh bit-exact).
-Trong ví dụ, index bắt đầu từ 0; “edge” là cạnh lên clock, “enabled edge” là cạnh mà CE cho phép tiến.
+The diagrams depict the verified RTL simulation configuration. On VCU118, both the OOC wrapper and
+the R2 full SoC met 100 MHz timing on 16 November (WNS +0.066 ns, hold +0.011 ns) with the checkpoint-matched
+CPU gate PASS (VCU118 bitstream not yet generated). On **ZedBoard Zynq-7020 (`xc7z020clg484-1`)**,
+the microarchitecturally optimized `fpga/zedboard` branch achieves **100.0 MHz** on both the OOC wrapper (+0.561 ns WNS)
+and the full PS+PL SoC (v2 build on 20 November: +0.533 ns WNS, +0.035 ns WHS, 23.95% LUT, 3 DSP48E1, 3 RAMB36E1), with generated
+`.bit`, `.xsa`, and ARM Cortex-A9 `.elf` firmware, and has executed on physical hardware (selftest 185/185, 10,000 MNIST images bit-exact).
+In all examples, indices start at 0; "edge" denotes a rising clock edge, and "enabled edge" denotes a rising edge where CE permits advancement.
 
-| Cần hiểu | Mục nên đọc |
+| Topic | Sections |
 | --- | --- |
-| CPU/NPU chia việc và sơ đồ SoC | 1–2 |
-| Tile/chunk, packing và bộ nhớ nội bộ | 3–4 |
-| Controller, CSR, DMA, systolic, collector và IRQ | 5–10 |
-| Ví dụ tính toán và flow hai mạng | 11–12 |
-| Stall/fault/reset và cách đọc timing | 13–14 |
-| Source/spec để dẫn trong đồ án | 15 |
+| CPU/NPU work split and SoC diagram | 1–2 |
+| Tiles/chunks, packing, and internal memories | 3–4 |
+| Controller, CSR, DMA, systolic array, collector, and IRQ | 5–10 |
+| Worked numerical examples and two-network flows | 11–12 |
+| Stall/fault/reset behavior and timing interpretation | 13–14 |
+| Sources and specifications for citation | 15 |
 
-## 1. Bài toán và cách chia việc giữa CPU với NPU
+## 1. Problem Formulation and CPU/NPU Partitioning
 
-Core giải bài toán `C[M,N] = A[M,K] × B[K,N]`:
+The core computes `C[M,N] = A[M,K] × B[K,N]`:
 
 ```text
 C[m,n] = sum(A[m,k] * B[k,n], k = 0..K-1)
 ```
 
-A/B là signed INT8, mỗi tích là signed 16 bit, cộng dồn thành raw signed INT32.
-Với K≤4 096, biên trị tuyệt đối tích lũy không vượt 67 108 864, nằm trong INT32.
-Core không cộng bias, không requant, không ReLU và không pooling.
+A and B are signed INT8, each product is signed 16-bit, and products accumulate into raw signed INT32.
+For K≤4,096, the worst-case magnitude does not exceed 67,108,864, fitting comfortably within INT32 without overflow.
+The core does not perform bias addition, requantization, ReLU, or pooling.
 
-| CPU/CVA6 đảm nhiệm | NPU đảm nhiệm |
+| CPU / CVA6 Responsibilities | NPU Responsibilities |
 | --- | --- |
-| Chuẩn bị input, im2col, chuyển layout/packing | Đọc các packed A/B bằng DMA |
-| Ghi địa chỉ, M/N/K và START qua HAL | Chia output tile/K chunk, điều phối stage |
-| Chờ và xử lý IRQ/error/recovery | Tính GEMM qua 64 PE và accumulator |
-| Unpack C, bias, requant, ReLU, pool, argmax | Collect và DMA ghi packed raw INT32 C |
-| Cấp phát/giữ buffer đúng lifetime, đảm bảo uncached/fence | Giữ ownership, backpressure và fault state theo hợp đồng |
+| Prepare inputs, im2col, layout conversion, and packing | Read packed A/B operands via DMA |
+| Program base addresses, M/N/K, and START through HAL | Partition output tiles/K chunks and sequence stages |
+| Wait for and service IRQs, errors, and recovery | Compute GEMM across 64 PEs and accumulators |
+| Unpack C, add bias, requantize, apply ReLU, pool, argmax | Collect and DMA-write packed raw INT32 C tiles |
+| Allocate/retain buffers across full lifetime; enforce uncached/fences | Preserve ownership, backpressure, and fault states per contract |
 
-Lợi ích của ranh giới này là cùng một lõi GEMM dùng được cho FC và convolution
-đã chuyển sang GEMM. Thêm mạng/quantization ở CPU không làm đổi ABI 1.0 hay
-phép toán trong core. Nó chưa hàm ý mọi workload đều có speedup.
+This boundary allows a single GEMM engine to execute both fully connected layers and im2col-lowered
+convolutions. Adding new network topologies or quantization rules on the CPU leaves ABI 1.0 and core
+arithmetic untouched, though it does not imply speedup on every shape.
 
-## 2. Kiến trúc toàn SoC: control, data và interrupt
+## 2. Full-SoC Architecture: Control, Data, and Interrupt Planes
 
 ```mermaid
 flowchart TB
-    subgraph SOC["Cấu hình SoC dùng trong RTL simulation"]
-        CPU["CVA6: firmware RV64 + HAL + CPU operators"]
+    subgraph SOC["SoC configuration used in RTL simulation"]
+        CPU["CVA6: RV64 firmware + HAL + CPU operators"]
         FAB["Cheshire AXI interconnect / MMIO bridge"]
         PLIC["PLIC: source 58 → hart 0 M-mode"]
         CLINT["CLINT: timer/software interrupt"]
@@ -62,12 +62,12 @@ flowchart TB
             CTRL["Controller: tile / chunk / stage / owner"]
             COMP["A/B SRAM → systolic compute → C SRAM"]
             DMA["AXI DMA: data 64 / ID 0"]
-            GASKET["Isolation gasket: giữ / drain / chặn response cũ"]
+            GASKET["Isolation gasket: hold / drain / block stale responses"]
             SUP["Supervisor MMIO 0x03011000"]
         end
         DDR["Queued DDR target + commit/reset/generation guard"]
     end
-    CPU <-->|"CPU load/store và MMIO"| FAB
+    CPU <-->|"CPU load/store and MMIO"| FAB
     FAB -->|"MMIO decode"| CSR
     FAB -->|"Supervisor MMIO"| SUP
     FAB <-->|"PLIC registers"| PLIC
@@ -81,83 +81,83 @@ flowchart TB
     FAB <--> DDR
     CSR -->|"DONE/ERROR IRQ"| PLIC
     PLIC -->|"MEIP"| CPU
-    CLINT -.->|"MTIP/MSIP, không phải NPU DONE"| CPU
+    CLINT -.->|"MTIP/MSIP, not NPU DONE"| CPU
     SUP -.->|"Isolation / recovery"| GASKET
     SUP -.->|"Target reset / qualification"| DDR
     DDR -.->|"Retirement / idle / fence ACK"| SUP
 ```
 
-Nguồn sửa hình: [01_soc_architecture.mmd](diagrams/01_soc_architecture.mmd).
+Diagram source: [01_soc_architecture.mmd](diagrams/01_soc_architecture.mmd).
 
-**Đường điều khiển:** CPU ghi MMIO qua interconnect/bridge tới CSR. CSR kiểm
-job và chốt snapshot; controller phát command cho DMA, compute, collector.
-Command/completion là tín hiệu nội bộ; không phải mỗi stage đều có CPU can thiệp.
+**Control path:** The CPU performs MMIO writes across the interconnect/bridge to CSRs. The CSR block validates
+the job and latches a configuration snapshot; the controller issues internal commands to DMA, compute, and collector engines.
+Command/completion signals remain internal—the CPU does not intervene per stage.
 
-**Đường dữ liệu:** CPU chuẩn bị packed buffers trong DDR; DMA master của NPU
-đọc/ghi qua isolation gasket và fabric. CPU không ghi trực tiếp A/B SRAM nội bộ
-bằng cửa sổ CSR. NPU DMA riêng này khác với DMA hệ thống tùy chọn của Cheshire.
+**Data path:** The CPU prepares packed buffers in DDR; the NPU DMA master
+reads and writes through the isolation gasket and fabric. The CPU never writes internal A/B SRAMs directly
+through a CSR window. This dedicated NPU DMA is distinct from Cheshire's optional system DMA.
 
-**Đường ngắt:** CSR giữ pending DONE/ERROR và tạo `irq_o` theo mask. PLIC source
-58 phát MEIP cho hart 0 M-mode. CLINT phục vụ timer/software interrupt, không
-thay thế đường báo DONE của NPU.
+**Interrupt path:** CSR latches sticky DONE/ERROR bits and asserts `irq_o` according to the enable mask. PLIC source
+58 raises MEIP to hart 0 M-mode. CLINT services timer/software interrupts and does not
+substitute for the NPU DONE interrupt path.
 
-**Đường an toàn:** supervisor ở MMIO riêng điều phối REQUEST/RECOVER/RELEASE.
-ACK được tạo từ trạng thái boundary và DDR retirement/reset, không phải bit
-software được tự ghi để tuyên bố đã an toàn.
+**Safety path:** A dedicated MMIO supervisor coordinates REQUEST/RECOVER/RELEASE.
+Isolation ACK is hardware-derived from boundary state and DDR retirement/reset qualification, never a
+software-writable bit asserting safety by fiat.
 
-| Giao tiếp | Implementation được chọn |
+| Interface | Selected Implementation |
 | --- | --- |
-| CSR NPU | Base `0x03010000`, MMIO data 32 bit, full-word writes |
-| Supervisor | Base `0x03011000`, cửa sổ riêng với core CSR |
-| NPU DMA master | Platform addr 48 bit/data 64 bit/master ID 2 bit, fixed ID = 0 |
+| NPU CSR | Base `0x03010000`, 32-bit MMIO data, full-word writes |
+| Supervisor | Base `0x03011000`, separate window from core CSRs |
+| NPU DMA master | Platform 48-bit addr / 64-bit data / 2-bit master ID, fixed ID = 0 |
 | DDR tensor carve-out | Uncached `[0x80400000,0x80800000)`, 4 MiB |
 | PLIC / CLINT | `0x04000000` / `0x02040000` |
-| Clock/reset | Common 100 MHz; async reset assert, hai edge sync deassert ở wrapper |
+| Clock/reset | Common 100 MHz; asynchronous reset assertion, two-edge synchronous deassertion in wrapper |
 
-Core generic kiểm địa chỉ uint64; wrapper chỉ thu hẹp vật lý xuống 48 bit sau
-các kiểm width/range. Trong fabric cấu hình boot, master prefix biến ID NPU 0
-thành ID 8; không được hiểu ID bus đó là job ID hoặc epoch. Không có adapter CDC
-bất đồng bộ trong profile này.
+The generic core validates full uint64 addresses; the wrapper narrows physical addresses to 48 bits only after
+width and range checks pass. Within the boot-configured fabric, master-prefix routing maps NPU ID 0
+to fabric ID 8; that bus ID must not be confused with a job ID or traffic epoch. There is no asynchronous CDC
+adapter in this profile.
 
-## 3. Chia ma trận thành output tile và K chunk
+## 3. Partitioning Matrices into Output Tiles and K Chunks
 
-Mỗi PE(i,j) chịu một output của tile 8×8. Khi K dài, một output tile được xử lý
-qua nhiều đoạn K có tối đa 64 phần tử:
+Each PE(i,j) computes one element of an 8×8 output tile. When K exceeds 64, an output tile is accumulated
+across multiple K chunks of up to 64 elements each:
 
 ```text
 MT = ceil(M/8)             NT = ceil(N/8)
 T  = MT * NT               Q  = ceil(K/64)
-t  = mt * NT + nt          // mt ngoài, nt trong
+t  = mt * NT + nt          // mt outer, nt inner
 
 rows    = min(8, M - 8*mt)
 cols    = min(8, N - 8*nt)
 valid_k = min(64, K - 64*q)
 ```
 
-Với mỗi `(mt,nt)`, chunk q chạy từ 0 tới Q−1. Sau Q chunk, accumulator chứa
-đủ tổng theo toàn K cho tile hiện tại. Controller mới collect/store rồi chuyển
-đến output tile tiếp theo. R2 mặc định bật `ENABLE_PINGPONG=1`: COMPUTE chunk q
-chạy nền khi READ_A/READ_B q+1 nạp bank còn lại. Đợi compute kết thúc trước
-đổi bank đọc; lỗi/abort khi load phải drain cả compute nền trước retire.
-COLLECT/WRITE_C chưa overlap qua tile. `ENABLE_PINGPONG=0` giữ lịch R1 tuần tự.
+For each `(mt,nt)` tile, chunk index q runs from 0 to Q−1. After Q chunks, the accumulators hold
+the complete sum over K for the current tile. Only then does the controller collect and store C before advancing
+to the next output tile. R2 enables `ENABLE_PINGPONG=1` by default: COMPUTE on chunk q
+runs in the background while READ_A/READ_B for chunk q+1 fill the alternate bank. Bank switching waits until
+compute finishes; a load error or abort drains background compute before retiring.
+COLLECT/WRITE_C do not overlap across tiles. Setting `ENABLE_PINGPONG=0` restores serialized R1 scheduling.
 
-### 3.1. Layout DDR khác với ma trận row-major thông thường
+### 3.1. DDR Layout Differs from Standard Row-Major Matrices
 
-CPU chuẩn bị image theo thứ tự output tile → K chunk → K-local word → lane.
-Một A word chứa tám hàng tại cùng k; một B word chứa tám cột tại cùng k.
-Với u là K-local 0..63 và lane i/j là 0..7:
+The CPU packs operand images ordered by output tile → K chunk → K-local word → lane.
+One 64-bit A word holds eight rows at the same k; one 64-bit B word holds eight columns at the same k.
+For K-local index u in 0..63 and lane i/j in 0..7:
 
 ```text
 addr_A(t,q,u,i) = A_BASE + (t*Q + q)*512 + 8*u + i
 addr_B(t,q,u,j) = B_BASE + (t*Q + q)*512 + 8*u + j
 addr_C(t,i,j)   = C_BASE + t*256 + 4*(8*i + j)
 
-A_byte = A[8*mt+i, 64*q+u]  nếu hợp lệ, ngược lại 0
-B_byte = B[64*q+u, 8*nt+j]  nếu hợp lệ, ngược lại 0
+A_byte = A[8*mt+i, 64*q+u]  if in bounds, else 0
+B_byte = B[64*q+u, 8*nt+j]  if in bounds, else 0
 ```
 
-Byte lane 0 ở bit [7:0]. C là little-endian INT32, row-major theo PE trong tile;
-một word 64 bit chứa hai kết quả 32 bit liền nhau. Allocation của cả job là:
+Byte lane 0 occupies bits `[7:0]`. C is stored as little-endian INT32, row-major across PEs within a tile,
+packing two adjacent 32-bit results per 64-bit word. Total byte allocations for a job are:
 
 ```text
 A_BYTES = T*Q*512
@@ -165,47 +165,47 @@ B_BYTES = T*Q*512
 C_BYTES = T*256
 ```
 
-Packed A lặp qua N tiles; packed B lặp qua M tiles. V0 không tự nhận biết và
-reuse operand qua các output tile, nên buffer/traffic có thể lớn hơn logical
-matrix nhiều lần. Đây là trade-off đơn giản hóa planner và DMA, không phải
-layout đã tối ưu bandwidth.
+Packed A repeats across N tiles and packed B repeats across M tiles. Because V0 does not detect or
+reuse shared operands across output tiles, buffer footprints and bus traffic can exceed the logical
+matrix size severalfold. This is a deliberate planner/DMA simplification trade-off, not a
+bandwidth-optimal layout.
 
-### 3.2. Tail và padding
+### 3.2. Tails and Padding
 
-DMA luôn nạp đủ 512 B cho A và 512 B cho B, kể cả `valid_k=1`. Compute chỉ
-đọc `valid_k` words; row/column valid mask loại lane ngoài M/N. CPU tạo canonical
-zero padding, nhưng correctness còn dựa vào valid masks: dirty padding không
-được đóng góp MAC. Collector vẫn ghi đủ 256 B C, với lane output không hợp lệ
-bằng zero. CPU unpack lấy đúng M×N kết quả, không trả padding cho ứng dụng.
+DMA always loads a full 512 B for A and 512 B for B, even when `valid_k=1`. Compute reads
+only `valid_k` words, and row/column valid masks gate off lanes outside M/N. While the CPU writes canonical
+zero padding, functional correctness is enforced by hardware valid masks so dirty padding bytes never
+contribute to MACs. The collector still writes a full 256 B C tile with invalid output lanes forced
+to zero, and CPU unpacking extracts only the logical M×N elements without exposing padding to the application.
 
-Ví dụ K=65: chunk 0 có 64 K hợp lệ; chunk 1 có 1 K hợp lệ nhưng vẫn chiếm
-512 B A và 512 B B trong DDR. Không được tính thêm 63 K padding trong chunk cuối.
+For K=65, chunk 0 has 64 valid K steps, whereas chunk 1 has 1 valid K step while still occupying
+512 B of A and 512 B of B in DDR. Hardware never executes 63 extra padded K steps in the final chunk.
 
-## 4. Datapath bên trong NPU và vai trò buffer
+## 4. Internal NPU Datapath and Buffer Roles
 
 ```mermaid
 flowchart LR
     DMA_R["DMA read: READ_A / READ_B"]
-    A["A SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
-    B["B SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
-    SA["A row skew: lane i trễ i enabled edge"]
-    SB["B column skew: lane j trễ j enabled edge"]
-    PE["8×8 registered PE mesh: A sang phải, B đi xuống"]
-    ACC["64 accumulator INT32 trong PE: giữ output tại chỗ"]
-    COL["Collector: 32 write × 64 bit"]
-    C["C SRAM: 32 × 64 bit = 256 B"]
+    A["A SRAM R2: 2 banks × 64 × 64-bit = 1,024 B"]
+    B["B SRAM R2: 2 banks × 64 × 64-bit = 1,024 B"]
+    SA["A row skew: lane i delayed by i enabled edges"]
+    SB["B column skew: lane j delayed by j enabled edges"]
+    PE["8×8 registered PE mesh: A moves right, B moves down"]
+    ACC["64 INT32 accumulators in PEs: hold outputs in place"]
+    COL["Collector: 32 writes × 64-bit"]
+    C["C SRAM: 32 × 64-bit = 256 B"]
     DMA_W["DMA write: WRITE_C"]
     CTRL["Controller + compute CE / valid / first-chunk clear"]
-    DMA_R -->|"64 beat cho mỗi buffer"| A
-    DMA_R -->|"64 beat cho mỗi buffer"| B
+    DMA_R -->|"64 beats per buffer"| A
+    DMA_R -->|"64 beats per buffer"| B
     A -->|"Sync read: 8 INT8 / enabled edge"| SA
     B -->|"Sync read: 8 INT8 / enabled edge"| SB
     SA --> PE
     SB --> PE
     PE -->|"MAC: acc += signed A × signed B"| ACC
-    ACC -->|"Sau K chunk cuối"| COL
+    ACC -->|"After final K chunk"| COL
     COL --> C
-    C -->|"32 beat, có SRAM read latency"| DMA_W
+    C -->|"32 beats, with SRAM read latency"| DMA_W
     CTRL -.-> A
     CTRL -.-> B
     CTRL -.-> SA
@@ -214,226 +214,226 @@ flowchart LR
     CTRL -.-> COL
 ```
 
-Nguồn sửa hình: [02_npu_datapath.mmd](diagrams/02_npu_datapath.mmd).
+Diagram source: [02_npu_datapath.mmd](diagrams/02_npu_datapath.mmd).
 
-| Thành phần | Dung lượng/đường truy cập | Lifetime của nội dung |
+| Component | Capacity / Access Path | Content Lifetime |
 | --- | --- | --- |
-| A SRAM | R2: hai bank × 64 word × 64 bit = 1 024 B; DMA/compute dùng bank khác nhau | Hai K chunk cùng tile |
-| B SRAM | R2: hai bank × 64 word × 64 bit = 1 024 B; DMA/compute dùng bank khác nhau | Hai K chunk cùng tile |
-| PE accumulator | 64 × INT32 = 256 B register | Toàn bộ Q chunk của một output tile |
-| C SRAM | 32 word × 64 bit = 256 B; collector ghi, DMA đọc | Sau collect tới khi WRITE_C hoàn tất |
+| A SRAM | R2: two banks × 64 words × 64-bit = 1,024 B; DMA and compute access opposite banks | Two K chunks within the same tile |
+| B SRAM | R2: two banks × 64 words × 64-bit = 1,024 B; DMA and compute access opposite banks | Two K chunks within the same tile |
+| PE accumulators | 64 × INT32 = 256 B registers | All Q chunks of a single output tile |
+| C SRAM | 32 words × 64-bit = 256 B; written by collector, read by DMA | From collect completion until WRITE_C finishes |
 
-A/B/C logical storage R2 tổng 2 304 B; 256 B accumulator là riêng, không phải
-một C SRAM khác. Platform map ba SRAM vào ba RAMB36E2; logical dung lượng dùng
-không bằng toàn bộ capacity vật lý của ba primitive.
+Total R2 A/B/C logical SRAM storage is 2,304 B; the 256 B PE accumulators are dedicated registers, not a
+second C SRAM. The platform maps the three SRAMs onto three RAMB36E2 macros whose physical capacity exceeds
+the logical bytes used.
 
-A/B có hai read port độc lập, mỗi buffer một port, nên compute nhận được tám
-INT8 A và tám INT8 B cùng một enabled edge. Đây không phải một port 64 bit dùng
-chung cho cả hai toán hạng. SRAM đọc synchronous một enabled edge, có rvalid;
-CE thấp giữ response. Storage không bị xóa toàn bộ khi reset: reset loại
-validity/ownership, lần đọc hợp lệ sau mới được dùng dữ liệu.
+A and B have independent read ports—one per buffer—allowing compute to consume eight
+INT8 A elements and eight INT8 B elements on the same enabled edge rather than time-multiplexing a shared 64-bit
+port. SRAM reads are synchronous with one-enabled-edge latency and `rvalid`;
+holding CE low freezes the output response. Storage arrays are not bulk-zeroed on reset: reset invalidates
+ownership/validity so subsequent stages read only freshly loaded data.
 
-Primitive wrapper có byte write masks; đường scratchpad hiện dùng mask `0xff`
-cho full word. DMA C cũng ghi đủ tám byte/beat, không dùng byte strobes để bỏ
-lane M/N padding. R2 cho DMA ghi bank khác bank compute đang đọc; assertion
-kiểm collision và bank ownership. R1 giữ lịch serialized khi ENABLE_PINGPONG=0.
+Although the primitive wrapper supports byte write masks, the scratchpad path currently asserts `0xff`
+for full-word writes. DMA C writes likewise transfer all eight bytes per beat without using byte strobes to suppress
+M/N tail padding. R2 permits DMA writes into the bank opposite active compute reads, with SVA assertions
+checking bank collisions and ownership. Setting `ENABLE_PINGPONG=0` preserves serialized R1 behavior.
 
-## 5. Controller: phát stage, nhận stage và hoàn tất stage
+## 5. Controller: Stage Offer, Acceptance, and Completion
 
-| Kind | Stage | Engine | Bytes trong payload | Khi nào thành công |
+| Kind | Stage | Engine | Payload Bytes | Completion Condition |
 | ---: | --- | --- | ---: | --- |
-| 0 | READ_A | DMA read | 512 | Toàn LOAD_A thành công và quiesced |
-| 1 | READ_B | DMA read | 512 | Toàn LOAD_B thành công và quiesced |
-| 2 | COMPUTE | Compute | 0 | Đọc đủ valid K và drain mesh xong |
-| 3 | COLLECT | Collector | 256 | Word C số 31 đã ghi |
-| 4 | WRITE_C | DMA write | 256 | Tất cả burst ghi, gồm final B hợp lệ, đã hoàn tất |
+| 0 | READ_A | DMA read | 512 | Entire LOAD_A succeeded and quiesced |
+| 1 | READ_B | DMA read | 512 | Entire LOAD_B succeeded and quiesced |
+| 2 | COMPUTE | Compute | 0 | All valid K words read and mesh drained |
+| 3 | COLLECT | Collector | 256 | C word 31 written |
+| 4 | WRITE_C | DMA write | 256 | All write bursts, including valid final B response, completed |
 
-Stage còn có tile, chunk, address, rows, cols, valid_k và các cờ clear/last.
-READ_A/B lấy address `(t*Q+q)*512`; WRITE_C lấy `t*256`.
+Each stage descriptor also carries tile, chunk, address, rows, cols, valid_k, and clear/last flags.
+READ_A/B offsets equal `(t*Q+q)*512`; WRITE_C offsets equal `t*256`.
 
-Controller RTL có các trạng thái **IDLE → OFFER → OWNED**, DRAIN khi DMA lỗi/abort
-phải chờ compute nền kết thúc, và HOLD khi không thể xác nhận quiescence.
-R2 giữ owner cả khi compute nền còn chạy hoặc completion còn pending.
-Đây khác các phase STATUS trong CSR; không ghép hai
-tập state thành một FSM giả khi vẽ báo cáo.
+The RTL controller implements **IDLE → OFFER → OWNED**, plus DRAIN when a DMA error/abort must wait for
+background compute to finish, and HOLD when bus quiescence cannot be proven.
+R2 retains stage ownership while background compute is active or a completion remains pending.
+These controller states are distinct from CSR STATUS phases; do not conflate the two
+state sets into a single synthetic FSM diagram.
 
 ```text
 stage_accept = stage_valid && stage_ready && engine_ready
 
-Mỗi tile:
-    thứ tự nhận mỗi q: READ_A → READ_B → COMPUTE
-    R2: COMPUTE q chạy nền khi nhận READ_A / READ_B q+1 vào bank kia
-    rồi:   COLLECT → WRITE_C
+Per tile:
+    acceptance order per q: READ_A → READ_B → COMPUTE
+    R2: COMPUTE q runs in background while READ_A / READ_B q+1 target the alternate bank
+    then: COLLECT → WRITE_C
 
 S = T * (3*Q + 2)
 ```
 
-OFFER giữ payload cho tới handshake. OWNED giữ quyền stage, đợi completion
-đúng engine. CSR ACTION_INDEX chỉ tăng khi completion thành công,
-quiesced và không abort. Không nhận rồi hoàn tất cùng một edge trong đường
-engine registered đang dùng. Action count chốt từ đầu job; nó không phải số
-burst AXI và không phải số MAC. Controller `index_o` là ordinal của stage foreground,
-có thể tiến khi COMPUTE được phóng chạy nền; không đồng nhất với CSR ACTION_INDEX.
-Nếu completion nền trùng completion foreground, xung `stage_advance_o` cho nền
-được hoãn một cycle qua `bg_pending_q` để mỗi action chỉ được đếm một lần.
+OFFER holds the descriptor payload steady until handshake. OWNED retains stage authority while awaiting completion
+from the matching engine. CSR `ACTION_INDEX` increments only upon successful,
+quiesced, non-aborted completions. Registered engines never accept and complete a stage on the same clock
+edge. Total action count is snapshotted at job start; it equals neither AXI burst count
+nor MAC count. Controller `index_o` tracks the foreground stage ordinal and may advance when COMPUTE
+launches into the background, so it is not identical to CSR `ACTION_INDEX`.
+If background and foreground completions coincide on the same cycle, `stage_advance_o` for the background stage
+defers by one cycle via `bg_pending_q` so every completed action is counted exactly once.
 
-`clear_o` trong descriptor đánh dấu READ_A đầu tile để mô tả ownership của
-việc clear. **RTL thật clear accumulator khi nhận COMPUTE đầu tile**, qua
-`start_i && clear_acc_i`, với `clear_acc_i=(chunk==0)` ở `npu_top`. Các COMPUTE
-chunk sau chỉ flush forwarding-valid/skew, giữ accumulator. Không diễn giải
-cờ descriptor thành một extra SRAM-clear clock hoặc clear sau mỗi chunk.
+Descriptor `clear_o` tags the first READ_A of a tile to document clear ownership. **Actual RTL clears
+accumulators upon accepting the tile's first COMPUTE**, gated by
+`start_i && clear_acc_i` with `clear_acc_i=(chunk==0)` in `npu_top`. Subsequent COMPUTE
+chunks flush only forwarding-valid/skew state while preserving accumulators. Do not misread the
+descriptor flag as an extra SRAM-clear cycle or per-chunk accumulator clear.
 
-## 6. CPU/HAL ghi CSR và bắt đầu job
+## 6. CPU/HAL CSR Programming and Job Launch
 
-Các offset dưới tính từ CSR base `0x03010000`:
+Offsets below are relative to CSR base `0x03010000`:
 
-| Nhóm | Offset / vai trò |
+| Group | Offset / Role |
 | --- | --- |
 | ID, CONTROL, STATUS | `0x00`, `0x04`, `0x08`; CONTROL START=1, SOFT_RESET=2 |
-| IRQ và lỗi | IRQ_ENABLE `0x0c`, IRQ_STATUS `0x10`, ERROR_CODE `0x14`, REJECT_STATUS `0x18` |
+| IRQ and errors | IRQ_ENABLE `0x0c`, IRQ_STATUS `0x10`, ERROR_CODE `0x14`, REJECT_STATUS `0x18` |
 | Version | ABI_VERSION `0x1c` |
 | A/B/C bases | A_LO/HI `0x20/0x24`; B `0x28/0x2c`; C `0x30/0x34` |
 | Shape | M `0x38`, N `0x3c`, K `0x40` |
 | Progress | ACTION_INDEX `0x44`, ACTION_COUNT `0x48`, JOB_COUNT `0x4c` |
-| Capability/limits | `0x50` tới `0x60`; tổng cộng 25 registers |
+| Capabilities/limits | `0x50` through `0x60`; 25 registers total |
 
-Luồng submit:
+Job submission sequence:
 
-1. HAL kiểm dimension/action cap, alignment, mọi span trong carve-out 4 MiB
-   và không overlap. Đây là lớp software; CSR vẫn kiểm độc lập.
-2. Khi IDLE và không isolation, CPU ghi A/B/C low/high và M/N/K. CPU bật IRQ
-   nếu chọn interrupt path. Buffer phải đã được chuẩn bị xong.
-3. `fence iorw,iorw` trước START để bảo đảm ordering. Carve-out phải uncached,
-   không có cached alias; fence không thay thao tác clean/invalidate cache.
-4. Trên edge chấp nhận START hợp lệ, CSR chốt snapshot, count/job ID và vào BUSY;
-   `start_o` là pulse registered. Controller thấy pulse ở edge tiếp theo rồi
-   offer READ_A; engine nhận ở edge sau khi ready. Không khẳng định DMA bắt đầu
-   trên chính edge CPU ghi START.
-5. Ghi config khi BUSY bị từ chối. START khi BUSY đặt sticky rejection, không
-   ghi đè snapshot hoặc phát job thứ hai. STATUS read dùng trạng thái pre-edge;
-   đọc cùng edge completion có thể vẫn thấy BUSY.
+1. The HAL checks dimensions, action cap, alignment, containment within the 4 MiB carve-out,
+   and buffer non-overlap. This is software defense-in-depth; CSR hardware validates independently.
+2. While IDLE and not isolated, the CPU writes A/B/C low/high words and M/N/K, enabling IRQs
+   when using interrupt mode. Operand buffers must already be populated in memory.
+3. Execute `fence iorw,iorw` prior to START to enforce MMIO/memory ordering. The carve-out must be uncached
+   with no cached alias; a fence does not clean or invalidate caches.
+4. On the clock edge accepting a valid START, CSR latches the snapshot, action count, and job ID and enters BUSY,
+   asserting registered pulse `start_o`. The controller observes `start_o` on the next edge and
+   offers READ_A, which DMA accepts once ready. Do not claim DMA transfers begin on the exact
+   clock edge of the CPU START write.
+5. Configuration writes while BUSY are rejected. Writing START while BUSY sets sticky `REJECT_STATUS` without
+   overwriting the active snapshot or launching a second job. STATUS reads reflect pre-edge state, so reading
+   on the completion edge itself may still return BUSY.
 
-Validation giữ thứ tự lỗi: dimension/cap → A alignment/overflow → B → C →
-overlap → width/RAM allowlist. Vì vậy cùng một request có nhiều lỗi vẫn phải
-ra đúng mã ưu tiên. Số học nội bộ CSR đã thu hẹp nhưng vẫn kiểm raw dimensions
-đủ 32 bit và địa chỉ uint64/carry 65 bit.
+Validation enforces strict error precedence: dimensions/cap → A alignment/overflow → B → C →
+overlap → address width/RAM allowlist. Multi-error requests therefore deterministically report
+the highest-priority error code. Narrowed internal CSR arithmetic still checks full 32-bit raw dimensions
+and 64-bit addresses with 65-bit carry.
 
-## 7. DMA: burst, handshake và dữ liệu được phép dùng
+## 7. DMA: Bursts, Handshakes, and Consumable Data
 
-Một beat = 8 B. Mỗi burst được tách theo:
+Each beat transfers 8 B. Bursts are segmented according to:
 
 ```text
 beats = min(bytes_left/8, 16, (4096 - (address mod 4096))/8)
 AXLEN = beats - 1, AXSIZE = 3, AXBURST = INCR
 ```
 
-16 beat là giới hạn của project V0, không phải khẳng định AXI chỉ hỗ trợ 16.
-Ví dụ 512 B bắt đầu tại page offset `0xff8`: burst đầu một beat tới cuối trang,
-sau đó lần lượt 16, 16, 16, 15 beat. Tổng vẫn 64 beat nhưng có năm burst;
-base page-aligned thì LOAD 512 B dùng bốn burst 16 beat.
+The 16-beat cap is a V0 design choice, not an AXI4 protocol limit.
+For example, a 512 B transfer starting at page offset `0xff8` issues a 1-beat burst to the 4 KiB boundary,
+followed by bursts of 16, 16, 16, and 15 beats—still 64 beats total, split across five bursts;
+a page-aligned 512 B LOAD uses four 16-beat bursts.
 
-**Read:** DMA đưa ARVALID/payload; giữ ổn định tới ARREADY. Sau AR handshake,
-nhận R, kiểm RRESP, RID và RLAST đúng vị trí. Beat tốt có thể được ghi vào SRAM
-ngay khi nhận. Nếu stage lỗi, SRAM có thể đã chứa prefix nhưng controller không
-được phát COMPUTE dùng prefix đó; chỉ completion toàn READ_A/B thành công mới
-cấp validity cho stage tiếp theo. Không mô tả physical SRAM load là atomic write.
+**Read:** DMA asserts ARVALID/payload and holds them stable until ARREADY. Following the AR handshake,
+it receives R beats while checking RRESP, RID, and exact RLAST placement. Valid beats may write into SRAM
+as they arrive. If the stage subsequently faults, SRAM may contain a partial prefix, but the controller never
+launches COMPUTE on that prefix; only full, error-free READ_A/B completion grants data
+validity to the next stage. Do not describe physical SRAM loading as an atomic all-or-nothing write.
 
-**Write:** DMA đọc C SRAM synchronous, chốt WDATA/WLAST rồi giữ khi WREADY thấp.
-AW và W tiến độc lập: nhận W trước AW hoặc AW trước W đều phải hợp lệ. SRAM read
-response và thanh ghi giữ WDATA tạo khoảng trống giữa W beats trong RTL hiện tại;
-không mặc định mỗi clock đều phát một beat.
+**Write:** DMA performs synchronous C SRAM reads, latches WDATA/WLAST, and holds them steady whenever WREADY is low.
+AW and W advance independently so slaves accepting W-before-AW or AW-before-W both succeed. Synchronous SRAM read
+latency and WDATA holding registers introduce inter-beat bubbles in the current RTL; do not assume back-to-back
+single-cycle W beats on every clock.
 
-**Gasket:** boundary buffer toàn write burst trước khi expose ra fabric. Nó vẫn
-nhận AW/W độc lập; sau khi đủ address + W words, phát AW/W xuống fabric mà không
-buộc WVALID phải chờ AWREADY. B bình thường trả về core còn phải đợi
-`commit_idle_i` của endpoint; B sai ID báo fault sớm. Do có gasket, trace trên
-AXI master phía fabric có thể khác timing trace ngay ở DMA core.
+**Gasket:** The isolation boundary buffers an entire write burst before exposing it to the fabric. It accepts
+independent AW/W from the core, then forwards AW/W to the fabric once the address and all W beats are buffered, without
+forcing WVALID to wait on AWREADY. Normal B responses back to the core additionally wait on endpoint
+`commit_idle_i`, whereas mismatched BID faults immediately. Because of gasket store-and-forward buffering, fabric-side
+AXI master traces differ in cycle timing from core-side DMA traces.
 
-**Completion:** WRITE_C chưa xong chỉ vì AW hoặc WLAST đã handshake. DMA còn
-chờ B hợp lệ của mọi burst. Controller chỉ job_done sau WRITE_C cuối thành công.
-Queued target trong SoC simulation phát B sau actual array retirement; board
-DDR phải cung cấp commit/idle/fence contract thật, không chỉ tín hiệu enqueue.
+**Completion:** WRITE_C is not complete merely because AW or WLAST handshaked; DMA waits for
+valid B responses across all bursts, and the controller raises `job_done` only after the final WRITE_C finishes.
+In SoC simulation, the queued DDR target asserts B after physical array retirement; a physical board
+DDR controller must supply an equivalent commit/idle/fence guarantee rather than mere queue acceptance.
 
-## 8. Systolic compute: vì sao A/B phải skew
+## 8. Systolic Compute: Why A and B Require Lane Skew
 
-PE(i,j) giữ accumulator của `C[8*mt+i,8*nt+j]`. A đi sang phải qua từng PE;
-B đi xuống. Từng hop registered tốn một enabled edge. Nếu bơm mọi lane cùng
-lúc mà không skew, A/B của cùng K có thể đến PE ở các edge khác nhau.
+PE(i,j) holds the accumulator for `C[8*mt+i,8*nt+j]`. A steps right across PEs while
+B steps down, spending one enabled edge per registered hop. Injecting all lanes simultaneously
+without skew would cause A and B elements from different K indices to collide inside PEs.
 
-Vì vậy A lane i bị trễ i edge trước khi vào hàng i; B lane j bị trễ j edge
-trước khi vào cột j. A đi thêm j hop, B đi thêm i hop, nên cả hai token cùng K
-gặp nhau ở cùng PE vào cùng enabled edge:
+Delaying A row i by i enabled edges prior to row entry and B column j by j enabled edges
+prior to column entry—combined with j horizontal hops for A and i vertical hops for B—aligns matching K
+tokens at PE(i,j) on the exact same enabled edge:
 
 ```text
-thời điểm gặp nhau tương đối = k_local + i + j
+relative arrival edge = k_local + i + j
 acc[i,j] += sign_extend_32(signed8(A) * signed8(B))
 ```
 
-Đây là **output-stationary**: partial sum đứng yên trong PE. A/B di chuyển,
-accumulator không chạy qua array. Valid đi cùng dữ liệu; MAC chỉ khi cả A-valid
-và B-valid. Tối đa 64 PE có thể MAC đồng thời khi mesh đầy và đủ valid lanes,
-nhưng tail, fill/drain và DMA làm giảm utilization thực tế.
+This is **output-stationary**: partial sums remain resident inside each PE while A and B flow across
+the mesh, and accumulators never shift through the array. Valid bits travel alongside operands so MACs occur only when both A-valid
+and B-valid are asserted. Up to 64 PEs compute concurrently once the mesh is full on a full tile,
+whereas M/N tails, mesh fill/drain, and DMA transfers reduce effective utilization.
 
-### 8.1. Các edge trong `npu_compute.sv`
+### 8.1. Edge-by-Edge Schedule in `npu_compute.sv`
 
-Gọi E0 là edge COMPUTE được nhận, giả sử sau đó CE luôn bằng 1:
+Let E0 denote the clock edge on which COMPUTE is accepted, assuming `CE=1` thereafter:
 
-| Edge | Diễn biến |
+| Edge | Activity |
 | --- | --- |
-| E0 | Latch rows/cols/valid_k; flush forwarding/skew valid; clear accumulator nếu chunk 0 |
-| E1 | SRAM nhận read word 0; response xuất hiện sau edge; chưa MAC token 0 |
-| E2 | PE(0,0) MAC token K-local 0; skew bắt đầu truyền các lane sau |
-| E3 | PE(0,0) nhận token 1 nếu có; PE(0,1)/PE(1,0) nhận token 0 nếu lane hợp lệ |
-| E(k_local+i+j+2) | PE(i,j) MAC token K-local tương ứng |
-| E(valid_k+15) | Kết thúc budget full 8×8 mesh; done được giữ để controller nhận |
+| E0 | Latch rows/cols/valid_k; flush forwarding/skew valid bits; clear accumulators if chunk 0 |
+| E1 | SRAM accepts read for word 0; synchronous read data emerges after the edge; no token-0 MAC yet |
+| E2 | PE(0,0) MACs K-local token 0; skew registers begin shifting subsequent lanes |
+| E3 | PE(0,0) receives token 1 (if valid); PE(0,1) and PE(1,0) receive token 0 (if lanes in bounds) |
+| E(k_local+i+j+2) | PE(i,j) MACs the corresponding K-local token |
+| E(valid_k+15) | Full 8×8 mesh budget finishes; `done` holds until consumed by the controller |
 
-Compute active sau acceptance có `valid_k+15` enabled edge: một SRAM-prime edge,
-`valid_k` lượt token và 14 edge drain. 14 là `(8−1)+(8−1)`. Với full tile,
-PE(7,7) làm MAC cuối ở edge cuối; với M/N tail, phép tính hữu ích cuối có thể
-sớm hơn nhưng RTL vẫn giữ full-mesh drain. PRIME/WAVE là cách giải thích lịch,
-không phải tên enum được thêm vào RTL; implementation dùng active/counters.
+Active compute after acceptance spans `valid_k+15` enabled edges: one SRAM-prime edge,
+`valid_k` token injection edges, and 14 drain edges (`(8−1)+(8−1)`). On a full 8×8 tile,
+PE(7,7) performs the final MAC on the final edge; on M/N tail tiles, the last useful MAC finishes earlier,
+but RTL retains the fixed full-mesh drain budget. PRIME/WAVE labels are explanatory aids
+rather than RTL enum names—the implementation uses active flags and counters.
 
-`done_o` chưa đồng nghĩa collector đã chạy hoặc job DONE. Controller còn phải
-consume completion, phát COLLECT rồi WRITE_C. Không cộng edge table này thành
-latency CPU/SoC mà bỏ qua dispatch, ready/done, SRAM C và AXI latency.
+Assertion of `done_o` does not mean the collector has run or the job is DONE; the controller must still
+consume completion, run COLLECT, and complete WRITE_C. Do not sum this compute edge table alone as
+end-to-end CPU/SoC latency without accounting for stage dispatch, handshakes, C SRAM reads, and AXI latency.
 
-### 8.2. Khi CE thấp
+### 8.2. When CE Is Low
 
-Trong active compute, CE thấp giữ issued/tick counters, SRAM read/response,
-lane-skew, PE forwarding/valid và accumulator. Chỉ freeze PE mà để feeder/RAM
-tiến sẽ làm mất hoặc lặp token. Khi CE trở lại 1, tiếp tục đúng token cũ.
-CE này không freeze toàn CSR/controller/DMA. Platform wrapper hiện buộc
-`compute_ce_i=1` và `stage_ready_i=1`; các port hold là giao diện core/test,
-không phải CSR clock-gate mới cho firmware.
+During active compute, deasserting CE freezes issued/tick counters, SRAM read/response registers,
+lane-skew shift registers, PE forwarding/valid registers, and accumulators in lockstep. Freezing PEs while letting the feeder or SRAM
+advance would drop or duplicate operand tokens. Restoring `CE=1` resumes cleanly from the exact held token.
+Compute CE does not freeze CSR, controller, or DMA logic. The platform wrapper ties
+`compute_ce_i=1` and `stage_ready_i=1`; these hold ports serve core-level verification and are not
+software-exposed CSR clock gates.
 
-## 9. Collector, packed C và IRQ hoàn tất
+## 9. Collector, Packed C, and Completion IRQs
 
-Collector chỉ chạy sau COMPUTE của chunk cuối. Nó đọc vector 64 accumulator
-và ghi 32 word vào C SRAM, một word/edge; `words=31` là lần ghi cuối. Word w
-chứa lane `2*w` ở 32 bit thấp và lane `2*w+1` ở 32 bit cao; lane tuyến tính
-`i*8+j`. Lane ngoài rows/cols giữ accumulator zero từ clear và valid masks.
+The collector runs only after the final chunk's COMPUTE finishes. It reads the 64-element accumulator vector
+and writes 32 words into C SRAM at one word per enabled edge, finishing at `words=31`. Word w
+packs linear lane `2*w` into the lower 32 bits and lane `2*w+1` into the upper 32 bits, where linear lane index is
+`i*8+j`. Out-of-bounds M/N lanes remain zero from initial clear and valid masking.
 
-Sau COLLECT completion, DMA đọc C và ghi đủ 256 B/tile. CPU không được đọc
-kết quả job như một inference hợp lệ khi mới collect xong hoặc mới ghi được
-một tile. Chỉ terminal DONE thành công cho phép dùng output đầy đủ.
+Once COLLECT completes, DMA reads C SRAM and writes all 256 B per tile to DDR. Software must not read
+job outputs as a valid inference merely because COLLECT finished or an early tile was written;
+only terminal DONE guarantees complete, valid output in memory.
 
 ```text
 irq_o = OR(IRQ_ENABLE & IRQ_STATUS)
 IRQ_STATUS.DONE = bit 0; IRQ_STATUS.ERROR = bit 1
 ```
 
-IRQ_STATUS sticky, W1C; một event mới cùng edge W1C thắng clear. Trong firmware:
-MEIP → `mtvec` → kiểm `mcause` → PLIC claim 58 → HAL đọc STATUS/ERROR trước ACK,
-fence và W1C các bit đã quan sát → PLIC complete 58 → `mret`.
-PLIC không tự clear pending bên trong NPU. Nếu FAULT_HOLD vẫn BUSY, HAL không
-nhả buffers; firmware có thể mask IRQ để tránh lặp trap trong khi recovery.
+`IRQ_STATUS` is sticky W1C, with set-dominance if a new event coincides with a W1C write. Firmware interrupt flow:
+MEIP → `mtvec` → verify `mcause` → PLIC claim source 58 → HAL reads STATUS/ERROR prior to ACK,
+executes fence and W1C on observed bits → PLIC complete source 58 → `mret`.
+PLIC claim/complete does not clear NPU `IRQ_STATUS` automatically. If FAULT_HOLD keeps BUSY asserted, the HAL retains
+buffer ownership, and firmware may mask NPU IRQs to prevent re-entering the trap during recovery.
 
-Các địa chỉ PLIC của profile đang dùng: priority 58=`0x040000e8`, enable word
-chứa source 58=`0x04002004` bit 26, threshold=`0x04200000`, claim/complete=
-`0x04200004`. Chúng là map của profile pin này, không phải mọi RISC-V platform.
-Vòng WFI trong firmware có xử lý cửa sổ enable/global mask để không mất wake-up.
+Pinned profile PLIC addresses: source 58 priority=`0x040000e8`, enable word containing
+source 58=`0x04002004` bit 26, threshold=`0x04200000`, claim/complete=`0x04200004`.
+These offsets belong specifically to this pinned Cheshire profile, not generic RISC-V platforms.
+The firmware WFI loop guards the interrupt-enable/global-mask window to prevent lost wake-ups.
 
-## 10. Flow end-to-end của một job
+## 10. End-to-End Job Sequence
 
 ```mermaid
 sequenceDiagram
@@ -445,52 +445,52 @@ sequenceDiagram
     participant BUF as A/B two-bank SRAM + C
     participant PE as Compute / collector
     participant PLIC as PLIC
-    CPU->>MEM: Pack A/B vào uncached DMA window
+    CPU->>MEM: Pack A/B into uncached DMA window
     CPU->>CSR: A/B/C, M/N/K, IRQ mask; fence; START
-    CSR->>CTL: Validate + snapshot hợp lệ
-    loop Mỗi output tile
-        CTL->>DMA: READ_A / READ_B chunk 0 vào bank 0
-        DMA->>MEM: AR; nhận R / RLAST / RRESP
-        DMA->>BUF: Nạp đủ operand chunk
-        loop Mỗi K chunk q
+    CSR->>CTL: Validate + valid snapshot
+    loop Each output tile
+        CTL->>DMA: READ_A / READ_B chunk 0 into bank 0
+        DMA->>MEM: AR; receive R / RLAST / RRESP
+        DMA->>BUF: Load full operand chunk
+        loop Each K chunk q
             CTL->>PE: COMPUTE q, bank q mod 2, valid_k
             par Compute chunk q
                 PE->>BUF: Sync read bank q mod 2
                 BUF-->>PE: A/B vectors, lane skew, registered hops
-                PE-->>CTL: Compute done sau full-mesh drain
-            and Prefetch nếu q+1 còn trong tile
-                CTL->>DMA: READ_A / READ_B q+1 vào bank còn lại
+                PE-->>CTL: Compute done after full-mesh drain
+            and Prefetch if q+1 remains in tile
+                CTL->>DMA: READ_A / READ_B q+1 into alternate bank
                 DMA->>MEM: AR; R / RLAST / RRESP
-                DMA->>BUF: Ghi bank khác compute, kiểm lỗi
+                DMA->>BUF: Write bank opposite compute, check errors
                 DMA-->>CTL: Load done + quiesced
             end
-            Note over CTL,PE: Chỉ đổi bank đọc sau compute done; abort/lỗi phải drain compute nền
+            Note over CTL,PE: Switch read bank only after compute done; abort/error must drain background compute
         end
-        CTL->>PE: COLLECT sau chunk cuối
+        CTL->>PE: COLLECT after final chunk
         PE->>BUF: 32 packed C writes
         CTL->>DMA: WRITE_C 256 B
-        DMA->>MEM: AW/W độc lập; đợi B hợp lệ
-        Note over DMA,MEM: Completion target model có commit fence; DDR MIG vật lý còn OPEN
+        DMA->>MEM: Independent AW/W; wait for valid B
+        Note over DMA,MEM: Target model completion includes commit fence; physical DDR MIG remains OPEN
     end
-    CTL->>CSR: job_done sau WRITE_C cuối
-    CSR->>PLIC: DONE sticky, IRQ nếu enable
+    CTL->>CSR: job_done after final WRITE_C
+    CSR->>PLIC: Sticky DONE, IRQ if enabled
     PLIC-->>CPU: MEIP / trap
     CPU->>PLIC: Claim 58
-    CPU->>CSR: Đọc status/error, fence, W1C
+    CPU->>CSR: Read status/error, fence, W1C
     CPU->>PLIC: Complete 58
     CPU->>MEM: Fence, unpack C, CPU post-processing
 ```
 
-Nguồn sửa hình: [03_job_sequence.mmd](diagrams/03_job_sequence.mmd).
+Diagram source: [03_job_sequence.mmd](diagrams/03_job_sequence.mmd).
 
-CPU chỉ submit một job và nhận một terminal completion/IRQ, không nhận IRQ cho
-mỗi READ_A/B/COMPUTE. DMA nhiều burst hoặc controller nhiều stage vẫn là một job.
-Trong network nhiều layer, CPU lấy raw C, làm post-processing rồi submit GEMM
-mới cho layer sau. Stage completion và job completion phải ghi riêng trong báo cáo.
+The CPU submits a single job and receives a single terminal completion/IRQ—never per-stage IRQs for
+READ_A, READ_B, or COMPUTE. Multi-burst DMA transfers and multi-stage controller schedules remain encapsulated within one job.
+In multi-layer networks, the CPU unpacks raw INT32 C, runs post-processing operators, and submits the next layer's
+GEMM job. Keep stage completion and job completion clearly separated in technical descriptions.
 
-## 11. Ví dụ minh họa từ số học tới traffic
+## 11. Worked Examples: From Arithmetic to Bus Traffic
 
-### 11.1. GEMM nhỏ 2×3×5
+### 11.1. Small 2×3×5 GEMM
 
 ```text
 A = [ 1 -2  3  0  4 ]       B = [ 1  0  2 ]
@@ -503,168 +503,167 @@ C = [ 3  3  8 ]
     [ 3 -3 -6 ]
 ```
 
-T=1, Q=1, rows=2, cols=3, valid_k=5, S=5. Chỉ sáu PE có output hữu ích.
-A word 0 có byte `[1,-1,0,0,0,0,0,0]`, biểu diễn
-`0x000000000000ff01`; B word 0 có `[1,0,2,0,0,0,0,0]`, biểu diễn
-`0x0000000000020001`. PE(0,0) cộng `1*1 + (-2)*0 + 3*2 + 0*1 + 4*(-1) = 3`.
+Here T=1, Q=1, rows=2, cols=3, valid_k=5, S=5, and six PEs produce active outputs.
+A word 0 packs bytes `[1,-1,0,0,0,0,0,0]` as `0x000000000000ff01`;
+B word 0 packs `[1,0,2,0,0,0,0,0]` as `0x0000000000020001`.
+PE(0,0) accumulates `1*1 + (-2)*0 + 3*2 + 0*1 + 4*(-1) = 3`.
 
-DMA vẫn đọc 512 B A + 512 B B, compute chỉ đọc năm words mỗi SRAM, rồi ghi
-256 B packed C. C word 0=`0x0000000300000003`; word 1=`0x0000000000000008`;
-word 4=`0xfffffffd00000003` chứa C[1,0]=3 và C[1,1]=−3.
-CPU unpack chỉ lấy sáu INT32, tức 24 B logical output, không trả toàn 256 B padding.
+DMA still reads 512 B of A and 512 B of B, compute reads only five words per SRAM, and DMA writes
+256 B of packed C: word 0=`0x0000000300000003`, word 1=`0x0000000000000008`, and
+word 4=`0xfffffffd00000003` holding C[1,0]=3 and C[1,1]=−3.
+CPU unpacking extracts only the six logical INT32 outputs (24 B), discarding the remaining padding.
 
-### 11.2. Tail case 17×19×65
+### 11.2. Tail Case 17×19×65
 
-MT=3, NT=3, T=9; Q=2; K tail=1, M tail=1, N tail=3. Mỗi tile có tám stage:
-`RA0 → RB0 → COMP0 → RA1 → RB1 → COMP1 → COLLECT → WRITE_C`, tổng S=72.
+MT=3, NT=3, T=9; Q=2; K tail=1, M tail=1, N tail=3. Each tile executes eight stages:
+`RA0 → RB0 → COMP0 → RA1 → RB1 → COMP1 → COLLECT → WRITE_C`, totaling S=72.
 
-| Đại lượng | Tính theo layout | Kết quả |
+| Quantity | Formula | Result |
 | --- | --- | ---: |
-| A packed | 9×2×512 | 9 216 B |
-| B packed | 9×2×512 | 9 216 B |
-| C packed | 9×256 | 2 304 B |
-| Stage DMA / compute / collect | 45 / 18 / 9 | Tổng 72 stage |
+| Packed A | 9×2×512 | 9,216 B |
+| Packed B | 9×2×512 | 9,216 B |
+| Packed C | 9×256 | 2,304 B |
+| DMA / compute / collect stages | 45 / 18 / 9 | 72 stages total |
 
-Đếm đúng theo kind: READ_A=18, READ_B=18, COMPUTE=18, COLLECT=9,
-WRITE_C=9; tổng 72. DMA gồm 36 read + 9 write = 45 stage; không được cộng
-9 write lần nữa. Nếu A/B/C base page-aligned: 144 read burst + 18 write burst
-=162 burst, khác số stage/action. Đây là phép tính layout, không phải test mới.
+Breakdown by stage kind: READ_A=18, READ_B=18, COMPUTE=18, COLLECT=9,
+WRITE_C=9 (total 72). DMA accounts for 36 reads + 9 writes = 45 stages—do not double-count
+the 9 writes. With page-aligned A/B/C bases, bus traffic comprises 144 read bursts + 18 write bursts
+= 162 AXI bursts, distinct from the 72 controller actions. This is an analytical layout calculation, not a new test run.
 
-### 11.3. Các GEMM trong hai mạng đã chọn
+### 11.3. GEMM Layers in the Two Selected Networks
 
-| Layer | M×N×K | T | Q | K cuối | Action |
+| Layer | M×N×K | T | Q | Final K | Actions |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MLP FC1 | 1×100×784 | 13 | 13 | 16 | 533 |
 | MLP FC2 | 1×10×100 | 2 | 2 | 36 | 16 |
 | CNN Conv | 676×8×9 | 85 | 1 | 9 | 425 |
-| CNN FC | 1×10×1 352 | 2 | 22 | 8 | 136 |
+| CNN FC | 1×10×1,352 | 2 | 22 | 8 | 136 |
 
-Với CNN FC, T×Q=44: READ_A=44, READ_B=44, COMPUTE=44, COLLECT=2,
-WRITE_C=2, tổng 136. Tổng số READ là 88; T×Q đếm riêng mỗi loại READ_A hoặc
-READ_B. Tổng A/B mỗi buffer là 22 528 B và C là 512 B.
+For CNN FC, T×Q=44: READ_A=44, READ_B=44, COMPUTE=44, COLLECT=2,
+WRITE_C=2, totaling 136 actions. Combined READ stages equal 88 because T×Q counts READ_A and
+READ_B separately. Buffer sizes are 22,528 B each for A and B, and 512 B for C.
 
-## 12. Flow MLP/CNN và ranh giới quantization
+## 12. MLP/CNN Execution Flows and Quantization Boundaries
 
-**MLP:** input 784 INT8 → pack A, dùng prepacked weights B → GEMM 1×100×784
-→ unpack 100 INT32 → bias → half-away requant/clamp INT8 → ReLU → pack A mới
-→ GEMM 1×10×100 → unpack 10 INT32 → bias → logits INT32 → argmax.
+**MLP:** 784 INT8 inputs → pack A, pair with prepacked weights B → GEMM 1×100×784
+→ unpack 100 INT32 → add bias → half-away requantize/clamp INT8 → ReLU → pack next A
+→ GEMM 1×10×100 → unpack 10 INT32 → add bias → INT32 logits → argmax.
 
-**CNN:** input 28×28×1 NHWC → CPU im2col 676×9 → GEMM 676×8×9 → raw Conv
-26×26×8 → bias/requant/ReLU → max pool 2×2 stride 2 → 13×13×8 → flatten NHWC
-1 352 INT8 → GEMM 1×10×1 352 → bias → logits INT32 → argmax.
+**CNN:** 28×28×1 NHWC input → CPU im2col 676×9 → GEMM 676×8×9 → raw Conv
+26×26×8 → bias/requantize/ReLU → 2×2 stride-2 max pool → 13×13×8 → NHWC flatten
+1,352 INT8 → GEMM 1×10×1,352 → add bias → INT32 logits → argmax.
 
-im2col hàng theo `(oh,ow)` row-major; K theo `(kh,kw,cin)` với cin nhanh nhất.
-Weights Conv logical `[Cout][kh][kw][Cin]` đổi thành B[K,N]. FC flatten phải
-giữ NHWC cùng thứ tự weights. Thay nhầm layout có thể tạo số hợp lệ kiểu INT8
-nhưng sai inference, nên các tensor này có checkpoint riêng.
+`im2col` orders rows by `(oh,ow)` row-major and K columns by `(kh,kw,cin)` with `cin` varying fastest.
+Logical Conv weights `[Cout][kh][kw][Cin]` map to `B[K,N]`. FC flattening preserves
+NHWC order matching the trained FC weights. Because layout mismatches still produce numerically legal INT8 tensors
+while corrupting inference semantics, dedicated intermediate tensor checkpoints guard every stage.
 
-Trong firmware hiện hành, weights B được prepack vào artifacts/load image;
-CPU tự pack dynamic A và unpack C. Pool → flatten có thể dùng cùng vùng bytes
-vì flatten chỉ đổi view; hai checkpoint logic không có nghĩa là hai lần MAC.
-Input artifact INT8 đi trực tiếp vào inference. Adapter ảnh `pixel >> 1` là bước
-riêng; không được quantize input INT8 lại một lần nữa.
+In active firmware, weight matrices B are prepacked in the load image/artifacts while the
+CPU dynamically packs activations A and unpacks C. Pooling into flatten can alias the same byte buffer
+since flattening is a pure view reshape; having two logical verification checkpoints does not imply redundant MACs.
+Quantized INT8 input artifacts feed directly into inference; the raw pixel `pixel >> 1` adapter is a separate preprocessing
+step and must never be applied a second time to already-quantized INT8 inputs.
 
-## 13. Stall, lỗi, reset và isolation recovery
+## 13. Stalls, Faults, Reset, and Isolation Recovery
 
 ```mermaid
 flowchart TB
     FAULT["Protocol fault / external target watchdog"]
-    HOLD["FAULT_HOLD: giữ owner và buffer lifetime; không DONE"]
-    REQ["Isolation REQUEST: chặn admission mới, giữ frame đã expose"]
-    DRAIN{"Target và boundary có thể drain sạch?"}
-    RESET["Reset target/response domain; retire generation; chặn old commits/replays"]
-    CLEAN["Queue/gasket sạch + commit fence ACK + không commit"]
-    QUAL["Qualification qua các sample clock liên tiếp"]
+    HOLD["FAULT_HOLD: retain owner and buffer lifetime; no DONE"]
+    REQ["Isolation REQUEST: block new admissions, hold exposed frames"]
+    DRAIN{"Can target and boundary drain cleanly?"}
+    RESET["Reset target/response domain; retire generation; block old commits/replays"]
+    CLEAN["Clean queue/gasket + commit fence ACK + no pending commit"]
+    QUAL["Qualification across consecutive sample clocks"]
     ACK["Hardware ISOLATED_ACK"]
-    REC["HAL gửi RECOVER; core recovery ACK khi còn isolated"]
-    REL["HAL thấy RECOVER_ACK rồi gửi RELEASE"]
-    IDLE["IDLE: cấp lại ownership cho job mới"]
-    WAIT["Chờ / báo recovery chưa đạt; timeout không tạo ACK"]
+    REC["HAL sends RECOVER; core recovery ACK while isolated"]
+    REL["HAL observes RECOVER_ACK then sends RELEASE"]
+    IDLE["IDLE: restore ownership for new jobs"]
+    WAIT["Wait / report recovery not met; timeout does not produce ACK"]
     FAULT --> HOLD --> REQ --> DRAIN
-    DRAIN -->|"Có"| CLEAN
-    DRAIN -->|"Treo hoặc drain không tin cậy"| RESET
+    DRAIN -->|"Yes"| CLEAN
+    DRAIN -->|"Hung or untrusted drain"| RESET
     RESET --> CLEAN
     CLEAN --> QUAL --> ACK --> REC --> REL --> IDLE
-    QUAL -->|"Điều kiện chưa đủ"| WAIT
+    QUAL -->|"Conditions not met"| WAIT
     WAIT --> CLEAN
 ```
 
-Nguồn sửa hình: [04_fault_recovery.mmd](diagrams/04_fault_recovery.mmd).
-Đây là workflow phối hợp nhiều module, không phải enum của một FSM RTL duy nhất.
+Diagram source: [04_fault_recovery.mmd](diagrams/04_fault_recovery.mmd).
+This diagram represents a cross-module coordination workflow rather than the state enum of a single RTL FSM.
 
-| Tình huống | Hành vi cần giữ |
+| Scenario | Required Behavior |
 | --- | --- |
-| Stage VALID nhưng chưa READY | Giữ payload, không phát engine mới trước acceptance |
-| AR/AW/W bị stall | Giữ VALID/payload đến handshake; WDATA/WLAST không được thay theo counter đang tiến |
-| CE thấp khi compute active | Giữ cả RAM response/counters/skew/PE/acc, rồi tiếp tục token cũ |
-| RRESP SLVERR/DECERR, frame đúng | Drain burst đã giao; không phát burst kế tiếp; không COMPUTE dùng buffer lỗi; error đọc code 5 |
-| BRESP lỗi, frame đúng | Error ghi code 6; C có thể đã ghi một phần; không DONE/tile kế tiếp |
-| Early/missing RLAST, wrong ID, response không đúng frame | Protocol fault; không tin đã drain; FAULT_HOLD giữ owner |
-| Soft reset có stage/frame đang offer/owned | Không rút VALID tùy ý; hoàn tất/drain phần đã nhận, không chạy stage/burst mới rồi mới ACK reset |
-| Poll timeout | Trả timeout nhưng giữ buffer ownership; không coi như transaction đã dừng |
-| W1C/START/soft reset trong FAULT_HOLD | Không tự bỏ owner/re-arm; cần qualified isolation/recovery |
+| Stage VALID while not READY | Hold payload steady; never launch downstream engine before handshake |
+| AR/AW/W stalled | Hold VALID/payload until handshake; WDATA/WLAST must not advance with free-running counters |
+| CE low during active compute | Freeze RAM response, counters, skew, PEs, and accumulators together, resuming cleanly at the held token |
+| Properly framed RRESP SLVERR/DECERR | Drain issued burst, suppress subsequent bursts, block COMPUTE on faulted buffer, report read error code 5 |
+| Properly framed BRESP error | Report write error code 6; C may be partially written; suppress DONE and subsequent tiles |
+| Early/missing RLAST, wrong ID, unframed response | Protocol fault; distrust drain completion; hold FAULT_HOLD and buffer ownership |
+| Soft reset with offered/owned stage or frame | Never retract VALID mid-handshake; finish/drain accepted work without launching new stages/bursts before asserting reset ACK |
+| Software poll timeout | Return timeout status while retaining buffer ownership; never assume in-flight transactions stopped |
+| W1C/START/soft reset during FAULT_HOLD | Never drop ownership or re-arm autonomously; require qualified isolation and recovery |
 
-Global reset của NPU khi fabric còn giao dịch phải được hệ thống phối hợp
-isolation/reset domain đúng contract. Kéo riêng reset NPU để quên counters không
-thay thế graceful drain hoặc qualified recovery. Target reset ở workflow dưới
-là thao tác có guard/retirement, khác việc reset tùy ý source AXI đang live.
+Asserting global NPU reset while fabric transactions remain in flight requires system-level coordination
+across isolation and reset domains. Toggling NPU reset alone to wipe internal counters is never a valid
+substitute for graceful draining or qualified recovery. Target reset in the workflow above is a guarded
+endpoint retirement operation, not an uncoordinated reset of a live AXI master.
 
-CSR STATUS biểu diễn IDLE=`0x10`, BUSY=`0x01`, DONE=`0x02`, terminal ERROR=`0x04`.
-QUIESCE và FAULT_HOLD cùng view BUSY|QUIESCE=`0x09`; ABI không cấp bit HOLD mới.
-Không được thấy ERROR pending mà tự suy buffer đã an toàn: HAL còn kiểm BUSY.
+CSR STATUS encodes IDLE=`0x10`, BUSY=`0x01`, DONE=`0x02`, and terminal ERROR=`0x04`.
+Both QUIESCE and FAULT_HOLD present `BUSY|QUIESCE = 0x09` because ABI 1.0 allocates no separate HOLD bit.
+Software must never infer buffer safety from pending ERROR alone—the HAL checks BUSY as well.
 
-Supervisor CONTROL offset 0: REQUEST=1, RECOVER=2, RELEASE=4; STATUS offset 4
-báo request/isolated ACK/recover ACK; REQUEST_ID offset 8 là request counter.
-Target reset extension `+0x14`: ghi 1 khi REQUEST đang active, đọc active/done.
-Lệnh này có thể cần trước ACK để xử lý target treo; không chờ ACK rồi mới reset.
-REQUEST_ID khác traffic epoch của wrapper: request counter tăng khi REQUEST,
-traffic epoch đổi khi qualified ACK. Không có field epoch mới trên AXI chuẩn.
+Supervisor registers: CONTROL at offset `0x00` (REQUEST=1, RECOVER=2, RELEASE=4), STATUS at `0x04`
+(request / isolated ACK / recover ACK), `REQUEST_ID` counter at `0x08`, and target-reset extension
+at `+0x14` (write 1 while REQUEST is active; read active/done). Because target reset unblocks hung endpoints
+so isolation can qualify, it may be issued prior to `ISOLATED_ACK`.
+`REQUEST_ID` increments on REQUEST, whereas the wrapper's traffic epoch advances upon qualified ACK; standard AXI
+carries no custom epoch sideband.
 
-Gasket chặn admission mới và giữ/drain frame đã expose. DDR target simulation có
-bốn burst slot và ba beat stage; entries mang generation từ admission tới array
-retirement. Target reset hủy entry generation cũ và retire routing state bằng
-terminal response; guard chặn commit/replay cũ. ACK còn đợi boundary/commit
-qualification qua các sample, không lấy “đã timeout” hoặc “counter bằng zero”
-làm bằng chứng khi protocol đã hỏng. Watchdog 4 096 clock chỉ yêu cầu fault/isolation.
+The gasket blocks new admissions while holding/draining exposed frames. The simulated DDR target models
+four burst slots and three beat stages tagged with admission generation through physical array
+retirement. Target reset cancels stale-generation entries and retires routing state with
+terminal responses while the guard suppresses stale commits and replays. `ISOLATED_ACK` requires multi-sample
+boundary/commit qualification and never treats timeouts or zeroed counters as proof once protocol framing is violated.
+The 4,096-clock watchdog only triggers fault/isolation entry.
 
-Các beat đã commit trước lỗi không rollback. Core giữ owner đến RECOVER_ACK;
-sau RELEASE mới cho job sạch dùng lại buffers. Bảo đảm này cần endpoint reset/
-retirement/response guard thật khi đưa lên board. Fixed ID = 0 không nhận biết
-response giả mang metadata epoch hiện hành chèn sau trusted guard.
+Beats committed prior to a fault are not rolled back. The core retains ownership until `RECOVER_ACK`,
+allowing clean buffer reuse only after RELEASE. Physical board deployments require equivalent endpoint reset,
+retirement, and response guards; fixed ID = 0 cannot detect forged responses injected with current-epoch metadata downstream of the trusted guard.
 
-## 14. Những mốc thời gian không được trộn
+## 14. Timing Milestones That Must Not Be Conflated
 
-| Mốc | Ý nghĩa |
+| Milestone | Meaning |
 | --- | --- |
-| START accepted | CSR đã nhận snapshot, chưa phải đã có output |
-| COMPUTE done | Chunk đã drain, còn chunk khác hoặc collect/store |
-| COLLECT done | C SRAM xong, chưa chắc DDR C đã ghi |
-| Final WRITE_C completion | Core có thể tạo job_done khi không error/abort |
-| Qualified isolation ACK | Boundary + endpoint state an toàn theo contract, không phải job DONE |
-| IRQ serviced | CPU đã xử lý pending và PLIC, khác thời điểm core kết thúc |
+| START accepted | CSR latched configuration snapshot; no output exists yet |
+| COMPUTE done | Current chunk drained through the mesh; further chunks or collect/store remain |
+| COLLECT done | C SRAM populated; DDR C has not yet been written |
+| Final WRITE_C completion | Core may assert `job_done` if no error or abort occurred |
+| Qualified isolation ACK | Boundary and endpoint state are safe per recovery contract; not job DONE |
+| IRQ serviced | CPU handled pending NPU IRQ and PLIC claim/complete, distinct from core completion cycle |
 
-Ledger P2 internal `T*(33+K+15Q)+stall_edges` chỉ là modeled compute/collector
-budget. Ví dụ CNN FC là 3 430, CNN Conv là 4 845 internal cycles theo model đó.
-RTL/SoC còn dispatch, completion, SRAM C read, AW/W gaps, gasket, fabric/DDR,
-CPU packing/ISR/post-processing và cost so golden. Dùng
-[CPU metrics](../soc_boot_20261018/metrics.json) cho phạm vi firmware simulation,
-[timing report](../csr_width_20261021/TIMING_REPORT.md) cho clock closure wrapper;
-không suy speedup hoặc DDR bandwidth thực từ ledger.
+The P2 internal cycle ledger `T*(33+K+15Q)+stall_edges` models only internal compute/collector
+edges (e.g., 3,430 internal cycles for CNN FC and 4,845 for CNN Conv).
+Full RTL/SoC execution adds controller dispatch, completion handshakes, C SRAM reads, AW/W bubbles, gasket buffering, fabric/DDR latency,
+CPU packing/ISR/post-processing, and golden tensor verification. Cite
+[CPU metrics](../soc_boot_20261018/metrics.json) for firmware simulation scope and the
+[timing report](../csr_width_20261021/TIMING_REPORT.md) for wrapper clock closure;
+never extrapolate hardware speedup or silicon DDR bandwidth from the internal ledger.
 
-## 15. Dẫn chứng khi viết chương kiến trúc
+## 15. Authoritative References for the Architecture Chapter
 
-| Nội dung | Nguồn để dẫn |
+| Topic | Reference |
 | --- | --- |
-| Core/SoC contract | [MAS hợp nhất](../../p2/05_soc_integration_verification/P2_05_NPU_SOC_MAS_V0.md) |
-| Packing/address/padding | [P1-03 HAS](../../p1/03_scratchpad_dma/P1_03_SCRATCHPAD_DMA_HAS_V0.md) |
-| Enabled-edge/skew/CE model | [P2-02 MAS](../../p2/02_compute_timing_feeder/P2_02_COMPUTE_TIMING_MAS_V0.md) |
-| Physical implementation flow | [RTL top](../../p4/rtl/npu_top.sv), [controller](../../p4/rtl/npu_controller.sv), [compute](../../p4/rtl/npu_compute.sv) |
-| DMA/boundary | [DMA](../../p4/rtl/npu_axi_dma.sv), [gasket](../../p4/rtl/npu_axi_isolation.sv) |
-| CPU/IRQ/tensor path | [HAL](../../platform/cheshire_v0/npu_hal.c), [firmware](../../platform/cheshire_v0/firmware/main.c) |
+| Consolidated core/SoC contract | [Consolidated MAS](../../p2/05_soc_integration_verification/P2_05_NPU_SOC_MAS_V0.md) |
+| Packing, addressing, and padding | [P1-03 HAS](../../p1/03_scratchpad_dma/P1_03_SCRATCHPAD_DMA_HAS_V0.md) |
+| Enabled-edge, skew, and CE model | [P2-02 MAS](../../p2/02_compute_timing_feeder/P2_02_COMPUTE_TIMING_MAS_V0.md) |
+| Physical RTL implementation | [RTL top](../../p4/rtl/npu_top.sv), [controller](../../p4/rtl/npu_controller.sv), [compute](../../p4/rtl/npu_compute.sv) |
+| DMA and isolation boundary | [DMA](../../p4/rtl/npu_axi_dma.sv), [gasket](../../p4/rtl/npu_axi_isolation.sv) |
+| CPU, IRQ, and tensor software path | [HAL](../../platform/cheshire_v0/npu_hal.c), [firmware](../../platform/cheshire_v0/firmware/main.c) |
 | Isolation protocol | [Protocol](../../platform/cheshire_v0/ISOLATION_PROTOCOL.md), [CPU boot configuration](../../p4/soc_boot/README.md) |
-| Verification và giới hạn | [SVA mapping](../../p4/ASSERTION_MAPPING.md), [validation evidence](../csr_width_20261021/followup/VALIDATION_EQUIVALENCE_REPORT.md), [status](../../PROJECT_STATUS_REPORT.md) |
-| Triển khai tối ưu 100 MHz trên ZedBoard Zynq-7020 | [ZedBoard README](../../fpga/zedboard/README.md), [SoC record](../../fpga/zedboard/reports/soc_100mhz/implementation.json), [verification](../../fpga/zedboard/reports/verification.json) |
+| Verification and scope bounds | [SVA mapping](../../p4/ASSERTION_MAPPING.md), [validation evidence](../csr_width_20261021/followup/VALIDATION_EQUIVALENCE_REPORT.md), [status](../../PROJECT_STATUS_REPORT.md) |
+| ZedBoard Zynq-7020 100 MHz optimization | [ZedBoard README](../../fpga/zedboard/README.md), [SoC record](../../fpga/zedboard/reports/soc_100mhz/implementation.json), [verification](../../fpga/zedboard/reports/verification.json) |
 
-Các ví dụ số học/traffic trong tài liệu là minh họa suy ra từ layout/RTL, không
-được cộng thành test execution mới. Khi trích kết quả PASS, dùng record của suite
-tương ứng và giữ rõ phạm vi model, RTL simulation, wrapper OOC hoặc board.
+Worked numerical and traffic examples in this document are analytical derivations from the layout and RTL and must not
+be added to test execution counts. When citing PASS results, reference the corresponding suite's JSON record
+and preserve the exact scope (reference model, RTL simulation, OOC wrapper, or physical board).

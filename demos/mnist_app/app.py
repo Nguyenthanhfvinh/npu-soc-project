@@ -29,7 +29,7 @@ ORANGE='#ffbd7a'
 
 
 def number(value, decimals=0):
-    return f'{value:,.{decimals}f}'.replace(',',' ').replace('.',',')
+    return f'{value:,.{decimals}f}'
 
 
 class App:
@@ -49,7 +49,7 @@ class App:
         self.reference=None
         self.run_folder=None
         self.last_point=None
-        self.status=tk.StringVar(value='Sẵn sàng')
+        self.status=tk.StringVar(value='Ready')
         self.job_started=0
         self.root.title('MNIST · NPU Lab')
         width=min(1160,root.winfo_screenwidth()-60)
@@ -86,19 +86,19 @@ class App:
         header=tk.Frame(self.root,bg=BG)
         header.pack(fill='x',padx=26,pady=(20,8))
         self.label(header,'MNIST / NPU LAB',10,ACCENT,True).pack(anchor='w')
-        self.label(header,'Vẽ một con số. Thấy cách NPU xử lý.',23,bold=True).pack(anchor='w',pady=(3,0))
-        self.label(header,'Model INT8 đã huấn luyện  •  Nhận dạng trên PC  •  Đo CPU / NPU trên RTL',10,MUTED).pack(anchor='w',pady=(4,0))
+        self.label(header,'Draw a digit. See how the NPU processes it.',23,bold=True).pack(anchor='w',pady=(3,0))
+        self.label(header,'Trained INT8 model  •  Recognition on PC  •  CPU / NPU measurement on RTL',10,MUTED).pack(anchor='w',pady=(4,0))
         toolbar=tk.Frame(self.root,bg=BG)
         toolbar.pack(fill='x',padx=26,pady=(4,14))
         self.model_box=ttk.Combobox(toolbar,textvariable=self.model,state='readonly',width=28,
                                   values=['MLP · 784 → 100 → 10','CNN · Conv 3×3 → Pool → FC10'])
         self.model_box.pack(side='left')
         self.model_box.bind('<<ComboboxSelected>>',self.changed_model)
-        self.recognize_button=self.button(toolbar,'Nhận dạng',self.recognize,True)
+        self.recognize_button=self.button(toolbar,'Recognize',self.recognize,True)
         self.recognize_button.pack(side='left',padx=(12,8))
-        self.compare_button=self.button(toolbar,'Đo CPU / NPU · RTL',self.measure)
+        self.compare_button=self.button(toolbar,'Measure CPU / NPU · RTL',self.measure)
         self.compare_button.pack(side='left')
-        self.cancel_button=self.button(toolbar,'Hủy đo',self.cancel)
+        self.cancel_button=self.button(toolbar,'Cancel measurement',self.cancel)
         self.cancel_button.pack(side='left',padx=8)
         self.cancel_button.configure(state='disabled')
         self.button(toolbar,'?',self.help).pack(side='right')
@@ -109,8 +109,8 @@ class App:
         body.rowconfigure(0,weight=1)
         left=tk.Frame(body,bg=CARD,padx=20,pady=16)
         left.grid(row=0,column=0,sticky='nsew',padx=(0,16))
-        self.label(left,'01 / ĐẦU VÀO',10,BLUE,True).pack(anchor='w')
-        self.label(left,'Vẽ số 0–9 thật lớn, ở giữa khung',10,MUTED).pack(anchor='w',pady=(4,10))
+        self.label(left,'01 / INPUT',10,BLUE,True).pack(anchor='w')
+        self.label(left,'Draw a large digit 0–9 in the center',10,MUTED).pack(anchor='w',pady=(4,10))
         self.drawing=tk.Canvas(left,width=280,height=280,bg='#030712',highlightthickness=1,
                                highlightbackground='#33445e',cursor='pencil')
         self.drawing.pack()
@@ -119,16 +119,16 @@ class App:
         self.drawing.bind('<ButtonRelease-1>',self.end_stroke)
         actions=tk.Frame(left,bg=CARD)
         actions.pack(fill='x',pady=(10,10))
-        self.clear_button=self.button(actions,'Xóa',self.clear)
+        self.clear_button=self.button(actions,'Clear',self.clear)
         self.clear_button.pack(side='left',fill='x',expand=True,padx=(0,8))
-        self.import_button=self.button(actions,'Mở ảnh…',self.import_image)
+        self.import_button=self.button(actions,'Open image…',self.import_image)
         self.import_button.pack(side='left',fill='x',expand=True)
         samples=tk.Frame(left,bg=CARD)
         samples.pack(fill='x')
         self.label(samples,'MNIST',10,MUTED).pack(side='left',padx=(0,9))
         self.sample_box=ttk.Combobox(samples,textvariable=self.digit,state='readonly',values=list(range(10)),width=3)
         self.sample_box.pack(side='left')
-        self.sample_button=self.button(samples,'Ảnh mẫu / Mẫu kế',self.next_sample)
+        self.sample_button=self.button(samples,'Sample / Next sample',self.next_sample)
         self.sample_button.pack(side='right')
         preview_row=tk.Frame(left,bg=CARD)
         preview_row.pack(fill='x',pady=(16,0))
@@ -145,7 +145,7 @@ class App:
         prediction.pack(fill='x')
         prediction_header=tk.Frame(prediction,bg=CARD)
         prediction_header.pack(fill='x')
-        self.label(prediction_header,'02 / NHẬN DẠNG',10,BLUE,True).pack(side='left')
+        self.label(prediction_header,'02 / RECOGNITION',10,BLUE,True).pack(side='left')
         self.prediction_source=self.label(prediction_header,'',9,MUTED)
         self.prediction_source.pack(side='right')
         predicted=tk.Frame(prediction,bg=CARD)
@@ -160,17 +160,17 @@ class App:
             row=self.label(self.scores,'—',11)
             row.pack(anchor='w',pady=2)
             self.score_rows.append(row)
-        self.host_info=self.label(prediction,'Nhấn Nhận dạng để chạy model trên ảnh hiện tại.',9,MUTED,anchor='w',justify='left')
+        self.host_info=self.label(prediction,'Press Recognize to run the model on the current image.',9,MUTED,anchor='w',justify='left')
         self.host_info.pack(fill='x')
         benchmark=tk.Frame(right,bg=CARD,padx=22,pady=16)
         benchmark.pack(fill='both',expand=True,pady=(14,0))
         benchmark_header=tk.Frame(benchmark,bg=CARD)
         benchmark_header.pack(fill='x')
-        self.label(benchmark_header,'03 / CPU SO VỚI CPU + NPU',10,BLUE,True).pack(side='left')
-        self.export_button=self.button(benchmark_header,'Lưu JSON…',self.export)
+        self.label(benchmark_header,'03 / CPU VERSUS CPU + NPU',10,BLUE,True).pack(side='left')
+        self.export_button=self.button(benchmark_header,'Save JSON…',self.export)
         self.export_button.configure(pady=5,padx=10,state='disabled')
         self.export_button.pack(side='right')
-        self.measurement_info=self.label(benchmark,'Chưa đo ảnh này · CVA6 RTL @ 100 MHz',9,MUTED,anchor='w',justify='left')
+        self.measurement_info=self.label(benchmark,'Image not measured yet · CVA6 RTL @ 100 MHz',9,MUTED,anchor='w',justify='left')
         self.measurement_info.pack(fill='x',pady=(6,12))
         cards=tk.Frame(benchmark,bg=CARD)
         cards.pack(fill='x')
@@ -181,15 +181,15 @@ class App:
             self.label(card,title,9,MUTED,True).pack(anchor='w')
             metric=self.label(card,'—',17,color,True)
             metric.pack(anchor='w',pady=(5,0))
-            detail=self.label(card,'chưa đo',8,MUTED)
+            detail=self.label(card,'not measured',8,MUTED)
             detail.pack(anchor='w',pady=(3,0))
             self.metrics[key]=(metric,detail)
         self.chart=tk.Canvas(benchmark,height=64,bg=CARD,highlightthickness=0)
         self.chart.pack(fill='x',pady=(12,4))
         self.chart.bind('<Configure>',lambda e:self.draw_chart())
-        self.exact_info=self.label(benchmark,'Hai chế độ dùng cùng dữ liệu và cùng model INT8.',10,MUTED,anchor='w',justify='left',wraplength=510)
+        self.exact_info=self.label(benchmark,'Both modes use the same data and INT8 model.',10,MUTED,anchor='w',justify='left',wraplength=510)
         self.exact_info.pack(fill='x')
-        self.phase_info=self.label(benchmark,'Đo toàn mạng gồm GEMM, pack/DMA/unpack và hậu xử lý CPU.',9,MUTED,anchor='w',justify='left',wraplength=510)
+        self.phase_info=self.label(benchmark,'Whole-network measurement includes GEMM, pack/DMA/unpack and CPU postprocessing.',9,MUTED,anchor='w',justify='left',wraplength=510)
         self.phase_info.pack(fill='x',pady=(5,0))
         status_row=tk.Frame(benchmark,bg=CARD)
         status_row.pack(fill='x',pady=(10,0))
@@ -199,7 +199,7 @@ class App:
         self.status_label.pack(side='left',fill='x',expand=True)
         footer=tk.Frame(self.root,bg=BG)
         footer.pack(fill='x',padx=26,pady=(10,12))
-        self.label(footer,'RTL = mô phỏng phần cứng; chưa phải số đo trên board. Tốc độ mô phỏng trên PC khác thời gian inference.',9,MUTED).pack(anchor='w')
+        self.label(footer,'RTL = hardware simulation; not a board measurement. PC simulation speed differs from inference time.',9,MUTED).pack(anchor='w')
 
     def selected_model(self):
         return 'cnn' if self.model.get().startswith('CNN') else 'mlp'
@@ -216,16 +216,16 @@ class App:
         self.reference=None
         self.rtl_result=None
         self.prediction_label.configure(text='—')
-        self.prediction_source.configure(text='chưa chạy')
+        self.prediction_source.configure(text='not run')
         for row in self.score_rows:
             row.configure(text='—',fg=TEXT)
         for metric,detail in self.metrics.values():
             metric.configure(text='—')
-            detail.configure(text='chưa đo')
-        self.host_info.configure(text='Nhấn Nhận dạng để chạy model trên ảnh hiện tại.')
-        self.measurement_info.configure(text='Chưa đo ảnh này · CVA6 RTL @ 100 MHz')
-        self.exact_info.configure(text='Hai chế độ dùng cùng dữ liệu và cùng model INT8.',fg=MUTED)
-        self.phase_info.configure(text='Đo toàn mạng gồm GEMM, pack/DMA/unpack và hậu xử lý CPU.')
+            detail.configure(text='not measured')
+        self.host_info.configure(text='Press Recognize to run the model on the current image.')
+        self.measurement_info.configure(text='Image not measured yet · CVA6 RTL @ 100 MHz')
+        self.exact_info.configure(text='Both modes use the same data and INT8 model.',fg=MUTED)
+        self.phase_info.configure(text='Whole-network measurement includes GEMM, pack/DMA/unpack and CPU postprocessing.')
         self.export_button.configure(state='disabled')
         self.draw_chart()
 
@@ -237,9 +237,9 @@ class App:
         self.sample_index=None
         self.drawing.delete('all')
         self.reset_results()
-        self.input_info.configure(text='INT8 · 0…127\nHãy vẽ số ở trên')
+        self.input_info.configure(text='INT8 · 0…127\nDraw a digit above')
         self.update_preview()
-        self.status.set('Đã xóa nét vẽ')
+        self.status.set('Drawing cleared')
 
     def begin_stroke(self,event):
         if self.busy:
@@ -265,9 +265,9 @@ class App:
             return
         self.last_point=None
         self.pixels=self.ink.mnist()
-        self.input_info.configure(text='INT8 · 0…127\nĐã căn giữa nét vẽ')
+        self.input_info.configure(text='INT8 · 0…127\nDrawing centered')
         self.update_preview()
-        self.status.set('Nét vẽ sẵn sàng · nhấn Nhận dạng')
+        self.status.set('Drawing ready · press Recognize')
 
     def load_sample(self):
         self.ink.clear()
@@ -278,9 +278,9 @@ class App:
         self.sample_photo=photo.zoom(10)
         self.drawing.delete('all')
         self.drawing.create_image(0,0,image=self.sample_photo,anchor='nw')
-        self.input_info.configure(text=f'INT8 · 0…127\nNhãn mẫu: {self.digit.get()} / #{self.sample_index}')
+        self.input_info.configure(text=f'INT8 · 0…127\nSample label: {self.digit.get()} / #{self.sample_index}')
         self.reset_results()
-        self.status.set('Ảnh MNIST giữ nguyên tensor gốc, không chuẩn hóa lại')
+        self.status.set('MNIST image retains the original tensor without renormalization')
 
     def next_sample(self):
         if self.busy:
@@ -297,14 +297,14 @@ class App:
     def import_image(self):
         if self.busy:
             return
-        path=filedialog.askopenfilename(title='Mở ảnh chữ số',filetypes=[('Ảnh PNG / GIF / PGM','*.png *.gif *.pgm *.ppm')])
+        path=filedialog.askopenfilename(title='Open digit image',filetypes=[('PNG / GIF / PGM images','*.png *.gif *.pgm *.ppm')])
         if not path:
             return
         try:
             image=tk.PhotoImage(file=path)
             w,h=image.width(),image.height()
             if w<1 or h<1:
-                raise ValueError('Ảnh không hợp lệ')
+                raise ValueError('Invalid image')
             # Auto polarity from image borders, then preserve aspect ratio.
             corners=[(0,0,0) if image.transparency_get(x,y) else image.get(x,y)
                      for x,y in [(0,0),(w-1,0),(0,h-1),(w-1,h-1)]]
@@ -324,11 +324,11 @@ class App:
             photo.put(' '.join('{'+' '.join('#{0:02x}{0:02x}{0:02x}'.format(v*2) for v in self.pixels[y*28:y*28+28])+'}' for y in range(28)))
             self.import_photo=photo.zoom(10)
             self.drawing.create_image(0,0,image=self.import_photo,anchor='nw')
-            self.input_info.configure(text='INT8 · 0…127\nẢnh đã chuẩn hóa')
-            self.status.set('Đã mở '+Path(path).name)
+            self.input_info.configure(text='INT8 · 0…127\nImage normalized')
+            self.status.set('Opened '+Path(path).name)
             self.recognize()
         except Exception as error:
-            messagebox.showerror('Không mở được ảnh',str(error))
+            messagebox.showerror('Cannot open image',str(error))
 
     def set_busy(self,value,rtl=False):
         self.busy=value
@@ -360,11 +360,11 @@ class App:
         if self.busy:
             return
         if not any(self.pixels):
-            self.status.set('Hãy vẽ một chữ số hoặc chọn ảnh mẫu.')
+            self.status.set('Draw a digit or select a sample image.')
             return
         pixels,model=list(self.pixels),self.selected_model()
         self.set_busy(True)
-        self.status.set('Đang chạy tham chiếu INT8 trên CPU máy tính…')
+        self.status.set('Running the INT8 reference on the PC CPU…')
         models,events=self.models,self.events
         def work():
             try:
@@ -373,7 +373,7 @@ class App:
                 cached=App.cached(result)
                 if cached:
                     events.put(('rtl',cached))
-                events.put(('done','Nhận dạng xong · có thể đo lại CPU/NPU cho chính ảnh này.'))
+                events.put(('done','Recognition complete · you can remeasure CPU/NPU for this image.'))
             except Exception as error:
                 events.put(('error',str(error)))
         threading.Thread(target=work,daemon=True).start()
@@ -381,20 +381,20 @@ class App:
     def show_reference(self,result):
         self.reference=result
         self.prediction_label.configure(text=str(result['prediction']))
-        self.prediction_source.configure(text='Python tham chiếu trên PC',fg=MUTED)
+        self.prediction_source.configure(text='Python reference on PC',fg=MUTED)
         ranked=sorted(enumerate(result['logits']),key=lambda t:t[1],reverse=True)
         for row,(digit,logit) in zip(self.score_rows,ranked[:3]):
             row.configure(text=f'{digit}     {number(logit)}',fg=ACCENT if digit==result['prediction'] else TEXT)
         correct=''
         if self.sample_index is not None:
-            correct=' · đúng nhãn mẫu' if result['prediction']==self.models.labels[self.sample_index] else ' · KHÁC nhãn mẫu'
-        self.host_info.configure(text=f'Tham chiếu INT8 trên PC: {number(result["host_ms"],1)} ms{correct}\nLogit là điểm thô, không phải xác suất.')
+            correct=' · matches sample label' if result['prediction']==self.models.labels[self.sample_index] else ' · DIFFERS from sample label'
+        self.host_info.configure(text=f'INT8 reference on PC: {number(result["host_ms"],1)} ms{correct}\nLogits are raw scores, not probabilities.')
 
     def measure(self):
         if self.busy:
             return
         if not any(self.pixels):
-            self.status.set('Hãy vẽ một chữ số hoặc chọn ảnh mẫu.')
+            self.status.set('Draw a digit or select a sample image.')
             return
         folder=HERE/'runs'/(datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
         folder.mkdir(parents=True)
@@ -402,8 +402,8 @@ class App:
         (folder/'request.json').write_text(json.dumps(request),encoding='utf-8')
         self.run_folder=folder
         self.set_busy(True,True)
-        self.status.set('Khởi động WSL · phép đo có thể mất vài phút, giao diện vẫn dùng được.')
-        self.measurement_info.configure(text='Đang đo mới toàn mạng trên CVA6 / NPU RTL…')
+        self.status.set('Starting WSL · measurement may take a few minutes; the interface remains responsive.')
+        self.measurement_info.configure(text='Taking a new whole-network measurement on CVA6 / NPU RTL…')
         models,events=self.models,self.events
         def work():
             try:
@@ -423,13 +423,13 @@ class App:
                             events.put(('progress',line.split('|',1)[1].strip()))
                     code=process.wait()
                 if (folder/'cancel_requested').exists():
-                    events.put(('done','Đã hủy phép đo.'))
+                    events.put(('done','Measurement cancelled.'))
                     return
                 if code:
                     detail=(folder/'worker.log').read_text(encoding='utf-8',errors='replace')[-2500:]
-                    raise RuntimeError('Backend RTL chưa chạy được.\nKiểm tra Ubuntu WSL và compiler RISC-V.\n\n'+detail)
+                    raise RuntimeError('The RTL backend could not run.\nCheck Ubuntu WSL and the RISC-V compiler.\n\n'+detail)
                 events.put(('rtl',validate_result(folder/'result.json')))
-                events.put(('done','PASS · CPU và NPU khớp cả 5 tensor với golden độc lập.'))
+                events.put(('done','PASS · CPU and NPU match all 5 tensors from the independent golden reference.'))
             except Exception as error:
                 logging.exception('RTL measurement')
                 events.put(('error',str(error)))
@@ -440,27 +440,27 @@ class App:
             return
         self.rtl_result=result
         self.prediction_label.configure(text=str(result['executions']['npu']['prediction']))
-        self.prediction_source.configure(text='Kết quả CPU+NPU RTL đã xác minh',fg=ACCENT)
+        self.prediction_source.configure(text='Verified CPU+NPU RTL result',fg=ACCENT)
         for key in ('cpu','npu'):
             row=result['executions'][key]
             self.metrics[key][0].configure(text=number(row['inference_ms'],3)+' ms')
             self.metrics[key][1].configure(text=number(row['cycles'])+' cycle')
         speedup=result['speedup']
         self.metrics['speedup'][0].configure(text=number(speedup,2)+'×')
-        self.metrics['speedup'][1].configure(text='NPU nhanh hơn' if speedup>=1 else 'NPU chậm hơn CPU')
+        self.metrics['speedup'][1].configure(text='NPU is faster' if speedup>=1 else 'NPU is slower than CPU')
         date=datetime.fromisoformat(result['finished_utc']).astimezone(timezone(timedelta(hours=7))).strftime('%d/%m %H:%M')
-        self.measurement_info.configure(text=f'Số đo RTL đã lưu: {date} (UTC+7) · {result["model"].upper()} · 100 MHz mô phỏng')
+        self.measurement_info.configure(text=f'Saved RTL measurement: {date} (UTC+7) · {result["model"].upper()} · 100 MHz simulated')
         macs=result['executions']['npu']['execution']['audit_mac_events']
-        self.exact_info.configure(text=f'✓ CPU = NPU = golden · 5 tensor · PE thực hiện {number(macs)} MAC.',fg=ACCENT)
+        self.exact_info.configure(text=f'✓ CPU = NPU = golden · 5 tensors · PEs performed {number(macs)} MAC.',fg=ACCENT)
         p=result['executions']['npu']['phases']
-        self.phase_info.configure(text=f'CPU+NPU: GEMM1 {number(p["gemm1"]/100000,2)} ms · hậu xử lý {number(p["cpu_postprocess"]/100000,2)} ms · GEMM2 {number(p["gemm2"]/100000,2)} ms.\nGEMM đã gồm pack A, DMA, polling và unpack; B đóng gói trước.')
+        self.phase_info.configure(text=f'CPU+NPU: GEMM1 {number(p["gemm1"]/100000,2)} ms · postprocessing {number(p["cpu_postprocess"]/100000,2)} ms · GEMM2 {number(p["gemm2"]/100000,2)} ms.\nGEMM includes pack A, DMA, polling and unpack; B is prepacked.')
         self.draw_chart()
 
     def draw_chart(self):
         self.chart.delete('all')
         width=max(250,self.chart.winfo_width())
         if not self.rtl_result:
-            self.chart.create_text(0,30,anchor='w',text='Nhấn “Đo CPU / NPU · RTL” để có số liệu cho ảnh này.',fill=MUTED,font=('Segoe UI',9))
+            self.chart.create_text(0,30,anchor='w',text='Press “Measure CPU / NPU · RTL” to measure this image.',fill=MUTED,font=('Segoe UI',9))
             return
         maximum=max(self.rtl_result['executions'][key]['cycles'] for key in ('cpu','npu'))
         for i,(key,label,color) in enumerate([('cpu','CPU',BLUE),('npu','CPU+NPU',ACCENT)]):
@@ -473,7 +473,7 @@ class App:
     def cancel(self):
         if self.run_folder and self.busy:
             (self.run_folder/'cancel_requested').touch()
-            self.status.set('Đang dừng simulator, giữ lại log…')
+            self.status.set('Stopping the simulator, retaining logs…')
             self.cancel_button.configure(state='disabled')
 
     def poll(self):
@@ -487,21 +487,21 @@ class App:
                 elif kind=='rtl':
                     self.show_rtl(payload)
                 elif kind=='progress':
-                    self.status.set(payload+' · '+number(time.monotonic()-self.job_started)+' s chờ trên PC')
+                    self.status.set(payload+' · '+number(time.monotonic()-self.job_started)+' s waiting on PC')
                 elif kind=='done':
                     self.set_busy(False)
                     if self.rtl_result:
                         self.show_rtl(self.rtl_result)
                     else:
-                        self.measurement_info.configure(text='Chưa đo ảnh này · CVA6 RTL @ 100 MHz')
+                        self.measurement_info.configure(text='Image not measured yet · CVA6 RTL @ 100 MHz')
                     self.status.set(payload)
                 elif kind=='error':
                     self.set_busy(False)
                     if self.rtl_result:
                         self.show_rtl(self.rtl_result)
                     else:
-                        self.measurement_info.configure(text='Chưa có số đo RTL cho ảnh này.')
-                    self.status.set('Có lỗi · xem app.log / runs/*/worker.log')
+                        self.measurement_info.configure(text='No RTL measurement for this image yet.')
+                    self.status.set('Error · see app.log / runs/*/worker.log')
                     messagebox.showerror('MNIST NPU Lab',payload,parent=self.root)
         except queue.Empty:
             pass
@@ -510,27 +510,27 @@ class App:
     def export(self):
         if not self.reference:
             return
-        path=filedialog.asksaveasfilename(title='Lưu báo cáo MNIST',defaultextension='.json',
+        path=filedialog.asksaveasfilename(title='Save MNIST report',defaultextension='.json',
                                         initialfile='mnist_'+self.selected_model()+'.json',filetypes=[('JSON','*.json')])
         if path:
             data=dict(exported_utc=datetime.now(timezone.utc).isoformat(),pixels=self.pixels,
                       sample_index=self.sample_index,reference=self.reference,rtl=self.rtl_result)
             Path(path).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-            self.status.set('Đã lưu '+str(path))
+            self.status.set('Saved '+str(path))
 
     def help(self):
-        messagebox.showinfo('Cách chạy demo',
-            '1. Chọn ảnh mẫu hoặc vẽ một số lớn trong khung.\n'
-            '2. Nhấn Nhận dạng: chạy model INT8 tham chiếu trên PC.\n'
-            '3. Nhấn Đo CPU / NPU: chạy mới hai mode trên CVA6 RTL qua WSL. Có thể mất vài phút.\n'
-            '4. Xem latency, cycle và CPU/NPU; lưu báo cáo JSON khi cần.\n\n'
-            'Các số RTL đã lưu chỉ hiển thị khi khớp ảnh, model và source hash. '
-            'Mô phỏng RTL không phải đo trên bo FPGA. '
-            'Model học trên MNIST; nét viết tự do có thể dự đoán sai.',parent=self.root)
+        messagebox.showinfo('How to run the demo',
+            '1. Select a sample image or draw a large digit in the canvas.\n'
+            '2. Press Recognize: run the INT8 reference model on the PC.\n'
+            '3. Press Measure CPU / NPU: run both modes afresh on CVA6 RTL through WSL. This may take a few minutes.\n'
+            '4. View latency, cycles and CPU/NPU; save a JSON report as needed.\n\n'
+            'Saved RTL measurements appear only when the image, model and source hashes match. '
+            'RTL simulation is not an FPGA board measurement. '
+            'The model was trained on MNIST; freehand drawings may be misclassified.',parent=self.root)
 
     def callback_error(self,kind,value,tb):
         logging.error('Tk callback',exc_info=(kind,value,tb))
-        messagebox.showerror('Lỗi giao diện',str(value),parent=self.root)
+        messagebox.showerror('Interface error',str(value),parent=self.root)
 
     def close(self):
         self.cancel()
@@ -558,7 +558,7 @@ def main():
         root.mainloop()
     except Exception as error:
         logging.exception('Startup')
-        messagebox.showerror('Không mở được MNIST NPU Lab',str(error),parent=root)
+        messagebox.showerror('Cannot open MNIST NPU Lab',str(error),parent=root)
         root.destroy()
         raise
 

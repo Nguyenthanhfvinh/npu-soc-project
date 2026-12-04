@@ -1,24 +1,24 @@
 # P3-02 — Quantized MLP/CNN V0 R0, synthetic functional profile
 
-Người dùng đã chốt profile review và synthetic + LCG32 của P3-01. Increment này triển khai golden integer, CPU C11 độc lập và đường network live; giữ ABI 1.0/core GEMM hiện có. Đây là kiểm chứng chức năng trên dữ liệu synthetic, không phải trained-model accuracy hay VP/RTL/SoC/FPGA sign-off.
+The user finalized the reviewed profile and the P3-01 synthetic + LCG32. This increment implements the integer golden, an independent C11 CPU path and the live network path, keeping the existing ABI 1.0/GEMM core. This is functional verification on synthetic data, not trained-model accuracy or a VP/RTL/SoC/FPGA sign-off.
 
-Bằng chứng hiện tại được tái sinh native WSL/Linux: xem [verification record](reports/verification.json) và [delivery status](reports/DELIVERY_STATUS.json). Windows WinError4551 là lịch sử được bảo toàn tại `reports/technical_cleanup_20261018/before/` ở root. Không thay đổi chính sách Windows. Source/profile synthetic vẫn giữ nguyên; workload đã huấn luyện được kiểm riêng ở [P3-04](../04_trained_workloads/README.md).
+The current evidence was regenerated natively on WSL/Linux: see the [verification record](reports/verification.json) and [delivery status](reports/DELIVERY_STATUS.json). The Windows WinError4551 is history preserved in `reports/technical_cleanup_20261018/before/` at the root. The Windows policy was not changed. The synthetic source/profile is unchanged; the trained workloads are checked separately in [P3-04](../04_trained_workloads/README.md).
 
-| Thành phần | File |
+| Component | File |
 |---|---|
-| Quyết định đã chốt | [APPROVED_CONTRACT.md](APPROVED_CONTRACT.md) |
-| Golden độc lập | [golden_ops.py](golden_ops.py), [golden_network.py](golden_network.py); GEMM reuse P3-01 độc lập |
-| CPU path C11 thật | [cpu_ops.c](cpu_ops.c), [cpu_ops.h](cpu_ops.h), [cpu_path.py](cpu_path.py); host GCC + ctypes |
+| Finalized decisions | [APPROVED_CONTRACT.md](APPROVED_CONTRACT.md) |
+| Independent golden | [golden_ops.py](golden_ops.py), [golden_network.py](golden_network.py); GEMM reuses the independent P3-01 golden |
+| Real C11 CPU path | [cpu_ops.c](cpu_ops.c), [cpu_ops.h](cpu_ops.h), [cpu_path.py](cpu_path.py); host GCC + ctypes |
 | Actual live models | [live_network.py](live_network.py), [crosscheck_networks.py](crosscheck_networks.py) |
-| Artifacts tái lập | [network_fixtures.py](network_fixtures.py), [generator](generate_artifacts.py), [index](artifacts/index.json), [format](ARTIFACT_FORMAT.md) |
+| Reproducible artifacts | [network_fixtures.py](network_fixtures.py), [generator](generate_artifacts.py), [index](artifacts/index.json), [format](ARTIFACT_FORMAT.md) |
 | Firmware arrays | [header](artifacts/firmware_vectors.h), [C smoke](artifacts/firmware_smoke.c), [checker](verify_firmware_arrays.py) |
 | Verification | [plan/mapping](VERIFICATION.md), [runner](run_verification.py), [report](P3_02_IMPLEMENTATION_REPORT.md), [record](reports/verification.json) |
-| Optional diagnostics | [float_diagnostics.py](float_diagnostics.py); không tham gia ngưỡng PASS integer |
-| Lịch sử trước khi chốt | [draft](P3_02_QUANTIZATION_NETWORKS_DRAFT.md), [review](REVIEW_NOTES.md) |
+| Optional diagnostics | [float_diagnostics.py](float_diagnostics.py); not part of the integer PASS threshold |
+| History before finalization | [draft](P3_02_QUANTIZATION_NETWORKS_DRAFT.md), [review](REVIEW_NOTES.md) |
 
-Ba case: MLP batch 1, MLP batch 13 và CNN batch 1. Golden export **33 tensor expected**, 6 GEMM job tương ứng. Runner được cấu hình chạy 3 case chuẩn và 2 case chạy lại với stall: **5 network run / 10 actual GEMM job / 56 lần so tensor mỗi chế độ** nếu hoàn tất. Lần thu log cuối chưa đi tới full matrix này do block C; số tensor/run khác số unittest.
+Three cases: MLP batch 1, MLP batch 13 and CNN batch 1. The golden exports **33 expected tensors**, corresponding to 6 GEMM jobs. The runner is configured to run the 3 standard cases and 2 cases rerun with stalls: **5 network runs / 10 actual GEMM jobs / 56 tensor comparisons per mode** when complete. The final log collection did not reach this full matrix because of the C block; the tensor/run counts differ from the unittest count.
 
-Từ root project, Python3.10+ standard library, **GCC trên PATH bắt buộc** cho CPU C11 và array gate; thiếu compiler/module là lỗi, không SKIP:
+From the project root, Python 3.10+ standard library, **GCC on PATH is required** for the C11 CPU and array gate; a missing compiler/module is an error, not a SKIP:
 
 ```powershell
 python p3/02_quantized_mlp_cnn/generate_artifacts.py --check
@@ -29,8 +29,8 @@ python p3/02_quantized_mlp_cnn/run_verification.py --check
 python -O p3/02_quantized_mlp_cnn/run_verification.py --check
 ```
 
-Expected R0: 43 unittest mỗi chế độ, 5 complete network run và mọi intermediate khớp bit-exact, no-skip. `--run` tái lập chain P3-01/P2-05 rồi kiểm P3-02 thường/-O; chỉ chạy lại native sau khi môi trường cho phép. `--check` sẽ trả lỗi với record FAIL hiện tại. `--collect-local` có thể thu local tests mà giữ baseline FAIL, nhưng vẫn thực thi C và không được dùng để né block. `--check-local` cũng không chứng nhận suite normal chỉ chạy được 21 test. Record có start/end UTC + elapsed từng command; không rewrite log cũ thành PASS.
+Expected R0: 43 unittests per mode, 5 complete network runs with every intermediate matching bit-exact, no skips. `--run` reproduces the P3-01/P2-05 chain, then checks P3-02 in normal/-O modes; rerun natively only once the environment allows it. `--check` will return an error with the current FAIL record. `--collect-local` can collect local tests while keeping the baseline FAIL, but it still executes C and must not be used to bypass the block. `--check-local` also does not certify a normal suite that could only run 21 tests. The record has start/end UTC + elapsed time for each command; old logs are not rewritten as PASS.
 
-Sinh lại artifacts bằng generator không `--check`; output tùy chọn `--out PATH` phải trống hoặc chỉ chứa file do generator quản lý. Không tự xóa file lạ. 57 file bundle gồm JSON/binary/C arrays. 15 quyết định quantization đã chốt; layer parameters/seeds và rational scales pin trong artifacts, không tính lại từ float khi inference.
+Regenerate the artifacts with the generator without `--check`; the optional output `--out PATH` must be empty or contain only files managed by the generator. Unknown files are not deleted automatically. The 57-file bundle consists of JSON/binary/C arrays. The 15 quantization decisions are finalized; layer parameters/seeds and rational scales are pinned in the artifacts and not recomputed from float at inference.
 
-Source/test/log/manifest P1 và P2-01…04 giữ nguyên. P2-05/P3-01 source không đổi; chỉ evidence/log/manifest được refresh do README root/P3 thay đổi. [Snapshot review P3-01 cũ](../../reports/status_snapshots/p3_01_review_20261018/README.md) bảo toàn byte các record được audit trước đó. Firmware arrays/CPU kernels host-test không xác nhận driver/cache/IRQ trên CVA6. Trained datasets/weights, VP và hardware còn mở.
+The P1 and P2-01…04 sources/tests/logs/manifests are unchanged. The P2-05/P3-01 sources are unchanged; only the evidence/logs/manifests were refreshed because the root/P3 READMEs changed. The [old P3-01 review snapshot](../../reports/status_snapshots/p3_01_review_20261018/README.md) preserves the bytes of the previously audited records. Host-tested firmware arrays/CPU kernels do not confirm the driver/cache/IRQ on CVA6. Trained datasets/weights, the VP and hardware remain open.

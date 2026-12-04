@@ -22,8 +22,8 @@ capture={'captured_utc':datetime.now(timezone.utc).isoformat(),'original_capture
 (DEST/'CAPTURE.json').write_text(json.dumps(capture,indent=2)+'\n')
 (DEST/'README.md').write_text('# Original Windows blocked verification records\n\nOriginal byte-identical P2-05/P3-01/P3-02 reports/logs from the pre-cleanup snapshot. CAPTURE.json records all hashes. These files describe Windows failures and are not current mutable WSL records. No Windows security policy was changed.\n')
 report=ROOT/'PROJECT_STATUS_REPORT.md';text=report.read_text()
-anchor='Các package mutable hiện là kết quả WSL PASS;'
-text=text.replace(anchor,'Bản sao nguyên byte các record/log Windows còn nằm trong [verification snapshot riêng](reports/verification_snapshots/windows_blocked_20261018T095735Z/CAPTURE.json), với hash đối chiếu before snapshot.\n\n'+anchor)
+anchor='The mutable packages are now WSL PASS results;'
+text=text.replace(anchor,'A byte-exact copy of the Windows records/logs is still in a [separate verification snapshot](reports/verification_snapshots/windows_blocked_20261018T095735Z/CAPTURE.json), with hashes cross-checked against the before snapshot.\n\n'+anchor)
 report.write_text(text)
 audit=json.loads((ROOT/'PROJECT_STATUS_AUDIT.json').read_text())
 audit['windows_blocked_snapshot']={'path':str(DEST.relative_to(ROOT)),'files':len(files),'capture_sha256':sha(DEST/'CAPTURE.json'),'bytes_verified':True}

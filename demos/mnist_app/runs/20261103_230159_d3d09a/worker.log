@@ -1,5 +1,5 @@
-PROGRESS|Kiểm model INT8 và tạo kết quả chuẩn
-PROGRESS|Biên dịch firmware RISC-V -O2
+PROGRESS|Checking the INT8 model and generating reference results
+PROGRESS|Compiling RISC-V firmware with -O2
 Traceback (most recent call last):
   File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 190, in <module>
     execute(json.loads(args.request.read_text(encoding='utf-8')),args.out)
@@ -11,5 +11,5 @@ Traceback (most recent call last):
     command(['riscv64-unknown-elf-objcopy','-O','binary',out/'firmware.elf',out/'firmware.bin'],out/'objcopy.log',cancel,30)
     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/rtl_backend.py", line 58, in command
-    raise RuntimeError('Đã hủy phép đo.' if cancel.exists() else 'Mô phỏng vượt thời gian chờ; xem '+str(log))
-RuntimeError: Đã hủy phép đo.
+    raise RuntimeError('Measurement cancelled.' if cancel.exists() else 'Simulation timed out; see '+str(log))
+RuntimeError: Measurement cancelled.

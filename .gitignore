@@ -64,3 +64,4 @@ xsim.dir/
 /reports/HUONG_DAN_VIET_BAO_CAO_NPU.md
 /ip_package/npu_v1.0/doc/*.docx
 /ip_package/npu_v1.0/doc/*.pdf
+/demos/mnist_app/PREVIEW.png

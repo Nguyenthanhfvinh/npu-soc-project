@@ -210,41 +210,41 @@ def main(write=False):
     result["baseline_status"] = "PASS_EDUCATIONAL_BASELINE" if baseline_pass else "OPEN"
     if write:
         save(REPORTS / "STATUS.json", result)
-        lines = ["# ASIC NPU V0 — kết quả thực thi", "", "Rà soát UTC: " + result["checked_utc"], "",
-                 "**Phạm vi:** Nangate45 typical, memory bằng standard cell; chưa nghiệm thu ASIC/tapeout.", "",
-                 "| Stage | Trạng thái bằng chứng | Record |", "| --- | --- | --- |"]
+        lines = ["# ASIC NPU V0 — execution results", "", "Reviewed UTC: " + result["checked_utc"], "",
+                 "**Scope:** Nangate45 typical, standard-cell memory; no ASIC/tapeout acceptance yet.", "",
+                 "| Stage | Evidence status | Record |", "| --- | --- | --- |"]
         for name, row in rows.items():
             lines.append(f"| {name} | {row['status']} | [{name}.json]({name}.json) |")
         synthesis = rows["synthesis"].get("metrics")
         if synthesis:
-            lines += ["", f"Tổng hợp: **{synthesis['cell_count']:,} cell**, cell area **{synthesis['cell_area_um2']:.3f} µm²**.",
-                      "Cell area là tổng diện tích standard cell, không phải diện tích die hoặc số đo silicon."]
+            lines += ["", f"Synthesis: **{synthesis['cell_count']:,} cells**, cell area **{synthesis['cell_area_um2']:.3f} µm²**.",
+                      "Cell area is the total standard-cell area, not the die area or a silicon measurement."]
         physical = rows["physical"].get("metrics")
         if physical:
             lines += ["", "Physical timing: `" + json.dumps(physical) + "`.",
-                      "Đọc scope/corner/ký sinh trong record; kết quả này chưa thay thế sign-off."]
-            lines += ["", "Số vi phạm cuối do router báo: **" + str(rows["physical"].get("router_violation_count")) + "**."]
+                      "Read the scope/corner/parasitics in the record; this result does not replace sign-off."]
+            lines += ["", "Final violation count reported by the router: **" + str(rows["physical"].get("router_violation_count")) + "**."]
             if "reported_cell_area_um2" in rows["physical"]:
-                lines += ["", "Cell area sau P&R theo báo cáo OpenROAD: **" +
-                          str(rows["physical"]["reported_cell_area_um2"]) + " µm²**; không gồm diện tích khoảng trống của core."]
+                lines += ["", "Post-P&R cell area reported by OpenROAD: **" +
+                          str(rows["physical"]["reported_cell_area_um2"]) + " µm²**; excludes the core's empty area."]
         extracted = rows["postroute_timing"].get("metrics")
         if extracted:
-            lines += ["", "Timing với SPEF OpenRCX sau route: `" + json.dumps(extracted) + "`.",
-                      "Đây là corner typical và functional steady-state; chưa phải multi-corner sign-off."]
+            lines += ["", "Timing with post-route OpenRCX SPEF: `" + json.dumps(extracted) + "`.",
+                      "This is the typical corner and functional steady state; not a multi-corner sign-off."]
         if rows["streamout"]["status"] == "PASS":
-            lines += ["", "Layout: [npu_asic_top.gds](../build/npu_asic_top.gds); đã stream và đọc lại với standard-cell GDS thật."]
+            lines += ["", "Layout: [npu_asic_top.gds](../build/npu_asic_top.gds); streamed and read back with the actual standard-cell GDS."]
             if (REPORTS / "LAYOUT_PREVIEW.png").exists():
-                lines += ["", "[Ảnh xem layout từ GDS thật](LAYOUT_PREVIEW.png)."]
+                lines += ["", "[Layout preview image from the actual GDS](LAYOUT_PREVIEW.png)."]
         if "marker_count" in rows["drc"]:
-            lines += ["", "FreePDK45 DRC markers: **" + str(rows["drc"]["marker_count"]) + "**; chi tiết trong `drc.json` và [`npu_asic_drc_flat.lyrdb`](npu_asic_drc_flat.lyrdb).",
-                      "Phân tích các marker antenna và ánh xạ net: [ANTENNA_FINDINGS.md](ANTENNA_FINDINGS.md)."]
+            lines += ["", "FreePDK45 DRC markers: **" + str(rows["drc"]["marker_count"]) + "**; details in `drc.json` and [`npu_asic_drc_flat.lyrdb`](npu_asic_drc_flat.lyrdb).",
+                      "Antenna marker analysis and net mapping: [ANTENNA_FINDINGS.md](ANTENNA_FINDINGS.md)."]
         if rows["constant_endpoints"]["status"] == "PASS":
-            lines += ["", "Đã phân loại " + str(rows["constant_endpoints"]["reported_endpoints"]) +
-                      " endpoint không có timing là tín hiệu hằng bằng tie/buffer/inverter; không còn endpoint chưa phân loại trong danh sách cảnh báo này."]
-        lines += ["", "RTL wrapper: 20 vector, 7 reject, 2 recovery và 200 mạng/400 GEMM mỗi mode thường/-O khi record RTL PASS.",
-                  "Gate netlist: 20 vector, 7 reject, 2 recovery mỗi mode khi record gate PASS; zero-delay, chưa proof tương đương.",
-                  "", "File LVS được cấu hình tham chiếu không có ở revision upstream này; chưa chạy LVS.",
-                  "", "Các gate còn mở:", ""] + ["- " + text for text in result["open_gates"]]
+            lines += ["", "Classified " + str(rows["constant_endpoints"]["reported_endpoints"]) +
+                      " untimed endpoints as constant signals through tie/buffer/inverter cells; no unclassified endpoints remain in this warning list."]
+        lines += ["", "RTL wrapper: 20 vectors, 7 rejects, 2 recovery cases and 200 networks/400 GEMM in each normal/-O mode when the RTL record is PASS.",
+                  "Gate netlist: 20 vectors, 7 rejects, 2 recovery cases per mode when the gate record is PASS; zero-delay, no equivalence proof yet.",
+                  "", "The LVS file referenced by the configuration does not exist in this upstream revision; LVS has not been run.",
+                  "", "Open gates:", ""] + ["- " + text for text in result["open_gates"]]
         proof=result['mapping_equivalence'];pvt=result['library_pvt_timing']
         lines += ['', 'Supplemental mapping proof: **'+proof['status']+'**.']
         if proof.get('path'):

@@ -1,10 +1,10 @@
 # P3-03 — SystemC/TLM LT contract V0 R0
 
-Ngày: 18/10/2026. Software VP increment trên ABI/V0 hiện có. Không thay quyết định physical PLAT-01…08 và không cấp địa chỉ platform mới.
+Date: 18 October 2026. A software VP increment on the existing ABI/V0. The PLAT-01…08 physical decisions are unchanged and no new platform addresses are allocated.
 
-## 1. Module và giao tiếp
+## 1. Modules and interfaces
 
-`Host.bus` nối `Npu.csr` bằng TLM-2.0 `b_transport`; `Npu.dma` nối `Memory.socket`. `Npu.irq` là output SystemC signal được clock thread duy nhất cập nhật. Sequencer/compute và CSR retirement chạy trong các SC_THREAD khác nhau của kernel SystemC. Không gọi engine Python để thực hiện công việc DUT. Probe target trong testbench chỉ forward malformed memory-payload tests đến cùng RAM target.
+`Host.bus` connects to `Npu.csr` through TLM-2.0 `b_transport`; `Npu.dma` connects to `Memory.socket`. `Npu.irq` is a SystemC signal output updated only by the clock thread. The sequencer/compute and CSR retirement run in separate SC_THREADs of the SystemC kernel. The Python engines are not called to perform DUT work. The probe target in the testbench only forwards malformed memory-payload tests to the same RAM target.
 
 ```mermaid
 flowchart LR
@@ -19,44 +19,44 @@ flowchart LR
   Compute -->|packed output through DMA| RAM
 ```
 
-MMIO target xử lý một request/clock. Incoming delay được consume bằng `wait`, trả delay=0; không temporal decoupling/DMI. Data little-endian, đúng 4 B, streaming width 4, full enabled write bytes; read byte enables không đổi full-word register read như regbus reference. Unmapped/misaligned/outside window → TLM address error; malformed length/width → burst error; partial write → byte-enable error; RO/reserved/illegal write → command error. Mỗi lỗi không có side effect từ request đó và không chặn completion độc lập.
+The MMIO target handles one request per clock. The incoming delay is consumed with `wait` and delay=0 is returned; no temporal decoupling/DMI. Data is little-endian, exactly 4 B, streaming width 4, with all write bytes enabled; read byte enables do not change the full-word register read, as in the regbus reference. Unmapped/misaligned/outside the window → TLM address error; malformed length/width → burst error; partial write → byte-enable error; RO/reserved/illegal write → command error. Each error has no side effect from that request and does not block independent completions.
 
-CSR base mặc định 0, test được cấu hình 256 B-aligned và không overflow; không phải physical memory map. `DMA_BITS`/`ALLOW` là configuration/harness, không thêm CSR. Allow interval nội bộ inclusive để biểu diễn byte cuối uint64; Python chuyển từ baseline half-open `[lo,hi)` thành `[lo,hi-1]`.
+The CSR base defaults to 0; tests configure it 256 B-aligned and without overflow; it is not a physical memory map. `DMA_BITS`/`ALLOW` are configuration/harness and add no CSR. Allow intervals are internally inclusive so the last uint64 byte can be represented; Python converts the baseline half-open `[lo,hi)` to `[lo,hi-1]`.
 
-## 2. Quy tắc CSR và completion
+## 2. CSR and completion rules
 
-Giữ ID, capabilities, limits, IRQ/W1C, config-only-IDLE, START reject sticky và action count/index/job count theo generated header P2-01. Validation precedence: dimensions/action cap → A alignment/overflow → B → C → pairwise overlap → DMA width/whole-span allowlist. `128×256×2688` chấp nhận 65 536 action; K=2689 bị loại. Không triển khai job đó để tạo 65 536 action trong test validation.
+ID, capabilities, limits, IRQ/W1C, config-only-in-IDLE, sticky START reject and action count/index/job count follow the P2-01 generated header. Validation precedence: dimensions/action cap → A alignment/overflow → B → C → pairwise overlap → DMA width/whole-span allowlist. `128×256×2688` accepts 65,536 actions; K=2689 is rejected. That job is not executed to produce 65,536 actions in the validation test.
 
-Read và write legality dùng state trước completion. W1C đi trước completion SET; START cùng final completion thấy BUSY và bị reject. Result sinh đúng timestamp của cạnh clock chỉ được retire ở **cạnh có timestamp lớn hơn**; không phụ thuộc SC_THREAD nào được kernel evaluate trước. Test race phải kiểm bằng transport thực, không gọi callback completion giả từ Python.
+Read and write legality use the state before completion. W1C precedes the completion SET; START together with the final completion sees BUSY and is rejected. A result produced exactly at a clock-edge timestamp is only retired on the **edge with the larger timestamp**; it does not depend on which SC_THREAD the kernel evaluates first. Race tests must check through real transport, without calling a fake completion callback from Python.
 
-Stage sinh on-demand từ accepted snapshot: `(tile,chunk,READ_A/B/COMPUTE)` rồi COLLECT/WRITE_C. Địa chỉ tính trực tiếp bằng checked uint64; không nạp expected action plan vào DUT. Ready là stimulus nội bộ: khi offer chưa nhận, giữ payload/token qua soft reset và không tạo DMA. Chỉ acceptance mới chạy engine; completion sau acceptance. Token là local ownership monitor, không phải AXI ID.
+Stages are generated on demand from the accepted snapshot: `(tile,chunk,READ_A/B/COMPUTE)`, then COLLECT/WRITE_C. Addresses are computed directly with checked uint64; the expected action plan is not loaded into the DUT. Ready is an internal stimulus: while an offer is not yet accepted, the payload/token are kept across soft reset and no DMA is created. Only acceptance runs the engine; completion comes after acceptance. The token is a local ownership monitor, not an AXI ID.
 
 ## 3. Memory/DMA abstraction
 
-Mỗi DMA transaction chứa 1…16 beat 8 B, data length ≤128 B, căn 8 B, không qua 4 KiB, không wrap uint64. DMA tự chia stage 512 B A/B hoặc 256 B C. Mapped images có permission; không dùng dense RAM kích thước theo địa chỉ, nên kiểm được >4 GiB và cuối uint64.
+Each DMA transaction contains 1…16 beats of 8 B, data length ≤128 B, 8 B aligned, not crossing 4 KiB and not wrapping uint64. The DMA splits each stage itself into 512 B A/B or 256 B C. Mapped images have permissions; no dense RAM sized by address is used, so >4 GiB and the end of uint64 can be tested.
 
-Target consume `(beats+1+configured_stall)` clock trước khi hoàn tất. Read copy từ actual RAM; write commit actual payload vào RAM tại completion. Vì vậy DONE chỉ sau successful final write response. Toàn stage read được commit vào scratchpad sau tất cả burst thành công; prefix lỗi không được compute. Write error để lại các burst trước đã commit, không rollback C; cả inference invalid.
+The target consumes `(beats+1+configured_stall)` clocks before completing. Reads copy from the actual RAM; writes commit the actual payload to RAM at completion. Therefore DONE only follows a successful final write response. A whole read stage is committed to the scratchpad after all bursts succeed; a failed prefix is not computed. A write error leaves the earlier bursts committed, without rolling back C; the whole inference is invalid.
 
-Transaction là atomic theo burst, **không phải AXI beat BFM**. Stall là target completion latency, không biểu diễn AWREADY/WREADY/RVALID/BVALID độc lập. Generic/address TLM errors dùng làm functional error stimulus tương ứng code DMA 5/6; không chứng minh AXI SLVERR/DECERR waveform.
+Transactions are atomic per burst, **not an AXI beat BFM**. A stall is target completion latency and does not represent independent AWREADY/WREADY/RVALID/BVALID. Generic/address TLM errors are used as functional error stimuli corresponding to DMA codes 5/6; they do not prove AXI SLVERR/DECERR waveforms.
 
-`Integrity.quiesced=false` là test extension cho kết quả không đáng tin cậy. DUT giữ FAULT_HOLD/owner, STATUS=BUSY|QUIESCE, IRQ.ERROR và code 5/6; W1C/reset/START không re-arm. Supervisor window riêng tại CSR_BASE+0x1000 dùng REQUEST/ACK/RECOVER/RECOVER_ACK/RELEASE theo [giao thức isolation](../../platform/cheshire_v0/ISOLATION_PROTOCOL.md). ACK cần hai cạnh đủ điều kiện: fabric isolated, old responses blocked và response-domain reset done khi fault; không nhận một proof boolean từ CPU. `FABRIC` chỉ cấp các chân stimulus từ môi trường mô phỏng; chưa chứng minh bộ tạo ACK vật lý. Extension không giả lập RLAST và VP LT không kiểm đếm beat AXI; phần đó có bằng chứng RTL P4 riêng.
+`Integrity.quiesced=false` is a test extension for untrustworthy results. The DUT keeps FAULT_HOLD/owner, STATUS=BUSY|QUIESCE, IRQ.ERROR and code 5/6; W1C/reset/START do not re-arm. A separate supervisor window at CSR_BASE+0x1000 uses REQUEST/ACK/RECOVER/RECOVER_ACK/RELEASE according to the [isolation protocol](../../platform/cheshire_v0/ISOLATION_PROTOCOL.md). ACK requires two qualifying edges: fabric isolated, old responses blocked and response-domain reset done on a fault; no proof boolean is accepted from the CPU. `FABRIC` only provides stimulus pins from the simulation environment; the physical ACK generator has not been proven. The extension does not emulate RLAST and the LT VP does not count AXI beats; that part has separate P4 RTL evidence.
 
-## 4. Compute và thời gian
+## 4. Compute and timing
 
-Lõi LT tính signed INT8 × INT8 bằng functional tile/chunk loops, accumulator checked INT32, invalid M/N/K không tham gia. A/B là 512 B độc lập; clear accumulator một lần/tile; COLLECT serialize 32 word 64-bit trong 32 enabled collector ticks, invalid C lanes zero. Không mô phỏng register mesh/skew/primitive SRAM; nghĩa vụ đó vẫn thuộc P2-02/RTL.
+The LT core computes signed INT8 × INT8 with functional tile/chunk loops and a checked INT32 accumulator; invalid M/N/K do not participate. A/B are independent 512 B buffers; the accumulator is cleared once per tile; COLLECT serializes 32 64-bit words over 32 enabled collector ticks, and invalid C lanes are zero. The register mesh/skew/SRAM primitives are not modeled; that obligation still belongs to P2-02/RTL.
 
-CE giữ functional compute progression; periodic CE hold và target latency được ghi riêng. Chi phí compute/collector danh nghĩa giữ P2-02:
+CE holds the functional compute progression; periodic CE hold and target latency are recorded separately. The nominal compute/collector cost follows P2-02:
 
 `T × (33 + K + 15Q)`, `T=ceil(M/8)ceil(N/8)`, `Q=ceil(K/64)`.
 
-No-stall DMA là tổng `beats+1`/burst, như P2-03 report. Ví dụ FC/CNN/32×16×128/64×64×64 có nominal serialized ledger 9 482 / 19 295 / 3 976 / 18 048. `cycles` bao gồm toàn simulation, kể cả config/poll; `terminal_cycle-job_start_cycle` là START-to-terminal của model, cộng thêm offer/accept/retire overhead. Không thay thế nominal ledger bằng simulation total hoặc gọi chúng là latency hardware/inference.
+No-stall DMA is the sum of `beats+1` per burst, as in the P2-03 report. For example, FC/CNN/32×16×128/64×64×64 have nominal serialized ledgers of 9,482 / 19,295 / 3,976 / 18,048. `cycles` covers the whole simulation, including config/polling; `terminal_cycle-job_start_cycle` is the model's START-to-terminal time, plus offer/accept/retire overhead. The nominal ledger is not replaced by the simulation total, and neither is called hardware/inference latency.
 
-Clock period harness 10 ns, resolution 1 ps; CSR latency và dispatch là lựa chọn VP. CPU C11 process, Python orchestration/file I/O không nằm trong simulated NPU time. Không suy ra speedup.
+The harness clock period is 10 ns with 1 ps resolution; CSR latency and dispatch are VP choices. The C11 CPU process and Python orchestration/file I/O are not part of simulated NPU time. No speedup is inferred.
 
-## 5. Reset và giới hạn gate
+## 5. Reset and gate limits
 
-Soft reset khi offer chưa accepted giữ offer; khi DMA owned drain đúng burst đã issue, không burst kế tiếp. Khi compute/collector owned thì hoàn tất local stage trước clean reset, không store tiếp. Reset cùng final completion không sinh DONE. Clean reset xóa config/counters/IRQ mask theo ABI; thời gian/trace/token monotonic là monitor ngoài ABI, không thêm register.
+A soft reset while an offer is not yet accepted keeps the offer; while the DMA is owned, it drains exactly the bursts already issued, with no next burst. While compute/collector is owned, the local stage completes before the clean reset, with no further store. A reset together with the final completion produces no DONE. A clean reset clears config/counters/IRQ mask according to the ABI; time/trace/monotonic tokens are monitors outside the ABI and add no registers.
 
-R0 không có arbitrary multi-ID traffic, AXI outstanding, physical reset/CDC, external stale callback input, CVA6/Cheshire boot, cache coherence, interrupt controller hay BSP. VP-04/06/09 và phần physical của VP-01/02/03/05/08 OPEN. Synthetic network host kết nối actual raw VP C → C11 bias/requant/ReLU/pool → actual next-layer A; không dùng expected activation làm input.
+R0 has no arbitrary multi-ID traffic, AXI outstanding transactions, physical reset/CDC, external stale callback input, CVA6/Cheshire boot, cache coherence, interrupt controller or BSP. VP-04/06/09 and the physical parts of VP-01/02/03/05/08 are OPEN. The synthetic host network connects the actual raw VP C → C11 bias/requant/ReLU/pool → actual next-layer A; expected activations are not used as input.
 
-Nguồn API chính: [Accellera SystemC](https://github.com/accellera-official/systemc), [build instructions](https://github.com/accellera-official/systemc/blob/main/INSTALL.md), [TLM-2 LRM](https://www.accellera.org/images/downloads/standards/systemc/TLM_2_0_LRM.pdf). Primary internal source: P2-01 generated ABI/header, P2-05 MAS/VP plan, P3-01 vector và P3-02 approved quantization contract.
+Main API sources: [Accellera SystemC](https://github.com/accellera-official/systemc), [build instructions](https://github.com/accellera-official/systemc/blob/main/INSTALL.md), [TLM-2 LRM](https://www.accellera.org/images/downloads/standards/systemc/TLM_2_0_LRM.pdf). Primary internal sources: the P2-01 generated ABI/header, the P2-05 MAS/VP plan, the P3-01 vectors and the P3-02 approved quantization contract.

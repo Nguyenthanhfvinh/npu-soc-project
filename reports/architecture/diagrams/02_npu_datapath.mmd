@@ -1,25 +1,25 @@
 flowchart LR
     DMA_R["DMA read: READ_A / READ_B"]
-    A["A SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
-    B["B SRAM R2: 2 bank × 64 × 64 bit = 1024 B"]
-    SA["A row skew: lane i trễ i enabled edge"]
-    SB["B column skew: lane j trễ j enabled edge"]
-    PE["8×8 registered PE mesh: A sang phải, B đi xuống"]
-    ACC["64 accumulator INT32 trong PE: giữ output tại chỗ"]
-    COL["Collector: 32 write × 64 bit"]
-    C["C SRAM: 32 × 64 bit = 256 B"]
+    A["A SRAM R2: 2 banks × 64 × 64-bit = 1,024 B"]
+    B["B SRAM R2: 2 banks × 64 × 64-bit = 1,024 B"]
+    SA["A row skew: lane i delayed by i enabled edges"]
+    SB["B column skew: lane j delayed by j enabled edges"]
+    PE["8×8 registered PE mesh: A moves right, B moves down"]
+    ACC["64 INT32 accumulators in PEs: hold outputs in place"]
+    COL["Collector: 32 writes × 64-bit"]
+    C["C SRAM: 32 × 64-bit = 256 B"]
     DMA_W["DMA write: WRITE_C"]
-    CTRL["Controller R2: bank q mod 2; COMPUTE q overlap READ q+1"]
-    DMA_R -->|"64 beat cho mỗi buffer"| A
-    DMA_R -->|"64 beat cho mỗi buffer"| B
+    CTRL["Controller R2: bank q mod 2; COMPUTE q overlaps READ q+1"]
+    DMA_R -->|"64 beats per buffer"| A
+    DMA_R -->|"64 beats per buffer"| B
     A -->|"Sync read: 8 INT8 / enabled edge"| SA
     B -->|"Sync read: 8 INT8 / enabled edge"| SB
     SA --> PE
     SB --> PE
     PE -->|"MAC: acc += signed A × signed B"| ACC
-    ACC -->|"Sau K chunk cuối"| COL
+    ACC -->|"After final K chunk"| COL
     COL --> C
-    C -->|"32 beat, có SRAM read latency"| DMA_W
+    C -->|"32 beats, with SRAM read latency"| DMA_W
     CTRL -.-> A
     CTRL -.-> B
     CTRL -.-> SA

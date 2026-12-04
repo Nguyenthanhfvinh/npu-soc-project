@@ -65,7 +65,7 @@ class Engine:
         try:
             img28 = zd.mnist_style(src)
         except ValueError:
-            raise ValueError("khung vẽ trống, hãy vẽ một chữ số") from None
+            raise ValueError("the canvas is empty; draw a digit") from None
         x = zd.to_int8(img28)[None]
         with self.lock:
             t0 = time.perf_counter()

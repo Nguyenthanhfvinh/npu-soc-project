@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,33 +61,33 @@ td:first-child,th:first-child{text-align:left;color:var(--muted);font-weight:400
 </head>
 <body>
 <header>
-  <h1>ZedBoard NPU: vẽ chữ số → suy luận qua JTAG</h1>
-  <span id="status"><span class="dot"></span><span id="stxt">đang kết nối…</span></span>
+  <h1>ZedBoard NPU: draw a digit → inference through JTAG</h1>
+  <span id="status"><span class="dot"></span><span id="stxt">connecting…</span></span>
 </header>
 <main>
   <section class="panel">
-    <h2>Vẽ một chữ số (0–9)</h2>
+    <h2>Draw a digit (0–9)</h2>
     <canvas id="pad" width="280" height="280"></canvas>
     <div class="row">
-      <button id="run" class="primary">Chạy trên NPU</button>
-      <button id="clear">Xoá</button>
+      <button id="run" class="primary">Run on NPU</button>
+      <button id="clear">Clear</button>
     </div>
     <div class="row">
-      <label>Nét <input id="brush" type="range" min="12" max="34" value="22"></label>
-      <label><input id="auto" type="checkbox" checked> Tự chạy khi nhấc bút</label>
+      <label>Stroke <input id="brush" type="range" min="12" max="34" value="22"></label>
+      <label><input id="auto" type="checkbox" checked> Run automatically on pen release</label>
     </div>
     <div class="row">
-      <label>Đáp án (tuỳ chọn)
+      <label>Label (optional)
         <select id="label"><option value="">–</option></select>
       </label>
     </div>
     <div id="err"></div>
-    <p class="muted">Viết to, giữa khung. Số 1 chỉ một nét thẳng, số 7 không gạch ngang (kiểu MNIST).</p>
+    <p class="muted">Draw a large digit in the center. Use one straight stroke for 1 and no crossbar for 7 (MNIST style).</p>
   </section>
 
   <div class="stack">
     <section class="panel">
-      <h2>Kết quả trên board</h2>
+      <h2>Board results</h2>
       <div class="nets">
         <div class="net" id="mlp"><div class="muted">MLP 784→100→10</div>
           <div class="pred"><span class="digit">–</span><span class="be"></span></div><div class="bars"></div></div>
@@ -97,9 +97,9 @@ td:first-child,th:first-child{text-align:left;color:var(--muted);font-weight:400
     </section>
 
     <section class="panel">
-      <h2>Thời gian (ảnh này)</h2>
+      <h2>Timing (this image)</h2>
       <div class="side">
-        <div><img id="pre" alt="ảnh 28×28 NPU nhận"><div class="muted">28×28 gửi xuống</div></div>
+        <div><img id="pre" alt="28×28 image received by the NPU"><div class="muted">28×28 sent to target</div></div>
         <div style="flex:1;min-width:220px">
           <table>
             <thead><tr><th></th><th>MLP</th><th>CNN</th></tr></thead>
@@ -111,8 +111,8 @@ td:first-child,th:first-child{text-align:left;color:var(--muted);font-weight:400
     </section>
 
     <section class="panel">
-      <h2>Lịch sử phiên <span id="acc" class="muted"></span></h2>
-      <div id="hist"><span class="muted">Chưa có ảnh nào.</span></div>
+      <h2>Session history <span id="acc" class="muted"></span></h2>
+      <div id="hist"><span class="muted">No images yet.</span></div>
     </section>
   </div>
 </main>
@@ -146,8 +146,8 @@ async function status(){
   try {
     const s = await (await fetch('/api/status')).json();
     $('#status').className = 'on';
-    $('#stxt').textContent = `${s.backend === 'board' ? 'ZedBoard qua JTAG' : 'mô phỏng host (không phải board)'} · PL ${s.pl_mhz.toFixed(1)} MHz · ${s.path}`;
-  } catch { $('#status').className = 'err'; $('#stxt').textContent = 'mất kết nối server'; }
+    $('#stxt').textContent = `${s.backend === 'board' ? 'ZedBoard through JTAG' : 'host simulation (not the board)'} · PL ${s.pl_mhz.toFixed(1)} MHz · ${s.path}`;
+  } catch { $('#status').className = 'err'; $('#stxt').textContent = 'server connection lost'; }
 }
 status();
 
@@ -155,40 +155,40 @@ function renderNet(id, n){
   const el = $('#' + id);
   el.querySelector('.digit').textContent = n.pred;
   el.querySelector('.be').innerHTML = n.bit_exact
-    ? '<span class="badge ok">bit-exact với CPU</span>'
-    : `<span class="badge bad">lệch CPU (CPU=${n.cpu_pred})</span>`;
+    ? '<span class="badge ok">bit-exact with CPU</span>'
+    : `<span class="badge bad">differs from CPU (CPU=${n.cpu_pred})</span>`;
   const lg = n.logits, mx = Math.max(...lg), mn = Math.min(...lg), span = Math.max(1, mx - mn);
   el.querySelector('.bars').innerHTML = lg.map((v, d) =>
     `<div class="bar${d === n.pred ? ' top' : ''}"><span>${d}</span><span class="track"><span class="fill" style="width:${(4 + 96 * (v - mn) / span).toFixed(1)}%"></span></span><span class="v">${v}</span></div>`).join('');
 }
-const fmt = v => v == null ? '–' : v.toLocaleString('vi-VN');
+const fmt = v => v == null ? '–' : v.toLocaleString('en-US');
 function renderTiming(r){
   const m = r.mlp, c = r.cnn;
   const rows = [
-    ['NPU (toàn đường đi)', `${fmt(m.npu_us)} µs`, `${fmt(c.npu_us)} µs`],
-    ['  trong đó PL', `${fmt(m.pl_us)} µs`, `${fmt(c.pl_us)} µs`],
+    ['NPU (entire path)', `${fmt(m.npu_us)} µs`, `${fmt(c.npu_us)} µs`],
+    ['  of which PL', `${fmt(m.pl_us)} µs`, `${fmt(c.pl_us)} µs`],
     ['PL cycles', fmt(m.pl_cycles), fmt(c.pl_cycles)],
-    ['CPU A9 (tham chiếu)', `${fmt(m.cpu_us)} µs`, `${fmt(c.cpu_us)} µs`],
+    ['CPU A9 (reference)', `${fmt(m.cpu_us)} µs`, `${fmt(c.cpu_us)} µs`],
     ['Speedup', `${m.speedup}×`, `${c.speedup}×`],
   ];
   $('#tim').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-  $('#rt').textContent = `Ảnh #${r.n} · khứ hồi PC ↔ board qua JTAG: ${fmt(r.roundtrip_ms)} ms (phần lớn là JTAG, không phải NPU).`;
+  $('#rt').textContent = `Image #${r.n} · PC ↔ board round trip through JTAG: ${fmt(r.roundtrip_ms)} ms (mostly JTAG, not the NPU).`;
 }
 function renderHist(){
   const labeled = hist.filter(h => h.label != null);
   if (labeled.length) {
     const okM = labeled.filter(h => h.mlp.pred === h.label).length, okC = labeled.filter(h => h.cnn.pred === h.label).length;
-    $('#acc').textContent = `· có đáp án ${labeled.length}: MLP ${okM}/${labeled.length}, CNN ${okC}/${labeled.length}`;
+    $('#acc').textContent = `· labeled ${labeled.length}: MLP ${okM}/${labeled.length}, CNN ${okC}/${labeled.length}`;
   }
   $('#hist').innerHTML = hist.slice(-40).reverse().map(h => {
     const cls = h.label == null ? '' : (h.mlp.pred === h.label && h.cnn.pred === h.label ? 'ok' : 'bad');
-    return `<figure class="${cls}" title="#${h.n} đáp án ${h.label ?? '–'}"><img src="data:image/png;base64,${h.pre_png}" alt=""><figcaption>${h.mlp.pred}/${h.cnn.pred}</figcaption></figure>`;
+    return `<figure class="${cls}" title="#${h.n} label ${h.label ?? '–'}"><img src="data:image/png;base64,${h.pre_png}" alt=""><figcaption>${h.mlp.pred}/${h.cnn.pred}</figcaption></figure>`;
   }).join('');
 }
 
 async function run(){
   if (busy || !dirty) return;
-  busy = true; $('#run').disabled = true; $('#run').textContent = 'Đang chạy…'; $('#err').textContent = '';
+  busy = true; $('#run').disabled = true; $('#run').textContent = 'Running…'; $('#err').textContent = '';
   try {
     const lab = $('#label').value;
     const resp = await fetch('/api/infer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -199,9 +199,9 @@ async function run(){
     $('#pre').src = 'data:image/png;base64,' + r.pre_png;
     hist.push(r); renderHist(); $('#label').value = '';
   } catch (e) {
-    $('#err').textContent = 'Lỗi: ' + e.message;
+    $('#err').textContent = 'Error: ' + e.message;
   } finally {
-    busy = false; $('#run').disabled = false; $('#run').textContent = 'Chạy trên NPU';
+    busy = false; $('#run').disabled = false; $('#run').textContent = 'Run on NPU';
   }
 }
 </script>

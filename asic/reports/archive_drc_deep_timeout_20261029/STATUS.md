@@ -1,10 +1,10 @@
-# ASIC NPU V0 — kết quả thực thi
+# ASIC NPU V0 — execution results
 
-Rà soát UTC: 2026-10-29T06:35:33.023907+00:00
+Reviewed UTC: 2026-10-29T06:35:33.023907+00:00
 
-**Phạm vi:** Nangate45 typical, memory bằng standard cell; chưa nghiệm thu ASIC/tapeout.
+**Scope:** Nangate45 typical, standard-cell memory; no ASIC/tapeout acceptance yet.
 
-| Stage | Trạng thái bằng chứng | Record |
+| Stage | Evidence status | Record |
 | --- | --- | --- |
 | rtl | PASS | [rtl.json](rtl.json) |
 | synthesis | PASS | [synthesis.json](synthesis.json) |
@@ -15,31 +15,31 @@ Rà soát UTC: 2026-10-29T06:35:33.023907+00:00
 | drc | FAIL | [drc.json](drc.json) |
 | constant_endpoints | PASS | [constant_endpoints.json](constant_endpoints.json) |
 
-Tổng hợp: **103,413 cell**, cell area **186518.934 µm²**.
-Cell area là tổng diện tích standard cell, không phải diện tích die hoặc số đo silicon.
+Synthesis: **103,413 cells**, cell area **186518.934 µm²**.
+Cell area is the total standard-cell area, not the die area or a silicon measurement.
 
 Physical timing: `{"setup_wns_ns": 5.663737639, "hold_wns_ns": -0.000567768, "setup_tns_ns": 0.0}`.
-Đọc scope/corner/ký sinh trong record; kết quả này chưa thay thế sign-off.
+Read the scope/corner/parasitics in the record; this result does not replace sign-off.
 
-Số vi phạm cuối do router báo: **0**.
+Final violation count reported by the router: **0**.
 
-Cell area sau P&R theo báo cáo OpenROAD: **231167.0 µm²**; không gồm diện tích khoảng trống của core.
+Post-P&R cell area reported by OpenROAD: **231167.0 µm²**; excludes the core's empty area.
 
-Timing với SPEF OpenRCX sau route: `{"setup_wns_ns": 5.60929763, "hold_wns_ns": 0.002397638, "setup_tns_ns": 0.0}`.
-Đây là corner typical và functional steady-state; chưa phải multi-corner sign-off.
+Timing with post-route OpenRCX SPEF: `{"setup_wns_ns": 5.60929763, "hold_wns_ns": 0.002397638, "setup_tns_ns": 0.0}`.
+This is the typical corner and functional steady state; not a multi-corner sign-off.
 
-Layout: [npu_asic_top.gds](../build/npu_asic_top.gds); đã stream và đọc lại với standard-cell GDS thật.
+Layout: [npu_asic_top.gds](../build/npu_asic_top.gds); streamed and read back with the actual standard-cell GDS.
 
-[Ảnh xem layout từ GDS thật](LAYOUT_PREVIEW.png).
+[Layout preview image from the actual GDS](LAYOUT_PREVIEW.png).
 
-Đã phân loại 89 endpoint không có timing là tín hiệu hằng bằng tie/buffer/inverter; không còn endpoint chưa phân loại trong danh sách cảnh báo này.
+Classified 89 untimed endpoints as constant signals through tie/buffer/inverter cells; no unclassified endpoints remain in this warning list.
 
-RTL wrapper: 20 vector, 7 reject, 2 recovery và 200 mạng/400 GEMM mỗi mode thường/-O khi record RTL PASS.
-Gate netlist: 20 vector, 7 reject, 2 recovery mỗi mode khi record gate PASS; zero-delay, chưa proof tương đương.
+RTL wrapper: 20 vectors, 7 rejects, 2 recovery cases and 200 networks/400 GEMM in each normal/-O mode when the RTL record is PASS.
+Gate netlist: 20 vectors, 7 rejects, 2 recovery cases per mode when the gate record is PASS; zero-delay, no equivalence proof yet.
 
-File LVS được cấu hình tham chiếu không có ở revision upstream này; chưa chạy LVS.
+The LVS file referenced by the configuration does not exist in this upstream revision; LVS has not been run.
 
-Các gate còn mở:
+Open gates:
 
 - Foundry PDK and real SRAM decision
 - RTL-netlist equivalence proof

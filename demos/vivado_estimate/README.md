@@ -1,63 +1,63 @@
-# Ước tính NPU bằng Vivado
+# NPU estimate with Vivado
 
-Flow này chạy synthesis → opt → place → phys_opt → route cho
-`npu_platform_wrapper` trên **VCU118 / xcvu9p-flga2104-2L-e**, clock **100 MHz**.
-Bao gồm core NPU, CSR, DMA, isolation wrapper và ba scratchpad RAMB36E2.
+This flow runs synthesis → opt → place → phys_opt → route for
+`npu_platform_wrapper` on **VCU118 / xcvu9p-flga2104-2L-e**, clock **100 MHz**.
+It includes the NPU core, CSR, DMA, isolation wrapper and three RAMB36E2 scratchpads.
 
-Mỗi lượt tạo thư mục `build_YYYYMMDD_HHMMSS` riêng. Khi route và kiểm tra đạt,
-`LATEST.txt` trỏ tới lượt mới nhất đã được chấp nhận. Trong đó có:
+Each run creates its own `build_YYYYMMDD_HHMMSS` folder. When routing and the checks pass,
+`LATEST.txt` points to the latest accepted run. It contains:
 
-- `ESTIMATE.md`: bảng LUT, FF, DSP, BRAM, timing và giới hạn phép đo.
-- `routed_utilization.txt`, `routed_hierarchy.txt`: tài nguyên sau route.
-- `timing.txt`, `setup_paths.txt`, `hold_paths.txt`: setup/hold và đường tới hạn.
-- `drc.txt`, `route_status.txt`, `methodology.txt`: kiểm tra vật lý và constraints.
-- `power_vectorless.txt`: ước tính công suất với hoạt động mặc định.
-- `npu_synth.dcp`, `npu_placed.dcp`, `npu_routed.dcp`: checkpoint để mở trong GUI.
-- `project/npu_estimate.xpr`: project nguồn với RTL và constraints.
-- `execution.json`: lệnh thực thi, thời gian, số liệu và SHA256 nguồn/kết quả.
+- `ESTIMATE.md`: table of LUT, FF, DSP, BRAM, timing and measurement limits.
+- `routed_utilization.txt`, `routed_hierarchy.txt`: resources after routing.
+- `timing.txt`, `setup_paths.txt`, `hold_paths.txt`: setup/hold and critical paths.
+- `drc.txt`, `route_status.txt`, `methodology.txt`: physical and constraint checks.
+- `power_vectorless.txt`: power estimate with default activity.
+- `npu_synth.dcp`, `npu_placed.dcp`, `npu_routed.dcp`: checkpoints to open in the GUI.
+- `project/npu_estimate.xpr`: source project with RTL and constraints.
+- `execution.json`: executed commands, times, figures and SHA256 of sources/results.
 
-Chạy từ workspace `D:\Study\doan2\npu`:
+Run from the workspace `D:\Study\doan2\npu`:
 
 ```powershell
-# Chạy lại synthesis và implementation mới
+# Rerun synthesis and a fresh implementation
 .\NPU_SoC_P0_Starter_Kit\demos\vivado_estimate\run.cmd
-# Mở checkpoint routed cùng bảng tài nguyên/timing trong Vivado GUI
+# Open the routed checkpoint with the resource/timing tables in the Vivado GUI
 .\NPU_SoC_P0_Starter_Kit\demos\vivado_estimate\run.cmd gui
-# Kiểm số liệu và hash, không chạy lại synthesis
+# Check figures and hashes without rerunning synthesis
 .\NPU_SoC_P0_Starter_Kit\demos\vivado_estimate\run.cmd check
 ```
 
-Vivado mặc định ở `C:\Xilinx\2025.1\Vivado\bin\vivado.bat`, Python dùng bản
-có trong PATH. Khi mở GUI, chọn Device để xem placement/routing, Netlist để
-xem hierarchy/schematic, hoặc Reports để xem Utilization và Timing.
+Vivado defaults to `C:\Xilinx\2025.1\Vivado\bin\vivado.bat`; Python uses the version
+on the PATH. In the GUI, choose Device to view placement/routing, Netlist to
+view the hierarchy/schematic, or Reports to view Utilization and Timing.
 
-Đây là triển khai **NPU riêng ở chế độ out-of-context**. I/O budget giả định
-1 ns, không gán pin board. Chưa bao gồm CVA6, AXI fabric toàn SoC, DDR4 MIG
-và clock generator. Không xuất/nạp bitstream. Số LUT dùng hàng `CLB LUTs`
-trong report_utilization, không dùng tổng số primitive có tên bắt đầu bằng LUT.
+This is an implementation of the **standalone NPU in out-of-context mode**. The I/O budget assumes
+1 ns, with no board pins assigned. CVA6, the full-SoC AXI fabric, DDR4 MIG
+and the clock generator are not included. No bitstream is generated or loaded. The LUT count uses the `CLB LUTs` row
+in report_utilization, not the total number of primitives whose names start with LUT.
 
-64 PE không đồng nghĩa với 64 DSP: Vivado tự chọn LUT/DSP cho phép toán.
-Xem `routed_hierarchy.txt` để biết khối nào dùng DSP hoặc LUT.
+64 PEs do not mean 64 DSPs: Vivado chooses LUTs/DSPs for the arithmetic on its own.
+See `routed_hierarchy.txt` to find out which blocks use DSPs or LUTs.
 
-Lượt 03/11/2026 đã route đủ 15.225/15.225 net, setup WNS +0,885 ns,
-hold WHS +0,027 ns, pulse-width slack +4,458 ns, DRC error và blackbox đều 0.
-Không có register thiếu clock hoặc internal endpoint thiếu constraint.
-Vivado vẫn giữ các warning về HD.CLK_SRC trong chế độ OOC, IO min/max budget
-giống nhau và cơ hội pipeline DSP. Đây không phải nghiệm thu timing tại ranh
-giới SoC thực; các cảnh báo nằm nguyên trong log/methodology report.
+The 3 November 2026 run routed all 15,225/15,225 nets, setup WNS +0.885 ns,
+hold WHS +0.027 ns, pulse-width slack +4.458 ns, with 0 DRC errors and 0 blackboxes.
+There are no unclocked registers and no unconstrained internal endpoints.
+Vivado still keeps the warnings about HD.CLK_SRC in OOC mode, identical IO min/max budgets
+and DSP pipelining opportunities. This is not timing acceptance at a real SoC
+boundary; the warnings remain unchanged in the log/methodology report.
 
-Report công suất sử dụng ước tính vectorless; device static power thuộc cả
-chip FPGA. Không diễn giải total power của report thành công suất riêng NPU
-hoặc lượng công suất tăng thêm khi bật NPU. Muốn ước tính theo workload cần
-activity phù hợp và muốn xác nhận thực tế cần đo trên bo.
+The power report uses a vectorless estimate; the device static power belongs to the whole
+FPGA chip. The report's total power is not to be interpreted as the NPU's own power
+or as the incremental power of enabling the NPU. A workload-based estimate needs
+suitable activity, and real confirmation needs a board measurement.
 
-Để đánh giá phần tăng thêm trong thiết kế đã tích hợp, báo cáo toàn SoC
-[ngày 02/11/2026](../../fpga/vcu118/reports/closure_queue_locality_verified_20261102_utilization.txt)
-ghi toàn SoC 164.246 LUT / 114.367 FF, trong đó hierarchy attachment NPU
-12.523 LUT / 5.946 FF / 7 DSP / 3 RAMB36. Đây là kết quả đã có từ lượt
-toàn SoC, khác với lượt NPU riêng mới chạy. Không phải phép trừ giữa hai
-build CPU-only và CPU+NPU độc lập.
+To assess the incremental cost in the integrated design, the full-SoC report
+[of 2 November 2026](../../fpga/vcu118/reports/closure_queue_locality_verified_20261102_utilization.txt)
+records the full SoC at 164,246 LUT / 114,367 FF, of which the NPU attachment hierarchy is
+12,523 LUT / 5,946 FF / 7 DSP / 3 RAMB36. This is an existing result from the
+full-SoC run, separate from the new standalone NPU run. It is not a subtraction between two
+independent CPU-only and CPU+NPU builds.
 
-Phép đo tăng tốc firmware đã chạy nằm tại
-[demo CPU và NPU](../npu_speedup/README.md). Không suy tốc độ CPU+NPU từ
-timing của riêng NPU; performance end-to-end còn chịu chi phí CPU/packing/DDR.
+The executed firmware speedup measurement is in the
+[CPU and NPU demo](../npu_speedup/README.md). CPU+NPU speed is not inferred from
+the timing of the NPU alone; end-to-end performance also bears CPU/packing/DDR costs.

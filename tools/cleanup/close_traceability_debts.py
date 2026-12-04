@@ -36,7 +36,7 @@ s=s.replace('OPEN has no direct functional proof. All system/RTL/SoC closure rem
  'OPEN has no registered P2 suite. Later SystemC/trained/RTL/HAL evidence is in traceability.json supplemental_evidence and the project audit; full SoC/physical closure remains pending.')
 path.write_text(s)
 path=ROOT/'p2/05_soc_integration_verification/README.md';s=path.read_text()
-old=s[s.index('Nguồn P1/P2-01…04 và manifest'):]
+old=s[s.index('Sources for P1/P2-01…04 and manifests'):]
 path.write_text(s.replace(old,'Active P0 is now V0-aligned. All nine P1/P2 package manifests and structured P1 reruns are checked. Current mutable evidence is native WSL; original package bytes remain in the root cleanup snapshot. P3 SystemC/trained and P4 RTL are supplemental execution records, distinct from these six P2 Python suites. Physical SoC sign-off stays open.\n'))
 path=ROOT/'p2/05_soc_integration_verification/P2_05_HANDOFF_REPORT.md'
 path.write_text('''# P2-05 — Current MAS/verification handoff
@@ -68,10 +68,10 @@ path=ROOT/'p3/02_quantized_mlp_cnn/P3_02_IMPLEMENTATION_REPORT.md';s=path.read_t
 if not s.startswith('> Historical'):
  path.write_text('> Historical initial Windows delivery report below. Current native WSL PASS is authoritative in reports/verification.json and reports/DELIVERY_STATUS.json; original blocked bytes are retained in the root technical-cleanup before snapshot. References to mutable FAIL/normal logs below describe the earlier Windows run, not current execution.\n\n'+s)
 path=ROOT/'p3/03_systemc_tlm_vp/P3_03_IMPLEMENTATION_REPORT.md';s=path.read_text()
-s=s.replace('**24 Debug+UBSan**','**24 Debug+UBSan mỗi normal/-O**')
+s=s.replace('**24 Debug+UBSan**','**24 Debug+UBSan per normal/-O**')
 start=s.index('Entry baseline reuse');end=s.index('\n\n',start)
 s=s[:start]+'Entry baseline recursively checks current mutable native WSL P3-02/P3-01/P2-05 PASS. Historical frozen WSL and Windows blocked records remain unchanged in snapshots; they are no longer the sole current baseline binding.'+s[end:]
-s=s.replace('FAULT_HOLD chưa release trong R0.','FAULT_HOLD chỉ release qua supervisor MMIO và hai qualified fabric/reset/suppression samples; stimulus pins không chứng minh fabric vật lý.')
-s=s.replace('firmware BSP, trained accuracy hoặc FPGA.','firmware BSP chạy thật hoặc FPGA. Trained MNIST host parity/accuracy được xác minh riêng tại P3-04.')
+s=s.replace('FAULT_HOLD is not released in R0.','FAULT_HOLD is only released through supervisor MMIO and two qualified fabric/reset/suppression samples; the stimulus pins do not prove the physical fabric.')
+s=s.replace('firmware BSP, trained accuracy or FPGA.','real running firmware BSP or FPGA. Trained MNIST host parity/accuracy is verified separately in P3-04.')
 path.write_text(s)
 print('Obsolete gap statements replaced; 22-row P2 selector scope preserved')

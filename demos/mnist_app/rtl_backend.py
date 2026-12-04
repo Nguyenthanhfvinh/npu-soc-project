@@ -61,15 +61,15 @@ def command(args, log, cancel, timeout=600):
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait()
-                raise RuntimeError('Đã hủy phép đo.' if cancel.exists() else 'Mô phỏng vượt thời gian chờ; xem '+str(log))
+                raise RuntimeError('Measurement cancelled.' if cancel.exists() else 'Simulation timed out; see '+str(log))
             time.sleep(.2)
-    require(process.returncode==0, 'Lệnh thất bại; xem '+str(log)+'\n'+log.read_text(errors='replace')[-2000:])
+    require(process.returncode==0, 'Command failed; see '+str(log)+'\n'+log.read_text(errors='replace')[-2000:])
 
 
 def build(out, cancel):
     fw=ROOT/'platform/cheshire_v0/firmware'
     cpu=ROOT/'p3/02_quantized_mlp_cnn'
-    progress('Biên dịch firmware RISC-V -O2')
+    progress('Compiling RISC-V firmware with -O2')
     command(['riscv64-unknown-elf-gcc','-std=c11','-O2','-g','-march=rv64imac_zicsr_zifencei',
              '-mabi=lp64','-mcmodel=medany','-ffreestanding','-fno-builtin','-fno-stack-protector',
              '-ffunction-sections','-fdata-sections','-nostdlib','-nostartfiles','-Wall','-Wextra','-Werror',
@@ -80,10 +80,10 @@ def build(out, cancel):
 
 
 def execute(request, out, simulator=None):
-    require(os.name!='nt','Backend RTL phải chạy trong Ubuntu WSL.')
+    require(os.name!='nt','The RTL backend must run in Ubuntu WSL.')
     bound_simulator,manifest,manifest_sha=verified_simulator()
     simulator=simulator or bound_simulator
-    require(simulator.is_file() and sha(simulator)==manifest['binary_sha256'],'Simulator không thuộc clean RTL build đã xác minh.')
+    require(simulator.is_file() and sha(simulator)==manifest['binary_sha256'],'The simulator does not belong to the verified clean RTL build.')
     out=out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     cancel=out/'cancel_requested'
@@ -97,7 +97,7 @@ def execute(request, out, simulator=None):
                 clock_hz=100_000_000,executions={})
     target=out/'result.json'
     try:
-        progress('Kiểm model INT8 và tạo kết quả chuẩn')
+        progress('Checking the INT8 model and generating reference results')
         models=Models()
         reference,traces=models.infer(request['pixels'],request['model'])
         record.update(reference=reference,input_sha256=reference['input_sha256'])
@@ -123,8 +123,8 @@ def execute(request, out, simulator=None):
         coefficient=p['requant_conv' if cnn else 'requant1']
         build(out,cancel)
         for mode,name in enumerate(('cpu','npu')):
-            require(not cancel.exists(),'Đã hủy phép đo.')
-            progress('Chạy CPU CVA6 tự tính toàn mạng' if not mode else 'Chạy CVA6 + NPU tính toàn mạng')
+            require(not cancel.exists(),'Measurement cancelled.')
+            progress('Running the entire network on the CVA6 CPU' if not mode else 'Running the entire network on CVA6 + NPU')
             params=struct.pack('<10Q',int(cnn),mode,0x80101000,0x80110000,0x80140000,
                                0x80150000,0x80151000,coefficient['M0'],coefficient['S'],0x80152000)
             (out/(name+'.params.bin')).write_bytes(params)
@@ -133,7 +133,7 @@ def execute(request, out, simulator=None):
             raw=out/(name+'.json')
             command([simulator,out/'firmware.bin',maps,raw,'0'],out/(name+'.log'),cancel,600)
             execution=json.loads(raw.read_text())
-            require(execution['status']=='PASS' and execution['actual_cva6'] and execution['actual_cheshire'] and execution['assertions_enabled'],'Thiếu bằng chứng CPU RTL')
+            require(execution['status']=='PASS' and execution['actual_cva6'] and execution['actual_cheshire'] and execution['assertions_enabled'],'Missing CPU RTL evidence')
             image=Path(str(raw)+'.C.bin').read_bytes()
             magic,total,pre,g1,post,g2,final,retired,prediction,model_id,mode_id=struct.unpack_from('<11Q',image,0xf000)
             require(magic==0x4d4e495354 and total>0 and total==pre+g1+post+g2+final,'Counter/phase accounting mismatch')
@@ -158,11 +158,11 @@ def execute(request, out, simulator=None):
                                             phases=dict(preprocess=pre,gemm1=g1,cpu_postprocess=post,gemm2=g2,final=final),
                                             tensor_sha256=hashes,execution=execution)
         require(record['executions']['cpu']['logits']==record['executions']['npu']['logits'],'CPU/NPU logits differ')
-        require(source_hashes()==sources,'Nguồn thay đổi trong lúc đo; vui lòng đo lại.')
+        require(source_hashes()==sources,'Sources changed during measurement; please measure again.')
         record['speedup']=record['executions']['cpu']['cycles']/record['executions']['npu']['cycles']
         record.update(status='PASS',firmware_sha256=sha(out/'firmware.elf'),finished_utc=datetime.now(timezone.utc).isoformat())
         record['artifacts_sha256']={p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file() and p.name not in ('result.json','request.json','worker.log','cancel_requested')}
-        progress('PASS: CPU và NPU khớp cả 5 tensor; đã đo toàn mạng')
+        progress('PASS: CPU and NPU match all 5 tensors; entire network measured')
         return record
     except Exception as error:
         record.update(status='CANCELLED' if cancel.exists() else 'FAIL',error=str(error),finished_utc=datetime.now(timezone.utc).isoformat())
@@ -174,9 +174,9 @@ def execute(request, out, simulator=None):
 def validate_result(path, current_sources=True):
     path=Path(path)
     record=json.loads(path.read_text(encoding='utf-8'))
-    require(record['status']=='PASS','Kết quả RTL chưa PASS')
+    require(record['status']=='PASS','RTL result is not PASS')
     if current_sources:
-        require(record['sources_sha256']==source_hashes(),'Kết quả RTL thuộc revision cũ; cần đo lại.')
+        require(record['sources_sha256']==source_hashes(),'RTL result belongs to an older revision; remeasurement is required.')
         _,manifest,manifest_sha=verified_simulator()
         require(record['simulator_build_sha256']==manifest_sha and record['simulator_sha256']==manifest['binary_sha256'],'Simulator binding mismatch')
     require(record['clock_hz']==100_000_000,'Wrong clock conversion')

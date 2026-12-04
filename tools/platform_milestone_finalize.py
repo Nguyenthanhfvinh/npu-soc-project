@@ -71,97 +71,97 @@ def run():
   'Real uncached DMA allocation, cache visibility and CVA6 ISR execution',
   'FPGA place-route/resource/BRAM timing closure, DDR bandwidth and measured end-to-end latency']
  report=(snap/'PROJECT_STATUS_REPORT.md').read_text(encoding='utf-8')
- report=report.replace('P0 đến RTL P4','P0 đến Platform Wrapper RTL P4')
- report=re.sub(r'Audit hoàn tất: \*\*[^*]+\*\*',f'Audit hoàn tất: **{audit["finished_utc"]}**',report)
- report=report.replace('replay. Chưa có xác nhận boot Cheshire/CVA6 hoặc FPGA.','replay. Đã thêm HAL-driven platform RTL, PLIC thật và SRAM macro mapping;\nchưa có xác nhận boot Cheshire/CVA6 hoặc FPGA.')
+ report=report.replace('P0 to RTL P4','P0 to Platform Wrapper RTL P4')
+ report=re.sub(r'Audit completed: \*\*[^*]+\*\*',f'Audit completed: **{audit["finished_utc"]}**',report)
+ report=report.replace('replay. No Cheshire/CVA6 boot or FPGA confirmation yet.','replay. Added HAL-driven platform RTL, a real PLIC and SRAM macro mapping;\nno Cheshire/CVA6 boot or FPGA confirmation yet.')
  report=report.replace('| P4 | Synthesizable RTL + SVA/actual bus simulation |9 directed groups,20 golden+21 requests, normal/-O; Yosys check PASS |',
   '| P4 | RTL + HAL-driven platform wrapper/isolation/PLIC/SRAM |70 generic executions +20 HAL vectors +200 trained networks/mode; Yosys/SVA PASS |')
- report=report.replace('[Audit cuối](reports/technical_cleanup_20261018/AUDIT.json) xác nhận16 lệnh\nfreshness read-only (8 verifier×2 mode), **0 hash mismatch,0 skip**.',
-  '[Audit cleanup trước](reports/technical_cleanup_20261018/AUDIT.json) lưu 16 lệnh\nfreshness của milestone trước. [Audit platform hiện tại](reports/platform_wrapper_20261018/AUDIT.json)\nxác nhận 18 lệnh (9 verifier × 2 mode), **0 hash mismatch, 0 skip**.')
+ report=report.replace('[Final audit](reports/technical_cleanup_20261018/AUDIT.json) confirmed 16 read-only\nfreshness commands (8 verifiers×2 modes), **0 hash mismatch, 0 skip**.',
+  '[Previous cleanup audit](reports/technical_cleanup_20261018/AUDIT.json) records the 16\nfreshness commands of the previous milestone. [Current platform audit](reports/platform_wrapper_20261018/AUDIT.json)\nconfirms 18 commands (9 verifiers × 2 modes), **0 hash mismatch, 0 skip**.')
  # Refresh table timestamps only from actual records; preserve historical P2/P3.
  for key in ('RTL','platform'):
   d=audit['records'][key]
   report=re.sub(r'\| '+key+r' \|[^\n]+',f'| {key} | {d["started_utc"]} | {d["finished_utc"]} | [record]({d["path"]}) |',report)
- d=audit['records']['HAL_RTL'];report=report.replace('\n\nĐây là UTC ghi',f'\n| HAL RTL | {d["started_utc"]} | {d["finished_utc"]} | [record]({d["path"]}) |\n\nĐây là UTC ghi')
- report=report.replace('và SystemC GEMM+C11. Normal/-O đều khớp:',
-  'và SystemC GEMM+C11. HAL-driven RTL+C11 mới cũng khớp toàn bộ 100 ảnh/mạng\nvà từng tensor/logit: MLP 99/100, CNN 97/100, thêm 400 job RTL/mode.\nNormal/-O của các backend P3 trước đều khớp:')
- report=report.replace('không giả định cấp đủ RAM để chạy shape đó trên vùng DMA đã chọn.',
-  'không giả định cấp đủ RAM để chạy shape đó trên vùng DMA đã chọn. HAL-driven RTL\nđã từ chối fixture gốc và sau relocation: mỗi A/B dài 11 010 048 B, vượt 4 MiB.\nPLIC nguồn 58 cần ít nhất 59 nguồn; bản Cheshire gốc có 58 (0..57). Overlay mới\nvà RTL PLIC upstream đã sinh 64 nguồn/hai context, được test claim/complete thật.')
+ d=audit['records']['HAL_RTL'];report=report.replace('\n\nThese are the recorded UTC',f'\n| HAL RTL | {d["started_utc"]} | {d["finished_utc"]} | [record]({d["path"]}) |\n\nThese are the recorded UTC')
+ report=report.replace('and SystemC GEMM+C11. Normal/-O all match:',
+  'and SystemC GEMM+C11. The new HAL-driven RTL+C11 also matches all 100 images/network\nand every tensor/logit: MLP 99/100, CNN 97/100, plus 400 RTL jobs/mode.\nNormal/-O of the earlier P3 backends all match:')
+ report=report.replace('does not assume enough RAM is allocated to run that shape in the selected DMA region.',
+  'does not assume enough RAM is allocated to run that shape in the selected DMA region. The HAL-driven RTL\nrejected the original fixture and after relocation: each A/B is 11,010,048 B long, exceeding 4 MiB.\nPLIC source 58 requires at least 59 sources; the original Cheshire has 58 (0..57). The new overlay\nand the upstream PLIC RTL generated 64 sources/two contexts, tested with real claim/complete.')
  extra='''
-Platform suite mới dùng trực tiếp C11 HAL qua MMIO bridge vào wrapper tại địa chỉ
-vật lý, PLIC upstream 64 nguồn, C11 CPU post-processing và RAMB36E2 UNISIM đã pin.
-Mỗi mode: **20 vector relocated, 7 ca HAL reject, 2 ca fault/recovery, 200 mạng
-trained = 400 job GEMM RTL, 2 300 tensor trung gian; 0 skip, 0 SVA failure**.
-Yosys `check -assert`: 0 error; hierarchy có **3 RAMB36E2** cho A/B/C. Byte-mask,
-one-enabled-edge read và CE hold được kiểm độc lập. Nguồn UNISIM gốc giữ nguyên;
-bản tương thích Verilator chỉ hạ input pull Z sang hai trạng thái tại các cổng
-đã nối 0/1, có hash và số phép đổi. Đây chưa phải post-route timing.
+The new platform suite uses the C11 HAL directly through an MMIO bridge into the wrapper at
+physical addresses, the 64-source upstream PLIC, C11 CPU post-processing and the pinned RAMB36E2 UNISIM.
+Each mode: **20 relocated vectors, 7 HAL reject cases, 2 fault/recovery cases, 200 trained
+networks = 400 RTL GEMM jobs, 2,300 intermediate tensors; 0 skip, 0 SVA failure**.
+Yosys `check -assert`: 0 errors; the hierarchy has **3 RAMB36E2** for A/B/C. Byte-mask,
+one-enabled-edge read and CE hold are checked independently. The original UNISIM source is unchanged;
+the Verilator-compatible copy only lowers input pull Z to two states at ports
+tied to 0/1, with a hash and a count of the changes. This is not post-route timing yet.
 
-Composed Yosys SAT kiểm 40 clock cho gasket + commit fence thật, AW/W/stall/B sớm
-và độ dài 1..16 bất kỳ; không giả định fairness. Đây là bounded safety với payload
-được trừu tượng hóa, chưa là proof unbounded của mọi schedule/fabric.
-Chi tiết: [platform suite](p4/platform_integration/README.md) và
+Composed Yosys SAT checks 40 clocks for the gasket + real commit fence, AW/W/stall/early B
+and any length 1..16; no fairness is assumed. This is bounded safety with an abstracted
+payload, not yet an unbounded proof of every schedule/fabric.
+Details: [platform suite](p4/platform_integration/README.md) and
 [execution record](p4/platform_integration/reports/verification.json).
 '''
  report=report.replace('\n## 8.', '\n'+extra+'\n## 8.')
  begin=report.index('## 9.');end=report.index('## 10.')
- report=report[:begin]+'''## 9. Isolation vật lý trong RTL và giới hạn SoC
+ report=report[:begin]+'''## 9. Physical isolation in RTL and SoC limits
 
-`npu_platform_wrapper.sv` nối CSR 0x03010000, supervisor 0x03011000 và AXI
-48-bit/64-bit/ID2=0. Gasket chặn nhận việc mới khi isolation, buffer đủ burst
-trước khi phát AW/W, giữ các offer đã ra fabric và drain response. Commit fence
-ở DDR ingress sau mọi hàng đợi giữ pending đến handshake ghi bộ nhớ thật.
-ACK chỉ xuất hiện sau khi cả hai biên sạch qua các sample liên tiếp; không có
-stimulus boolean, timeout, W1C hoặc reset mềm nào tạo bằng chứng thay phần cứng.
-Epoch traffic đổi sau ACK; REQUEST_ID là bộ đếm request riêng, đổi khi REQUEST.
+`npu_platform_wrapper.sv` connects CSR 0x03010000, supervisor 0x03011000 and AXI
+48-bit/64-bit/ID2=0. The gasket blocks accepting new work during isolation, buffers a full burst
+before issuing AW/W, keeps the offers already sent to the fabric and drains responses. The commit fence
+at the DDR ingress after all queues keeps pending state until the real memory write handshake.
+ACK only appears after both boundaries are clean over consecutive samples; no
+boolean stimulus, timeout, W1C or soft reset creates evidence in place of the hardware.
+The traffic epoch changes after ACK; REQUEST_ID is a separate request counter that changes on REQUEST.
 
-Đã kiểm: missing RLAST giữ FAULT_HOLD/ownership/ACK=0 đến khi nhận tail thật;
-B sớm với write chưa commit cũng giữ ACK=0. Khi drain hoàn tất, hardware tự
-qualified ACK; HAL gửi RECOVER, chờ RECOVER_ACK rồi gửi RELEASE. Job mới chạy
-đúng qua HAL/PLIC. Late R/B khi isolated bị suppress; mọi commit kiểm epoch và
-vùng DMA. Không có ghi backing-memory khi ACK đang giữ hoặc commit thuộc epoch
-đã retire; sau RELEASE, job mới được ghi bình thường. SVA và proof bounded kiểm
-cùng biên RTL đó. Nếu target không kết thúc frame hoặc không commit thì vẫn khóa.
+Checked: a missing RLAST keeps FAULT_HOLD/ownership/ACK=0 until the real tail is received;
+an early B with an uncommitted write also keeps ACK=0. When the drain completes, the hardware
+qualifies ACK by itself; the HAL sends RECOVER, waits for RECOVER_ACK and then sends RELEASE. A new job runs
+correctly through the HAL/PLIC. Late R/B while isolated are suppressed; every commit checks the epoch and
+the DMA region. There is no backing-memory write while ACK is held or for a commit belonging to a retired
+epoch; after RELEASE, new jobs are written normally. SVA and the bounded proof check
+the same RTL boundary. If the target does not finish the frame or does not commit, it stays locked.
 
-**Còn mở:** board DDR controller phải cung cấp đúng điểm commit sau mọi queue;
-đây chưa phải xác nhận DRAM silicon. Fixed AXI ID=0 không phân biệt được response
-cũ Byzantine bị replay bên trong frame hợp lệ mới; fabric phải tuân thủ retirement.
-Full Cheshire build/boot CVA6, cache/ISR thực thi trên CPU, reset của target hỏng
-vĩnh viễn, proof whole-fabric unbounded và FPGA timing/bandwidth vẫn chưa đạt.
-PLIC thật đã mô phỏng, SRAM đã map primitive; các kết quả này không đồng nghĩa
-boot SoC hay physical sign-off.
+**Still open:** the board DDR controller must provide the correct commit point after all queues;
+this is not yet a DRAM silicon confirmation. Fixed AXI ID=0 cannot distinguish a stale
+Byzantine response replayed inside a new valid frame; the fabric must comply with retirement.
+Full Cheshire build/CVA6 boot, cache/ISR executing on the CPU, reset of a permanently broken
+target, an unbounded whole-fabric proof and FPGA timing/bandwidth have not been achieved yet.
+The real PLIC has been simulated and SRAM has been mapped to primitives; these results do not amount to
+an SoC boot or physical sign-off.
 
 '''+report[end:]
  report=report.replace('python platform/cheshire_v0/verify_platform.py --check','python platform/cheshire_v0/verify_platform.py --check\npython p4/platform_integration/run_verification.py --check')
- report=report.replace('đủ16 lệnh.','đủ 18 lệnh.')
- tail=report.index('Bước P4 tiếp theo là full platform wrapper/elaboration')
- report=report[:tail]+'''Bước tiếp theo là apply overlay vào checkout Cheshire pin, regenerate PLIC 64 nguồn,
-nối commit fence với DDR controller/queues thật, build/boot CVA6 và chạy firmware
-HAL/ISR với vùng DMA uncached. Sau đó đóng whole-fabric reset/isolation, synthesis/
-place-route, timing và đo FPGA. Platform wrapper và HAL-driven RTL testbench của
-milestone này đã có bằng chứng local; chưa gọi là NPU SoC sign-off.
+ report=report.replace('all 16 commands.','all 18 commands.')
+ tail=report.index('The next P4 step is the full platform wrapper/elaboration')
+ report=report[:tail]+'''The next step is to apply the overlay to the pinned Cheshire checkout, regenerate the 64-source PLIC,
+connect the commit fence to the real DDR controller/queues, build/boot CVA6 and run the
+HAL/ISR firmware with an uncached DMA region. After that, close whole-fabric reset/isolation, synthesis/
+place-route, timing and FPGA measurement. The platform wrapper and the HAL-driven RTL testbench of
+this milestone have local evidence; this is not yet called an NPU SoC sign-off.
 '''
  (ROOT/'PROJECT_STATUS_REPORT.md').write_text(report,encoding='utf-8')
  audit['project_report_sha256']=sha(ROOT/'PROJECT_STATUS_REPORT.md');audit['report_published_utc']=now()
  save(OUT/'AUDIT.json',audit);save(ROOT/'PROJECT_STATUS_AUDIT.json',audit)
  summary=ROOT/'p4/platform_integration/reports/EXECUTION_SUMMARY.md'
- summary.write_text('''# HAL-driven Platform Wrapper — kết quả WSL
+ summary.write_text('''# HAL-driven Platform Wrapper — WSL results
 
-PASS ở Python thường và -O; 0 skip, 0 SVA failure.
+PASS in normal Python and -O; 0 skip, 0 SVA failure.
 
-- 20/20 golden GEMM vectors relocated qua HAL, RTL và PLIC source 58.
-- 7/7 rejection cases không phát MMIO/DMA, gồm exact-cap fixture vượt 4 MiB.
-- 2/2 fault recovery: missing RLAST và B sớm trước physical commit; giữ owner,
-  chặn ACK khi chưa sạch, suppress late R/B và chạy job recovery đúng.
-- 200 trained networks/mode, 400 actual RTL GEMM jobs, 2 300 intermediate tensors;
-  MLP 99/100, CNN 97/100 trên subset held-out đã pin.
-- 3 RAMB36E2 production, SRAM byte-mask/CE/read test PASS; Yosys check 0 error.
+- 20/20 golden GEMM vectors relocated through the HAL, RTL and PLIC source 58.
+- 7/7 rejection cases issue no MMIO/DMA, including the exact-cap fixture exceeding 4 MiB.
+- 2/2 fault recovery: missing RLAST and early B before the physical commit; the owner is kept,
+  ACK is blocked while not clean, late R/B are suppressed and the recovery job runs correctly.
+- 200 trained networks/mode, 400 actual RTL GEMM jobs, 2,300 intermediate tensors;
+  MLP 99/100, CNN 97/100 on the pinned held-out subset.
+- 3 production RAMB36E2, SRAM byte-mask/CE/read test PASS; Yosys check 0 errors.
 - Composed gasket/fence bounded safety proof PASS 40 clocks, payload abstraction.
-- Generic P4 70 executions/mode và 18 freshness checks PASS.
+- Generic P4 70 executions/mode and 18 freshness checks PASS.
 
-Đây là host HAL + asserted RTL/PLIC/vendor SRAM + backing-memory commit endpoint.
-Chưa boot CVA6, chưa proof DDR silicon/whole-fabric unbounded, chưa FPGA/timing.
-Chi tiết và hash: PROJECT_STATUS_AUDIT.json, reports/verification.json.
+This is a host HAL + asserted RTL/PLIC/vendor SRAM + backing-memory commit endpoint.
+No CVA6 boot yet, no DDR silicon/unbounded whole-fabric proof yet, no FPGA/timing yet.
+Details and hashes: PROJECT_STATUS_AUDIT.json, reports/verification.json.
 ''',encoding='utf-8')
  manifests()
  print('FINAL PLATFORM PASS: 18 freshness checks; 9/9 original manifests; 0 skip/hash mismatch; historical bytes preserved; physical sign-off OPEN')

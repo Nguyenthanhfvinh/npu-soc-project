@@ -1,51 +1,51 @@
 > Historical initial Windows delivery report below. Current native WSL PASS is authoritative in reports/verification.json and reports/DELIVERY_STATUS.json; original blocked bytes are retained in the root technical-cleanup before snapshot. References to mutable FAIL/normal logs below describe the earlier Windows run, not current execution.
 
-# Báo cáo P3-02 — Synthetic quantized MLP/CNN V0 R0
+# P3-02 report — Synthetic quantized MLP/CNN V0 R0
 
-Ngày triển khai: **18/10/2026**. Người dùng chốt profile review + synthetic/LCG32. Phạm vi: network reference chức năng trên model Python NPU và CPU C11 host, không trained-model accuracy hoặc hardware sign-off.
+Implementation date: **18 October 2026**. The user finalized the reviewed profile + synthetic/LCG32. Scope: a functional network reference on the Python NPU model and host C11 CPU, not trained-model accuracy or hardware sign-off.
 
-**Trạng thái bàn giao: BLOCKED_APPLICATION_CONTROL; full verification chưa PASS.** Người dùng đã chọn nhận code và báo cáo BLOCKED thay vì thay/né chính sách Windows. Chi tiết có cấu trúc tại [DELIVERY_STATUS.json](reports/DELIVERY_STATUS.json).
+**Handoff status: BLOCKED_APPLICATION_CONTROL; full verification has not PASSED.** The user chose to accept the code and a BLOCKED report instead of changing or bypassing the Windows policy. Structured details are in [DELIVERY_STATUS.json](reports/DELIVERY_STATUS.json).
 
-## Đã triển khai
+## Implemented
 
-- Golden Python độc lập cho im2col, weight reshape, bias, requant, ReLU, pool và argmax; GEMM dùng golden P3-01.
-- CPU implementation C11 riêng với INT64 checked arithmetic, host GCC/ctypes; không gọi toán tử golden. C headers/kernels có thể làm đầu vào cho firmware, nhưng chưa chạy trên CVA6.
-- MLP784→100→10 batch1/13 và CNN NHWC28x28x1→Conv8→ReLU→Pool→FC10. Logits cuối INT32, tie lấy index nhỏ nhất.
-- 57 artifact files, 33 expected intermediate tensors, 44 C arrays, fixed seeds/M0/S/rational scales, checksums và byte regeneration.
-- Live network chạy GEMM bằng đúng các module FSM/CSR/compute/DMA hiện có; CPU xử lý actual raw output và cấp actual activation cho layer tiếp theo. Không fake C/golden completion.
-- 43 unittest và 5 full network runs mỗi mode; optional dequantized-synthetic float diagnostics, tách khỏi integer PASS.
+- An independent Python golden for im2col, weight reshape, bias, requant, ReLU, pool and argmax; GEMM uses the P3-01 golden.
+- A separate C11 CPU implementation with INT64 checked arithmetic, host GCC/ctypes; it does not call the golden operators. The C headers/kernels can serve as firmware inputs but have not yet run on CVA6.
+- MLP 784→100→10 batch 1/13 and CNN NHWC 28x28x1→Conv8→ReLU→Pool→FC10. Final logits are INT32; ties take the smallest index.
+- 57 artifact files, 33 expected intermediate tensors, 44 C arrays, fixed seeds/M0/S/rational scales, checksums and byte regeneration.
+- The live network runs GEMM using exactly the existing FSM/CSR/compute/DMA modules; the CPU processes the actual raw output and feeds the actual activation to the next layer. No fake C/golden completion.
+- 43 unittests and 5 full network runs per mode; optional dequantized-synthetic float diagnostics, kept separate from the integer PASS.
 
-## Kết quả xác nhận
+## Confirmed results
 
-[reports/verification.json](reports/verification.json) là record thực thi authoritative, với timestamp per command, Python mode, compiler/source/log hashes, fingerprints và kết quả. Lệnh đọc tính mới: `python p3/02_quantized_mlp_cnn/run_verification.py --check`.
+[reports/verification.json](reports/verification.json) is the authoritative execution record, with per-command timestamps, Python mode, compiler/source/log hashes, fingerprints and results. Freshness check command: `python p3/02_quantized_mlp_cnn/run_verification.py --check`.
 
-Record cuối hiện ghi **FAIL**, không được mô tả là 43/43 normal/-O PASS. Nguyên nhân được giữ nguyên:
+The final record currently states **FAIL** and must not be described as 43/43 normal/-O PASS. The causes are kept as they were:
 
-- Baseline P2-01 `-O` chạy 28 test nhưng C11 header executable bị `WinError 4551: An Application Control policy has blocked this file`; suite có 1 error. Chain P2-05/P3-01 refresh vì vậy FAIL.
-- Khi thu independent local record, P3-02 normal thực thi 21 test, sau đó `setUpClass` của OperatorTests bị cùng lỗi khi nạp DLL C; 22 operator methods chưa được thực thi trong lần thu này. Suite FAILED, không skip để vượt gate.
-- Trong phiên trước block đã quan sát standalone normal 42 test OK (trước khi bổ sung 1 diagnostic-schema test), standalone `-O` 43 test OK, và CLI 3 complete standard networks khớp mọi intermediate. Các output đó nằm trong phiên làm việc; không được giả tạo thành full runner JSON mới, không thay cho lần thu normal bị lỗi.
-- Full 5-run normal/optimized matrix chưa được thu đầy đủ. Các dòng coverage bên dưới là **yêu cầu**, không phải kết quả đã đạt của record cuối.
+- The P2-01 `-O` baseline ran 28 tests, but the C11 header executable hit `WinError 4551: An Application Control policy has blocked this file`; the suite has 1 error. The P2-05/P3-01 refresh chain therefore FAILED.
+- When collecting the independent local record, P3-02 normal executed 21 tests, after which the `setUpClass` of OperatorTests hit the same error while loading the C DLL; 22 operator methods were not executed in this collection. The suite FAILED; nothing was skipped to pass the gate.
+- In the session before the block, standalone normal 42 tests OK (before adding 1 diagnostic-schema test), standalone `-O` 43 tests OK, and the CLI's 3 complete standard networks matching every intermediate were observed. Those outputs remained within the working session; they are not fabricated into a new full runner JSON and do not replace the failed normal collection.
+- The full 5-run normal/optimized matrix has not been fully collected. The coverage rows below are **requirements**, not results achieved by the final record.
 
-[Log baseline bị chặn](reports/blocked_baseline/P201_optimized_WinError4551.txt), [record baseline FAIL](reports/blocked_baseline/P205_failed_regression.json), [log P3-02 normal](reports/unit_normal.txt) và [unit record normal](reports/unit_normal.json) được bảo toàn. Không retry native sau khi người dùng chọn bàn giao BLOCKED. Các data-only generator/golden/diagnostic checks vẫn có thể chạy; chúng không đóng gate C/native còn thiếu.
+The [blocked baseline log](reports/blocked_baseline/P201_optimized_WinError4551.txt), [FAIL baseline record](reports/blocked_baseline/P205_failed_regression.json), [P3-02 normal log](reports/unit_normal.txt) and [normal unit record](reports/unit_normal.json) are preserved. Native was not retried after the user chose the BLOCKED handoff. The data-only generator/golden/diagnostic checks can still run; they do not close the missing C/native gate.
 
-| Nhóm | Yêu cầu mỗi chế độ thường/-O | Phạm vi |
+| Group | Requirement per normal/-O mode | Scope |
 |---|---:|---|
 | Unittest | 43, zero skips | 22 operator + 15 artifact + 6 network/comparator |
 | Standard complete networks | 3 | MLP batch 1, MLP batch 13, CNN batch 1 |
 | Extra stalled network executions | 2 | MLP batch 1, CNN batch 1; actual stage/CE/AXI stalls |
-| Actual GEMM jobs trong 5 runs | 10 | Không coi network run là unit test |
-| Intermediate comparisons | 56 | 33 distinct expected tensors; tất cả shape/dtype/value phải khớp |
-| Artifact byte regeneration | 57 files | Source/seed/coefficients cố định |
-| Host C11 array representation | 44 arrays | Compiler+FNV theo byte LE trong unittest |
+| Actual GEMM jobs in the 5 runs | 10 | A network run is not counted as a unit test |
+| Intermediate comparisons | 56 | 33 distinct expected tensors; every shape/dtype/value must match |
+| Artifact byte regeneration | 57 files | Fixed source/seed/coefficients |
+| Host C11 array representation | 44 arrays | Compiler + FNV over LE bytes in the unittest |
 
-Bảng là coverage R0 cần đạt; trạng thái PASS/FAIL và tính mới theo record/log thực tế. Không cộng các nhóm chồng nhau thành số test độc lập. Các run baseline đã thử được ghi FAIL do policy, không dùng snapshot PASS cũ để gọi chúng là PASS hiện tại.
+The table is the R0 coverage to be achieved; PASS/FAIL status and freshness follow the actual record/logs. Overlapping groups are not added up into a count of independent tests. The baseline runs attempted are recorded as FAIL because of the policy; an old PASS snapshot is not used to call them a current PASS.
 
-Fixed distributions (không phải accuracy): MLP batch 1 ReLU có 10/100 nonzero, 11 giá trị; batch 13 có 143/1 300 nonzero, 57 giá trị; CNN có 1 744/5 408 nonzero, 37 giá trị. Endpoint quant lần lượt 5/100, 111/1 300, 0/5 408, đều dưới threshold 1/4. Không có runtime scale tuning để đạt test.
+Fixed distributions (not accuracy): MLP batch 1 ReLU has 10/100 nonzero, 11 values; batch 13 has 143/1,300 nonzero, 57 values; CNN has 1,744/5,408 nonzero, 37 values. The quant endpoints are 5/100, 111/1,300 and 0/5,408 respectively, all below the 1/4 threshold. There is no runtime scale tuning to pass tests.
 
-## Giữ nguyên và giới hạn
+## Kept unchanged and limits
 
-Không đổi ABI1.0/25 CSR, profile GEMM/core, source/test/log/manifest P1/P2-01…04. P2-05/P3-01 source và artifacts giữ nguyên; evidence/log/manifest refresh vì navigation thay đổi. Snapshot audit P3-01 trước refresh được bảo toàn byte, kể cả timeline UTC/Bangkok và coverage7/9 manifest.
+ABI 1.0/25 CSRs, the GEMM/core profile and the P1/P2-01…04 sources/tests/logs/manifests are unchanged. The P2-05/P3-01 sources and artifacts are unchanged; evidence/logs/manifests were refreshed because the navigation changed. The P3-01 audit snapshot before the refresh is preserved byte for byte, including the UTC/Bangkok timeline and the 7/9 manifest coverage.
 
-Synthetic weights chỉ kiểm phép tính/graph/layout, chưa chứng minh model hữu ích hoặc độ chính xác phân loại. Float numbers chỉ diagnostic của dequantized synthetic network, không phải trained float model. Cycle ledger mỗi layer loại CPU/BSP/cache/DDR thật và không phải end-to-end latency; không có speedup claim.
+Synthetic weights only check the arithmetic/graph/layout; they do not prove a useful model or classification accuracy. Float numbers are only diagnostics of the dequantized synthetic network, not a trained float model. The per-layer cycle ledger excludes real CPU/BSP/cache/DDR and is not end-to-end latency; there is no speedup claim.
 
-VP SystemC/TLM, RTL/SVA, firmware CVA6/cache/IRQ, SRAM/isolation vật lý và FPGA vẫn OPEN. Để đóng gate P3-02, cần môi trường/quản trị cho phép các test C hợp lệ, rồi chạy lại full `run_verification.py --run` và `--check` thường/-O, không thay đổi chính sách bảo vệ từ agent. Sau gate đó mới tiếp tục VP; trained accuracy cần artifacts/dataset provenance riêng.
+The SystemC/TLM VP, RTL/SVA, CVA6 firmware/cache/IRQ, physical SRAM/isolation and FPGA remain OPEN. Closing the P3-02 gate requires an environment/administration that allows the valid C tests, followed by rerunning the full `run_verification.py --run` and `--check` in normal/-O modes, without the agent changing the protection policy. Only after that gate does the VP continue; trained accuracy requires separate artifacts/dataset provenance.

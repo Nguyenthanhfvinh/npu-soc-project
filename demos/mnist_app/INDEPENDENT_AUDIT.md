@@ -1,50 +1,50 @@
-# Kiểm tra độc lập app MNIST và đường NPU
+# Independent audit of the MNIST app and the NPU path
 
-Kết luận: **PASS trong phạm vi đã thực thi**. Đường CPU+NPU chạy firmware RISC-V trên RTL CVA6/Cheshire/NPU được dựng mới từ nguồn. Python chuẩn bị input, tính golden để so sánh và hiển thị; không thay phần nhân ma trận của NPU.
+Conclusion: **PASS within the executed scope**. The CPU+NPU path runs RISC-V firmware on CVA6/Cheshire/NPU RTL freshly built from source. Python prepares the input, computes the golden reference for comparison and display; it does not replace the NPU's matrix multiplication.
 
-Nút **Nhận dạng** chạy Python tham chiếu trên PC. Nút **Đo CPU/NPU** chạy simulator RTL. Sau đo, chữ số trên UI lấy từ prediction do firmware CPU+NPU xuất ra, đã đối chiếu với golden. Cache ghi rõ ngày chạy và được gắn với đúng input/model/RTL/binary.
+The **Recognize** button runs the Python reference on the PC. The **Measure CPU/NPU** button runs the RTL simulator. After measurement, the digit in the UI comes from the prediction output by the CPU+NPU firmware, checked against the golden reference. The cache records the run date and is bound to the exact input/model/RTL/binary.
 
-## Bằng chứng đã chạy
+## Executed evidence
 
-- Clean build: 27 file dự án, 644 đầu vào upstream; snapshot nguồn và log compiler được lưu. NPU arithmetic RTL giữ nguyên; wrapper chỉ thêm monitor thụ động.
-- Mode CPU-only: 0 MAC và 0 START của NPU. Mode CPU+NPU: đúng số MAC bên dưới, hai CSR START, DMA đọc/ghi thực và đúng số chunk compute.
-- Cả hai mode retire 6 lệnh rdcycle và 2 rdinstret. Thời gian lấy từ counter CPU ghi vào bộ nhớ; Python chỉ đổi cycle sang ms ở 100 MHz. Sleep của tiến trình theo dõi không phải công thức tạo latency.
-- Lặp lại cùng ELF/input với host watcher chờ thêm 2 giây: cycle giữ nguyên cho cả CPU và NPU.
-- **Không nạp golden vào target:** firmware audit không đọc expected, tham số expected=0, maps không có golden tensor. Cả MLP/CNN và cả hai mode vẫn tự tính đúng cả 5 tensor.
-- **Làm sai golden:** firmware production phải thất bại với signature 0xbad0000d. Đối chứng này đã bắt đúng lỗi so sánh.
-- **Đổi riêng trọng số packed NPU thành 0:** CPU vẫn cho kết quả gốc; NPU cho logits khác. Ca này dùng firmware không golden để quan sát kết quả thật, rồi auditor phát hiện khác biệt.
-- **Binary không được xác minh:** bị từ chối trước khi khởi chạy. Các record thiếu artifact, sai input/clock/prediction/phase/tensor/PE-counter hoặc hash RTL đều bị bộ kiểm tra từ chối.
-- 10 nhóm unittest PASS, gồm UI/cache/PNG/export và 8 biến thể sửa sai metadata; kiểm GUI → WSL → firmware → RTL → UI và hủy chạy PASS.
-- QuestaSim chạy lại NPU RTL 8×8×64: 64 output đúng, 128 read beat, 32 write beat, IRQ DONE, 0 SVA failure. Testbench này kiểm NPU độc lập, không boot CVA6.
+- Clean build: 27 project files, 644 upstream inputs; source snapshots and compiler logs are saved. The NPU arithmetic RTL is unchanged; the wrapper only adds passive monitors.
+- CPU-only mode: 0 NPU MACs and 0 NPU STARTs. CPU+NPU mode: exactly the MAC count below, two CSR STARTs, real DMA reads/writes and the exact number of compute chunks.
+- Both modes retire 6 rdcycle and 2 rdinstret instructions. Time comes from CPU counters written to memory; Python only converts cycles to ms at 100 MHz. The monitoring process's sleep is not part of the latency formula.
+- Repeating the same ELF/input with the host watcher waiting an extra 2 seconds: cycles are unchanged for both CPU and NPU.
+- **No golden loaded into the target:** the audit firmware does not read expected values, the expected parameter is 0, and the maps contain no golden tensor. Both MLP/CNN in both modes still compute all 5 tensors correctly on their own.
+- **Corrupted golden:** the production firmware must fail with signature 0xbad0000d. This control correctly caught the comparison error.
+- **Only the NPU packed weights set to 0:** the CPU still gives the original result; the NPU gives different logits. This case uses the no-golden firmware to observe the real result, and the auditor then detects the difference.
+- **Unverified binary:** rejected before launch. Records with missing artifacts, or wrong input/clock/prediction/phase/tensor/PE-counter or RTL hash, are all rejected by the checker.
+- 10 unittest groups PASS, including UI/cache/PNG/export and 8 metadata-tampering variants; the GUI → WSL → firmware → RTL → UI check and run cancellation PASS.
+- QuestaSim reran the NPU RTL 8×8×64: 64 correct outputs, 128 read beats, 32 write beats, IRQ DONE, 0 SVA failures. This testbench checks the NPU standalone and does not boot CVA6.
 
-## Cycle đo mới trên đúng firmware cuối cùng
+## Freshly measured cycles on the exact final firmware
 
-| Model / ảnh mẫu 7 | CPU cycle | CPU+NPU cycle | CPU/NPU | MAC tại PE NPU |
+| Model / sample image 7 | CPU cycles | CPU+NPU cycles | CPU/NPU | MACs at NPU PEs |
 |---|---:|---:|---:|---:|
 | MLP | 1,051,196 | 491,751 | 2.1377× | 79,400 |
 | CNN | 2,810,709 | 2,482,052 | 1.1324× | 62,192 |
 
-Vivado NPU riêng đã synthesis/place/route lại: setup WNS +0.885 ns, hold WHS +0.027 ns tại 10 ns; DRC error và blackbox 0. Đây là lượt mới, không chỉ sửa hash của record cũ.
+The standalone NPU was re-synthesized/placed/routed in Vivado: setup WNS +0.885 ns, hold WHS +0.027 ns at 10 ns; 0 DRC errors and 0 blackboxes. This is a fresh run, not merely a hash edit of the old record.
 
-## Các vấn đề tìm thấy và đã sửa
+## Issues found and fixed
 
-1. Cache cũ chưa ràng buộc đủ nguồn RTL và provenance của binary. Nay kiểm cả clean-build manifest/binary, nguồn local, ELF, raw execution, các phase và từng tensor; không chấp nhận chỉ vì JSON tự khai actual_cva6=true.
-2. Hai ô mailbox ISR chưa khởi tạo ở demo polling làm metadata cũ chứa 0xcdcd… từ memory initializer. Firmware nay xuất 0 và verifier kiểm không có ISR/MRET. Những ô này không phải logits hay counter latency.
-3. File dfx_runtime.txt của Vivado là metadata phiên làm việc, đã bị GUI thay đổi sau build nên checker cũ báo drift. DCP và các báo cáo chính không đổi. Đã giữ nguyên hồ sơ cũ, tách GUI workspace, niêm phong danh sách artifact kỹ thuật bắt buộc và chạy lại toàn bộ implementation để tạo record mới.
-Lượt dò ban đầu bị dừng để sửa metadata được giữ trạng thái lỗi/hủy, không tính vào PASS. Kết quả cũ không được sửa hash thủ công. Việc thay firmware có thể đổi bố trí lệnh/cache và cycle nhẹ; bảng trên là lần đo mới, không tái sử dụng số cũ.
+1. The old cache did not fully bind the RTL sources and the binary's provenance. It now checks the clean-build manifest/binary, local sources, ELF, raw execution, phases and every tensor; a JSON that merely self-declares actual_cva6=true is not accepted.
+2. Two uninitialized ISR mailbox slots in the polling demo left the old metadata containing 0xcdcd… from the memory initializer. The firmware now outputs 0 and the verifier checks that there is no ISR/MRET. These slots are not logits or latency counters.
+3. Vivado's dfx_runtime.txt file is session metadata that the GUI modified after the build, so the old checker reported drift. The DCP and main reports are unchanged. The old records were kept as they were, the GUI workspace was separated, the list of required technical artifacts was sealed, and the full implementation was rerun to create a new record.
+The initial probe runs that were stopped to fix metadata keep their failed/cancelled status and do not count toward PASS. Old results did not have their hashes edited by hand. Changing the firmware can shift the instruction/cache layout and the cycle count slightly; the table above is a fresh measurement and does not reuse old numbers.
 
-## Giới hạn kết luận
+## Limits of the conclusion
 
-Đây là bằng chứng mô phỏng có đối chứng, không phải chứng minh hình thức cho mọi input, công suất hoặc nghiệm thu trên bo. DDR là target model có queue, chưa phải timing/độ trễ DDR vật lý. NPU chỉ làm GEMM; im2col/bias/requant/ReLU/pool/argmax vẫn do CPU xử lý. Upstream assertion macros dùng ASSERTS_OFF theo flow hiện có; direct SVA của NPU bật qua --assert.
-Speedup so với C scalar GCC -O2 trên CVA6, không phải CPU với thư viện SIMD tối ưu. Trọng số B đã pack offline; số đo gồm pack A, driver/DMA/poll/unpack và hậu xử lý mạng, không gồm boot/GUI/chuẩn hóa ảnh hoặc so golden. Vivado OOC có budget I/O giả định, không thay nghiệm thu toàn SoC/board.
+This is controlled simulation evidence, not a formal proof for every input, nor a power result or board acceptance. DDR is a target model with a queue, not physical DDR timing/latency. The NPU only performs GEMM; im2col/bias/requant/ReLU/pool/argmax are still handled by the CPU. Upstream assertion macros use ASSERTS_OFF per the existing flow; the NPU's direct SVA is enabled through --assert.
+Speedup is relative to scalar C compiled with GCC -O2 on CVA6, not a CPU with an optimized SIMD library. The B weights are packed offline; the measurement includes pack A, driver/DMA/poll/unpack and network postprocessing, and excludes boot/GUI/image normalization and golden comparison. Vivado OOC uses an assumed I/O budget and does not replace full SoC/board acceptance.
 
-## Hồ sơ và cách kiểm lại
+## Records and how to recheck
 
-- [Audit và negative controls](audit_20261103_232343/AUDIT.json)
-- [Firmware không nhận golden](audit_20261103_232343/firmware_no_golden.c)
-- [Lặp cycle](audit_20261103_232343/repeatability/REPEATABILITY.json)
+- [Audit and negative controls](audit_20261103_232343/AUDIT.json)
+- [Firmware that does not receive the golden reference](audit_20261103_232343/firmware_no_golden.c)
+- [Cycle repeatability](audit_20261103_232343/repeatability/REPEATABILITY.json)
 - [Clean-build manifest](rtl_build/manifest.json)
-- [Kết quả tổng và SHA256](INDEPENDENT_AUDIT.json)
+- [Overall results and SHA256](INDEPENDENT_AUDIT.json)
 - [App verification](APP_VALIDATION.json)
 
-Mở lại app để dùng verifier và nhãn nguồn kết quả mới. Chạy `MO_APP_MNIST.cmd test` để kiểm lại UI/cache. `rtl_backend.py --check <result.json>` đối chiếu record với nguồn/binary/tensor hiện hành; audit_integrity.py chạy lại các đối chứng trong Ubuntu WSL.
+Reopen the app to use the new verifier and result-source labels. Run `MO_APP_MNIST.cmd test` to recheck the UI/cache. `rtl_backend.py --check <result.json>` checks a record against the current sources/binary/tensors; audit_integrity.py reruns the controls in Ubuntu WSL.

@@ -1,11 +1,11 @@
-# Thu hẹp validation CSR — kết quả hiện hành
+# CSR Validation Width Narrowing — Current Results
 
-Giữ ABI, MMIO decode, START/snapshot và latency. Lockstep thường/-O,
-exhaustive arithmetic, SAT thành phần, kiểm tra chu kỳ CPU và routed timing
-đều PASS. Các phép kiểm không thay thế full-SoC hoặc board sign-off.
+Preserves ABI, MMIO decode, START/snapshot timing, and cycle latency. Normal/`-O` lockstep,
+exhaustive arithmetic, decomposed SAT proofs, CPU cycle-parity checks, and routed timing
+all PASS. These checks do not substitute for full-SoC or physical board sign-off.
 
-Xem [timing](TIMING_REPORT.md), [gate](verification.json),
-[proof](composed_verification.json) và [lockstep](lockstep_verification.json).
-Đầu vào cố định cho kiểm thử tương đương nằm trong
+See [timing](TIMING_REPORT.md), [gate](verification.json),
+[proof](composed_verification.json), and [lockstep](lockstep_verification.json).
+Fixed reference inputs for equivalence testing reside in
 [tools/csr_width/reference](../../tools/csr_width/reference/README.md).
-Chỉ duy trì report hiện hành; không tạo bản sao report trước mỗi lần biên tập.
+Only the current report is maintained; report backups are not created before edits.

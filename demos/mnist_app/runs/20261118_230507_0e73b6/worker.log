@@ -6,5 +6,5 @@ Traceback (most recent call last):
     bound_simulator,manifest,manifest_sha=verified_simulator()
                                           ~~~~~~~~~~~~~~~~~~^^
   File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/demos/mnist_app/simulator_binding.py", line 22, in verified_simulator
-    raise ValueError('RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.')
-ValueError: RTL/driver build đã đổi; cần dựng lại simulator trước khi đo.
+    raise ValueError('The RTL/driver build has changed; rebuild the simulator before measuring.')
+ValueError: The RTL/driver build has changed; rebuild the simulator before measuring.

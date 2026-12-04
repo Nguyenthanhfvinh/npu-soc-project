@@ -104,7 +104,7 @@
   },
   "baseline_record_sha256": "0cb5d363f600e4f6cfe3bc05724876405b8f6be4688d6df7441fb8bd03f37058",
   "composed_proof_sha256": "ccd660112353a95d21edf8fccba9140255d6b5fcdb0d8dad91d7673dc5171747",
-  "report_sha256": "076f8d3cf0d60b8140d3ff3f9a21b017611282843fa835d0df14019f482a3904",
+  "report_sha256": "dd1cc20fc3f8a78cfb4064bb70c8384b6de7746a01e4e7e48b031956bed13e93",
   "skip_count": 0,
   "scope": "Additional actual old/new RTL boundary and four-seed validation replay; regression records are prior actual post-RTL-change runs"
 }

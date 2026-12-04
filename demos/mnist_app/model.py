@@ -28,7 +28,7 @@ class Models:
         if len(pixels) != 784 or any(type(v) is not int or not 0 <= v <= 127 for v in pixels):
             raise ValueError('Expected 784 INT8 pixels in [0,127]')
         if not any(pixels):
-            raise ValueError('Hãy vẽ một chữ số hoặc chọn ảnh mẫu trước.')
+            raise ValueError('Draw a digit or select a sample image first.')
         started = time.perf_counter()
         traces = evaluate(model, self.parameters[model],
                           tensor([1, 784] if model == 'mlp' else [1, 28, 28, 1], pixels))

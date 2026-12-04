@@ -1,12 +1,12 @@
-# ASIC baseline — execution handoff, 29/10/2026
+# ASIC baseline — execution handoff, 29 October 2026
 
 <!-- CURRENT_20261118 -->
-**Hiện hành 18/11/2026:** [kết quả và record R2 + ZedBoard](../../PROJECT_STATUS_REPORT.md).
-R2 toàn SoC VCU118 WNS +0,066 ns, hold +0,011 ns, DRC/blackbox 0, CPU gate đúng candidate PASS (chưa bitstream VCU118); Wrapper OOC +1,209/+0,028 ns.
-Nhánh [ZedBoard Zynq-7020 PS+PL 100 MHz](../../fpga/zedboard/README.md) đạt setup +0,269 ns, hold +0,029 ns, DRC 0, đã xuất `.bit`/`.xsa`/`.elf` (chờ log JTAG thực tế).
-ASIC R2 128 800 cell; extracted TT +5,412118462/+0,001536882 ns; DRC 0; EQY/PDR
-648/648 partition PASS; slow setup −5,909521040 ns, fast hold −0,038408888 ns OPEN (chưa foundry sign-off).
-Các diễn biến và số R1/tháng 10 bên dưới là lịch sử; tên lượt floorplan `r2` tháng 10 không chỉ revision ping-pong R2.
+**Current as of 18 November 2026:** [R2 + ZedBoard results and records](../../PROJECT_STATUS_REPORT.md).
+R2 full VCU118 SoC WNS +0.066 ns, hold +0.011 ns, DRC/blackbox 0, CPU gate for the exact candidate PASS (no VCU118 bitstream yet); Wrapper OOC +1.209/+0.028 ns.
+The [ZedBoard Zynq-7020 PS+PL 100 MHz](../../fpga/zedboard/README.md) branch achieved setup +0.269 ns, hold +0.029 ns, DRC 0, and exported `.bit`/`.xsa`/`.elf` (awaiting actual JTAG logs).
+ASIC R2 128,800 cells; extracted TT +5.412118462/+0.001536882 ns; DRC 0; EQY/PDR
+648/648 partitions PASS; slow setup −5.909521040 ns, fast hold −0.038408888 ns OPEN (no foundry sign-off yet).
+The R1/October developments and figures below are historical; the October floorplan run named `r2` does not refer to the R2 ping-pong revision.
 
 ## Current state
 
