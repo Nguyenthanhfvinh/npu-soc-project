@@ -4,6 +4,7 @@
 
 | Mục đích | Tài liệu hiện hành |
 |---|---|
+| B1: tạo cửa sổ tích chập 3×3 trực tiếp từ NHWC, chờ duyệt kiến trúc | [Đặc tả](p3/08_window_gen/SPEC.md) · [Quyết định Gate B](p3/08_window_gen/GATE_B_DECISIONS.md) |
 | Trạng thái project và các gate còn mở | [Báo cáo trạng thái](PROJECT_STATUS_REPORT.md) |
 | Kết quả MNIST và selftest trên ZedBoard | [Đánh giá board](fpga/zedboard/reports/board_run/BOARD_EVALUATION_20261120.md) |
 | Mở app, chạy lại và kiểm tra benchmark | [Hướng dẫn demo](demos/README.md) |

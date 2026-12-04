@@ -1,4 +1,4 @@
-Command: C:\Users\vinh\AppData\Local\Programs\Python\Python312\python.exe D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\p2\05_soc_integration_verification\verify_handoff.py --run
+Command: <python>\python.exe D:\Study\doan2\npu\NPU_SoC_P0_Starter_Kit\p2\05_soc_integration_verification\verify_handoff.py --run
 Return code: 1
 STDOUT:
 normal: P105

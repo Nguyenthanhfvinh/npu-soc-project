@@ -1,0 +1,139 @@
+# Final Verilator 5.032 regression (WSL), same tree
+# ZB_SIM_OUT=<fresh> python3 fpga/zedboard/sim/run_regression.py   (exit code 0)
+==> verilator --cc --exe --build --assert --coverage --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --top-module npu_top --Mdir <tmp>/p4 -o npu_rtl fpga/zedboard/rtl/npu_pe.sv fpga/zedboard/rtl/npu_array.sv fpga/zedboard/rtl/npu_skew.sv fpga/zedboard/rtl/npu_compute.sv fpga/zedboard/rtl/npu_sr
+==> /usr/bin/python3 p4/test_rtl.py
+==> /usr/bin/python3 <tmp>/test_val_iso.py
+PASS npu_top + SVA VAL1/VAL2 isolation & error-priority checks
+==> verilator --binary --timing --timescale 1ns/1ps --assert -Wno-fatal -Wno-lint -Wno-style --top-module zedboard_subsys_tb --Mdir <tmp>/subsys -o subsys_tb fpga/zedboard/rtl/m_cnn_postproc.sv fpga/zedboard/rtl/m_csr_sync_fifo.sv fpga/zedboard/rtl/m_zed_ctrl_csr.sv fpga/zedboard/rtl/npu_array.sv fp
+==> <tmp>/subsys/subsys_tb
+PP-02 PASS: 8192 INT32/channel samples, 1024 packed rows
+[CSR UNIT] PASS VAL1/VAL2 cycle-exact isolate_i (QUIESCE=9, ERROR priority, SOFT_RESET block, RECOVER=16)!
+PP-04 PASS: packed upper bound, range, overlap, alignment, overflow and VAL1 snapshot
+[SUBSYS ISO] PASS AXI4-Lite REQUEST -> ISOLATED_ACK -> RECOVER -> RELEASE!
+[SUBSYS abi10               ] PASS GEMM 3x20x140 opts=0x0 lat=1 stall=0: total=2019 cyc, comp=573, dma_rd=1224, dma_wr=108, ovl=414 | AR=72 rd_beats=1152 max_rd_in_flight=1
+[SUBSYS bcast               ] PASS GEMM 3x20x140 opts=0x1 lat=1 stall=0: total=2019 cyc, comp=573, dma_rd=1224, dma_wr=108, ovl=414 | AR=72 rd_beats=1152 max_rd_in_flight=1
+[SUBSYS s0 abi10            ] PASS GEMM 3x20x140 opts=0x0 lat=20 stall=1: total=3612 cyc, comp=573, dma_rd=2769, dma_wr=156, ovl=456 | AR=72 rd_beats=1152 max_rd_in_flight=1
+[SUBSYS s0 bcast            ] PASS GEMM 3x20x140 opts=0x1 lat=20 stall=1: total=3619 cyc, comp=573, dma_rd=2772, dma_wr=160, ovl=457 | AR=72 rd_beats=1152 max_rd_in_flight=1
+[SUBSYS s0 bcast+trim       ] PASS GEMM 3x20x140 opts=0x5 lat=20 stall=1: total=2861 cyc, comp=573, dma_rd=2028, dma_wr=155, ovl=424 | AR=54 rd_beats=840 max_rd_in_flight=1
+[SUBSYS s0 pipe             ] PASS GEMM 3x20x140 opts=0x8 lat=20 stall=1: total=2221 cyc, comp=573, dma_rd=1666, dma_wr=156, ovl=474 | AR=72 rd_beats=1152 max_rd_in_flight=4
+[SUBSYS s0 trim+pipe        ] PASS GEMM 3x20x140 opts=0xc lat=20 stall=1: total=1919 cyc, comp=573, dma_rd=1335, dma_wr=164, ovl=438 | AR=54 rd_beats=840 max_rd_in_flight=4
+[SUBSYS s0 bcast+trim+pipe  ] PASS GEMM 3x20x140 opts=0xd lat=20 stall=1: total=1884 cyc, comp=573, dma_rd=1313, dma_wr=156, ovl=443 | AR=54 rd_beats=840 max_rd_in_flight=4
+[SUBSYS s1 abi10            ] PASS GEMM 20x8x9 opts=0x0 lat=20 stall=1: total=1633 cyc, comp=78, dma_rd=919, dma_wr=162, ovl=0 | AR=24 rd_beats=384 max_rd_in_flight=1
+[SUBSYS s1 bcast            ] PASS GEMM 20x8x9 opts=0x1 lat=20 stall=1: total=1621 cyc, comp=78, dma_rd=912, dma_wr=157, ovl=0 | AR=24 rd_beats=384 max_rd_in_flight=1
+[SUBSYS s1 bcast+trim       ] PASS GEMM 20x8x9 opts=0x5 lat=20 stall=1: total=862 cyc, comp=78, dma_rd=183, dma_wr=163, ovl=0 | AR=6 rd_beats=54 max_rd_in_flight=1
+[SUBSYS s1 pipe             ] PASS GEMM 20x8x9 opts=0x8 lat=20 stall=1: total=1058 cyc, comp=78, dma_rd=561, dma_wr=161, ovl=0 | AR=24 rd_beats=384 max_rd_in_flight=4
+[SUBSYS s1 trim+pipe        ] PASS GEMM 20x8x9 opts=0xc lat=20 stall=1: total=677 cyc, comp=78, dma_rd=184, dma_wr=157, ovl=0 | AR=6 rd_beats=54 max_rd_in_flight=1
+[SUBSYS s1 bcast+trim+pipe  ] PASS GEMM 20x8x9 opts=0xd lat=20 stall=1: total=677 cyc, comp=78, dma_rd=184, dma_wr=157, ovl=0 | AR=6 rd_beats=54 max_rd_in_flight=1
+[SUBSYS s2 abi10            ] PASS GEMM 9x17x300 opts=0x0 lat=20 stall=1: total=11341 cyc, comp=2310, dma_rd=9197, dma_wr=326, ovl=1823 | AR=240 rd_beats=3840 max_rd_in_flight=1
+[SUBSYS s2 bcast            ] PASS GEMM 9x17x300 opts=0x1 lat=20 stall=1: total=11344 cyc, comp=2310, dma_rd=9210, dma_wr=316, ovl=1825 | AR=240 rd_beats=3840 max_rd_in_flight=1
+[SUBSYS s2 bcast+trim       ] PASS GEMM 9x17x300 opts=0x5 lat=20 stall=1: total=10798 cyc, comp=2310, dma_rd=8685, dma_wr=319, ovl=1830 | AR=228 rd_beats=3600 max_rd_in_flight=1
+[SUBSYS s2 pipe             ] PASS GEMM 9x17x300 opts=0x8 lat=20 stall=1: total=7007 cyc, comp=2310, dma_rd=5589, dma_wr=320, ovl=1896 | AR=240 rd_beats=3840 max_rd_in_flight=4
+[SUBSYS s2 trim+pipe        ] PASS GEMM 9x17x300 opts=0xc lat=20 stall=1: total=6741 cyc, comp=2310, dma_rd=5325, dma_wr=318, ovl=1872 | AR=228 rd_beats=3600 max_rd_in_flight=4
+[SUBSYS s2 bcast+trim+pipe  ] PASS GEMM 9x17x300 opts=0xd lat=20 stall=1: total=6715 cyc, comp=2310, dma_rd=5296, dma_wr=321, ovl=1872 | AR=228 rd_beats=3600 max_rd_in_flight=4
+[SUBSYS perf v1             ] PASS GEMM 9x17x300 opts=0x1 lat=24 stall=0: total=11634 cyc, comp=2310, dma_rd=9600, dma_wr=216, ovl=1848 | AR=240 rd_beats=3840 max_rd_in_flight=1
+[SUBSYS perf pipe+trim      ] PASS GEMM 9x17x300 opts=0xd lat=24 stall=0: total=6354 cyc, comp=2310, dma_rd=5040, dma_wr=216, ovl=1872 | AR=228 rd_beats=3600 max_rd_in_flight=4
+[SUBSYS perf conv v1        ] PASS GEMM 20x8x9 opts=0x1 lat=24 stall=0: total=1620 cyc, comp=78, dma_rd=960, dma_wr=108, ovl=0 | AR=24 rd_beats=384 max_rd_in_flight=1
+[SUBSYS perf conv pipe+trim ] PASS GEMM 20x8x9 opts=0xd lat=24 stall=0: total=642 cyc, comp=78, dma_rd=198, dma_wr=108, ovl=0 | AR=6 rd_beats=54 max_rd_in_flight=1
+[SUBSYS abi10 again         ] PASS GEMM 3x20x140 opts=0x0 lat=1 stall=0: total=2019 cyc, comp=573, dma_rd=1224, dma_wr=108, ovl=414 | AR=72 rd_beats=1152 max_rd_in_flight=1
+[SUBSYS fused               ] PASS GEMM 676x8x9 opts=0xd lat=1 stall=1: total=10854 cyc, comp=2210, dma_rd=1922, dma_wr=1452, ovl=0 | AR=170 rd_beats=1530 max_rd_in_flight=1
+PP-03 PASS: 5440 bytes, 85 contiguous tiles, four zero padding rows
+[SUBSYS paired conv raw     ] PASS GEMM 676x8x9 opts=0xd lat=1 stall=0: total=14280 cyc, comp=2210, dma_rd=1700, dma_wr=3060, ovl=0 | AR=170 rd_beats=1530 max_rd_in_flight=1
+[SUBSYS paired conv fused   ] PASS GEMM 676x8x9 opts=0xd lat=1 stall=0: total=10030 cyc, comp=2210, dma_rd=1700, dma_wr=850, ovl=0 | AR=170 rd_beats=1530 max_rd_in_flight=1
+PP-03 PASS: 5440 bytes, 85 contiguous tiles, four zero padding rows
+[SUBSYS raw FC              ] PASS GEMM 1x10x1352 opts=0xd lat=1 stall=0: total=6280 cyc, comp=3452, dma_rd=5496, dma_wr=72, ovl=3036 | AR=340 rd_beats=5408 max_rd_in_flight=4
+[TME reshape copy unaligned    ] PASS 1000   bytes in 171    cyc (5.85 B/cyc) lat=1 stall=0
+[TME concat C part A           ] PASS 105    bytes in 119    cyc (0.88 B/cyc) lat=1 stall=0
+[TME concat C part B           ] PASS 175    bytes in 119    cyc (1.47 B/cyc) lat=1 stall=0
+[TME slice HWC                 ] PASS 336    bytes in 150    cyc (2.24 B/cyc) lat=1 stall=0
+[TME upsample2x 6x5x3          ] PASS 360    bytes in 387    cyc (0.93 B/cyc) lat=1 stall=0
+[TME transpose int8 13x21      ] PASS 273    bytes in 835    cyc (0.33 B/cyc) lat=1 stall=0
+[TME transpose int32 9x11      ] PASS 396    bytes in 321    cyc (1.23 B/cyc) lat=1 stall=0
+[TME NCHW->NHWC int16          ] PASS 120    bytes in 208    cyc (0.58 B/cyc) lat=1 stall=0
+[TME flip rows (stride<0)      ] PASS 320    bytes in 88     cyc (3.64 B/cyc) lat=1 stall=0
+[TME 9000B 4K-crossing scatter ] PASS 9000   bytes in 1378   cyc (6.53 B/cyc) lat=1 stall=0
+[TME upsample2x 13x13x8        ] PASS 5408   bytes in 2051   cyc (2.64 B/cyc) lat=1 stall=0
+[TME upsample2x 13x13x8 stall  ] PASS 5408   bytes in 3793   cyc (1.43 B/cyc) lat=20 stall=1
+[TME transpose int8 64x96 stall] PASS 6144   bytes in 34204  cyc (0.18 B/cyc) lat=20 stall=1
+[TME copy 32KiB stall          ] PASS 32768  bytes in 6824   cyc (4.80 B/cyc) lat=20 stall=1
+[TME copy 32KiB                ] PASS 32768  bytes in 4637   cyc (7.07 B/cyc) lat=1 stall=0
+[TME err size mismatch         ] PASS error code 2 reported, DDR untouched
+[TME err zero count            ] PASS error code 1 reported, DDR untouched
+[TME err > 16 MiB              ] PASS error code 3 reported, DDR untouched
+[TME err dst outside window    ] PASS error code 4 reported, DDR untouched
+[TME err src crosses window    ] PASS error code 4 reported, DDR untouched
+[TME abort                     ] PASS ABORT mid-job -> code 8, bus released, descriptor lock SLVERR
+[TME after abort               ] PASS 273    bytes in 1556   cyc (0.18 B/cyc) lat=20 stall=1
+[TME early RLAST x4            ] PASS protocol error code 7, bus released
+[TME IRQ + error while draining] PASS IRQ only after retirement, error kept, no late DONE
+[TME copy after RLAST errors   ] PASS 32768  bytes in 6827   cyc (4.80 B/cyc) lat=20 stall=1
+[TME irq completion            ] PASS 64     bytes in 58     cyc (1.10 B/cyc) lat=20 stall=1
+[TME random 0                  ] PASS 720    bytes in 554    cyc (1.30 B/cyc) lat=19 stall=1
+[TME random 1                  ] PASS 80     bytes in 80     cyc (1.00 B/cyc) lat=11 stall=0
+[TME random 2                  ] PASS 128    bytes in 633    cyc (0.20 B/cyc) lat=4 stall=1
+[TME random 3                  ] PASS 144    bytes in 221    cyc (0.65 B/cyc) lat=16 stall=1
+[TME random 4                  ] PASS 576    bytes in 1888   cyc (0.31 B/cyc) lat=5 stall=1
+[TME random 5                  ] PASS 192    bytes in 107    cyc (1.79 B/cyc) lat=22 stall=0
+[TME random 6                  ] PASS 480    bytes in 187    cyc (2.57 B/cyc) lat=21 stall=0
+[TME random 7                  ] PASS 216    bytes in 165    cyc (1.31 B/cyc) lat=4 stall=1
+[TME random 8                  ] PASS 1200   bytes in 640    cyc (1.88 B/cyc) lat=6 stall=1
+[TME random 9                  ] PASS 324    bytes in 85     cyc (3.81 B/cyc) lat=4 stall=0
+[TME random 10                 ] PASS 128    bytes in 639    cyc (0.20 B/cyc) lat=22 stall=1
+[TME random 11                 ] PASS 24     bytes in 114    cyc (0.21 B/cyc) lat=13 stall=0
+[TME random 12                 ] PASS 232    bytes in 77     cyc (3.01 B/cyc) lat=15 stall=0
+[TME random 13                 ] PASS 50     bytes in 58     cyc (0.86 B/cyc) lat=22 stall=0
+[TME random 14                 ] PASS 130    bytes in 63     cyc (2.06 B/cyc) lat=4 stall=0
+[TME random 15                 ] PASS 320    bytes in 393    cyc (0.81 B/cyc) lat=21 stall=1
+[TME random 16                 ] PASS 270    bytes in 826    cyc (0.33 B/cyc) lat=3 stall=0
+[TME random 17                 ] PASS 222    bytes in 365    cyc (0.61 B/cyc) lat=19 stall=0
+[TME random 18                 ] PASS 1458   bytes in 398    cyc (3.66 B/cyc) lat=21 stall=0
+[TME random 19                 ] PASS 24     bytes in 66     cyc (0.36 B/cyc) lat=12 stall=0
+[TME random 20                 ] PASS 480    bytes in 979    cyc (0.49 B/cyc) lat=2 stall=1
+[TME random 21                 ] PASS 528    bytes in 313    cyc (1.69 B/cyc) lat=20 stall=0
+[TME random 22                 ] PASS 20     bytes in 30     cyc (0.67 B/cyc) lat=2 stall=0
+[TME random 23                 ] PASS 264    bytes in 178    cyc (1.48 B/cyc) lat=6 stall=0
+[TME random 24                 ] PASS 7      bytes in 22     cyc (0.32 B/cyc) lat=4 stall=0
+[TME random 25                 ] PASS 81     bytes in 296    cyc (0.27 B/cyc) lat=19 stall=1
+[TME random 26                 ] PASS 624    bytes in 237    cyc (2.63 B/cyc) lat=8 stall=1
+[TME random 27                 ] PASS 3456   bytes in 659    cyc (5.24 B/cyc) lat=1 stall=0
+[TME random 28                 ] PASS 672    bytes in 344    cyc (1.95 B/cyc) lat=5 stall=0
+[TME random 29                 ] PASS 14     bytes in 150    cyc (0.09 B/cyc) lat=6 stall=1
+[TME random 30                 ] PASS 480    bytes in 327    cyc (1.47 B/cyc) lat=22 stall=1
+[TME random 31                 ] PASS 720    bytes in 825    cyc (0.87 B/cyc) lat=23 stall=1
+[TME random 32                 ] PASS 312    bytes in 125    cyc (2.50 B/cyc) lat=23 stall=0
+[TME random 33                 ] PASS 864    bytes in 324    cyc (2.67 B/cyc) lat=15 stall=1
+[TME random 34                 ] PASS 432    bytes in 214    cyc (2.02 B/cyc) lat=8 stall=0
+[TME random 35                 ] PASS 93     bytes in 308    cyc (0.30 B/cyc) lat=16 stall=0
+[TME random 36                 ] PASS 260    bytes in 1300   cyc (0.20 B/cyc) lat=21 stall=1
+[TME random 37                 ] PASS 936    bytes in 509    cyc (1.84 B/cyc) lat=1 stall=1
+[TME random 38                 ] PASS 144    bytes in 58     cyc (2.48 B/cyc) lat=2 stall=0
+[TME random 39                 ] PASS 576    bytes in 328    cyc (1.76 B/cyc) lat=7 stall=1
+[SUBSYS gemm || tme         ] PASS GEMM 9x17x300 opts=0xd lat=20 stall=1: total=40891 cyc, comp=2310, dma_rd=39480, dma_wr=313, ovl=1872 | AR=228 rd_beats=3600 max_rd_in_flight=4
+[TME transpose || gemm         ] PASS 6144   bytes in 34277  cyc (0.18 B/cyc) lat=20 stall=1
+[TME concurrent                ] PASS TME owned HP0 for 34192 cycles inside the NPU job
+[VGU unit collector           ] PASS 17 scalars x 32 slots x NONE/RELU, 24 random INT32 tail tiles, raw bypass, done_ready backpressure, sync_clear (264 row writes)
+[VGU directed 10x17 (MMIO)    ] PASS RAW 1536 B -> VGU_RELU 384 B (stalls, lock probe) -> RAW 1536 B byte-exact to directed.json
+[VGU channel order (MMIO)     ] PASS y = r + c (RELU) / r + c - 16 (NONE) on all 32 slots, M tail 13
+[VGU scalars (MMIO)           ] PASS 17 directed.json cases (INT32 extrema via bias split) in NONE and RELU
+[VGU-Q-13 rejection (MMIO)    ] PASS 8 rejected configurations: ERROR(4)/BAD_DIM(1), zero C writes; inactive slots ignored
+[VGU driver MMIO contract     ] PASS probe 0x7c, set_ext readbacks 0x60/0x20/0x0, init recovery ERROR->IDLE and DONE->IDLE, next job byte-exact
+[VGU multi-K option matrix    ] PASS 16x32x288 (Q=5) x 5 option sets + 9x17x300, RD_LAT=20 with random stalls
+[VGU abort / recovery (MMIO)  ] PASS SOFT_RESET mid-collect -> IDLE(16), collector cleared, next job byte-exact
+[VGU randomized stream (MMIO) ] PASS 32 jobs (M 1..40, N 1..32, K 1..300, RAW/VGU, RELU/NONE, 5 option sets, RD_LAT 1..24, stalls)
+[VGU Gate 3b coverage         ] PASS live collector: starts=304/106 writes=2432/3392 relu/none=1416/1016 ntiles=936/704/480/312 tails=344/584 clear=1/8 done=303/106 | HP0: vgu_aw=301 vgu_w=2408 vgu_b=301 vgu_irq=43 raw_aw=212 raw_w=3392 raw_b=212 raw_irq=17 rej=2748 stalls=25/693 trans=15/14
+[VGU Gate 3b summary          ] PASS 60 accepted jobs (43 VGU, 17 RAW, 46400 C bytes compared), 9 rejected
+[SUBSYS abi10 after TME     ] PASS GEMM 3x20x140 opts=0x0 lat=1 stall=0: total=2019 cyc, comp=573, dma_rd=1224, dma_wr=108, ovl=414 | AR=72 rd_beats=1152 max_rd_in_flight=1
+PASS zedboard_subsys_tb: AXI4-Lite + S_AXI_HP0 64b DMA + IRQ + PerfCounters + A-Broadcast + OPT_TRIM_K + OPT_DMA_PIPE + TME verified!
+==> gcc -O2 -Wall -Wextra -DZEDBOARD_HOST_EMULATION fpga/zedboard/sw/zedboard_npu_driver.c fpga/zedboard/sw/zedboard_mnist_app.c -o <tmp>/zb_mnist_host
+==> <tmp>/zb_mnist_host
+MLP (784->100->10) Accuracy : 99 / 100 | Bit-Exact Tensor Mismatches: 0
+CNN (Conv3x8->Pool2->FC10)  : 97 / 100 | GIC IRQ 61 WFI Check (4 IRQs): PASS
+OVERALL STATUS: PASS (100% BIT-EXACT PARITY WITH GOLDEN MODEL)
+==> gcc -O2 -Wall -Wextra -Werror -DZEDBOARD_HOST_EMULATION fpga/zedboard/sw/zedboard_npu_driver.c fpga/zedboard/sw/zedboard_tensor_mover.c fpga/zedboard/sw/zedboard_tme_host_test.c -o <tmp>/zb_tme_host
+==> <tmp>/zb_tme_host
+PASS copy 1                       1 bytes
+PASS copy 1000                    1000 bytes
+PASS copy 70000                   70000 bytes
+PASS copy 131074                  131074 bytes
+PASS error codes (size, range, desc, 2^64 overflow -> big, wait without job)
+TME HOST CHECK: PASS
+ALL ZEDBOARD RTL, SUBSYSTEM, SVA, AND 100-IMAGE MNIST CHECKS PASSED!

@@ -83,7 +83,47 @@ struct zb_jtag_mailbox {
 
 /* ZedBoard Extension & PL Performance Counter Offsets (0x2000) */
 #define ZB_EXT_CTRL               UINT32_C(0x00) /* bit0 OPT_A_BROADCAST, bit1 PERF_CLEAR, bit2 OPT_TRIM_K, bit3 OPT_DMA_PIPE */
-#define ZB_EXT_CNN_INT8           UINT32_C(0x10)
+#define ZB_EXT_CNN_INT8           UINT32_C(0x10) /* bit4: legacy fixed MNIST 676x8x9 packed INT8 mode */
+#define ZB_EXT_VGU_EN             UINT32_C(0x20) /* bit5: programmable VGU packed INT8 output (VGU v1)  */
+#define ZB_EXT_VGU_RELU           UINT32_C(0x40) /* bit6: 1 = RELU [0,127], 0 = NONE [-128,127]        */
+#define ZB_EXT_WG_EN              UINT32_C(0x80) /* bit7: direct 3x3 NHWC window generator for A (v1)  */
+#define ZB_EXT_PK_EN              UINT32_C(0x100) /* bit8: 2x2 max-pool + compact NHWC output of a VGU job (v1) */
+/* VGU v1 coefficient tables (offsets from ZB_NPU_EXT_BASE), one 32-bit word per output channel.
+   The active job snapshots them at START; channel c of a job reads slot c (c < N <= 32). */
+#define ZB_VGU_MAX_CHANNELS       UINT32_C(32)
+#define ZB_EXT_VGU_BIAS_BASE      UINT32_C(0x400) /* 32 x INT32  (0x400..0x47C) */
+#define ZB_EXT_VGU_M0_BASE        UINT32_C(0x480) /* 32 x UINT32 (0x480..0x4FC), M0 in [2^30, 2^31-1] */
+#define ZB_EXT_VGU_SHIFT_BASE     UINT32_C(0x500) /* 32 x UINT8  (0x500..0x57C), S in [31, 62] */
+/* Window generator v1 extension registers (offsets from ZB_NPU_EXT_BASE, sheet WG_B1_PROPOSAL). */
+#define ZB_EXT_WG_GEOM            UINT32_C(0x600) /* [7:0] w, [15:8] h, [23:16] cin, [24] pad */
+#define ZB_EXT_WG_CAP             UINT32_C(0x604) /* [7:0] version (0x01 = dense NHWC v1)     */
+#define ZB_EXT_WG_STS             UINT32_C(0x608) /* [1:0] first geometry reject reason       */
+#define ZB_WG_CAP_V1              UINT32_C(1)
+#define ZB_WG_STS_CLEAR           UINT32_C(0)
+#define ZB_WG_STS_EMPTY_OR_NARROW UINT32_C(1)
+#define ZB_WG_STS_ROW_CAP         UINT32_C(2)
+#define ZB_WG_STS_MK_MISMATCH     UINT32_C(3)
+#define ZB_WG_PACK_GEOM(w, h, cin, pad) \
+    (((uint32_t)(w) & 0xFFu) | (((uint32_t)(h) & 0xFFu) << 8) | \
+     (((uint32_t)(cin) & 0xFFu) << 16) | (((uint32_t)(pad) & 1u) << 24))
+/* Pool/pack v1 extension registers (offsets from ZB_NPU_EXT_BASE, sheet PK_C1_PROPOSAL). */
+#define ZB_EXT_PK_GEOM            UINT32_C(0x700) /* [7:0] wout, [15:8] hout, [17:16] op (0 = max 2x2/s2) */
+#define ZB_EXT_PK_CAP             UINT32_C(0x704) /* [7:0] version, [15:8] max wout, [23:16] max channels */
+#define ZB_EXT_PK_STS             UINT32_C(0x708) /* [2:0] first pool reject reason       */
+#define ZB_PK_CAP_V1              UINT32_C(0x00208001)
+#define ZB_PK_OP_MAX2X2           UINT32_C(0)
+#define ZB_PK_STS_CLEAR           UINT32_C(0)
+#define ZB_PK_STS_MODE            UINT32_C(1)
+#define ZB_PK_STS_OP              UINT32_C(2)
+#define ZB_PK_STS_GEOM            UINT32_C(3)
+#define ZB_PK_STS_M_MISMATCH      UINT32_C(4)
+#define ZB_PK_STS_CHANNELS        UINT32_C(5)
+#define ZB_PK_PACK_GEOM(wout, hout, op) \
+    (((uint32_t)(wout) & 0xFFu) | (((uint32_t)(hout) & 0xFFu) << 8) | (((uint32_t)(op) & 3u) << 16))
+#define ZB_VGU_M0_MIN             UINT32_C(0x40000000)
+#define ZB_VGU_M0_MAX             UINT32_C(0x7FFFFFFF)
+#define ZB_VGU_SHIFT_MIN          31u
+#define ZB_VGU_SHIFT_MAX          62u
 #define ZB_EXT_OPT_TRIM_K         UINT32_C(0x4)  /* A/B chunk reads fetch only valid_k words      (v2 bitstream) */
 #define ZB_EXT_OPT_DMA_PIPE       UINT32_C(0x8)  /* up to 4 read bursts in flight + 1 beat/cycle C store (v2) */
 #define ZB_EXT_ID                 UINT32_C(0x04)
@@ -115,13 +155,47 @@ struct zb_npu_perf {
 void     zb_platform_early_init(void);
 int      zb_npu_init(bool use_gic_irq);
 void     zb_npu_set_a_broadcast(bool enable, bool clear_perf); /* Turbo: enable=true also applies the DMA opts */
-void     zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf);
+/* Writes EXT_CTRL and returns its readback. dma_opts may carry ZB_EXT_OPT_*, ZB_EXT_CNN_INT8,
+   ZB_EXT_VGU_EN and ZB_EXT_VGU_RELU; bits the loaded bitstream does not implement are dropped. */
+uint32_t zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf);
+uint32_t zb_npu_read_ext_ctrl(void);
+/* NPU_ID, ABI_VERSION and EXT_ID readback of the loaded bitstream. */
+void     zb_npu_read_ident(uint32_t *npu_id, uint32_t *abi_version, uint32_t *ext_id);
 bool     zb_npu_has_cnn_int8(void);
+/* VGU v1 capability (EXT_CTRL bits 5 and 6 implemented), probed by zb_npu_init(). */
+bool     zb_npu_has_vgu(void);
+/* Direct 3x3 window generator v1 capability (probed via idle EXT_CTRL bit 7 + WG_CAP). */
+bool     zb_npu_has_wg(void);
+uint32_t zb_npu_wg_version(void);
+/* Stage and verify wg_geom (returns 0, -22 on out-of-range fields, -95 if WG absent, -5 on readback mismatch). */
+int      zb_npu_set_wg_geom(uint32_t w, uint32_t h, uint32_t cin, uint32_t pad);
+int      zb_npu_read_wg_geom(uint32_t *geom);
+int      zb_npu_read_wg_status(uint32_t *reason);
+/* Pool/pack v1 capability (probed via idle EXT_CTRL bit 8 + PK_CAP); pk_cap returns 0 when absent. */
+bool     zb_npu_has_pk(void);
+uint32_t zb_npu_pk_cap(void);
+/* Stage and verify pk_geom (returns 0, -22 on out-of-range fields, -95 if PK absent, -5 on readback mismatch). */
+int      zb_npu_set_pk_geom(uint32_t wout, uint32_t hout, uint32_t op);
+int      zb_npu_read_pk_geom(uint32_t *geom);
+int      zb_npu_read_pk_status(uint32_t *reason);
+/* Full data write barrier before handing staged uncached DDR buffers to the NPU. */
+void     zb_npu_write_barrier(void);
+/* Write bias/M0/shift for channels 0..channels-1 into the VGU tables. Values are not range
+   checked here: the NPU rejects out-of-contract M0/S for c < N at START (ERROR_CODE 1), and
+   callers validate their model at load time. Returns 0, -22 for bad arguments, or -95 when the
+   bitstream has no VGU (the table addresses would answer SLVERR). Must not be called while BUSY. */
+int      zb_npu_load_vgu_params(const int32_t *bias, const uint32_t *m0,
+                                const uint8_t *shift, uint32_t channels);
+/* Read the tables back (diagnostics / channel-order checks). Same return codes. */
+int      zb_npu_read_vgu_params(int32_t *bias, uint32_t *m0, uint8_t *shift, uint32_t channels);
 uint32_t zb_npu_dma_opts_supported(void);    /* ZB_EXT_OPT_* bits implemented by the loaded bitstream */
 void     zb_npu_set_turbo_dma_opts(uint32_t opts); /* default: all supported */
 uint32_t zb_npu_turbo_dma_opts(void);
 int      zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
                          uint32_t m, uint32_t n, uint32_t k);
+/* Polling submission with elapsed START-to-DONE timer ticks on success. */
+int      zb_npu_profile_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                             uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks);
 void     zb_npu_read_perf(struct zb_npu_perf *out);
 /* Wait until every PL write accepted by S_AXI_HP0 has left the AFI FIFOs (UG585 B.3), then DSB+ISB.
    Used after any PL DMA writer (GEMM C store, Tensor Move Engine). false = timeout / PL in reset. */
@@ -144,6 +218,10 @@ volatile struct zb_jtag_mailbox *zb_mailbox(void);
 
 #ifdef ZEDBOARD_HOST_EMULATION
 void    *zb_phys_ptr(uint32_t phys_addr);
+/* Host-only: emulate a bitstream with or without VGU / WG (also ZB_HOST_NO_VGU=1 / ZB_HOST_NO_WG=1). */
+void     zb_host_set_vgu_present(bool present);
+void     zb_host_set_wg_present(bool present);
+void     zb_host_set_pk_present(bool present);   /* also ZB_HOST_NO_PK=1 */
 #else
 static inline void *zb_phys_ptr(uint32_t phys_addr) { return (void *)(uintptr_t)phys_addr; }
 #endif

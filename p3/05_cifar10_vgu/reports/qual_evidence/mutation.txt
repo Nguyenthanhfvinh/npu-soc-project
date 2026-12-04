@@ -1,0 +1,32 @@
+# RTL mutation sweep (scratch copies of fpga/zedboard/rtl, QuestaSim 10.7c, one mutant per build)
+# Script: per mutant, sed one line, compile RTL + npu_assertions + cnn_postproc_properties + TB + xcheck, run to completion.
+
+## Mutations (file: before -> after)
+M1_ntile_ignored|npu_top.sv|s/\.n_tile_i(ctrl_n_tile)/.n_tile_i(2'd0)/
+M2_floor_rounding|m_cnn_postproc.sv|s/assign w_mag_rounded = 9'(reg_s3_q) + 9'(reg_s3_rbit);/assign w_mag_rounded = 9'(reg_s3_q);/
+M3_no_col_pad|npu_collector.sv|s/wire col_pad_0 = vgu_en_i \&\&/wire col_pad_0 = 1'b0 \&\&/
+M4_no_S_upper_check|npu_csr.sv|s/ || vgu_shift_i\[c\] > 8'd62//
+M5_relu_ignored|m_cnn_postproc.sv|s/assign w_relu_eff = i_cnn_int8 | i_vgu_relu;/assign w_relu_eff = i_cnn_int8;/
+M6_no_busy_lock|zedboard_npu_subsys.sv|s/wire ctrl_busy_lock = ctrl_coeff_sel/wire ctrl_busy_lock = 1'b0 \&\& ctrl_coeff_sel/
+M7_no_soft_reset_clear|npu_top.sv|s/\.sync_clear_i(recovery_ack_o || reset_ack),\.start_i(col_start)/.sync_clear_i(recovery_ack_o),.start_i(col_start)/
+M8_no_row_pad|npu_collector.sv|s/wire row_pad = {1'b0,words_o\[4:2\]} >= rows_i;/wire row_pad = 1'b0;/
+
+## Gate 3b testbench (commit ec1f030)
+M1_ntile_ignored: KILLED | # ** Fatal: VGU-Q-05..10/VGU-L-07: addr=2 got=0x0000000000000000 exp=0x0e03050801020200 #    Time: 2873545 ns Started: 2873545 ns  Scope: zedboard_subsys_tb.u_vgu_col_props.a_vgu_math File: <worktree>
+M2_floor_rounding: KILLED | # ** Fatal: PP-02 #    Time: 725 ns Started: 725 ns  Scope: zedboard_subsys_tb.a_pp_math File: <worktree>/fpga/zedboard/sim/zedboard_subsys_tb.sv Line: 257 
+M3_no_col_pad: KILLED | # ** Fatal: VGU-T-03 col pad: cols=1 data=0x007f005300000000 #    Time: 4008625 ns Started: 4008625 ns  Scope: zedboard_subsys_tb.u_vgu_col_props.a_vgu_col_pad File: <worktree>/fpga/zedb
+M4_no_S_upper_check: KILLED | # ** Fatal: [VGU S=63] expected ERROR(4)/BAD_DIM(1), got STATUS=1 ERROR_CODE=0 #    Time: 3109230 ns  Scope: zedboard_subsys_tb.vgu_reject_job File: <worktree>/fpga/zedboard/sim/zedboard
+M5_relu_ignored: KILLED | # ** Fatal: VGU-Q-05..10/VGU-L-07: addr=1 got=0xff01ffff00010100 exp=0x0000000101000001 #    Time: 2809495 ns Started: 2809495 ns  Scope: zedboard_subsys_tb.u_vgu_unit_props.a_vgu_math File: <worktree>
+M6_no_busy_lock: KILLED | # ** Fatal: VGU-Q-05..10/VGU-L-07: addr=5 got=0x0600070d03040701 exp=0x0c1505090f030609 #    Time: 2871995 ns Started: 2871995 ns  Scope: zedboard_subsys_tb.u_vgu_col_props.a_vgu_math File: <worktree>
+M7_no_soft_reset_clear: KILLED | # ** Fatal: VGU abort: SOFT_RESET did not clear the live collector #    Time: 3924136 ns  Scope: zedboard_subsys_tb.run_vgu_verification_suite File: <worktree>/fpga/zedboard/sim/zedboard
+M8_no_row_pad: KILLED | # ** Fatal: PP activation mismatch pixel=676 channel=1 #    Time: 1220096 ns  Scope: zedboard_subsys_tb.run_gemm_test File: <worktree>/fpga/zedboard/sim/zedboard_subsys_tb.sv Line: 405 
+
+## Previous issue #6 testbench (7a0b6c0:fpga/zedboard/sim/zedboard_subsys_tb.sv)
+M1_ntile_ignored: SURVIVED | 
+M2_floor_rounding: KILLED | # ** Fatal: PP-02
+M3_no_col_pad: SURVIVED | 
+M4_no_S_upper_check: SURVIVED | 
+M5_relu_ignored: SURVIVED | 
+M6_no_busy_lock: SURVIVED | 
+M7_no_soft_reset_clear: SURVIVED | 
+M8_no_row_pad: KILLED | # ** Fatal: PP activation mismatch pixel=676 channel=1

@@ -1,0 +1,52 @@
+# C3 pool/pack independent re-review
+
+**Ready to bind to RTL for Part 2 qualification: No.** Exploratory adapter work can proceed. Qualification still needs provable observation bindings, write retirement tied to real traffic, MMIO and abort phase checks at the effective event, an independent write-pending reference, and lead disposition of the HP0 response-stall exemptions. Production binding and RTL simulation are **NOT_RUN**.
+
+Reviewed `bf13463d5d3bda1baafa515961cc7361f108233b` on `Nguyenthanhfvinh/up-c3-dv` against [R2](C3_REVIEW_R2.md). The review branch merged `d79c4fe` at `de24006` before inspecting C3. The independent oracle already implements all three approved outcomes, and its self-check passed. C3 sources were extracted from the pinned commit into ignored `obj_dir/c3-review-bf13463`. Tests used one simulator job at a time. The C2 RTL and author's worktree were outside scope.
+
+## Findings
+
+| Prior item | Status | Evidence and remaining gap |
+|---|---|---|
+| H1 — Action semantics and WRITE_C ownership (PK-B-04/F-01/F-02) | **PARTIAL** | The per-job count and index/tile/kind sequence are enforced, and P66 keeps ownership across inter-command gaps. Dropping the final retirement with unchanged terminal CSRs now fails `CHK_ACTION_COUNT`. Changing one action's tile fails `CHK_ACTION_SEQ` and P67. The replay peer can still retire every logical action before it issues any pooled command, and the clean baseline passes. There is no requirement in the checker that an emitting WRITE_C retires only after its last B. P70 also requires `row_emit_active_q` to have been set on an earlier edge, although the documented contract places both emission start and command offer in WRITE_C and specifies no lead cycle. See `dv/tb/pk_tb_top.sv:366–380,1150–1155`, `dv/tb/pk_props.sv:157–178,337–357`, `dv/tests/pk_neg_peer.sv:385–403,515–550`. |
+| H2 — Runtime phase and abort witnesses (PK-B-02/F-03/R-01/R-02) | **PARTIAL** | The configured-phase fallback was removed. Soft-reset phase uses a sampled AXI-Lite write handshake, AW/W/B hold cases exist, both slot peaks need runtime hits, and isolation checks DONE status. Suppressing the configured B hold still fails `CHK_DELAYED_B_NOT_OBSERVED`. However, the isolation mid-RMW bin is credited on an odd-row **writeback** trigger before sending the isolation write. It cannot show the RMW was still in flight when isolation took effect. The two isolation DONE reads can miss a transient pulse. A dedicated in-flight RMW witness and a continuous completion-suppression check through abort/recovery are absent. See `dv/tb/pk_tb_top.sv:973–1008,1077–1095,1305–1309` and P64 in `dv/tb/pk_props.sv:336`. |
+| M3 — Restaging and busy START (PK-I-01/02) | **PARTIAL** | The geometry transaction is phase-checked. Coefficient and busy START responses are separate, and REJECT_STATUS must transition from zero to nonzero. EXT_CTRL only checks for a nonzero phase. My peer moved to EMIT after COLLECT geometry restaging and before the EXT_CTRL transaction. The job passed and retained `restage_phase_collect` coverage. A normal START call also returns after its B response before the phase loop begins, so the real validation window must be demonstrated or monitored concurrently. The phase latch samples the last Lite AW or W handshake rather than a bound effective CSR write event. See `dv/tb/pk_tb_top.sv:158–164,960–968,1010–1042,1310–1313` and `VERIFICATION.md:34`. |
+| M5 — Scoped stub signatures and freeze checks | **PARTIAL** | The runner now checks diagnostic tokens separately for the CSR section and each job section, and compares campaign order and required bins to published SHA-256 values. The runner rejects modified frozen files. It still accepts duplicate job banners with the correct section count. Replacing the second real smoke log banner with the first job's index and path returned no missing tokens or stalls. The runner also hashes before each simulator build and then runs the seed matrix without another check, leaving a post-compile/per-seed window. See `dv/run_dv.py:108–171,227–271,389–410`. |
+| Addendum — 65,536-action boundary (PK-T-03/F-02) | **CLOSED** | Full includes a legal `env_max_actions_65536` and both campaigns reject `rej_abi_actions_over_65536` (67,072 actions). The independent model checked explicit DDR placement and the limits. Questa replay of the exact endpoint passed with zero errors. The 17-bit observation index and 32-bit completed CSR count are sufficient. This boundary is full-only and must be run for Part 2. See `dv/oracle/pk_oracle.py:1188–1193,1330–1332`. |
+| Addendum — P71/P72 HP0 READY | **PARTIAL** | Both properties are enabled and required for RTL mode. Forcing each READY low for one sampled valid beat independently fired both P71 and P72. They check `ctx_active` only. P22/P45 remain excluded while lead approval is pending. Qualification needs the approved exemption and proof on the actual HP0 boundary, including drain/isolation if the exemption covers those phases. See `dv/tb/pk_props.sv:110–122,359–361` and `dv/COVERAGE.md`. |
+| Addendum — `LAST_DMA_WR` reference (PK-F-02) | **PARTIAL** | Disconnecting `obs_wr_pend` at the TB port now fails the explicit nonzero, exact-comparison and HP0 lower-bound checks. An overcount still passes if the CSR and tap agree. My peer asserted write-pending throughout its preliminary HP0 read and no C request existed. Its CSR counted those extra cycles, and all three checks passed. The HP0 signal is only a lower bound, and the internal signal under test also feeds the counter. Qualify the expected write-pending interval from independent C command/owner and completion events. See `dv/tb/pk_tb_top.sv:293–296,1158–1169` and `dv/tests/pk_neg_peer.sv:120–122,366–367,712`. |
+
+Disposition of the seven requested items is **1 CLOSED, 6 PARTIAL, 0 OPEN**.
+
+## Part 2 observation contract and thresholds
+
+The port table in `reports/C3_PART1_FIXES_R2.md:61–101` covers the declared observation names and widths. Its claim that every tied-low or undriven port fails unconditionally is too strong. My copied TB left the DUT scratch-write output open and tied the monitored signal low. Both a legal job and `rej_align_c` passed. P68's antecedent is reject, and its consequent expects zero. A legal job has no required positive scratch-write witness, so full-campaign antecedent closure gives no additional protection for that binding. An open pending-cycle output did fail in Questa. Two-state simulation also needs positive witnesses or elaboration-level connectivity checks for observations that can legally read zero.
+
+Several other observation claims need precise checks. P57 needs a tile-end antecedent per campaign, but no checker requires `MT*NT` tile-end events per job or a positive hold-valid witness. `obs_write_c_active` is checked only when command/AW is offered, so a constant high can pass its predicate. The collector count contract says `M*NT` for VGU/fixed, but VGU fixture rows include tile padding and the fixed-mode fixture does not supply a collector trace. The TB checks `exp_col.size()`. RAM poison and the relationship between request versus returned emission-read data still require an explicit bound implementation. These are observation-contract gaps, not conclusions about production RTL.
+
+Required bins rise from 78 to **82 smoke / 83 full** and assertions rise from 70 to **73**. The zero-error, full required-bin/antecedent closure, three randomized seeds, minimum 20 HP0 write properties and ≥85% per-requirement mutation targets are unchanged. P71 brings the documented randomized HP0 write count to 24. P22/P45 are the existing response-stall exemptions. The added full-only action bin is absent if the smoke default is used alone.
+
+## Replay and independent fault evidence
+
+Both campaigns rehashed to their published values. The independent oracle matched **116 smoke and 148 full** descriptor records for validation, action counts, output bytes and command schedule within their applicable modes. Independent PP-02/03 recomputation also checked all 5,440 bytes and full masks for both fixed-MNIST cases in each campaign. Physical AW segmentation has no explicit fixture. The lead-approved validation tuples were reproduced in both manifests:
+
+| Vector | ERROR_CODE, PK_STS, WG_STS |
+|---|---|
+| `rej_abi_m_over_1024` | 1, 0, 0 |
+| `rej_abi_n0_pk_ok` | 1, 0, 0 |
+| `rej_both_wg_and_pk_bad` | 1, 3, 1 |
+
+The smoke runner compiled and ran cleanly in Questa and Verilator with **8/8** targeted `EXPECTED_STUB_FAIL` results. Running `addr_c_after_b_adj` from the verified full manifest with the same binaries and seeds yielded another **8/8**. `test_run_dv.py -v` passed all three groups and 56 subprocess classifications. The replay-peer probes used separate copied sources, `+INJECT=none`, ideal backpressure and the pinned original fixtures. Six unmodified single-case baselines passed. These runs omit full-campaign closure and do not qualify production RTL.
+
+| Probe | Independent result |
+|---|---|
+| R2 final action deletion | Detected by `CHK_ACTION_COUNT`, 9/10 action steps, terminal CSR reports unchanged. |
+| R2 disabled final B hold | Detected by `CHK_DELAYED_B_NOT_OBSERVED`. |
+| R2 last emission read deletion | Detected by `CHK_EMIT_RD_COUNT`, 3/4 reads, after moving the fault to the active row-by-row branch. The unchanged R2 loop edit targeted a branch the minimum job no longer takes. |
+| R2 final fixed-MNIST padding bit flip | Detected by `CHK_C_DATA`. |
+| New action tile tag flip, open pending binding, READY forced low | Detected by `CHK_ACTION_SEQ`/P67, `CHK_WR_PEND_OBS`, and P71/P72 respectively. |
+| New tied-low scratch port, wrong EXT_CTRL phase, added pending cycles during a read | All survived with zero scoreboard and SVA errors. The runners retained their relevant case bin credits. |
+| New first command and emission start on the same edge | Otherwise unchanged replay failed P70 with one SVA error. The observation contract does not specify a spacing requirement between these events. |
+| New duplicate stub case identity | The parser accepted two copies of job 0's identity with complete per-section token sets. |
+
+Reproduction logs are retained under ignored `obj_dir/c3-review-bf13463`. See `independent.log`, `followup.log`, `runner.log`, `stub-smoke.log` and the per-case `run_*.log` files. Production observations, full RTL matrices, per-requirement mutation scores, legacy/network/firmware, Vivado, board and JTAG remain **NOT_RUN**.

@@ -1,0 +1,41 @@
+# p3/04_trained_workloads/verify_trained.py --check before fix 3718abb (Windows)
+Traceback (most recent call last):
+  File "p3\04_trained_workloads\verify_trained.py", line 111, in <module>
+    elif a.check:check()
+                 ^^^^^^^
+  File "p3\04_trained_workloads\verify_trained.py", line 94, in check
+    load();record=json.loads((REPORTS/'verification.json').read_text());require(record['status']=='PASS' and record['inputs']==fingerprints(),'Trained record stale/non-PASS')
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "p3\04_trained_workloads\trained_data.py", line 13, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Trained record stale/non-PASS
+rc=1
+
+# Inputs whose recorded SHA-256 differs from the checkout (record started 2026-11-22T08:55:23.537489+00:00)
+# raw = SHA-256 of the LF file as checked out, crlf = SHA-256 after converting LF to CRLF
+p2/04_controller_fsm_reset/test_controller_fsm_live.py
+  recorded 79c44f2b6e97fce7aa066029b2dbe77888d66c7afd5a0148d53ec342bdf1cde9
+  raw      8933a088d6fd4753b866f6b3ed5a681861b4628bd0979bf62f6419b8b31968b8
+  crlf     79c44f2b6e97fce7aa066029b2dbe77888d66c7afd5a0148d53ec342bdf1cde9  == recorded
+p2/04_controller_fsm_reset/tests/test_controller_fsm.py
+  recorded d60116e706b27d8a99246bf90ecf1024f43b2a393a8908bab7a550b42c923491
+  raw      743fd2e4a1bdb4960e85ba99c5406f2adc4edb562f966fd39cb8dd9934cf1542
+  crlf     d60116e706b27d8a99246bf90ecf1024f43b2a393a8908bab7a550b42c923491  == recorded
+p3/03_systemc_tlm_vp/network_driver.py
+  recorded 971f4d9c122c19fe653ef117b4202945154c4be43a0e495ad23008dca6ae27c2
+  raw      d4a82a92cb8206980499f93e3bab93c10c2567cbd73ddc98559a0617debd1d90
+  crlf     971f4d9c122c19fe653ef117b4202945154c4be43a0e495ad23008dca6ae27c2  == recorded
+p3/03_systemc_tlm_vp/run_verification.py
+  recorded de0a047c54410e74ab4c586ecef83ecac08d53015dab65b097b437ad8b8dc717
+  raw      792998b7bfea42c882b0732825d90c1e136fc560d6fcc4907a4ac90da7bbd52c
+  crlf     de0a047c54410e74ab4c586ecef83ecac08d53015dab65b097b437ad8b8dc717  == recorded
+p3/04_trained_workloads/trained_golden.py
+  recorded 89ca970eae2fe621ed644d617c1a46c72b9d721c9f35e46500235d06e9723b58
+  raw      b6616d0f2a61c4e97dd6dfcf9bad516e8c98763463f93424ef16e4318c7686eb
+  crlf     89ca970eae2fe621ed644d617c1a46c72b9d721c9f35e46500235d06e9723b58  == recorded
+p3/04_trained_workloads/verify_trained.py
+  recorded f808a4e6aeb8469027baae90cacb4efa6f8d912f2796b5a7042529ffca310dfe
+  raw      73bada4be9647a15a41d4a6bd2abc3a1b45ddf7ff26430a2317c41dc7e09a2e8
+  crlf     19cc2ad520df2fc29c8fdcd2ac6cff7484b7434471709dfe0ebdd153064397fc  != recorded
+# verify_trained.py differs because it is the file changed by fix 3718abb; the five other files match the record after LF->CRLF.

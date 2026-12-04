@@ -1,0 +1,311 @@
+{
+  "graph": "cifar10_cnn4_v1",
+  "gemm": [
+    {
+      "layer": "conv1",
+      "M": 1024,
+      "N": 16,
+      "K": 27,
+      "post": "vgu_relu",
+      "tiles": 256,
+      "k_chunks": 1,
+      "last_chunk_valid_k": 27,
+      "m_tail_rows": 0,
+      "n_tail_cols": 0,
+      "actions": 1280,
+      "a_bytes": 131072,
+      "b_bytes": 131072,
+      "c_bytes_raw": 65536,
+      "c_bytes_vgu": 16384,
+      "macs": 442368,
+      "acc_abs_bound": 438912,
+      "acc_plus_bias_bound": 1074180736,
+      "product_bound": 2306785564482424192,
+      "checks": {
+        "m_ok": true,
+        "n_ok": true,
+        "k_ok": true,
+        "actions_ok": true,
+        "sum_fits_int32": true,
+        "product_fits": true,
+        "buffers_fit_window": true
+      }
+    },
+    {
+      "layer": "conv2",
+      "M": 1024,
+      "N": 16,
+      "K": 144,
+      "post": "vgu_relu",
+      "tiles": 256,
+      "k_chunks": 3,
+      "last_chunk_valid_k": 16,
+      "m_tail_rows": 0,
+      "n_tail_cols": 0,
+      "actions": 2816,
+      "a_bytes": 393216,
+      "b_bytes": 393216,
+      "c_bytes_raw": 65536,
+      "c_bytes_vgu": 16384,
+      "macs": 2359296,
+      "acc_abs_bound": 2322576,
+      "acc_plus_bias_bound": 1076064400,
+      "product_bound": 2310830702118866800,
+      "checks": {
+        "m_ok": true,
+        "n_ok": true,
+        "k_ok": true,
+        "actions_ok": true,
+        "sum_fits_int32": true,
+        "product_fits": true,
+        "buffers_fit_window": true
+      }
+    },
+    {
+      "layer": "conv3",
+      "M": 256,
+      "N": 32,
+      "K": 144,
+      "post": "vgu_relu",
+      "tiles": 128,
+      "k_chunks": 3,
+      "last_chunk_valid_k": 16,
+      "m_tail_rows": 0,
+      "n_tail_cols": 0,
+      "actions": 1408,
+      "a_bytes": 196608,
+      "b_bytes": 196608,
+      "c_bytes_raw": 32768,
+      "c_bytes_vgu": 8192,
+      "macs": 1179648,
+      "acc_abs_bound": 2322576,
+      "acc_plus_bias_bound": 1076064400,
+      "product_bound": 2310830702118866800,
+      "checks": {
+        "m_ok": true,
+        "n_ok": true,
+        "k_ok": true,
+        "actions_ok": true,
+        "sum_fits_int32": true,
+        "product_fits": true,
+        "buffers_fit_window": true
+      }
+    },
+    {
+      "layer": "conv4",
+      "M": 256,
+      "N": 32,
+      "K": 288,
+      "post": "vgu_relu",
+      "tiles": 128,
+      "k_chunks": 5,
+      "last_chunk_valid_k": 32,
+      "m_tail_rows": 0,
+      "n_tail_cols": 0,
+      "actions": 2176,
+      "a_bytes": 327680,
+      "b_bytes": 327680,
+      "c_bytes_raw": 32768,
+      "c_bytes_vgu": 8192,
+      "macs": 2359296,
+      "acc_abs_bound": 4645152,
+      "acc_plus_bias_bound": 1078386976,
+      "product_bound": 2315818396097781472,
+      "checks": {
+        "m_ok": true,
+        "n_ok": true,
+        "k_ok": true,
+        "actions_ok": true,
+        "sum_fits_int32": true,
+        "product_fits": true,
+        "buffers_fit_window": true
+      }
+    },
+    {
+      "layer": "fc10",
+      "M": 1,
+      "N": 10,
+      "K": 2048,
+      "post": "raw_int32",
+      "tiles": 2,
+      "k_chunks": 32,
+      "last_chunk_valid_k": 64,
+      "m_tail_rows": 7,
+      "n_tail_cols": 6,
+      "actions": 196,
+      "a_bytes": 32768,
+      "b_bytes": 32768,
+      "c_bytes_raw": 512,
+      "c_bytes_vgu": null,
+      "macs": 20480,
+      "acc_abs_bound": 33032192,
+      "acc_plus_bias_bound": 1106774016,
+      "product_bound": 2376779100284516352,
+      "checks": {
+        "m_ok": true,
+        "n_ok": true,
+        "k_ok": true,
+        "actions_ok": true,
+        "sum_fits_int32": true,
+        "product_fits": true,
+        "buffers_fit_window": true
+      }
+    }
+  ],
+  "tensors": [
+    {
+      "boundary": "input",
+      "shape": [
+        32,
+        32,
+        3
+      ],
+      "dtype": "i8",
+      "bytes": 3072
+    },
+    {
+      "boundary": "conv1.acc",
+      "shape": [
+        32,
+        32,
+        16
+      ],
+      "dtype": "i32",
+      "bytes": 65536
+    },
+    {
+      "boundary": "conv1.out",
+      "shape": [
+        32,
+        32,
+        16
+      ],
+      "dtype": "i8",
+      "bytes": 16384
+    },
+    {
+      "boundary": "conv2.acc",
+      "shape": [
+        32,
+        32,
+        16
+      ],
+      "dtype": "i32",
+      "bytes": 65536
+    },
+    {
+      "boundary": "conv2.out",
+      "shape": [
+        32,
+        32,
+        16
+      ],
+      "dtype": "i8",
+      "bytes": 16384
+    },
+    {
+      "boundary": "pool1.out",
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "dtype": "i8",
+      "bytes": 4096
+    },
+    {
+      "boundary": "conv3.acc",
+      "shape": [
+        16,
+        16,
+        32
+      ],
+      "dtype": "i32",
+      "bytes": 32768
+    },
+    {
+      "boundary": "conv3.out",
+      "shape": [
+        16,
+        16,
+        32
+      ],
+      "dtype": "i8",
+      "bytes": 8192
+    },
+    {
+      "boundary": "conv4.acc",
+      "shape": [
+        16,
+        16,
+        32
+      ],
+      "dtype": "i32",
+      "bytes": 32768
+    },
+    {
+      "boundary": "conv4.out",
+      "shape": [
+        16,
+        16,
+        32
+      ],
+      "dtype": "i8",
+      "bytes": 8192
+    },
+    {
+      "boundary": "pool2.out",
+      "shape": [
+        8,
+        8,
+        32
+      ],
+      "dtype": "i8",
+      "bytes": 2048
+    },
+    {
+      "boundary": "flatten",
+      "shape": [
+        2048
+      ],
+      "dtype": "i8",
+      "bytes": 2048
+    },
+    {
+      "boundary": "fc10.acc",
+      "shape": [
+        10
+      ],
+      "dtype": "i32",
+      "bytes": 40
+    },
+    {
+      "boundary": "logits",
+      "shape": [
+        10
+      ],
+      "dtype": "i32",
+      "bytes": 40
+    },
+    {
+      "boundary": "argmax",
+      "shape": [
+        1
+      ],
+      "dtype": "u8",
+      "bytes": 1
+    }
+  ],
+  "totals": {
+    "macs": 6361088,
+    "actions": 7876,
+    "gemm_jobs": 5,
+    "parameters": 37146,
+    "ab_read_bytes": 2162688,
+    "c_write_bytes_raw_path": 197120,
+    "c_write_bytes_vgu_path": 49664,
+    "dma_payload_raw_path": 2359808,
+    "dma_payload_vgu_path": 2212352,
+    "all_checks_pass": true
+  }
+}

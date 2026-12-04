@@ -1,0 +1,140 @@
+{
+  "app": "bench",
+  "target": "host",
+  "executable": "cifar10-host.exe",
+  "executable_sha256": "e0b934e054244163d2ad54b379c863dd6120a8add1c03deae7092bdecc926f71",
+  "firmware_sha256": "66a3adc5ac9045fbbf8bc865540a2509083ca748496383ece8c84cd700115b77",
+  "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2",
+  "compiler": "gcc.EXE (Rev5, Built by MSYS2 project) 16.1.0",
+  "command": [
+    "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-std=gnu11",
+    "-I.",
+    "-I<worktree>\\fpga\\zedboard\\sw",
+    "-DZEDBOARD_HOST_EMULATION",
+    "<worktree>\\fpga\\zedboard\\sw\\zedboard_npu_driver.c",
+    "<worktree>\\p3\\05_cifar10_vgu\\raw_baseline\\baseline.c",
+    "-o",
+    "cifar10-host.exe"
+  ],
+  "allocation": [
+    {
+      "layer": "conv1",
+      "M": 1024,
+      "N": 16,
+      "K": 27,
+      "post": "vgu_relu",
+      "vgu_mode_bits": "0x60",
+      "actions": 1280,
+      "a_base": "0x10000000",
+      "a_bytes": 131072,
+      "b_base": "0x10400000",
+      "b_bytes": 131072,
+      "c_base": "0x10800000",
+      "c_bytes_raw": 65536,
+      "c_bytes_vgu": 16384,
+      "c_guard": [
+        "0x10804000",
+        4096
+      ]
+    },
+    {
+      "layer": "conv2",
+      "M": 1024,
+      "N": 16,
+      "K": 144,
+      "post": "vgu_relu",
+      "vgu_mode_bits": "0x60",
+      "actions": 2816,
+      "a_base": "0x10000000",
+      "a_bytes": 393216,
+      "b_base": "0x10420000",
+      "b_bytes": 393216,
+      "c_base": "0x10800000",
+      "c_bytes_raw": 65536,
+      "c_bytes_vgu": 16384,
+      "c_guard": [
+        "0x10804000",
+        4096
+      ]
+    },
+    {
+      "layer": "conv3",
+      "M": 256,
+      "N": 32,
+      "K": 144,
+      "post": "vgu_relu",
+      "vgu_mode_bits": "0x60",
+      "actions": 1408,
+      "a_base": "0x10000000",
+      "a_bytes": 196608,
+      "b_base": "0x10480000",
+      "b_bytes": 196608,
+      "c_base": "0x10800000",
+      "c_bytes_raw": 32768,
+      "c_bytes_vgu": 8192,
+      "c_guard": [
+        "0x10802000",
+        4096
+      ]
+    },
+    {
+      "layer": "conv4",
+      "M": 256,
+      "N": 32,
+      "K": 288,
+      "post": "vgu_relu",
+      "vgu_mode_bits": "0x60",
+      "actions": 2176,
+      "a_base": "0x10000000",
+      "a_bytes": 327680,
+      "b_base": "0x104b0000",
+      "b_bytes": 327680,
+      "c_base": "0x10800000",
+      "c_bytes_raw": 32768,
+      "c_bytes_vgu": 8192,
+      "c_guard": [
+        "0x10802000",
+        4096
+      ]
+    },
+    {
+      "layer": "fc10",
+      "M": 1,
+      "N": 10,
+      "K": 2048,
+      "post": "raw_int32",
+      "vgu_mode_bits": "0x0",
+      "actions": 196,
+      "a_base": "0x10000000",
+      "a_bytes": 32768,
+      "b_base": "0x10500000",
+      "b_bytes": 32768,
+      "c_base": "0x10800000",
+      "c_bytes_raw": 512,
+      "c_bytes_vgu": null,
+      "c_guard": [
+        "0x10800200",
+        4096
+      ]
+    }
+  ],
+  "records": {
+    "diagnostic_record_raw": 257105,
+    "diagnostic_record_vgu": 109649
+  },
+  "physical": {
+    "a_buffer": "0x10000000",
+    "b_resident": "0x10400000",
+    "c_buffer": "0x10800000",
+    "control": "0x10fe0000",
+    "mailbox": "0x10ffff00",
+    "input": "0x4000000",
+    "output": "0x5000000",
+    "c_guard_bytes": 4096
+  }
+}

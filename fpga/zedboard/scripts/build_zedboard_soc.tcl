@@ -55,6 +55,9 @@ if {[catch {
         [file join $root rtl npu_csr.sv] \
         [file join $root rtl npu_controller.sv] \
         [file join $root rtl npu_axi_dma.sv] \
+        [file join $root rtl npu_window_linebuf.sv] \
+        [file join $root rtl npu_window_gen.sv] \
+        [file join $root rtl npu_pool_pack.sv] \
         [file join $root rtl npu_isolation_guard.sv] \
         [file join $root rtl npu_axi_isolation.sv] \
         [file join $root rtl npu_top.sv] \

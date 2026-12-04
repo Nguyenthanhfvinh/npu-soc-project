@@ -1,4 +1,4 @@
-['/usr/bin/python3', '-O', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py', '--worker', '--out', '/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/reports/optimized.json']
+['<python>', '-O', '<repo>/p3/04_trained_workloads/verify_trained.py', '--worker', '--out', '<repo>/p3/04_trained_workloads/reports/optimized.json']
 mlp 10 /100, exact; correct 10
 mlp 20 /100, exact; correct 20
 mlp 30 /100, exact; correct 30

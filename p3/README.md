@@ -6,6 +6,7 @@
 | [P3-02](02_quantized_mlp_cnn/README.md) | Approved synthetic V0 profile;43 tests and5 whole networks/10 GEMM/56 tensors per mode |
 | [P3-03](03_systemc_tlm_vp/README.md) | Actual C++17/SystemC LT;24 directed tests Release and Debug+UBSan normal/-O; five synthetic networks/mode |
 | [P3-04](04_trained_workloads/README.md) | Real supervised MNIST MLP/CNN;100 held-out examples/model; every tensor/logit checked across golden, live Python+C11 and SystemC+C11 |
+| [P3-05](05_cifar10_vgu/README.md) | VGU v1 CIFAR-10 CNN and numerical contract specification; proposed, awaiting Gate 1 |
 
 Current mutable records are native WSL evidence. Pre-cleanup Windows blocked
 records are preserved in reports/technical_cleanup_20261018/before/ at root;

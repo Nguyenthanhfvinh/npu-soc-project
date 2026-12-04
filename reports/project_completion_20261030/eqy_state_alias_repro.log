@@ -11,34 +11,34 @@ Traceback (most recent call last):
   File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/tests/test_eqy_controls.py", line 37, in check_model
     self.assertEqual(result.returncode,0,result.stdout+result.stderr)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 2 != 0 : EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] read_gold: starting process "yosys -ql /tmp/tmp0ppqwmou/proof/gold.log /tmp/tmp0ppqwmou/proof/gold.ys"
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] read_gold: finished (returncode=0)
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] read_gate: starting process "yosys -ql /tmp/tmp0ppqwmou/proof/gate.log /tmp/tmp0ppqwmou/proof/gate.ys"
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] read_gate: finished (returncode=0)
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] combine: starting process "yosys -ql /tmp/tmp0ppqwmou/proof/combine.log /tmp/tmp0ppqwmou/proof/combine.ys"
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] combine: finished (returncode=0)
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] Warning: Cannot find first entity in /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/.
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] partition: starting process "cd /tmp/tmp0ppqwmou/proof; yosys -ql partition.log partition.ys"
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] partition: finished (returncode=0)
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] Warning: Partition tiny.z contains 1 unused gold inputs.
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] Warning: Partition tiny.z contains 1 unused gate inputs.
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] run: starting process "make -j1 -C /tmp/tmp0ppqwmou/proof -f strategies.mk"
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] run: make: Entering directory '/tmp/tmp0ppqwmou/proof'
-EQY 18:06:09 [/tmp/tmp0ppqwmou/proof] run: Running strategy 'pdr' on 'tiny.owner'..
-EQY 18:06:10 [/tmp/tmp0ppqwmou/proof] run: Proved equivalence of partition 'tiny.owner' using strategy 'pdr'
-EQY 18:06:10 [/tmp/tmp0ppqwmou/proof] run: Running strategy 'pdr' on 'tiny.z'..
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: Could not prove equivalence of partition 'tiny.z' using strategy 'pdr': partitions not equivalent
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: make -f strategies.mk summary
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: make[1]: Entering directory '/tmp/tmp0ppqwmou/proof'
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: make[1]: Leaving directory '/tmp/tmp0ppqwmou/proof'
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: make: Leaving directory '/tmp/tmp0ppqwmou/proof'
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] run: finished (returncode=0)
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] Successfully proved equivalence of partition tiny.owner
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] Warning: Failed to prove equivalence for 1/2 partitions:
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] Failed to prove equivalence of partition tiny.z
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-EQY 18:06:11 [/tmp/tmp0ppqwmou/proof] DONE (FAIL, rc=2)
+AssertionError: 2 != 0 : EQY 18:06:09 [<build>/tmp0ppqwmou/proof] read_gold: starting process "yosys -ql <build>/tmp0ppqwmou/proof/gold.log <build>/tmp0ppqwmou/proof/gold.ys"
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] read_gold: finished (returncode=0)
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] read_gate: starting process "yosys -ql <build>/tmp0ppqwmou/proof/gate.log <build>/tmp0ppqwmou/proof/gate.ys"
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] read_gate: finished (returncode=0)
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] combine: starting process "yosys -ql <build>/tmp0ppqwmou/proof/combine.log <build>/tmp0ppqwmou/proof/combine.ys"
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] combine: finished (returncode=0)
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] Warning: Cannot find first entity in /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/.
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] partition: starting process "cd <build>/tmp0ppqwmou/proof; yosys -ql partition.log partition.ys"
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] partition: finished (returncode=0)
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] Warning: Partition tiny.z contains 1 unused gold inputs.
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] Warning: Partition tiny.z contains 1 unused gate inputs.
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] run: starting process "make -j1 -C <build>/tmp0ppqwmou/proof -f strategies.mk"
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] run: make: Entering directory '<build>/tmp0ppqwmou/proof'
+EQY 18:06:09 [<build>/tmp0ppqwmou/proof] run: Running strategy 'pdr' on 'tiny.owner'..
+EQY 18:06:10 [<build>/tmp0ppqwmou/proof] run: Proved equivalence of partition 'tiny.owner' using strategy 'pdr'
+EQY 18:06:10 [<build>/tmp0ppqwmou/proof] run: Running strategy 'pdr' on 'tiny.z'..
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: Could not prove equivalence of partition 'tiny.z' using strategy 'pdr': partitions not equivalent
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: make -f strategies.mk summary
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: make[1]: Entering directory '<build>/tmp0ppqwmou/proof'
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: make[1]: Leaving directory '<build>/tmp0ppqwmou/proof'
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: make: Leaving directory '<build>/tmp0ppqwmou/proof'
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] run: finished (returncode=0)
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] Successfully proved equivalence of partition tiny.owner
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] Warning: Failed to prove equivalence for 1/2 partitions:
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] Failed to prove equivalence of partition tiny.z
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+EQY 18:06:11 [<build>/tmp0ppqwmou/proof] DONE (FAIL, rc=2)
 
 
 ----------------------------------------------------------------------

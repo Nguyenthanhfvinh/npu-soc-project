@@ -10,4 +10,4 @@ At line:13 char:1
     (procedure "connect" line 143)
     invoked from within
 "connect -url TCP:localhost:3121"
-    (file "C:\Users\vinh\AppData\Local\Temp\cnn_postproc_v1_cfg_1127\targets.tcl" line 1)
+    (file "<build>\cnn_postproc_v1_cfg_1127\targets.tcl" line 1)

@@ -14,6 +14,102 @@
 static uint8_t  g_sim_ddr[16 * 1024 * 1024] __attribute__((aligned(64)));
 static bool     g_fused;
 bool zb_npu_has_cnn_int8(void) { return true; }
+/* VGU v1 emulation: EXT_CTRL bits 5/6 and the 32-channel coefficient tables of m_zed_ctrl_csr. */
+static bool     g_vgu_hw = true;
+static bool     g_vgu_en, g_vgu_relu;
+/* WG v1 emulation: EXT_CTRL bit 7 and 0x2600..0x2608 registers. */
+static bool     g_wg_hw = true;
+static bool     g_wg_en = false;
+static uint32_t g_wg_geom_sim = 0u;
+static uint32_t g_wg_sts_sim = 0u;
+static uint32_t g_ext_ctrl_sim;
+static int32_t  g_vgu_bias[ZB_VGU_MAX_CHANNELS];
+static uint32_t g_vgu_m0[ZB_VGU_MAX_CHANNELS];
+static uint8_t  g_vgu_shift[ZB_VGU_MAX_CHANNELS];
+bool zb_npu_has_vgu(void) { return g_vgu_hw; }
+bool zb_npu_has_wg(void) { return g_wg_hw; }
+uint32_t zb_npu_wg_version(void) { return g_wg_hw ? ZB_WG_CAP_V1 : 0u; }
+void zb_host_set_vgu_present(bool present) {
+    g_vgu_hw = present;
+    if (!present) {
+        g_vgu_en = g_vgu_relu = false;
+        g_ext_ctrl_sim &= ~(ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU);
+    }
+}
+void zb_host_set_wg_present(bool present) {
+    g_wg_hw = present;
+    if (!present) {
+        g_wg_en = false;
+        g_wg_geom_sim = 0u;
+        g_wg_sts_sim = 0u;
+        g_ext_ctrl_sim &= ~ZB_EXT_WG_EN;
+    }
+}
+int zb_npu_set_wg_geom(uint32_t w, uint32_t h, uint32_t cin, uint32_t pad) {
+    if (!g_wg_hw) return -95;
+    if (w > 255u || h > 255u || cin > 255u || pad > 1u) return -22;
+    g_wg_geom_sim = ZB_WG_PACK_GEOM(w, h, cin, pad);
+    return 0;
+}
+int zb_npu_read_wg_geom(uint32_t *geom) {
+    if (!geom) return -22;
+    if (!g_wg_hw) return -95;
+    *geom = g_wg_geom_sim;
+    return 0;
+}
+int zb_npu_read_wg_status(uint32_t *reason) {
+    if (!reason) return -22;
+    if (!g_wg_hw) return -95;
+    *reason = g_wg_sts_sim & 3u;
+    return 0;
+}
+/* PK v1 emulation: EXT_CTRL bit 8 and 0x2700..0x2708 registers. */
+static bool     g_pk_hw = true;
+static bool     g_pk_en = false;
+static uint32_t g_pk_geom_sim = 0u;
+static uint32_t g_pk_sts_sim = 0u;
+bool zb_npu_has_pk(void) { return g_pk_hw; }
+uint32_t zb_npu_pk_cap(void) { return g_pk_hw ? ZB_PK_CAP_V1 : 0u; }
+void zb_host_set_pk_present(bool present) {
+    g_pk_hw = present;
+    if (!present) {
+        g_pk_en = false;
+        g_pk_geom_sim = 0u;
+        g_pk_sts_sim = 0u;
+        g_ext_ctrl_sim &= ~ZB_EXT_PK_EN;
+    }
+}
+int zb_npu_set_pk_geom(uint32_t wout, uint32_t hout, uint32_t op) {
+    if (!g_pk_hw) return -95;
+    if (wout > 255u || hout > 255u || op > 3u) return -22;
+    g_pk_geom_sim = ZB_PK_PACK_GEOM(wout, hout, op);
+    return 0;
+}
+int zb_npu_read_pk_geom(uint32_t *geom) {
+    if (!geom) return -22;
+    if (!g_pk_hw) return -95;
+    *geom = g_pk_geom_sim;
+    return 0;
+}
+int zb_npu_read_pk_status(uint32_t *reason) {
+    if (!reason) return -22;
+    if (!g_pk_hw) return -95;
+    *reason = g_pk_sts_sim & 7u;
+    return 0;
+}
+/* PK-V-01: first failing reason in priority order. */
+static uint32_t pk_reject_reason(uint32_t m, uint32_t n) {
+    uint32_t wout = g_pk_geom_sim & 0xFFu, hout = (g_pk_geom_sim >> 8) & 0xFFu;
+    if (!g_vgu_en || (g_ext_ctrl_sim & ZB_EXT_CNN_INT8)) return ZB_PK_STS_MODE;
+    if ((g_pk_geom_sim >> 16) & 3u) return ZB_PK_STS_OP;
+    if ((wout & 1u) || (hout & 1u) || hout < 2u || wout < 8u || wout > 128u) return ZB_PK_STS_GEOM;
+    if (hout * wout != m) return ZB_PK_STS_M_MISMATCH;
+    if ((n & 7u) || n > 32u) return ZB_PK_STS_CHANNELS;
+    return ZB_PK_STS_CLEAR;
+}
+void zb_npu_write_barrier(void) {
+    __sync_synchronize();
+}
 static bool     g_a_bcast = false;
 static bool     g_use_irq_sim = false;
 static uint32_t g_irq_cnt_sim = 0;
@@ -44,9 +140,65 @@ int zb_npu_init(bool use_gic_irq) {
         g_perf.pl_clk_hz = 100000000u;
         g_irq_cnt_sim = 0;
     }
+    const char *no_vgu = getenv("ZB_HOST_NO_VGU");
+    zb_host_set_vgu_present(!(no_vgu && no_vgu[0] == '1'));
+    const char *no_wg = getenv("ZB_HOST_NO_WG");
+    zb_host_set_wg_present(!(no_wg && no_wg[0] == '1'));
+    const char *no_pk = getenv("ZB_HOST_NO_PK");
+    zb_host_set_pk_present(!(no_pk && no_pk[0] == '1'));
     g_a_bcast = false;
     g_fused = false;
+    g_vgu_en = g_vgu_relu = false;
+    g_wg_en = false;
+    g_wg_geom_sim = 0u;
+    g_wg_sts_sim = 0u;
+    g_pk_en = false;
+    g_pk_geom_sim = 0u;
+    g_pk_sts_sim = 0u;
+    g_ext_ctrl_sim = 0u;
     return 0;
+}
+
+void zb_npu_read_ident(uint32_t *npu_id, uint32_t *abi_version, uint32_t *ext_id) {
+    if (npu_id) *npu_id = NPU_ID_EXPECTED;
+    if (abi_version) *abi_version = NPU_ABI_EXPECTED;
+    if (ext_id) *ext_id = ZB_EXT_ID_EXPECTED;
+}
+
+int zb_npu_load_vgu_params(const int32_t *bias, const uint32_t *m0,
+                           const uint8_t *shift, uint32_t channels) {
+    if (!bias || !m0 || !shift || channels == 0u || channels > ZB_VGU_MAX_CHANNELS) return -22;
+    if (!g_vgu_hw) return -95;
+    for (uint32_t c = 0; c < channels; ++c) {
+        g_vgu_bias[c] = bias[c];
+        g_vgu_m0[c] = m0[c];
+        g_vgu_shift[c] = shift[c];   /* register field [7:0] */
+    }
+    return 0;
+}
+
+int zb_npu_read_vgu_params(int32_t *bias, uint32_t *m0, uint8_t *shift, uint32_t channels) {
+    if (!bias || !m0 || !shift || channels == 0u || channels > ZB_VGU_MAX_CHANNELS) return -22;
+    if (!g_vgu_hw) return -95;
+    for (uint32_t c = 0; c < channels; ++c) {
+        bias[c] = g_vgu_bias[c];
+        m0[c] = g_vgu_m0[c];
+        shift[c] = g_vgu_shift[c];
+    }
+    return 0;
+}
+
+/* VGU-Q-05..10: exact acc + bias, exact 64-bit product, round half away from zero, one clamp. */
+static uint8_t vgu_requant(int32_t acc, uint32_t c, bool relu) {
+    int64_t sum = (int64_t)acc + g_vgu_bias[c];
+    int64_t p = sum * (int64_t)g_vgu_m0[c];
+    unsigned s = g_vgu_shift[c];
+    int64_t half = INT64_C(1) << (s - 1u);
+    int64_t r = p >= 0 ? (p + half) >> s : -((-p + half) >> s);
+    int64_t lo = relu ? 0 : -128;
+    if (r < lo) r = lo;
+    if (r > 127) r = 127;
+    return (uint8_t)(int8_t)r;
 }
 
 uint32_t zb_npu_irq_count(void) { return g_irq_cnt_sim; }
@@ -56,19 +208,31 @@ static uint32_t g_turbo_opts_sim = ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE;
 uint32_t zb_npu_dma_opts_supported(void) { return ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE; }
 void zb_npu_set_turbo_dma_opts(uint32_t opts) { g_turbo_opts_sim = opts & zb_npu_dma_opts_supported(); }
 uint32_t zb_npu_turbo_dma_opts(void) { return g_turbo_opts_sim; }
-void zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
-    zb_npu_set_a_broadcast(a_broadcast, clear_perf);
+uint32_t zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
+    uint32_t vgu_bits = g_vgu_hw ? (dma_opts & (ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU)) : 0u;
+    uint32_t wg_bits  = g_wg_hw ? (dma_opts & ZB_EXT_WG_EN) : 0u;
+    uint32_t pk_bits  = g_pk_hw ? (dma_opts & ZB_EXT_PK_EN) : 0u;
+    g_a_bcast = a_broadcast;
     g_fused = (dma_opts & ZB_EXT_CNN_INT8) != 0u;
-}
-
-void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
-    g_fused = false;
-    g_a_bcast = enable;
+    g_vgu_en = (vgu_bits & ZB_EXT_VGU_EN) != 0u;
+    g_vgu_relu = (vgu_bits & ZB_EXT_VGU_RELU) != 0u;
+    g_wg_en = (wg_bits & ZB_EXT_WG_EN) != 0u;
+    g_pk_en = pk_bits != 0u;
     if (clear_perf) {
         uint32_t hz = g_perf.pl_clk_hz;
         memset(&g_perf, 0, sizeof(g_perf));
         g_perf.pl_clk_hz = hz;
     }
+    /* PERF_CLEAR (bit1) is write-only and reads back as 0. */
+    g_ext_ctrl_sim = (a_broadcast ? 1u : 0u) |
+                     (dma_opts & (zb_npu_dma_opts_supported() | ZB_EXT_CNN_INT8)) | vgu_bits | wg_bits | pk_bits;
+    return g_ext_ctrl_sim;
+}
+
+uint32_t zb_npu_read_ext_ctrl(void) { return g_ext_ctrl_sim; }
+
+void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
+    (void)zb_npu_set_ext(enable, 0u, clear_perf);
 }
 
 /* Cycle-faithful behavioural model of our ZedBoard NPU packed layout (both ABI 1.0 & A-Broadcast) */
@@ -80,8 +244,55 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
     uint32_t a_tiles = g_a_bcast ? mt : (mt * nt);
     uint64_t a_span  = (uint64_t)a_tiles * q * 512u;
     uint64_t b_span  = (uint64_t)mt * nt * q * 512u;
-    uint64_t c_span  = mt * nt * (g_fused ? UINT64_C(64) : UINT64_C(256));
+    uint32_t wg_w = 0u, wg_h = 0u, wg_cin = 0u, wg_pad = 0u, wg_wout = 0u;
+    g_wg_sts_sim = ZB_WG_STS_CLEAR;
+    g_pk_sts_sim = ZB_PK_STS_CLEAR;
+    /* Host-only fault injection: ZB_HOST_FAIL_JOB=<n> rejects the n-th job (1-based) as
+     * DMA_ADDRESS_RANGE so callers can exercise their job-error handling. */
+    static long fail_job = -1, job_index;
+    if (fail_job < 0) {
+        const char *env = getenv("ZB_HOST_FAIL_JOB");
+        fail_job = env ? strtol(env, NULL, 10) : 0;
+    }
+    if (++job_index == fail_job) return -9;
+    bool packed = g_fused || g_vgu_en;
+    uint64_t c_span  = mt * nt * (packed ? UINT64_C(64) : UINT64_C(256));
+    if (g_pk_en) {
+        g_pk_sts_sim = pk_reject_reason(m, n);
+        if (g_pk_sts_sim != ZB_PK_STS_CLEAR) return -1;
+        c_span = (uint64_t)m * n / 4u;
+    }
+    if (g_wg_en) {
+        wg_w   = g_wg_geom_sim & 0xFFu;
+        wg_h   = (g_wg_geom_sim >> 8) & 0xFFu;
+        wg_cin = (g_wg_geom_sim >> 16) & 0xFFu;
+        wg_pad = (g_wg_geom_sim >> 24) & 1u;
+        if (wg_h == 0u || wg_w == 0u || wg_cin == 0u ||
+            (wg_pad ? (wg_h < 1u || wg_w < 8u) : (wg_h < 3u || wg_w < 10u))) {
+            g_wg_sts_sim = ZB_WG_STS_EMPTY_OR_NARROW;
+            return -1;
+        }
+        uint32_t wg_hout = wg_pad ? wg_h : (wg_h - 2u);
+        wg_wout = wg_pad ? wg_w : (wg_w - 2u);
+        if (((wg_w + 7u) / 8u) * ((wg_cin + 7u) / 8u) > 16u) {
+            g_wg_sts_sim = ZB_WG_STS_ROW_CAP;
+            return -1;
+        }
+        if (m != wg_hout * wg_wout || k != 9u * wg_cin) {
+            g_wg_sts_sim = ZB_WG_STS_MK_MISMATCH;
+            return -1;
+        }
+        a_span = (((uint64_t)wg_h * wg_w * wg_cin) + 7u) & ~UINT64_C(7);
+    }
     if (g_fused && (m != 676u || n != 8u || k != 9u)) return -1;
+    /* VGU-Q-13 / A-04: rejected in VAL1, before any DMA (ERROR_CODE 1 = BAD_DIM). */
+    if (g_vgu_en) {
+        if (g_fused || n > ZB_VGU_MAX_CHANNELS) return -1;
+        for (uint32_t c = 0; c < n; ++c) {
+            if (g_vgu_m0[c] < ZB_VGU_M0_MIN || g_vgu_m0[c] > ZB_VGU_M0_MAX ||
+                g_vgu_shift[c] < ZB_VGU_SHIFT_MIN || g_vgu_shift[c] > ZB_VGU_SHIFT_MAX) return -1;
+        }
+    }
 
     /* Exact CSR overlap & window validation matching npu_csr.sv */
     if (m == 0 || m > 1024u || n == 0 || n > 256u || k == 0 || k > 4096u) return -1;
@@ -108,9 +319,26 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
                 const int8_t *bp = b_buf + b_slot * 512u;
                 uint32_t valid_k = (k - c * 64u < 64u) ? (k - c * 64u) : 64u;
                 for (uint32_t kk = 0; kk < valid_k; ++kk) {
+                    uint32_t k_idx = c * 64u + kk;
+                    uint32_t tap = g_wg_en ? (k_idx / wg_cin) : 0u;
+                    uint32_t ci  = g_wg_en ? (k_idx % wg_cin) : 0u;
+                    int32_t  kh  = (int32_t)(tap / 3u);
+                    int32_t  kw  = (int32_t)(tap % 3u);
                     for (uint32_t r = 0; r < 8u; ++r) {
-                        if (mi * 8u + r >= m) continue;
-                        int32_t av = ap[kk * 8u + r];
+                        uint32_t row = mi * 8u + r;
+                        if (row >= m) continue;
+                        int32_t av;
+                        if (g_wg_en) {
+                            int32_t oh = (int32_t)(row / wg_wout);
+                            int32_t ow = (int32_t)(row % wg_wout);
+                            int32_t iy = oh + kh - (int32_t)wg_pad;
+                            int32_t ix = ow + kw - (int32_t)wg_pad;
+                            av = (iy >= 0 && iy < (int32_t)wg_h && ix >= 0 && ix < (int32_t)wg_w)
+                                     ? (int32_t)a_buf[((uint32_t)iy * wg_w + (uint32_t)ix) * wg_cin + ci]
+                                     : 0;
+                        } else {
+                            av = ap[kk * 8u + r];
+                        }
                         for (uint32_t col = 0; col < 8u; ++col) {
                             if (nj * 8u + col >= n) continue;
                             int32_t bv = bp[kk * 8u + col];
@@ -119,7 +347,29 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
                     }
                 }
             }
-            if (g_fused) {
+            if (g_pk_en) {
+                /* PK-T-02 / PK-L-01: 2x2 signed maximum in dense NHWC; padded rows are never used. */
+                uint32_t wout = g_pk_geom_sim & 0xFFu;
+                for (uint32_t r = 0; r < 8u && mi * 8u + r < m; ++r) {
+                    uint32_t oh = (mi * 8u + r) / wout, ow = (mi * 8u + r) % wout;
+                    for (uint32_t col = 0; col < 8u; ++col) {
+                        uint32_t ch = nj * 8u + col;
+                        int8_t v = (int8_t)vgu_requant(acc[r][col], ch, g_vgu_relu);
+                        int8_t *p = (int8_t *)c_buf + ((oh / 2u) * (wout / 2u) + ow / 2u) * n + ch;
+                        if (!((oh | ow) & 1u) || v > *p) *p = v;
+                    }
+                }
+            } else if (g_vgu_en) {
+                /* VGU-L-07 tile-packed 64 B; padded rows and columns are exactly 0 (VGU-T-03). */
+                uint8_t *out = (uint8_t *)c_buf + tile * 64u;
+                for (uint32_t r = 0; r < 8u; ++r) {
+                    for (uint32_t col = 0; col < 8u; ++col) {
+                        uint32_t ch = nj * 8u + col;
+                        bool pad = mi * 8u + r >= m || ch >= n;
+                        out[r*8u + col] = pad ? 0u : vgu_requant(acc[r][col], ch, g_vgu_relu);
+                    }
+                }
+            } else if (g_fused) {
                 uint8_t *packed = (uint8_t *)c_buf + tile * 64u;
                 for (uint32_t r = 0; r < 8u; ++r) {
                     for (uint32_t col = 0; col < 8u; ++col) {
@@ -142,7 +392,7 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
     g_perf.last_total_cyc   = tot;
     g_perf.last_comp_cyc    = comp;
     g_perf.last_dma_rd_cyc  = rd;
-    g_perf.last_dma_wr_cyc  = tiles * 36u;
+    g_perf.last_dma_wr_cyc  = tiles * (packed ? 9u : 36u);
     g_perf.last_overlap_cyc = ovl;
     g_perf.sum_total_cyc   += tot;
     g_perf.sum_comp_cyc    += comp;
@@ -153,6 +403,14 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
 }
 
 void zb_npu_read_perf(struct zb_npu_perf *out) { *out = g_perf; }
+int zb_npu_profile_gemm(uint32_t a, uint32_t b, uint32_t c,
+                        uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
+    if (!ticks || g_use_irq_sim) return -22;
+    uint64_t start = zb_timer_ticks();
+    int rc = zb_npu_run_gemm(a, b, c, m, n, k);
+    *ticks = zb_timer_ticks() - start;
+    return rc;
+}
 bool zb_npu_drain_hp0(void) { return true; }
 void zb_npu_set_aux_irq_handler(void (*handler)(void)) { (void)handler; } /* no IRQs in host emulation */
 
@@ -445,6 +703,25 @@ void zb_npu_test_set_irq_line(bool enabled) {
 
 static bool g_cnn_int8_hw;
 bool zb_npu_has_cnn_int8(void) { return g_cnn_int8_hw; }
+static bool g_vgu_hw;
+bool zb_npu_has_vgu(void) { return g_vgu_hw; }
+static bool g_wg_hw;
+static uint32_t g_wg_ver;
+bool zb_npu_has_wg(void) { return g_wg_hw; }
+uint32_t zb_npu_wg_version(void) { return g_wg_ver; }
+void zb_npu_write_barrier(void) { arm_dsb(); }
+static uint32_t g_pk_cap;               /* PK_CAP of a supported pool/pack unit, else 0 */
+bool zb_npu_has_pk(void) { return g_pk_cap == ZB_PK_CAP_V1; }
+uint32_t zb_npu_pk_cap(void) { return g_pk_cap; }
+/* PK-I-01: idle enable-bit probe with every other option preserved; PK_CAP only if it sticks. */
+static void pk_probe(void) {
+    uint32_t saved = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, saved | ZB_EXT_PK_EN);
+    uint32_t probed = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, saved);
+    arm_dsb();
+    g_pk_cap = (probed & ZB_EXT_PK_EN) ? mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_PK_CAP) : 0u;
+}
 static uint32_t g_dma_opts_hw = 0u;     /* ZB_EXT_OPT_* implemented by the bitstream (probed) */
 static uint32_t g_turbo_dma_opts = 0u;  /* ZB_EXT_OPT_* applied on the Turbo path */
 
@@ -478,11 +755,28 @@ int zb_npu_init(bool use_gic_irq) {
         mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_ENABLE, 0u);
         arm_dsb();
     }
-    /* Feature probe: a v1 bitstream ignores EXT_CTRL bits 2/3 and reads them back as 0. */
-    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE | ZB_EXT_CNN_INT8);
+    /* Feature probe: unimplemented EXT_CTRL bits are reserved and read back as 0 (v1 bitstream:
+     * bits 2/3; pre-VGU bitstream: bits 5/6; pre-WG bitstream: bit 7). Save/restore existing
+     * extension bits around probing; read WG_CAP only if the WG enable bit probes writable (B-D9). */
+    uint32_t saved_ext = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE | ZB_EXT_CNN_INT8 |
+                                            ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU);
     uint32_t probed = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
     g_cnn_int8_hw = (probed & ZB_EXT_CNN_INT8) != 0u;
+    g_vgu_hw = (probed & (ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU)) == (ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU);
     g_dma_opts_hw = probed & (ZB_EXT_OPT_TRIM_K | ZB_EXT_OPT_DMA_PIPE);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, saved_ext | ZB_EXT_WG_EN);
+    uint32_t wg_probed = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, saved_ext);
+    arm_dsb();
+    if ((wg_probed & ZB_EXT_WG_EN) != 0u) {
+        g_wg_ver = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_WG_CAP) & 0xFFu;
+        g_wg_hw  = (g_wg_ver == ZB_WG_CAP_V1);
+    } else {
+        g_wg_ver = 0u;
+        g_wg_hw  = false;
+    }
+    pk_probe();
     if (!use_gic_irq) g_turbo_dma_opts = g_dma_opts_hw;
     zb_npu_set_a_broadcast(false, !use_gic_irq);
     return 0;
@@ -493,21 +787,105 @@ uint32_t zb_npu_dma_opts_supported(void) { return g_dma_opts_hw; }
 void zb_npu_set_turbo_dma_opts(uint32_t opts) { g_turbo_dma_opts = opts & g_dma_opts_hw; }
 uint32_t zb_npu_turbo_dma_opts(void) { return g_turbo_dma_opts; }
 
-void zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
+uint32_t zb_npu_set_ext(bool a_broadcast, uint32_t dma_opts, bool clear_perf) {
     uint32_t v = (a_broadcast ? 1u : 0u) | (clear_perf ? 2u : 0u) |
-                 (dma_opts & g_dma_opts_hw) | (g_cnn_int8_hw ? dma_opts & ZB_EXT_CNN_INT8 : 0u);
+                 (dma_opts & g_dma_opts_hw) | (g_cnn_int8_hw ? dma_opts & ZB_EXT_CNN_INT8 : 0u) |
+                 (g_vgu_hw ? dma_opts & (ZB_EXT_VGU_EN | ZB_EXT_VGU_RELU) : 0u) |
+                 (g_wg_hw ? dma_opts & ZB_EXT_WG_EN : 0u) |
+                 (zb_npu_has_pk() ? dma_opts & ZB_EXT_PK_EN : 0u);
     mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL, v);
-    (void)mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
+    uint32_t readback = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL);
     arm_dsb();
+    return readback;
+}
+
+int zb_npu_set_wg_geom(uint32_t w, uint32_t h, uint32_t cin, uint32_t pad) {
+    if (!g_wg_hw) return -95;
+    if (w > 255u || h > 255u || cin > 255u || pad > 1u) return -22;
+    uint32_t val = ZB_WG_PACK_GEOM(w, h, cin, pad);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_WG_GEOM, val);
+    uint32_t rb = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_WG_GEOM);
+    arm_dsb();
+    return (rb == val) ? 0 : -5;
+}
+
+int zb_npu_read_wg_geom(uint32_t *geom) {
+    if (!geom) return -22;
+    if (!g_wg_hw) return -95;
+    *geom = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_WG_GEOM);
+    return 0;
+}
+
+int zb_npu_read_wg_status(uint32_t *reason) {
+    if (!reason) return -22;
+    if (!g_wg_hw) return -95;
+    *reason = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_WG_STS) & 3u;
+    return 0;
+}
+
+int zb_npu_set_pk_geom(uint32_t wout, uint32_t hout, uint32_t op) {
+    if (!zb_npu_has_pk()) return -95;
+    if (wout > 255u || hout > 255u || op > 3u) return -22;
+    uint32_t val = ZB_PK_PACK_GEOM(wout, hout, op);
+    mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_PK_GEOM, val);
+    uint32_t rb = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_PK_GEOM);
+    arm_dsb();
+    return (rb == val) ? 0 : -5;
+}
+
+int zb_npu_read_pk_geom(uint32_t *geom) {
+    if (!geom) return -22;
+    if (!zb_npu_has_pk()) return -95;
+    *geom = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_PK_GEOM);
+    return 0;
+}
+
+int zb_npu_read_pk_status(uint32_t *reason) {
+    if (!reason) return -22;
+    if (!zb_npu_has_pk()) return -95;
+    *reason = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_PK_STS) & 7u;
+    return 0;
+}
+
+uint32_t zb_npu_read_ext_ctrl(void) { return mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_CTRL); }
+
+void zb_npu_read_ident(uint32_t *npu_id, uint32_t *abi_version, uint32_t *ext_id) {
+    if (npu_id) *npu_id = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ID);
+    if (abi_version) *abi_version = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_ABI_VERSION);
+    if (ext_id) *ext_id = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_ID);
+}
+
+int zb_npu_load_vgu_params(const int32_t *bias, const uint32_t *m0,
+                           const uint8_t *shift, uint32_t channels) {
+    if (!bias || !m0 || !shift || channels == 0u || channels > ZB_VGU_MAX_CHANNELS) return -22;
+    if (!g_vgu_hw) return -95;   /* a pre-VGU bitstream answers SLVERR on 0x2400..0x257C */
+    for (uint32_t c = 0; c < channels; ++c) {
+        mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_BIAS_BASE + 4u*c, (uint32_t)bias[c]);
+        mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_M0_BASE + 4u*c, m0[c]);
+        mmio_wr32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_SHIFT_BASE + 4u*c, shift[c]);
+    }
+    arm_dsb();
+    return 0;
+}
+
+int zb_npu_read_vgu_params(int32_t *bias, uint32_t *m0, uint8_t *shift, uint32_t channels) {
+    if (!bias || !m0 || !shift || channels == 0u || channels > ZB_VGU_MAX_CHANNELS) return -22;
+    if (!g_vgu_hw) return -95;
+    for (uint32_t c = 0; c < channels; ++c) {
+        bias[c] = (int32_t)mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_BIAS_BASE + 4u*c);
+        m0[c] = mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_M0_BASE + 4u*c);
+        shift[c] = (uint8_t)mmio_rd32(ZB_NPU_EXT_BASE + ZB_EXT_VGU_SHIFT_BASE + 4u*c);
+    }
+    return 0;
 }
 
 void zb_npu_set_a_broadcast(bool enable, bool clear_perf) {
     /* Standard ABI 1.0 path (enable=false) never uses the v2 DMA options. */
-    zb_npu_set_ext(enable, enable ? g_turbo_dma_opts : 0u, clear_perf);
+    (void)zb_npu_set_ext(enable, enable ? g_turbo_dma_opts : 0u, clear_perf);
 }
 
-int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
-                    uint32_t m, uint32_t n, uint32_t k) {
+static int submit_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
+                       uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_LO, a_phys);
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_A_HI, 0u);
     mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_B_LO, b_phys);
@@ -571,6 +949,7 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
     } else {
         /* Drain Cortex-A9 store buffer to Non-Cacheable DDR3 before firing NPU DMA */
         arm_dsb();
+        uint64_t start = ticks ? zb_timer_ticks() : 0;
         mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_CONTROL, NPU_CTRL_START);
         arm_dsb();
 
@@ -578,6 +957,7 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
         for (;;) {
             uint32_t st = mmio_rd32(ZB_NPU_CSR_BASE + NPU_REG_STATUS);
             if (st & NPU_STATUS_DONE) {
+                if (ticks) *ticks = zb_timer_ticks() - start;
                 mmio_wr32(ZB_NPU_CSR_BASE + NPU_REG_IRQ_STATUS, 1u);
                 if (!drain_hp0_wbufs()) return -111;
                 return 0;
@@ -601,6 +981,17 @@ int zb_npu_run_gemm(uint32_t a_phys, uint32_t b_phys, uint32_t c_phys,
             }
         }
     }
+}
+
+int zb_npu_run_gemm(uint32_t a, uint32_t b, uint32_t c,
+                    uint32_t m, uint32_t n, uint32_t k) {
+    return submit_gemm(a, b, c, m, n, k, NULL);
+}
+
+int zb_npu_profile_gemm(uint32_t a, uint32_t b, uint32_t c,
+                        uint32_t m, uint32_t n, uint32_t k, uint64_t *ticks) {
+    if (!ticks || g_use_irq) return -22;
+    return submit_gemm(a, b, c, m, n, k, ticks);
 }
 
 void zb_npu_read_perf(struct zb_npu_perf *out) {

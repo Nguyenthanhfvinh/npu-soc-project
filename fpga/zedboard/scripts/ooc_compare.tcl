@@ -21,10 +21,14 @@ if {[catch {
         [file join $root rtl npu_compute.sv] \
         [file join $root rtl npu_sram_macro.sv] \
         [file join $root rtl npu_scratchpad.sv] \
+        [file join $root rtl m_cnn_postproc.sv] \
         [file join $root rtl npu_collector.sv] \
         [file join $root rtl npu_csr.sv] \
         [file join $root rtl npu_controller.sv] \
         [file join $root rtl npu_axi_dma.sv] \
+        [file join $root rtl npu_window_linebuf.sv] \
+        [file join $root rtl npu_window_gen.sv] \
+        [file join $root rtl npu_pool_pack.sv] \
         [file join $root rtl npu_isolation_guard.sv] \
         [file join $root rtl npu_axi_isolation.sv] \
         [file join $root rtl npu_top.sv] \

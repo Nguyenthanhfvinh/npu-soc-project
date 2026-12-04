@@ -1,0 +1,150 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Sun Nov 29 00:47:43 2026
+| Host         : Thinkbook running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file <build>/vq9/base/hardware/routed_utilization_hier.txt
+| Design       : zedboard_soc_wrapper
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------------------+-----------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                       Instance                      |                                 Module                                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------------------+-----------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| zedboard_soc_wrapper                                |                                                                 (top) |      15559 |      15389 |     106 |   64 | 12560 |      3 |      0 |          9 |
+|   (zedboard_soc_wrapper)                            |                                                                 (top) |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|   zedboard_soc_i                                    |                                                          zedboard_soc |      15559 |      15389 |     106 |   64 | 12560 |      3 |      0 |          9 |
+|     axi_gp0_ic                                      |                                             zedboard_soc_axi_gp0_ic_0 |        444 |        385 |       0 |   59 |   742 |      0 |      0 |          0 |
+|       s00_couplers                                  |                                               s00_couplers_imp_X637KO |        444 |        385 |       0 |   59 |   742 |      0 |      0 |          0 |
+|         auto_pc                                     |                                 zedboard_soc_axi_gp0_ic_imp_auto_pc_0 |        386 |        327 |       0 |   59 |   481 |      0 |      0 |          0 |
+|           inst                                      |                 axi_protocol_converter_v2_1_36_axi_protocol_converter |        386 |        327 |       0 |   59 |   481 |      0 |      0 |          0 |
+|             gen_axilite.gen_b2s_conv.axilite_b2s    |                                    axi_protocol_converter_v2_1_36_b2s |        386 |        327 |       0 |   59 |   481 |      0 |      0 |          0 |
+|               WR.aw_channel_0                       |                         axi_protocol_converter_v2_1_36_b2s_aw_channel |         79 |         79 |       0 |    0 |    86 |      0 |      0 |          0 |
+|                 cmd_translator_0                    |                     axi_protocol_converter_v2_1_36_b2s_cmd_translator |         36 |         36 |       0 |    0 |    68 |      0 |      0 |          0 |
+|               RD.ar_channel_0                       |                         axi_protocol_converter_v2_1_36_b2s_ar_channel |         69 |         69 |       0 |    0 |    82 |      0 |      0 |          0 |
+|                 cmd_translator_0                    |                  axi_protocol_converter_v2_1_36_b2s_cmd_translator_18 |         37 |         37 |       0 |    0 |    68 |      0 |      0 |          0 |
+|               RD.r_channel_0                        |                          axi_protocol_converter_v2_1_36_b2s_r_channel |         60 |         14 |       0 |   46 |    24 |      0 |      0 |          0 |
+|               SI_REG                                |                         axi_register_slice_v2_1_35_axi_register_slice |        148 |        148 |       0 |    0 |   272 |      0 |      0 |          0 |
+|                 ar.ar_pipe                          |                        axi_register_slice_v2_1_35_axic_register_slice |         56 |         56 |       0 |    0 |    76 |      0 |      0 |          0 |
+|                 aw.aw_pipe                          |                     axi_register_slice_v2_1_35_axic_register_slice_16 |         56 |         56 |       0 |    0 |    74 |      0 |      0 |          0 |
+|                 r.r_pipe                            |     axi_register_slice_v2_1_35_axic_register_slice__parameterized2_17 |         26 |         26 |       0 |    0 |    94 |      0 |      0 |          0 |
+|         s00_regslice                                |                            zedboard_soc_axi_gp0_ic_imp_s00_regslice_0 |         59 |         59 |       0 |    0 |   261 |      0 |      0 |          0 |
+|           inst                                      |         axi_register_slice_v2_1_35_axi_register_slice__parameterized1 |         59 |         59 |       0 |    0 |   261 |      0 |      0 |          0 |
+|             r.r_pipe                                |        axi_register_slice_v2_1_35_axic_register_slice__parameterized2 |         26 |         26 |       0 |    0 |    94 |      0 |      0 |          0 |
+|             w.w_pipe                                |        axi_register_slice_v2_1_35_axic_register_slice__parameterized8 |         24 |         24 |       0 |    0 |    76 |      0 |      0 |          0 |
+|     axi_hp0_ic                                      |                                             zedboard_soc_axi_hp0_ic_0 |        363 |        353 |      10 |    0 |   693 |      0 |      0 |          0 |
+|       s00_couplers                                  |                                               s00_couplers_imp_B3PACN |        363 |        353 |      10 |    0 |   693 |      0 |      0 |          0 |
+|         auto_pc                                     |                                 zedboard_soc_axi_hp0_ic_imp_auto_pc_0 |        276 |        266 |      10 |    0 |   317 |      0 |      0 |          0 |
+|           inst                                      | axi_protocol_converter_v2_1_36_axi_protocol_converter__parameterized0 |        276 |        266 |      10 |    0 |   317 |      0 |      0 |          0 |
+|             gen_axi4_axi3.axi3_conv_inst            |                              axi_protocol_converter_v2_1_36_axi3_conv |        276 |        266 |      10 |    0 |   317 |      0 |      0 |          0 |
+|               (USE_READ.USE_SPLIT_R.read_addr_inst) |            axi_protocol_converter_v2_1_36_a_axi3_conv__parameterized0 |         71 |         71 |       0 |    0 |    87 |      0 |      0 |          0 |
+|               (USE_WRITE.write_addr_inst)           |                            axi_protocol_converter_v2_1_36_a_axi3_conv |         67 |         67 |       0 |    0 |    86 |      0 |      0 |          0 |
+|         s00_regslice                                |                            zedboard_soc_axi_hp0_ic_imp_s00_regslice_0 |         88 |         88 |       0 |    0 |   376 |      0 |      0 |          0 |
+|           inst                                      |         axi_register_slice_v2_1_35_axi_register_slice__parameterized2 |         88 |         88 |       0 |    0 |   376 |      0 |      0 |          0 |
+|             r.r_pipe                                |       axi_register_slice_v2_1_35_axic_register_slice__parameterized14 |         37 |         37 |       0 |    0 |   140 |      0 |      0 |          0 |
+|             w.w_pipe                                |       axi_register_slice_v2_1_35_axic_register_slice__parameterized12 |         39 |         39 |       0 |    0 |   146 |      0 |      0 |          0 |
+|     npu_subsys_0                                    |                                           zedboard_soc_npu_subsys_0_0 |      14738 |      14638 |      96 |    4 | 11092 |      3 |      0 |          9 |
+|       inst                                          |                                                 zedboard_npu_subsys_v |      14738 |      14638 |      96 |    4 | 11092 |      3 |      0 |          9 |
+|         u_impl                                      |                                                   zedboard_npu_subsys |      14738 |      14638 |      96 |    4 | 11092 |      3 |      0 |          9 |
+|           (u_impl)                                  |                                                   zedboard_npu_subsys |        313 |        313 |       0 |    0 |   718 |      0 |      0 |          0 |
+|           u_axil_bridge                             |                                                  zedboard_axil_bridge |        323 |        323 |       0 |    0 |    95 |      0 |      0 |          0 |
+|           u_npu_wrapper                             |                                                  npu_platform_wrapper |      11579 |      11575 |       0 |    4 |  8510 |      3 |      0 |          7 |
+|             (u_npu_wrapper)                         |                                                  npu_platform_wrapper |         23 |         23 |       0 |    0 |    94 |      0 |      0 |          0 |
+|             boundary                                |                                                     npu_axi_isolation |        450 |        450 |       0 |    0 |  1303 |      0 |      0 |          0 |
+|             core                                    |                                                               npu_top |      11108 |      11104 |       0 |    4 |  7113 |      3 |      0 |          7 |
+|               isolation                             |                                                   npu_isolation_guard |        227 |        227 |       0 |    0 |   104 |      0 |      0 |          0 |
+|               collector                             |                                                         npu_collector |        169 |        165 |       0 |    4 |   139 |      0 |      0 |          4 |
+|                 (collector)                         |                                                         npu_collector |         48 |         48 |       0 |    0 |    64 |      0 |      0 |          0 |
+|                 u_postproc                          |                                                        m_cnn_postproc |        121 |        117 |       0 |    4 |    75 |      0 |      0 |          4 |
+|               compute                               |                                                           npu_compute |       8049 |       8049 |       0 |    0 |  5127 |      0 |      0 |          0 |
+|                 (compute)                           |                                                           npu_compute |         83 |         83 |       0 |    0 |   479 |      0 |      0 |          0 |
+|                 a_skew                              |                                                              npu_skew |        320 |        320 |       0 |    0 |   252 |      0 |      0 |          0 |
+|                 array                               |                                                             npu_array |       7181 |       7181 |       0 |    0 |  4144 |      0 |      0 |          0 |
+|                   rows[0].cols[0].pe                |                                                                npu_pe |        198 |        198 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[1].pe                |                                                             npu_pe_24 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[2].pe                |                                                             npu_pe_25 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[3].pe                |                                                             npu_pe_26 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[4].pe                |                                                             npu_pe_27 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[5].pe                |                                                             npu_pe_28 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[6].pe                |                                                             npu_pe_29 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[0].cols[7].pe                |                                                             npu_pe_30 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[1].cols[0].pe                |                                                             npu_pe_31 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[1].pe                |                                                             npu_pe_32 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[2].pe                |                                                             npu_pe_33 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[3].pe                |                                                             npu_pe_34 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[4].pe                |                                                             npu_pe_35 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[5].pe                |                                                             npu_pe_36 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[6].pe                |                                                             npu_pe_37 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[1].cols[7].pe                |                                                             npu_pe_38 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[2].cols[0].pe                |                                                             npu_pe_39 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[1].pe                |                                                             npu_pe_40 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[2].pe                |                                                             npu_pe_41 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[3].pe                |                                                             npu_pe_42 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[4].pe                |                                                             npu_pe_43 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[5].pe                |                                                             npu_pe_44 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[6].pe                |                                                             npu_pe_45 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[2].cols[7].pe                |                                                             npu_pe_46 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[3].cols[0].pe                |                                                             npu_pe_47 |        120 |        120 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[1].pe                |                                                             npu_pe_48 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[2].pe                |                                                             npu_pe_49 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[3].pe                |                                                             npu_pe_50 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[4].pe                |                                                             npu_pe_51 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[5].pe                |                                                             npu_pe_52 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[6].pe                |                                                             npu_pe_53 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[3].cols[7].pe                |                                                             npu_pe_54 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[4].cols[0].pe                |                                                             npu_pe_55 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[1].pe                |                                                             npu_pe_56 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[2].pe                |                                                             npu_pe_57 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[3].pe                |                                                             npu_pe_58 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[4].pe                |                                                             npu_pe_59 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[5].pe                |                                                             npu_pe_60 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[6].pe                |                                                             npu_pe_61 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[4].cols[7].pe                |                                                             npu_pe_62 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[5].cols[0].pe                |                                                             npu_pe_63 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[1].pe                |                                                             npu_pe_64 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[2].pe                |                                                             npu_pe_65 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[3].pe                |                                                             npu_pe_66 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[4].pe                |                                                             npu_pe_67 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[5].pe                |                                                             npu_pe_68 |        119 |        119 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[6].pe                |                                                             npu_pe_69 |        146 |        146 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[5].cols[7].pe                |                                                             npu_pe_70 |        126 |        126 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[6].cols[0].pe                |                                                             npu_pe_71 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[1].pe                |                                                             npu_pe_72 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[2].pe                |                                                             npu_pe_73 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[3].pe                |                                                             npu_pe_74 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[4].pe                |                                                             npu_pe_75 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[5].pe                |                                                             npu_pe_76 |        114 |        114 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[6].pe                |                                                             npu_pe_77 |        179 |        179 |       0 |    0 |    67 |      0 |      0 |          0 |
+|                   rows[6].cols[7].pe                |                                                             npu_pe_78 |        165 |        165 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[0].pe                |                                                             npu_pe_79 |         59 |         59 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[1].pe                |                                                             npu_pe_80 |         59 |         59 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[2].pe                |                                                             npu_pe_81 |         58 |         58 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[3].pe                |                                                             npu_pe_82 |         58 |         58 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[4].pe                |                                                             npu_pe_83 |         58 |         58 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[5].pe                |                                                             npu_pe_84 |         58 |         58 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[6].pe                |                                                             npu_pe_85 |         85 |         85 |       0 |    0 |    58 |      0 |      0 |          0 |
+|                   rows[7].cols[7].pe                |                                                             npu_pe_86 |         65 |         65 |       0 |    0 |    49 |      0 |      0 |          0 |
+|                 b_skew                              |                                                           npu_skew_23 |        565 |        565 |       0 |    0 |   252 |      0 |      0 |          0 |
+|               controller                            |                                                        npu_controller |        817 |        817 |       0 |    0 |   461 |      0 |      0 |          0 |
+|               csr                                   |                                                               npu_csr |       1482 |       1482 |       0 |    0 |   962 |      0 |      0 |          3 |
+|               dma                                   |                                                           npu_axi_dma |        280 |        280 |       0 |    0 |   312 |      0 |      0 |          0 |
+|           u_tensor_mover                            |                                                      npu_tensor_mover |       2468 |       2372 |      96 |    0 |  1699 |      0 |      0 |          2 |
+|             (u_tensor_mover)                        |                                                      npu_tensor_mover |       1419 |       1323 |      96 |    0 |  1313 |      0 |      0 |          2 |
+|             u_dst_walk                              |                                                         npu_tm_walker |        500 |        500 |       0 |    0 |   193 |      0 |      0 |          0 |
+|             u_src_walk                              |                                                      npu_tm_walker_21 |        550 |        550 |       0 |    0 |   193 |      0 |      0 |          0 |
+|           u_zed_ctrl                                |                                                        m_zed_ctrl_csr |         55 |         55 |       0 |    0 |    70 |      0 |      0 |          0 |
++-----------------------------------------------------+-----------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
