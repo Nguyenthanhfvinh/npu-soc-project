@@ -24,8 +24,6 @@ Download or clone the repository, then open `demos/systolic_viewer/index.html` i
 | How the full array fills and drains | Switch to **8×8** and select **C[7,7]**. Its eight products commit on edges **186–193**, ending at **−6521**. |
 | How a scalar loop schedules the same work | Choose **Compare with scalar GEMM**, then **Jump to array finish**. Each step pairs one scalar MAC with one RTL edge. |
 
-**Hướng dẫn nhanh.** Mở tệp `index.html` trong thư mục demo sau khi tải repo. Chọn một ô C rồi bấm trực tiếp lên waveform để xem trạng thái của PE tại nhịp đó. Cả hai chế độ nhân ma trận dùng cùng dữ liệu đầu vào. [Hướng dẫn và nguồn trace](demos/systolic_viewer/README.md)
-
 ## Results
 
 ### MNIST on a physical ZedBoard
@@ -49,9 +47,13 @@ The extension adds convolution window generation, an inline vector unit (VGU), a
 
 ## Architecture
 
-![Baseline NPU on ZedBoard: ARM control, AXI DMA, ping-pong operand memories, 8×8 compute array and result writeback](reports/do_an_npu/has_assets/so_do/01_kien_truc_NPU.png)
+![System view: the Zynq processing system with the host CPU, DDR controller and HP0 port, connected over GP0 (AXI4-Lite control, IRQ) and HP0 (AXI4 64-bit DMA) to the NPU subsystem in programmable logic](doc/figures/soc_overview.png)
 
-*Baseline GEMM data path. The CIFAR-10 extension adds window generation before compute and VGU/pool processing before writeback; the table below describes the extended path.*
+*System view. The host CPU programs jobs over AXI4-Lite and receives done/error interrupts; the NPU DMA reads operands from DDR and writes results back through the HP0 port.*
+
+![NPU subsystem: bridge and CSRs, stage controller, AXI4 DMA engine and isolation boundary, window generator feeding scratchpad A, scratchpads A and B, 8×8 PE array, collector with optional VGU, scratchpad C and pool-and-pack writeback](doc/figures/npu_subsystem.png)
+
+*NPU subsystem (simplified). Orange blocks were added for CIFAR-10: the window generator builds 3×3 windows from compact rows, and pool and pack writes pooled INT8 rows directly back to DDR.*
 
 | Stage | Role in the data path |
 | --- | --- |
@@ -173,8 +175,6 @@ subdirectory. [Build script](fpga/zedboard/scripts/build_zedboard_soc.tcl) · [F
 | Final FPGA implementation | 4 December route: setup +0.170 ns, hold +0.024 ns, DRC 0; endpoint queries and artifact hashes recorded | Stage the exact artifacts for A2 |
 | CIFAR-10 board campaign | Measurement plan available; physical latency NOT_RUN | Select 26/29/32 loads, resolve the `pool2` timer attribution, complete A2 preparation and Gate 5 |
 | Offline trace viewer | Recorded 3×3 and 8×8 baseline traces with scalar scheduling comparison | Use the pinned baseline for trace verification; the viewer is not a CPU latency benchmark |
-
-**Tiến trình hiện tại.** Phần tích hợp CIFAR-10 và build FPGA đã có báo cáo; phép đo CIFAR-10 trên board vẫn chưa thực hiện. Tiếp theo cần chốt số lượt nạp A2, xác định cách tính thời gian sao chép `pool2`, chuẩn bị đúng artifact và trình Gate 5. Số đo MNIST thuộc chiến dịch board trước đó; thời gian CIFAR-10 hiện là kết quả mô hình.
 
 ## Limits and next board measurement
 

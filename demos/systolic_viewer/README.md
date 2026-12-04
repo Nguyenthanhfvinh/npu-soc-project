@@ -28,7 +28,3 @@ cd ../npu-trace-baseline
 python3 -B demos/systolic_viewer/capture_dense.py --check
 python3 -B demos/systolic_viewer/capture_trace.py --check
 ```
-
-## Hướng dẫn nhanh
-
-Mở [index.html](index.html) sau khi tải repo. Chọn **3×3** hoặc **8×8**, bấm vào ô C rồi dùng **Next** để theo dõi từng phép cộng trên waveform. Chọn **Compare with scalar GEMM** để so sánh cách tính lần lượt từng ô với cách nhiều PE cùng tích lũy. Hai bên dùng chung đầu vào và kết quả tham chiếu.
