@@ -1,3 +1,0 @@
-# Intermediate build products of build_docx_win.py; the final .docx/.pdf are kept.
-/_docx_build/
-__pycache__/

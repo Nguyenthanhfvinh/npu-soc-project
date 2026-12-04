@@ -8,7 +8,7 @@ Plan version 1. Status: **FROZEN — Gate 2 approved as written (A-01..A-05)** (
 
 - **RTL root**: [`fpga/zedboard/rtl/`](rtl/)
 - **Authoritative numerical specification**: [`p3/05_cifar10_vgu/SPEC.md`](../../p3/05_cifar10_vgu/SPEC.md) v1.0 (frozen at Gate 1; [`GATE1_DECISIONS.md`](../../p3/05_cifar10_vgu/GATE1_DECISIONS.md) D-01..D-10)
-- **Prior post-processor plan and implementation**: Sections 11 below (preserved intact as the MNIST legacy regression record for `PP-01..PP-05`) and [`reports/do_an_npu/NPU_IP_HAS_v1.0.md`](../../reports/do_an_npu/NPU_IP_HAS_v1.0.md)
+- **Prior post-processor plan and implementation**: Sections 11 below (preserved intact as the MNIST legacy regression record for `PP-01..PP-05`) and the NPU architecture specification `NPU_IP_HAS_v1.0` (kept outside this repository)
 - **Frozen CIFAR-10 INT8 checkpoint & goldens**: [`p3/05_cifar10_vgu/artifacts/int8.npz`](../../p3/05_cifar10_vgu/artifacts/int8.npz) (`ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2`), [`p3/05_cifar10_vgu/reports/goldens.json`](../../p3/05_cifar10_vgu/reports/goldens.json), and [`p3/05_cifar10_vgu/artifacts/directed.json`](../../p3/05_cifar10_vgu/artifacts/directed.json)
 - **Raw baseline profile**: [`p3/05_cifar10_vgu/raw_baseline/BASELINE.md`](../../p3/05_cifar10_vgu/raw_baseline/BASELINE.md) and [`p3/05_cifar10_vgu/raw_baseline/evidence/host-profile.json`](../../p3/05_cifar10_vgu/raw_baseline/evidence/host-profile.json) (physical ZedBoard JTAG runs for issue #4 were deferred by the project lead; all performance figures derived from `host-profile.json` are explicitly labeled as **host emulation estimates**)
 - **CSR workbook proposal**: [`fpga/zedboard/spec/zedboard_postproc_csr.xlsx`](spec/zedboard_postproc_csr.xlsx) (sheet `ZED_CTRL`, verified with `CSR_Generation.py` v3.4)
@@ -394,7 +394,7 @@ Gate 2 is **APPROVED as written (option 1)** in [`p3/05_cifar10_vgu/GATE2_DECISI
 
 The user selected fixed MNIST convolution coefficients, the ZedBoard RTL tree
 (`fpga/zedboard/rtl`), and an old/new comparison with retained execution logs.
-The architectural baseline is `reports/do_an_npu/NPU_IP_HAS_v1.0.md`, particularly
+The architectural baseline is the NPU architecture specification `NPU_IP_HAS_v1.0` (kept outside this repository), particularly
 sections 5, 6 and appendix D. The trained model source is
 `p3/04_trained_workloads/artifacts/cnn.json`. The measured baseline and hashes are in
 `reports/cnn_int8_postprocess/baseline.log`. The historical run used 10,000 images.

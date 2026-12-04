@@ -13,12 +13,10 @@ thực tế lấy từ `started_utc`/`finished_utc` trong record, không suy t�
 | App và benchmark MNIST thật, cập nhật 19/11: 144 boot, speedup toàn mạng/lớp, accuracy đúng tập ảnh | [Báo cáo dữ liệu thật](benchmark_real_mnist/README.md), [chạy demo](../demos/README.md) |
 | Nguồn bản cập nhật 18/11, SHA-256 record R2 + ZedBoard 100 MHz | [DOCUMENTATION_SOURCES.json](DOCUMENTATION_SOURCES.json) |
 | Triển khai ZedBoard Zynq-7020 PS + PL 100 MHz (`.bit`, `.xsa`, `.elf`) | [fpga/zedboard/README.md](../fpga/zedboard/README.md) |
-| Bộ tài liệu đồ án NPU: thuyết minh, số liệu, nguồn và sơ đồ trong một thư mục | [do_an_npu/README.md](do_an_npu/README.md) |
 | Đã làm tới đâu, còn gì mở | [PROJECT_STATUS_REPORT.md](../PROJECT_STATUS_REPORT.md) |
 | Quá trình thực hiện, kiến trúc, quyết định và xử lý lỗi | [PROJECT_ENGINEERING_REPORT.md](PROJECT_ENGINEERING_REPORT.md) |
 | Kiến trúc và flow chi tiết: packing, PE timing, DMA, CSR/IRQ, reset, ví dụ | [ARCHITECTURE_AND_FLOW.md](architecture/ARCHITECTURE_AND_FLOW.md) |
 | Audit trước R2 (15/11 08:32 UTC), giữ hash báo cáo cũ | [PROJECT_STATUS_AUDIT.json](../PROJECT_STATUS_AUDIT.json) |
-| Đặc tả kiến trúc HAS — bản duy nhất (tiếng Việt, đã gộp spec tiếng Anh) | [NPU_IP_HAS_v1.0](do_an_npu/NPU_IP_HAS_v1.0.md), [Word](do_an_npu/NPU_IP_HAS_v1.0.docx), [PDF](do_an_npu/NPU_IP_HAS_v1.0.pdf) |
 | Gói IP, adapter APB/AXI4-Lite, khối R2 và testbench | [INTEGRATION_GUIDE.md](../ip_package/npu_v1.0/INTEGRATION_GUIDE.md) |
 
 ## 2. Bằng chứng hiện hành theo loại
@@ -80,13 +78,8 @@ Sinh lại bảng trạng thái sau khi các verifier hoàn tất:
 
 ```powershell
 python tools/update_documentation.py
-python reports/do_an_npu/build_has.py
-powershell -NoProfile -File reports/do_an_npu/export_has_pdf.ps1
-python reports/do_an_npu/build_has.py --finalize
-python reports/do_an_npu/build_has.py --check
 ```
 
 Từ 22/11/2026 chỉ còn một bản đặc tả: NPU_IP_HAS_v1.0 (revision "1.0, hợp nhất" ngày 22/11, PDF 68 trang, 23 hình).
-Nội dung đặc tả tiếng Anh và bản xuất `NPU_HAS_v0.2` đã được hợp nhất vào [NPU_IP_HAS_v1.0](do_an_npu/NPU_IP_HAS_v1.0.md).
 Audit JSON trước R2 vẫn là hồ sơ của bản xuất bản cũ; bản cập nhật tài liệu không
 biến hash audit cũ thành một gate PASS mới.

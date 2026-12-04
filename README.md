@@ -47,11 +47,11 @@ The extension adds convolution window generation, an inline vector unit (VGU), a
 
 ## Architecture
 
-![System view: the Zynq processing system with the host CPU, DDR controller and HP0 port, connected over GP0 (AXI4-Lite control, IRQ) and HP0 (AXI4 64-bit DMA) to the NPU subsystem in programmable logic](doc/figures/soc_overview.png)
+![System view: the Zynq processing system with the host CPU, DDR controller and HP0 port, connected over GP0 (AXI4-Lite control, IRQ) and HP0 (AXI4 64-bit DMA) to the NPU subsystem in programmable logic](assets/soc_overview.png)
 
 *System view. The host CPU programs jobs over AXI4-Lite and receives done/error interrupts; the NPU DMA reads operands from DDR and writes results back through the HP0 port.*
 
-![NPU subsystem: bridge and CSRs, stage controller, AXI4 DMA engine and isolation boundary, window generator feeding scratchpad A, scratchpads A and B, 8×8 PE array, collector with optional VGU, scratchpad C and pool-and-pack writeback](doc/figures/npu_subsystem.png)
+![NPU subsystem: bridge and CSRs, stage controller, AXI4 DMA engine and isolation boundary, window generator feeding scratchpad A, scratchpads A and B, 8×8 PE array, collector with optional VGU, scratchpad C and pool-and-pack writeback](assets/npu_subsystem.png)
 
 *NPU subsystem (simplified). Orange blocks were added for CIFAR-10: the window generator builds 3×3 windows from compact rows, and pool and pack writes pooled INT8 rows directly back to DDR.*
 
@@ -62,7 +62,7 @@ The extension adds convolution window generation, an inline vector unit (VGU), a
 | **Systolic array** | A moves across rows and B moves down columns. Each of the 64 PEs multiplies signed INT8 values and accumulates into INT32. The raw path returns these sums to software. |
 | **Vector processing and writeback** | The VGU adds bias, requantizes, clamps or applies ReLU, and packs INT8 results. Optional max pooling writes a dense channel-last tensor for the next layer. |
 
-[Hardware architecture specification](reports/do_an_npu/NPU_IP_HAS_v1.0.md) · [Integrated ZedBoard design](fpga/zedboard/README.md)
+[Window generator architecture](p3/08_window_gen/ARCHITECTURE.md) · [Pool and pack architecture](p3/09_pool_pack/ARCHITECTURE.md) · [Integrated ZedBoard design](fpga/zedboard/README.md)
 
 ## Build and verify
 
@@ -134,11 +134,11 @@ subdirectory. [Build script](fpga/zedboard/scripts/build_zedboard_soc.tcl) · [F
 | [fpga/zedboard/](fpga/zedboard/) | Integrated RTL, ARM firmware, board constraints, and build scripts |
 | [demos/](demos/) | Offline systolic viewer, MNIST application, and accelerator benchmarks |
 | [ip_package/](ip_package/) | Packaged Vivado IP and integration examples |
-| [reports/](reports/) | Architecture documentation and historical verification records |
+| [reports/](reports/) | Historical verification records |
 
 | Document | Use it for |
 | --- | --- |
-| [NPU hardware architecture](reports/do_an_npu/NPU_IP_HAS_v1.0.md) | Core architecture and system interfaces |
+| [Register interface contract](p2/01_register_abi_interfaces/) | Control registers, job descriptor and interrupt behavior |
 | [CIFAR-10 workload contract](p3/05_cifar10_vgu/SPEC.md) | Layer graph, tensor layouts, and numerical behavior |
 | [Window generator specification](p3/08_window_gen/SPEC.md) | Input geometry, padding, and software fallback |
 | [Pool and pack specification](p3/09_pool_pack/SPEC.md) | Supported pooling shapes and output layout |

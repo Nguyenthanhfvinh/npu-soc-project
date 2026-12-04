@@ -38,7 +38,7 @@ execution record behind each number.
 ├── compiler/            # Offline model compiler + generated outputs
 ├── constraints/         # Vivado out-of-context XDC (100 MHz)
 ├── tb/                  # Verilator testbenches + run_tests.sh
-├── doc/                 # NPU_IP_HAS_v1.0 (.docx/.pdf) and figures
+├── doc/                 # block diagrams and waveforms
 ├── INTEGRATION_GUIDE.md # Integration steps, results and verification
 ├── npu.f, Bender.yml, npu.core, component.xml   # File list, Bender, FuseSoC, IP-XACT
 ├── package_ip.py        # Packaging script (runs inside the source project tree)
@@ -47,8 +47,6 @@ execution record behind each number.
 
 ## 4. Documentation
 
-- Hardware Architecture Specification: [doc/NPU_IP_HAS_v1.0.pdf](doc/NPU_IP_HAS_v1.0.pdf) ·
-  [.docx](doc/NPU_IP_HAS_v1.0.docx)
 - Figures: [doc/figures/](doc/figures/README.md)
 - Integration manual: [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)
 

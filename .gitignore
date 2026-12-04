@@ -56,3 +56,11 @@ xsim.dir/
 .vscode/
 /INT32
 /recovery_ack_o
+
+# Report and thesis documents are kept locally, not published
+/deliverables/
+/reports/do_an_npu/
+/doc/
+/reports/HUONG_DAN_VIET_BAO_CAO_NPU.md
+/ip_package/npu_v1.0/doc/*.docx
+/ip_package/npu_v1.0/doc/*.pdf

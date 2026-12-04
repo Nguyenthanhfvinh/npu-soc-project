@@ -1,125 +1,125 @@
-# Kết quả chạy trên ZedBoard: chỉ mục log và số liệu cho báo cáo (20/11/2026)
+# ZedBoard Run Results: Log and Data Index for the Report (20 November 2026)
 
-Phân tích chi tiết nằm trong [BOARD_EVALUATION_20261120.md](BOARD_EVALUATION_20261120.md).
-File này dùng để tra nhanh: mỗi kết quả nằm ở thư mục nào, và nên chụp dòng nào để đưa vào báo cáo.
+Detailed analysis is in [BOARD_EVALUATION_20261120.md](BOARD_EVALUATION_20261120.md).
+This file is a quick reference: which directory contains each result, and which lines to capture for the report.
 
-> Ghi chú 22/11/2026: sau các lượt chạy dưới đây, driver đã được thêm timeout 2 s ở chế độ IRQ và selftest có thêm ca mất ngắt
-> (xem `fpga/zedboard/README.md` mục 4). Các log trong thư mục này ghi các lần chạy ngày 20/11.
+> Note on 22 November 2026: after the runs below, a 2 s timeout was added to the driver in IRQ mode, and a lost-interrupt case was added to the selftest
+> (see section 4 of `fpga/zedboard/README.md`). The logs in this directory record runs from 20 November.
 
-Board: ZedBoard xc7z020clg484-1, boot qua JTAG, UART COM6 115200 8N1, PL 100 MHz (FCLK0), DDR3 533 MHz.
+Board: ZedBoard xc7z020clg484-1, JTAG boot, UART COM6 115200 8N1, PL 100 MHz (FCLK0), DDR3 533 MHz.
 
-## 1. Phiên bản phần cứng và phần mềm
+## 1. Hardware and Software Versions
 
-| Tên | Bitstream (SHA-256) | ELF | Ghi chú |
+| Name | Bitstream (SHA-256) | ELF | Notes |
 |---|---|---|---|
-| **v1** (ABI 1.0) | `4ac73e3e…`, lưu ở `../soc_100mhz_v1_baseline/` | regression `22ed6015…` | Bản gốc |
-| **v2** (DMA pipe + trim K) | `17d73d19…`, lưu ở `../soc_100mhz/` | regression `9c09be50…`, self-test `7360544c…` | Bản hiện tại |
+| **v1** (ABI 1.0) | `4ac73e3e…`, stored in `../soc_100mhz_v1_baseline/` | regression `22ed6015…` | Original version |
+| **v2** (DMA pipe + trim K) | `17d73d19…`, stored in `../soc_100mhz/` | regression `9c09be50…`, self-test `7360544c…` | Current version |
 
-Vivado v2: WNS +0,533 ns, WHS +0,035 ns; 12 744 LUT (24 %), 10 650 FF (10 %), 3 BRAM, 3 DSP; 0 lỗi DRC.
-Nguồn: `../soc_100mhz/timing_summary.txt`, `utilization_summary.txt`, `drc.txt`.
+Vivado v2: WNS +0.533 ns, WHS +0.035 ns; 12,744 LUT (24 %), 10,650 FF (10 %), 3 BRAM, 3 DSP; 0 DRC errors.
+Sources: `../soc_100mhz/timing_summary.txt`, `utilization_summary.txt`, `drc.txt`.
 
-## 2. Chỉ mục các lần chạy (theo thời gian)
+## 2. Run Index (Chronological)
 
-| Thư mục | Bitstream | Nội dung | Kết quả | Nên chụp |
+| Directory | Bitstream | Contents | Results | Suggested capture |
 |---|---|---|---|---|
-| `demo_20261120_111908_host/` | — (mô phỏng host) | 10 000 ảnh MNIST, không cần board | MLP 97,45 %, CNN 97,59 % | — |
-| `20261120_135008/` | v1 | Phần A, regression | PASS | `uart.log`: bảng GEMM và MNIST |
-| `demo_20261120_135219_board/` | v1 | Demo 100 ảnh | MLP 99, CNN 97, bit-exact 100/100 | `summary.json` |
-| `20261120_135235/` | v1 | Phần A, lặp lại | PASS (lệch 0,03 %) | — |
-| `20261120_135256/` | v1 | Phần A ở PL 50 MHz | PASS | `uart.log` (so với 100 MHz) |
-| `demo_20261120_135512_board/` | v1 | **10 000 ảnh MNIST** | MLP 97,45 %, CNN 97,59 %, bit-exact 10 000/10 000 | `summary.json` |
-| `demo_20261120_135846_board/` | v1 | 40 ảnh chữ viết tay | 37/40 cả hai mạng | ảnh `pre_*.png` |
-| `web_20261120_140109_board/`, `web_..._140138_board/` | v1 | Web vẽ chữ số | dự đoán đúng | `*_drawn.png`, `*_pre28.png` |
-| `demo_20261120_141409_board/` | v1 | Firmware CNN mới trên bitstream v1 | CNN 1 552 → 985 µs | — |
-| `demo_20261120_142813_board/` | v1 | Firmware mới tự nhận ra bitstream cũ (`dma_opts=0x0`) | bit-exact | — |
-| `20261120_143908/` | **v2** | Phần A trên v2 | PASS | `uart.log`: bảng GEMM v1 và v2 |
-| `demo_20261120_143929_board/` | v2 | Demo 100 ảnh (`dma_opts=0xC`) | MLP 390 µs, CNN 656 µs | `summary.json` |
-| `demo_20261120_144217_board/` | v2 | **10 000 ảnh MNIST** | 97,45 % / 97,59 %, bit-exact 10 000/10 000 | `summary.json` |
-| `selftest_20261120_162041/` | v2 | Self-test lần 1 | 177/185 (8 fail do lỗi trong test) | — |
-| `selftest_20261120_162450/` | v2 | **Self-test độ bền** | **185/185 PASS** | `uart.log`, `xsdb.log` |
+| `demo_20261120_111908_host/` | — (host simulation) | 10,000 MNIST images, no board required | MLP 97.45 %, CNN 97.59 % | — |
+| `20261120_135008/` | v1 | Part A, regression | PASS | `uart.log`: GEMM and MNIST tables |
+| `demo_20261120_135219_board/` | v1 | 100-image demo | MLP 99, CNN 97, bit-exact 100/100 | `summary.json` |
+| `20261120_135235/` | v1 | Part A, repeated | PASS (0.03 % variation) | — |
+| `20261120_135256/` | v1 | Part A at PL 50 MHz | PASS | `uart.log` (compared with 100 MHz) |
+| `demo_20261120_135512_board/` | v1 | **10,000 MNIST images** | MLP 97.45 %, CNN 97.59 %, bit-exact 10,000/10,000 | `summary.json` |
+| `demo_20261120_135846_board/` | v1 | 40 handwritten images | 37/40 for both networks | `pre_*.png` images |
+| `web_20261120_140109_board/`, `web_..._140138_board/` | v1 | Digit-drawing web app | correct predictions | `*_drawn.png`, `*_pre28.png` |
+| `demo_20261120_141409_board/` | v1 | New CNN firmware on v1 bitstream | CNN 1,552 → 985 µs | — |
+| `demo_20261120_142813_board/` | v1 | New firmware automatically detects the old bitstream (`dma_opts=0x0`) | bit-exact | — |
+| `20261120_143908/` | **v2** | Part A on v2 | PASS | `uart.log`: GEMM v1 and v2 tables |
+| `demo_20261120_143929_board/` | v2 | 100-image demo (`dma_opts=0xC`) | MLP 390 µs, CNN 656 µs | `summary.json` |
+| `demo_20261120_144217_board/` | v2 | **10,000 MNIST images** | 97.45 % / 97.59 %, bit-exact 10,000/10,000 | `summary.json` |
+| `selftest_20261120_162041/` | v2 | Self-test run 1 | 177/185 (8 failures due to test bugs) | — |
+| `selftest_20261120_162450/` | v2 | **Robustness self-test** | **185/185 PASS** | `uart.log`, `xsdb.log` |
 
-Thư mục phần A và self-test có `uart.log` (output đầy đủ của firmware), `xsdb.log` (JTAG và mailbox) và `summary.json`.
-Thư mục demo có `results.csv` (một dòng cho mỗi ảnh), `summary.json` và `xsdb_demo.log`.
+Part A and self-test directories contain `uart.log` (full firmware output), `xsdb.log` (JTAG and mailbox) and `summary.json`.
+Demo directories contain `results.csv` (one row per image), `summary.json` and `xsdb_demo.log`.
 
-Log mô phỏng nằm ở [`../sim_logs/`](../sim_logs/):
+Simulation logs are in [`../sim_logs/`](../sim_logs/):
 
-| File | Nội dung |
+| File | Contents |
 |---|---|
-| `regression_20261120_after_sva_fix.log` | Regression đầy đủ: P4 golden, SVA, testbench subsystem (option × shape, latency + stall), 100 ảnh MNIST trên host. PASS |
-| `vp_selftest_final_PASS_184.log` | Self-test chạy trên RTL qua Verilator (SystemC VP): 184/184 |
-| `vp_selftest_run0_sva_failure.log` | Lần VP đầu: assertion `SVA_DMA_pipe_ar_stable` báo lỗi (đã sửa) |
-| `vp_selftest_run2_iso_expectation.log` | VP: hành vi isolate về IDLE (kỳ vọng của test đã được sửa) |
-| `vivado_v2_build.log` | Log build Vivado bản v2 |
-| `../verification.json` | Hash SHA-256 của mọi input và kết quả regression |
+| `regression_20261120_after_sva_fix.log` | Full regression: P4 golden, SVA, subsystem testbench (option × shape, latency + stall), 100 MNIST images on the host. PASS |
+| `vp_selftest_final_PASS_184.log` | Self-test on RTL through Verilator (SystemC VP): 184/184 |
+| `vp_selftest_run0_sva_failure.log` | First VP run: assertion `SVA_DMA_pipe_ar_stable` reports an error (fixed) |
+| `vp_selftest_run2_iso_expectation.log` | VP: isolate behavior returns to IDLE (test expectation corrected) |
+| `vivado_v2_build.log` | Vivado v2 build log |
+| `../verification.json` | SHA-256 hashes of all inputs and regression results |
 
-## 3. Số liệu chính để đưa vào báo cáo
+## 3. Key Figures for the Report
 
-### 3.1 Tính đúng đắn
+### 3.1 Correctness
 
-| Kiểm tra | Kết quả |
+| Check | Results |
 |---|---|
-| MNIST 10 000 ảnh, v1 và v2 | MLP **97,45 %**, CNN **97,59 %**, bit-exact với CPU **10 000/10 000**; v1, v2 và host cho cùng dự đoán |
-| GEMM 16³ … 256³ | Bit-exact ở cả v1 và v2 |
-| Self-test độ bền (v2) | **185/185**: 43 truy cập sai bị SLVERR; 19 job sai báo đúng mã lỗi; soft reset 14/14; isolation 13/13; giới hạn M=1024, N=256, K=4096 và 65 536 action; 40 job ngẫu nhiên; giá trị cực trị; IRQ |
-| Ảnh chữ viết tay | 37/40 (92,5 %); 3 ảnh sai là do mô hình, phần cứng vẫn bit-exact 40/40 |
+| MNIST on 10,000 images, v1 and v2 | MLP **97.45 %**, CNN **97.59 %**, bit-exact with CPU **10,000/10,000**; v1, v2 and host produce the same predictions |
+| GEMM 16³ … 256³ | Bit-exact on both v1 and v2 |
+| Robustness self-test (v2) | **185/185**: 43 invalid accesses receive SLVERR; 19 invalid jobs report the correct error code; soft reset 14/14; isolation 13/13; limits M=1,024, N=256, K=4,096 and 65,536 actions; 40 random jobs; extreme values; IRQ |
+| Handwritten images | 37/40 (92.5 %); the 3 incorrect images are due to the model, while the hardware remains bit-exact 40/40 |
 
-### 3.2 Hiệu năng GEMM (chu kỳ PL ở 100 MHz; nguồn `20261120_143908/uart.log`)
+### 3.2 GEMM Performance (PL Cycles at 100 MHz; Source `20261120_143908/uart.log`)
 
-| Shape | v1 | v2 | v2 nhanh hơn v1 | v2 so với CPU tốt nhất |
+| Shape | v1 | v2 | v2 speedup over v1 | v2 vs. best CPU |
 |---|---|---|---|---|
-| 16×16×64 | 2 498 | 1 675 | 1,49× | 7,1× |
-| 64×64×64 | 39 909 | 26 854 | 1,49× | 6,5× |
-| 128×128×128 | 243 086 | 155 251 | 1,57× | 8,6× |
-| 256×256×256 | 1 640 846 | 998 419 | 1,64× | 25× |
+| 16×16×64 | 2,498 | 1,675 | 1.49× | 7.1× |
+| 64×64×64 | 39,909 | 26,854 | 1.49× | 6.5× |
+| 128×128×128 | 243,086 | 155,251 | 1.57× | 8.6× |
+| 256×256×256 | 1,640,846 | 998,419 | 1.64× | 25× |
 
-256³ đạt 16,8 MAC/chu kỳ (v1 đạt 10,2), so với đỉnh 64 của mảng 8×8.
-"CPU tốt nhất" là vòng lặp vô hướng nhanh hơn trong hai cách i-j-k và i-k-j, biên dịch -O2, chưa dùng NEON.
+256³ achieves 16.8 MAC/cycle (v1 achieves 10.2), compared with the peak of 64 for the 8×8 array.
+"Best CPU" means the faster of the two scalar loop orders, i-j-k and i-k-j, compiled with -O2, without NEON.
 
-Job lớn nhất trong self-test (`selftest_20261120_162450/uart.log`, nhóm G6):
+Largest jobs in the self-test (`selftest_20261120_162450/uart.log`, group G6):
 
-| Shape | v1 | v2 | v2 nhanh hơn v1 |
+| Shape | v1 | v2 | v2 speedup over v1 |
 |---|---|---|---|
-| 1024×8×4096 | 27,3 ms | 15,5 ms | 1,76× |
-| 512×256×640 (65 536 action) | 73,1 ms | 42,1 ms | 1,74× |
+| 1024×8×4096 | 27.3 ms | 15.5 ms | 1.76× |
+| 512×256×640 (65,536 actions) | 73.1 ms | 42.1 ms | 1.74× |
 
-### 3.3 Suy luận MNIST, mỗi ảnh (trung vị trên 10 000 ảnh)
+### 3.3 MNIST Inference per Image (Median over 10,000 Images)
 
-| Mạng | CPU A9 | NPU v1 | NPU v2 | v2 so với CPU |
+| Network | CPU A9 | NPU v1 | NPU v2 | v2 vs. CPU |
 |---|---|---|---|---|
-| MLP 784→100→10 | 1 520 µs | 674 µs | **391 µs** | 3,89× |
-| CNN Conv3×8→Pool→FC10 | 904 µs | 1 552 µs | **654 µs** | 1,38× (v1 chậm hơn CPU, 0,58×) |
+| MLP 784→100→10 | 1,520 µs | 674 µs | **391 µs** | 3.89× |
+| CNN Conv3×8→Pool→FC10 | 904 µs | 1,552 µs | **654 µs** | 1.38× (v1 slower than CPU, 0.58×) |
 
-### 3.4 Các lỗi tìm được nhờ test
+### 3.4 Issues Found through Testing
 
-| Lỗi | Phát hiện bằng | Cách xử lý |
+| Issue | Detected by | Resolution |
 |---|---|---|
-| Assertion v2 `SVA_DMA_pipe_ar_stable/w_stable` chặt hơn hợp đồng P4 | Self-test chạy trên VP | Sửa assertion; không phải lỗi phần cứng, bitstream không đổi |
-| Test isolate in UART giữa START và ISOLATE, nên job v2 xong trước khi bị isolate | Board, self-test lần 1 | Bỏ lệnh in, chạy lại 185/185 |
-| Baseline CPU i-k-j chậm hơn i-j-k ở shape nhỏ, làm cột "v2 Spd" trên UART bị thổi phồng | Phân tích | Báo cáo dùng CPU tốt nhất (mục 3.2) |
+| v2 assertion `SVA_DMA_pipe_ar_stable/w_stable` is stricter than the P4 contract | Self-test on VP | Corrected the assertion; not a hardware bug, bitstream unchanged |
+| The isolate test prints to UART between START and ISOLATE, so the v2 job finishes before isolation | Board, self-test run 1 | Removed the print statement, reran with 185/185 |
+| CPU i-k-j baseline is slower than i-j-k for small shapes, inflating the UART "v2 Spd" column | Analysis | Report uses the best CPU (section 3.2) |
 
-## 4. Gợi ý ảnh chụp cho báo cáo
+## 4. Suggested Screenshots for the Report
 
-1. **Self-test PASS:** cuối `selftest_20261120_162450/uart.log` (dòng `SELFTEST SUMMARY: 185 passed, 0 failed`) và cuối `xsdb.log` (`SELFTEST HARDWARE RESULT : PASS`).
-2. **Truy cập sai bị SLVERR:** nhóm G1 trong `uart.log` (các dòng `[PASS] W ... (read-only)`).
-3. **Mã lỗi validation:** nhóm G2, các dòng `status=4 ERROR_CODE=… (exp …)`.
-4. **Soft reset và isolation:** nhóm G4/G5, các dòng `abort at action … -> status 16, HP0 drained … rerun bit-exact`.
-5. **Bảng GEMM v1 và v2:** `20261120_143908/uart.log`, phần `[1] PURE GEMM BENCHMARK`.
-6. **MNIST 10 000 ảnh:** `demo_20261120_144217_board/summary.json`, hoặc output terminal của `demo.cmd mnist --count 10000`.
-7. **Timing và tài nguyên FPGA:** `../soc_100mhz/timing_summary.txt` (Design Timing Summary) và `utilization_summary.txt`.
-8. **Web demo:** chụp trình duyệt khi chạy `scripts\web.cmd`, kèm ảnh `web_*/000x_drawn.png`.
+1. **Self-test PASS:** end of `selftest_20261120_162450/uart.log` (`SELFTEST SUMMARY: 185 passed, 0 failed` line) and end of `xsdb.log` (`SELFTEST HARDWARE RESULT : PASS`).
+2. **Invalid accesses receive SLVERR:** group G1 in `uart.log` (`[PASS] W ... (read-only)` lines).
+3. **Validation error codes:** group G2, `status=4 ERROR_CODE=… (exp …)` lines.
+4. **Soft reset and isolation:** groups G4/G5, `abort at action … -> status 16, HP0 drained … rerun bit-exact` lines.
+5. **GEMM v1 and v2 tables:** `20261120_143908/uart.log`, `[1] PURE GEMM BENCHMARK` section.
+6. **MNIST on 10,000 images:** `demo_20261120_144217_board/summary.json`, or terminal output from `demo.cmd mnist --count 10000`.
+7. **FPGA timing and resources:** `../soc_100mhz/timing_summary.txt` (Design Timing Summary) and `utilization_summary.txt`.
+8. **Web demo:** capture the browser while running `scripts\web.cmd`, with `web_*/000x_drawn.png` images.
 
-## 5. Cách chạy lại (mỗi lệnh đều nạp board)
+## 5. How to Rerun (Each Command Programs the Board)
 
 ```bat
-fpga\zedboard\scripts\bringup.cmd                          :: phần A, regression
-fpga\zedboard\scripts\demo.cmd mnist --count 10000         :: phần B, 10 000 ảnh
-fpga\zedboard\scripts\selftest.cmd                         :: self-test độ bền
-fpga\zedboard\scripts\web.cmd                              :: web vẽ chữ số
+fpga\zedboard\scripts\bringup.cmd                          :: part A, regression
+fpga\zedboard\scripts\demo.cmd mnist --count 10000         :: part B, 10,000 images
+fpga\zedboard\scripts\selftest.cmd                         :: robustness self-test
+fpga\zedboard\scripts\web.cmd                              :: digit-drawing web app
 ```
-Chạy không cần board: `wsl python3 fpga/zedboard/sim/run_regression.py`; self-test trên VP xem mục 4b của `BRINGUP_CHECKLIST.md`.
+Run without a board: `wsl python3 fpga/zedboard/sim/run_regression.py`; for self-test on VP, see section 4b of `BRINGUP_CHECKLIST.md`.
 
-## 6. Chưa kiểm tra
+## 6. Not Yet Checked
 
-- Chạy liên tục thời gian dài (soak), nhiệt độ.
-- Công suất: chưa đo dòng; có thể dùng Vivado power report làm ước lượng.
-- Firmware chưa tự chọn CPU baseline tốt nhất cho từng shape; báo cáo đã dùng số đã hiệu chỉnh.
+- Long-duration continuous operation (soak), temperature.
+- Power: current has not been measured; a Vivado power report could provide an estimate.
+- Firmware does not yet select the best CPU baseline for each shape automatically; the report uses corrected figures.

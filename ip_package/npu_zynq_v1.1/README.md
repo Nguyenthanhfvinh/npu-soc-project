@@ -20,7 +20,7 @@ Kéo thả vào Block Design như IP Xilinx; không cần script build của pro
 | `leds_o[7:0]` | Tín hiệu debug (không phải interface) | LD0 nhịp tim, LD1 busy, LD2 done, LD3 lỗi, LD4 compute, LD5 DMA, LD6 overlap, LD7 IRQ |
 
 **Bản đồ thanh ghi** (offset trong `reg0`): `0x0000` ABI 1.0 (25 CSR) · `0x1000` supervisor isolation ·
-`0x2000` mở rộng `ZED1` (`OPT_A_BROADCAST`, bộ đếm chu kỳ). Chi tiết: [NPU_IP_HAS_v1.0](../../reports/do_an_npu/NPU_IP_HAS_v1.0.md) mục 8 và phụ lục I.
+`0x2000` mở rộng `ZED1` (`OPT_A_BROADCAST`, bộ đếm chu kỳ). Details: architecture specification NPU_IP_HAS_v1.0, section 8 and appendix I (kept outside this repository).
 
 **Tham số** (tab *Customize IP*): `CLK_FREQ_HZ` (mặc định 100 000 000), `DMA_ADDR_BITS` (32),
 `DMA_FIRST` / `DMA_LAST` (cửa sổ DMA được phép, mặc định `0x1000_0000 .. 0x10FF_FFFF`).
