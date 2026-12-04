@@ -1,0 +1,586 @@
+{
+  "backend": "host",
+  "mode": "raw",
+  "started_utc": "2026-11-28T17:18:25.341837+00:00",
+  "warmup_images": 0,
+  "timer_hz": 333333333,
+  "completion": "poll",
+  "gemm_options": {
+    "a_broadcast": false,
+    "trim_k": false,
+    "dma_pipe": false
+  },
+  "executable_sha256": "e0b934e054244163d2ad54b379c863dd6120a8add1c03deae7092bdecc926f71",
+  "firmware_sha256": "66a3adc5ac9045fbbf8bc865540a2509083ca748496383ece8c84cd700115b77",
+  "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2",
+  "inputs": {
+    "board.input.bin": "cb144edb11c7382f9c2213b284a4c244c505c18bba0cb2d5602397c2083a78d1",
+    "diagnostic.input.bin": "b70c6fddd53b38e39d0229b681873c21fb3830d7228f92941ce1455a9b13ab78"
+  },
+  "passes": {
+    "diagnostic": {
+      "started_utc": "2026-11-28T17:18:25.365245+00:00",
+      "command": [
+        "<build>\\vgu8-eval\\run-raw\\cifar10-host.exe",
+        "diagnostic",
+        "raw",
+        "<build>\\vgu8-ref\\diagnostic.input.bin",
+        "<build>\\vgu8-eval\\run-raw\\diagnostic.bin"
+      ],
+      "finished_utc": "2026-11-28T17:18:25.977146+00:00",
+      "status": {
+        "code": 0,
+        "name": "OK",
+        "returncode": 0
+      },
+      "model_load_ticks": 149433,
+      "model_load_us": 448.299000448299,
+      "ext_ctrl": 0,
+      "pl_hz": 100000000,
+      "samples": 100,
+      "mode": "raw",
+      "capabilities": {
+        "raw": 15,
+        "vgu": true,
+        "cnn_int8": true,
+        "dma_opts": 12
+      },
+      "npu_id": "0x4e505530",
+      "abi_version": "0x10000",
+      "ext_id": "0x5a454431",
+      "job_ext_ctrl": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "firmware_sha256": "66a3adc5ac9045fbbf8bc865540a2509083ca748496383ece8c84cd700115b77",
+      "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2",
+      "header_checks": {
+        "magic": true,
+        "count": true,
+        "pl_hz": true,
+        "idle_ext_ctrl": true,
+        "mode": true,
+        "identity": true,
+        "jobs": true,
+        "job_mode_readback": true,
+        "model_sha256": true,
+        "firmware_sha256": true,
+        "vgu_capability": true
+      },
+      "parity": {
+        "diagnostic.input.bin": {
+          "bytes": 307200,
+          "sha256": "b70c6fddd53b38e39d0229b681873c21fb3830d7228f92941ce1455a9b13ab78"
+        },
+        "diagnostic.conv1.acc.bin": {
+          "bytes": 6553600,
+          "sha256": "9b6f929bf8ae44a3104dc512efb2b81c27255d0e2ef4ed28d72f88e738c90865"
+        },
+        "diagnostic.conv1.out.bin": {
+          "bytes": 1638400,
+          "sha256": "b1981f3b481ea2ab4c3857c45f8fd47991951d847cb4a608ab3b2e9877669167"
+        },
+        "diagnostic.conv2.acc.bin": {
+          "bytes": 6553600,
+          "sha256": "47854bede4e3870d80a7030491e697b038c43e46aa3bb5d2d6da13403173f513"
+        },
+        "diagnostic.conv2.out.bin": {
+          "bytes": 1638400,
+          "sha256": "7dac7f562dc16d5f9245d96b9e5740ab09afb47c1da346c1229ae245dc73953d"
+        },
+        "diagnostic.pool1.out.bin": {
+          "bytes": 409600,
+          "sha256": "da069f17f4db6891e3338f1a13d6d5483346cea98db6a0fe53d85db150de21d6"
+        },
+        "diagnostic.conv3.acc.bin": {
+          "bytes": 3276800,
+          "sha256": "e71dd56d1de70990d32c4b0e51da9cdf0bf3bfca8942a1550c58a50b7c079796"
+        },
+        "diagnostic.conv3.out.bin": {
+          "bytes": 819200,
+          "sha256": "7db9e95f4f6a9ee0c8c6f756fd2940b06f2de901fb441266ff9a65e7f552e875"
+        },
+        "diagnostic.conv4.acc.bin": {
+          "bytes": 3276800,
+          "sha256": "ce328a12288f3c4a86c6f7ceb3656862c4939322d6bd98a92255acd558d40f8c"
+        },
+        "diagnostic.conv4.out.bin": {
+          "bytes": 819200,
+          "sha256": "c83d27f0dbc24a6808f7e43312c31b37b9129a88ada69238c773cb0d38ac6bcb"
+        },
+        "diagnostic.pool2.out.bin": {
+          "bytes": 204800,
+          "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+        },
+        "diagnostic.flatten.bin": {
+          "bytes": 204800,
+          "sha256": "637b83d73282d86511a0f5d6ae7fa81a58ddc384c61e3fa61f1659108ba1ef09"
+        },
+        "diagnostic.fc10.acc.bin": {
+          "bytes": 4000,
+          "sha256": "f934a49d4fc5b66166cc017c83d09d7ff075b35d60163b3e98b69b682b1c5371"
+        },
+        "diagnostic.logits.bin": {
+          "bytes": 4000,
+          "sha256": "ea430dc9991ca6c25cabc0ec905796a1ececae30a5928a761cb3664b31db5704"
+        },
+        "diagnostic.argmax.bin": {
+          "bytes": 100,
+          "sha256": "a73ea44590b8dd06e4489aa87d901979bc7a85daf0755d6c692ee6d31d80a76d"
+        }
+      }
+    },
+    "board": {
+      "started_utc": "2026-11-28T17:18:26.020419+00:00",
+      "command": [
+        "<build>\\vgu8-eval\\run-raw\\cifar10-host.exe",
+        "board",
+        "raw",
+        "<build>\\vgu8-ref\\board.input.bin",
+        "<build>\\vgu8-eval\\run-raw\\board.bin"
+      ],
+      "finished_utc": "2026-11-28T17:18:32.315812+00:00",
+      "status": {
+        "code": 0,
+        "name": "OK",
+        "returncode": 0
+      },
+      "model_load_ticks": 124700,
+      "model_load_us": 374.1000003741,
+      "ext_ctrl": 0,
+      "pl_hz": 100000000,
+      "samples": 1000,
+      "mode": "raw",
+      "capabilities": {
+        "raw": 15,
+        "vgu": true,
+        "cnn_int8": true,
+        "dma_opts": 12
+      },
+      "npu_id": "0x4e505530",
+      "abi_version": "0x10000",
+      "ext_id": "0x5a454431",
+      "job_ext_ctrl": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "firmware_sha256": "66a3adc5ac9045fbbf8bc865540a2509083ca748496383ece8c84cd700115b77",
+      "model_sha256": "ee39c15b24adc62b153e2fb82dcd2abdfe4884c63fb76315d877d03e5b8896b2",
+      "header_checks": {
+        "magic": true,
+        "count": true,
+        "pl_hz": true,
+        "idle_ext_ctrl": true,
+        "mode": true,
+        "identity": true,
+        "jobs": true,
+        "job_mode_readback": true,
+        "model_sha256": true,
+        "firmware_sha256": true,
+        "vgu_capability": true
+      },
+      "parity": {
+        "board.logits.bin": {
+          "bytes": 40000,
+          "sha256": "ce0e33067e806237fb09270dad97895cae939cc87e2544b8ebb7be78912e3ab7"
+        },
+        "board.argmax.bin": {
+          "bytes": 1000,
+          "sha256": "d299d7854dcbedbf98f2500163c3a4a65372e36fcf2afa3d512f8ea41418766a"
+        }
+      },
+      "correct": 771,
+      "ticks": {
+        "conv1.cfg": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 13.381,
+          "p95": 34.0,
+          "max": 100.0
+        },
+        "conv1.prep": {
+          "min": 6966.0,
+          "median": 13350.0,
+          "mean": 12475.526,
+          "p95": 17601.65,
+          "max": 52900.0
+        },
+        "conv1.gemm": {
+          "min": 94633.0,
+          "median": 136833.5,
+          "mean": 135913.078,
+          "p95": 179682.0,
+          "max": 247433.0
+        },
+        "conv1.post": {
+          "min": 10400.0,
+          "median": 24933.0,
+          "mean": 26167.229,
+          "p95": 37236.35,
+          "max": 83066.0
+        },
+        "conv1.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "conv2.cfg": {
+          "min": 0.0,
+          "median": 33.0,
+          "mean": 24.008,
+          "p95": 67.0,
+          "max": 200.0
+        },
+        "conv2.prep": {
+          "min": 23066.0,
+          "median": 38967.0,
+          "mean": 37877.073,
+          "p95": 53872.7,
+          "max": 97800.0
+        },
+        "conv2.gemm": {
+          "min": 498033.0,
+          "median": 709967.0,
+          "mean": 709469.197,
+          "p95": 917935.0,
+          "max": 1351067.0
+        },
+        "conv2.post": {
+          "min": 12967.0,
+          "median": 27599.5,
+          "mean": 28919.944,
+          "p95": 40234.7,
+          "max": 73967.0
+        },
+        "conv2.pool": {
+          "min": 800.0,
+          "median": 1567.0,
+          "mean": 1472.577,
+          "p95": 2067.0,
+          "max": 23700.0
+        },
+        "conv3.cfg": {
+          "min": 0.0,
+          "median": 33.0,
+          "mean": 48.409,
+          "p95": 100.0,
+          "max": 3933.0
+        },
+        "conv3.prep": {
+          "min": 6100.0,
+          "median": 10900.0,
+          "mean": 11001.121,
+          "p95": 16500.0,
+          "max": 108900.0
+        },
+        "conv3.gemm": {
+          "min": 250034.0,
+          "median": 356716.5,
+          "mean": 355423.387,
+          "p95": 460815.0,
+          "max": 646966.0
+        },
+        "conv3.post": {
+          "min": 8900.0,
+          "median": 15233.0,
+          "mean": 15797.14,
+          "p95": 21268.65,
+          "max": 47834.0
+        },
+        "conv3.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "conv4.cfg": {
+          "min": 0.0,
+          "median": 33.0,
+          "mean": 31.866,
+          "p95": 100.0,
+          "max": 167.0
+        },
+        "conv4.prep": {
+          "min": 9667.0,
+          "median": 18983.5,
+          "mean": 18338.827,
+          "p95": 28168.65,
+          "max": 56767.0
+        },
+        "conv4.gemm": {
+          "min": 502434.0,
+          "median": 720050.0,
+          "mean": 710979.88,
+          "p95": 916546.35,
+          "max": 1110066.0
+        },
+        "conv4.post": {
+          "min": 6500.0,
+          "median": 11100.0,
+          "mean": 11335.315,
+          "p95": 15334.65,
+          "max": 29967.0
+        },
+        "conv4.pool": {
+          "min": 466.0,
+          "median": 800.0,
+          "mean": 799.234,
+          "p95": 1066.0,
+          "max": 7533.0
+        },
+        "fc10.cfg": {
+          "min": 0.0,
+          "median": 33.0,
+          "mean": 39.472,
+          "p95": 100.0,
+          "max": 267.0
+        },
+        "fc10.prep": {
+          "min": 367.0,
+          "median": 1467.0,
+          "mean": 1508.636,
+          "p95": 2600.0,
+          "max": 15500.0
+        },
+        "fc10.gemm": {
+          "min": 9567.0,
+          "median": 13667.0,
+          "mean": 14165.083,
+          "p95": 18300.0,
+          "max": 90967.0
+        },
+        "fc10.post": {
+          "min": 0.0,
+          "median": 34.0,
+          "mean": 52.027,
+          "p95": 100.0,
+          "max": 367.0
+        },
+        "fc10.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "cpu": {
+          "min": 93332.0,
+          "median": 166333.5,
+          "mean": 165901.785,
+          "p95": 225543.7,
+          "max": 335535.0
+        },
+        "e2e": {
+          "min": 1485767.0,
+          "median": 2088966.5,
+          "mean": 2092347.386,
+          "p95": 2699175.3,
+          "max": 3310267.0
+        }
+      },
+      "microseconds": {
+        "conv1.cfg": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.04,
+          "p95": 0.102,
+          "max": 0.3
+        },
+        "conv1.prep": {
+          "min": 20.898,
+          "median": 40.05,
+          "mean": 37.427,
+          "p95": 52.805,
+          "max": 158.7
+        },
+        "conv1.gemm": {
+          "min": 283.899,
+          "median": 410.501,
+          "mean": 407.739,
+          "p95": 539.046,
+          "max": 742.299
+        },
+        "conv1.post": {
+          "min": 31.2,
+          "median": 74.799,
+          "mean": 78.502,
+          "p95": 111.709,
+          "max": 249.198
+        },
+        "conv1.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "conv2.cfg": {
+          "min": 0.0,
+          "median": 0.099,
+          "mean": 0.072,
+          "p95": 0.201,
+          "max": 0.6
+        },
+        "conv2.prep": {
+          "min": 69.198,
+          "median": 116.901,
+          "mean": 113.631,
+          "p95": 161.618,
+          "max": 293.4
+        },
+        "conv2.gemm": {
+          "min": 1494.099,
+          "median": 2129.901,
+          "mean": 2128.408,
+          "p95": 2753.805,
+          "max": 4053.201
+        },
+        "conv2.post": {
+          "min": 38.901,
+          "median": 82.799,
+          "mean": 86.76,
+          "p95": 120.704,
+          "max": 221.901
+        },
+        "conv2.pool": {
+          "min": 2.4,
+          "median": 4.701,
+          "mean": 4.418,
+          "p95": 6.201,
+          "max": 71.1
+        },
+        "conv3.cfg": {
+          "min": 0.0,
+          "median": 0.099,
+          "mean": 0.145,
+          "p95": 0.3,
+          "max": 11.799
+        },
+        "conv3.prep": {
+          "min": 18.3,
+          "median": 32.7,
+          "mean": 33.003,
+          "p95": 49.5,
+          "max": 326.7
+        },
+        "conv3.gemm": {
+          "min": 750.102,
+          "median": 1070.15,
+          "mean": 1066.27,
+          "p95": 1382.445,
+          "max": 1940.898
+        },
+        "conv3.post": {
+          "min": 26.7,
+          "median": 45.699,
+          "mean": 47.391,
+          "p95": 63.806,
+          "max": 143.502
+        },
+        "conv3.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "conv4.cfg": {
+          "min": 0.0,
+          "median": 0.099,
+          "mean": 0.096,
+          "p95": 0.3,
+          "max": 0.501
+        },
+        "conv4.prep": {
+          "min": 29.001,
+          "median": 56.951,
+          "mean": 55.016,
+          "p95": 84.506,
+          "max": 170.301
+        },
+        "conv4.gemm": {
+          "min": 1507.302,
+          "median": 2160.15,
+          "mean": 2132.94,
+          "p95": 2749.639,
+          "max": 3330.198
+        },
+        "conv4.post": {
+          "min": 19.5,
+          "median": 33.3,
+          "mean": 34.006,
+          "p95": 46.004,
+          "max": 89.901
+        },
+        "conv4.pool": {
+          "min": 1.398,
+          "median": 2.4,
+          "mean": 2.398,
+          "p95": 3.198,
+          "max": 22.599
+        },
+        "fc10.cfg": {
+          "min": 0.0,
+          "median": 0.099,
+          "mean": 0.118,
+          "p95": 0.3,
+          "max": 0.801
+        },
+        "fc10.prep": {
+          "min": 1.101,
+          "median": 4.401,
+          "mean": 4.526,
+          "p95": 7.8,
+          "max": 46.5
+        },
+        "fc10.gemm": {
+          "min": 28.701,
+          "median": 41.001,
+          "mean": 42.495,
+          "p95": 54.9,
+          "max": 272.901
+        },
+        "fc10.post": {
+          "min": 0.0,
+          "median": 0.102,
+          "mean": 0.156,
+          "p95": 0.3,
+          "max": 1.101
+        },
+        "fc10.pool": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "cpu": {
+          "min": 279.996,
+          "median": 499.001,
+          "mean": 497.705,
+          "p95": 676.631,
+          "max": 1006.605
+        },
+        "e2e": {
+          "min": 4457.301,
+          "median": 6266.9,
+          "mean": 6277.042,
+          "p95": 8097.526,
+          "max": 9930.801
+        }
+      }
+    }
+  },
+  "bitstream_sha256": null,
+  "finished_utc": "2026-11-28T17:18:32.372874+00:00",
+  "result": "PASS"
+}

@@ -1,0 +1,179 @@
+{
+ "targets": {
+  "e2e_fraction": 0.02,
+  "arm_fraction": 0.75,
+  "hp0_bytes": 18432
+ },
+ "central": {
+  "false": {
+   "ddr": "stalled",
+   "u": 4,
+   "fixed_us": 15.068057047688185,
+   "zero_copy": false,
+   "unit_scale_us": 0.00510318427814492,
+   "baseline_us": 4527.007737472275,
+   "pl_us": 3794.51,
+   "arm_us": {
+    "conv1": {
+     "stage": 9.798113814038246,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 52.25660700820398,
+     "pool": 0.0,
+     "vgu_cfg": 1.959622762807649,
+     "launch": 15.068057047688185
+    },
+    "conv2": {
+     "stage": 52.25660700820398,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 52.25660700820398,
+     "pool": 167.22114242625273,
+     "vgu_cfg": 1.959622762807649,
+     "launch": 15.068057047688185
+    },
+    "conv3": {
+     "stage": 13.064151752050995,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 26.12830350410199,
+     "pool": 0.0,
+     "vgu_cfg": 3.919245525615298,
+     "launch": 15.068057047688185
+    },
+    "conv4": {
+     "stage": 26.12830350410199,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 26.12830350410199,
+     "pool": 83.61057121312636,
+     "vgu_cfg": 3.919245525615298,
+     "launch": 15.068057047688185
+    },
+    "fc10": {
+     "fc_pack": 135.86717822133033,
+     "head": 0.35722289947014435,
+     "launch": 15.068057047688185
+    }
+   },
+   "c": {
+    "arm_removed_us": 329.2166241516851,
+    "arm_added_us": 6.695377772926134,
+    "handoff_us": 0.0,
+    "pl_store_saved_us": 84.96000000000001,
+    "saved_us": 407.481246378759,
+    "e2e_fraction": 0.09001116631761767,
+    "speedup": 1.0989145833288705,
+    "pooled_layer_arm_us": 329.2166241516851,
+    "pooled_layer_arm_fraction_removed": 0.9796626984126985,
+    "hp0_bytes_saved": 18432,
+    "layers": {
+     "conv2": {
+      "old_store_cycles": 8192,
+      "new_store_cycles": 2528,
+      "commands": 16,
+      "silent_tiles": 240,
+      "old_c_bytes": 16384,
+      "new_c_bytes": 4096
+     },
+     "conv4": {
+      "old_store_cycles": 4096,
+      "new_store_cycles": 1264,
+      "commands": 8,
+      "silent_tiles": 120,
+      "old_c_bytes": 8192,
+      "new_c_bytes": 2048
+     }
+    }
+   }
+  },
+  "true": {
+   "ddr": "stalled",
+   "u": 4,
+   "fixed_us": 15.068057047688185,
+   "zero_copy": true,
+   "unit_scale_us": 0.00510318427814492,
+   "baseline_us": 4527.007737472275,
+   "pl_us": 3794.51,
+   "arm_us": {
+    "conv1": {
+     "stage": 9.798113814038246,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 52.25660700820398,
+     "pool": 0.0,
+     "vgu_cfg": 1.959622762807649,
+     "launch": 15.068057047688185
+    },
+    "conv2": {
+     "stage": 52.25660700820398,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 52.25660700820398,
+     "pool": 167.22114242625273,
+     "vgu_cfg": 1.959622762807649,
+     "launch": 15.068057047688185
+    },
+    "conv3": {
+     "stage": 13.064151752050995,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 26.12830350410199,
+     "pool": 0.0,
+     "vgu_cfg": 3.919245525615298,
+     "launch": 15.068057047688185
+    },
+    "conv4": {
+     "stage": 26.12830350410199,
+     "wg_cfg": 0.08165094845031871,
+     "unpack": 26.12830350410199,
+     "pool": 83.61057121312636,
+     "vgu_cfg": 3.919245525615298,
+     "launch": 15.068057047688185
+    },
+    "fc10": {
+     "fc_pack": 135.86717822133033,
+     "head": 0.35722289947014435,
+     "launch": 15.068057047688185
+    }
+   },
+   "c": {
+    "arm_removed_us": 329.2166241516851,
+    "arm_added_us": 6.695377772926134,
+    "handoff_us": 13.064151752050995,
+    "pl_store_saved_us": 84.96000000000001,
+    "saved_us": 420.54539813081,
+    "e2e_fraction": 0.09289699123987538,
+    "speedup": 1.1024106307031787,
+    "pooled_layer_arm_us": 329.2166241516851,
+    "pooled_layer_arm_fraction_removed": 0.9796626984126985,
+    "hp0_bytes_saved": 18432,
+    "layers": {
+     "conv2": {
+      "old_store_cycles": 8192,
+      "new_store_cycles": 2528,
+      "commands": 16,
+      "silent_tiles": 240,
+      "old_c_bytes": 16384,
+      "new_c_bytes": 4096
+     },
+     "conv4": {
+      "old_store_cycles": 4096,
+      "new_store_cycles": 1264,
+      "commands": 8,
+      "silent_tiles": 120,
+      "old_c_bytes": 8192,
+      "new_c_bytes": 2048
+     }
+    }
+   }
+  }
+ },
+ "e2e_fraction_range": {
+  "false": [
+   0.07561946562707111,
+   0.11081879357611492
+  ],
+  "true": [
+   0.07916038427431796,
+   0.11335990620673635
+  ]
+ },
+ "baseline_range_us": [
+  3981.0873018614307,
+  4611.4281290673125
+ ]
+}

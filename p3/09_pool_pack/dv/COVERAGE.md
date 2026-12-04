@@ -1,0 +1,47 @@
+# Pool and pack coverage model
+
+Each job lists its candidate bins in `job.txt` and `manifest.json` (102 ping-pong bins in `smoke`, 103 in `full`; single bank requires three fewer). `pk_tb_top.sv` credits static geometry/mode bins only after a clean job completion with zero scoreboard errors, and **gates every runtime/event bin strictly on observed runtime events** (never on descriptor tags or fallback values; a configured trigger that fails to fire or lands in the wrong phase fails the job immediately). `run_dv.py` enforces 100% required job-bin closure and zero unexercised required SVA antecedents by default on every RTL qualification run.
+
+## Functional job bins: legal witnesses, runtime gating, and explicit exclusions
+
+| Bin family | Legal witnesses & runtime event gating | Explicit exclusions (unreachable by specification) |
+|---|---|---|
+| Envelope edges (`wout_eq8`, `wout_eq128`, `hout_eq2`, `m_eq1024`, `max_actions_65536`) | `env_min_2x8_n8_{relu,none}` (`2x8`), `env_w128_h2_n8_none` (`2x128`), `env_w128_h8_n32_full` (`8x128`, `M=1024`), `env_h128_w8_n16_maxm` (`128x8`, `M=1024`), and `env_max_actions_65536` in `full` (`8x128x32`, `K=2688`, `Q=42`, exact `65,536`-action ABI endpoint). | Odd `Hout`, odd `Wout`, `Hout < 2`, `Wout < 8`, `Wout > 128`, `M > 1024`, and `actions > 65,536` are illegal under C-D2 (`PK-T-03/04`) and covered only as rejected descriptors (`rej_abi_actions_over_65536`). |
+| Channel counts (`n_8`, `n_16`, `n_24`, `n_32`, `nt_1..nt_4`) | Every legal `N in {8, 16, 24, 32}` (`NT in {1, 2, 3, 4}`) witnessed in both `smoke` and `full` (straddling `NT=1` in `env_mnist_26x26_n8_mt4` and `NT=4` in `env_strad_6x10_n32_mt4`). | `N mod 8 != 0` and `N > 32` are excluded for legal PK jobs (`PK-T-04`); tested via `rej_chan_*` and `rej_abi_n0_pk_ok`. |
+| M residues (`mmod8_0`, `mmod8_4`) | `mmod8_0` across even-tile shapes; `mmod8_4` in `env_strad_6x10_n32_mt4`, `env_mnist_26x26_n8_mt4`, `dir_all_equal_none`, `pk_wg0_d2{off,on}`. | **`M mod 8 in {1, 2, 3, 5, 6, 7}` are mathematically impossible** for legal PK jobs because `Hout` and `Wout` are both even (`Hout*Wout` is always divisible by 4). |
+| Row straddling and live slots (`straddle_tiles`, `non_straddle_tiles`, `peak_slots_1`, `peak_slots_2`, `slot_full_256`) | Row straddling (`Wout mod 8 != 0`) is separate from straddling an interior boundary between pooled rows. A pooled-row boundary `2py·Wout` within an eight-position M tile requires two live slots before the older row emits. For legal even widths this occurs exactly when `Hout >= 4` and `Wout mod 4 == 2`. `6x10` remains a directed two-slot witness, and `4x12` requires one live slot. Both occupancy bins require runtime evidence, and a two-slot observation where impossible fails the job. | A tile spans at most two output rows because `Wout >= 8` (PK-B-02). |
+| Row command sizing & 4 KiB pages (`row_bytes_{lt,eq,gt}512`, `multi_cmd_row`, `c_base_0xff8`, `row_ends_at_4k`, `row_crosses_4k`, `c_at_aper_end`) | `<512 B`: `2x8x8`, CIFAR pool1/2; `==512 B`: `2x128x8`, `4x64x16`; `>512 B`: `4x40x32` (512+128), `4x36x32` (512+64), `8x128x32` (4x512); `addr_c_0xff8`, `addr_row_ends_4k`, `addr_c_aper_last`. Verified against `exp_cmd.txt` at both command and AW burst boundaries. | Row byte counts not divisible by 8 are impossible (`N mod 8 == 0`). Unaligned C base or partial `WSTRB` are illegal under C-D2 / `PK-F-01`. |
+| Activation & directed numerics (`act_{relu,none}`, `data_win00..11`, `data_all_neg128`, `data_all_equal`, `data_signed_traps`, `data_rounding_ties`, `data_ramp`, `data_complement`) | Single maximum at all 4 window corners (RELU/NONE), `-128` everywhere, ties, signed-vs-unsigned trap quads, exact `+/-0.5 ulp` rounding ties, ramps, complements. | Negative VGU outputs in RELU mode are excluded by `VGU-Q-10` clamp `[0, 127]`. |
+| Integration cross: PK x WG x D2 (`pk_{0,1}`, `wg_{0,1}`, `opts_trim*_pipe*`, `pk_wg{0,1}_d2{0,1}`, `out_{vgu,raw,fixed}`, `pk_off_nonzero_staged_geom`) | Paired identical-seed D2 off/on for `wg_en=0` and `wg_en=1`; `pk_en=0` bypass for VGU, raw FC, and exact 5,440-byte + differential fixed MNIST (`pk_off_fixed_mnist_{ref,badgeom}`). | `pk_en=1` with `vgu_en=0` or `cnn_int8=1` is illegal (`PK-T-04`) and covered by `rej_mode_*`. |
+| Faults & C-D7/`e130f5a`/`d79c4fe` priority (`err_code_{1,2,3,4,9}`, `pk_reason_{0..5}`, `wg_reason_1`) | 55 rejected descriptors with known-valid VGU coeffs covering all PK reasons (1..5), all priority conflicts, `e130f5a` per-operand align-then-wrap and PK-reason precedence over bad K, `rej_abi_actions_over_65536`, and all three lead-confirmed `d79c4fe` literal validation cases (`rej_abi_m_over_1024`, `rej_abi_n0_pk_ok`, `rej_both_wg_and_pk_bad`). | `PK_STS.reason` encodings `6` and `7` are unallocated as legal outcomes (still invalid values caught by exact readback checks). |
+| Observed runtime events (`delayed_final_b`, `bresp_error`, `mid_job_restage`, `restage_phase_{collect,emit}`, `retained_staging_consumed`, `soft_reset_abort`, `abort_phase_{collect,emit}`, `abort_bus_{mid_rmw,aw_stall,w_stall,b_wait}`, `iso_abort`) | `final_b_delayed` (requires observed hold), `bresp_slverr` (requires SLVERR B on targeted burst `seq_id`), `restage_{collect,emit} and the redirected validation pair` + `*_consume` pairs (require `obs_phase` AT the actual `X_PK_GEOM` handshake, before/after `REJECT_STATUS` sticky check, coeff readback protection, and next START consuming retained staging), `abort_mid_{collect,emit}` (strict observed `obs_phase` at soft-reset handshake, zero fallback), `abort_emit_{aw_stall,w_stall,b_wait}` + complements (observed HP0 stall/wait witness), `abort_iso_mid` (observed mid-RMW + no-DONE check). | Partial DDR rollback after abort is excluded by `PK-R-01` (firmware discards C after an unsuccessful job). |
+
+## Dynamic and SVA antecedent coverage policy (77 assertions)
+
+| SVA family (IDs in `pk_props.sv`) | Required closure policy & exclusion proofs |
+|---|---|
+| AXI4-Lite slave (`P_AXIL_*`, IDs 0..19) | **All 20 assertions (including request stalls P8 `P_AXIL_AW_STABLE`, P9 `P_AXIL_W_STABLE`, P10 `P_AXIL_AR_STABLE`) are REQUIRED on every run.** Directed skewed AW/W and B/R-held request stall sequences in `csr_checks()` exercise P8–P10 on both stub and RTL. |
+| AXI4 HP0 write channel (IDs 20..43 + 71, 25 assertions) | 22 write-channel assertions (IDs 23..43 and **always-on P71 `P_B_READY_ON_VALID`**) required on every RTL run; `P_AW_STABLE` (20) and `P_W_STABLE` (21) additionally required under randomized backpressure (`+BP=1`, seeds 1, 2, 3) -> **23 exercised P20–P43 write-channel assertions plus P71** (exceeding >=20). `P22` (`P_B_STABLE`) remains active and checked; its antecedent exemption is **lead-approved for the legal response class**, backed by mandatory `P71` (`bvalid && ctx_active \|-> bready`, proving BREADY is never dropped on legal BVALID) and architectural proof from `npu_axi_isolation.sv:41-50` (`u_awready_o = !aw_have && !forwarding && !bv && !isolate_i` permits at most one HP0 write burst in flight, so `bv == 0` on every legal `bvalid_i` arrival and `bready_o == 1`). |
+| AXI4 HP0 read channel (IDs 44..54 + 72, 12 assertions) | IDs 46..54 and **always-on P72 `P_R_READY_ON_VALID`** required on every RTL run; `P_AR_STABLE` (44) required when `+BP=1`. `P45` (`P_R_STABLE`) remains active and checked; its antecedent exemption is **lead-approved for the legal response class**, backed by mandatory `P72` (`rvalid && ctx_active \|-> rready`, proving RREADY is never dropped on legal RVALID) and architectural proof from `npu_axi_dma.sv:84` + `npu_axi_isolation.sv:49` (`u_rready_i` and `rready_o` remain `1` throughout every active read burst and isolation). |
+| CSR, IRQ, command, action, overlap, write-C, scratch & row-buffer properties (IDs 55..70, 16 assertions) | Required on every RTL run once Part 2 adapter binds the `obs_*` ports (includes continuous multi-command row ownership `P66 P_NO_TILE_OVERLAP`, semantic `(idx, tile, kind)` `P67 P_ACTION_MONOTONIC`, and `P70 P_WR_IN_WRITE_C`). |
+
+The 16 `cross_pk*_wg*_vgu*_d2*` bins require a passing joint-setting fixture.
+Twelve combinations check completion and bytes (D2 pairs use the same seed).
+The four PK-on/VGU-off combinations check reason 1 and zero physical traffic.
+
+P73–P75 remain enabled on the serialized AXI-Lite attachment. They require separate positive validation, extension staging, and main-CSR staging observations. The lead excluded only `restage_phase_val`; a forced write in the validation window is a mandatory negative control.
+
+P76–P78 are required in every unfiltered campaign. `C3_POOL_DIRTY` separately
+counts the events at which the pool had state to lose: acknowledged soft
+reset, acknowledged isolation recovery, and accepted PK START followed by
+its first accepted collector word. Each counter must be nonzero. A clean-state event still
+checks its assertion and earns zero dirty-state credit.
+
+
+The required ping-pong bins separately witness the READ_A pass, READ_B pass and
+a deferred COMPUTE report coincident with the next COMPUTE launch. Single bank
+forbids all three and emits no overlap credits. The tracked qualification
+runner combines each full shard with exact isolated endpoint evidence. Fault
+recovery and isolated endpoints earn no campaign-bin credits. Dedicated
+runtime witnesses check abort of a 640-byte multi-command row and PK_STS
+clearing at the next accepted START while the prior reject reason is sticky.

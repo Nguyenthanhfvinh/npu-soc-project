@@ -1,0 +1,298 @@
+{
+  "status": "PASS",
+  "compiler": "gcc.EXE (Rev5, Built by MSYS2 project) 16.1.0",
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "pinned_inputs": {
+    "diagnostic.input.bin": "b70c6fddd53b38e39d0229b681873c21fb3830d7228f92941ce1455a9b13ab78",
+    "diagnostic.conv1.out.bin": "b1981f3b481ea2ab4c3857c45f8fd47991951d847cb4a608ab3b2e9877669167",
+    "diagnostic.pool1.out.bin": "da069f17f4db6891e3338f1a13d6d5483346cea98db6a0fe53d85db150de21d6",
+    "diagnostic.conv3.out.bin": "7db9e95f4f6a9ee0c8c6f756fd2940b06f2de901fb441266ff9a65e7f552e875"
+  },
+  "source_sha256": {
+    "p3/08_window_gen/golden.py": "7029d4c727ea81ee45d7882aafac243801f3cb418830edd3fb3e27951a0e91e4",
+    "p3/08_window_gen/check_golden.py": "36c9305f9772060a2572faf5d54906d27d5e1418d2411005a5eb7a8e5affe6e0",
+    "p3/08_window_gen/fw_capture_cifar.c": "b3b7e6839097f21753a37f5f0e2c961b44441c5680190766a3ffbecfec503184",
+    "p3/08_window_gen/fw_capture_mnist.c": "2eb7ebee47117d100e21465cb66c7853a0242187b51c5fb7f42d56da9be4b830",
+    "p3/05_cifar10_vgu/raw_baseline/baseline.c": "628735431aa6b15b01e6f151a9a9ff6e6464e957d00ff73b455a4094cf7a4b10",
+    "fpga/zedboard/sw/zedboard_mnist_app.c": "3b4cf282fe738860987c4dbc3f1735a047b05f7d73d1f293f319660101ad241f",
+    "fpga/zedboard/sw/zedboard_npu_driver.c": "049c73bdda57ad15fa21f8f9d892548ea7e4f58f9c3c80fa145fc683cab5c363",
+    "fpga/zedboard/sw/mnist_trained_data.h": "b524cf78c28c5156336f51ea3df98e53648d7de65374e2864bb986fc31ff4081"
+  },
+  "cifar": {
+    "conv1": {
+      "shape": {
+        "H": 32,
+        "W": 32,
+        "Cin": 3,
+        "pad": 1,
+        "N": 16,
+        "M": 1024,
+        "K": 27,
+        "Q": 1,
+        "MT": 128,
+        "NT": 2
+      },
+      "images": 100,
+      "span_bytes": 131072,
+      "input_bytes": 3072,
+      "fw_eq_reference": 100,
+      "fw_eq_generator": 100,
+      "guard_untouched": 100,
+      "stage_streams": 100,
+      "span_sha256_all_images": "4bb1162a387bfbc4d761a586f8a724dc8d12e63e03b27566186d71805282c118",
+      "generator": {
+        "fetch_commands": 32,
+        "fetch_bytes": 3072,
+        "write_beats": 384,
+        "write_cycles": 384,
+        "lb_word_writes": 1280,
+        "gen_stages": 256,
+        "gen_words": 6912,
+        "gen_passes": 6912,
+        "straddle_tiles": 0,
+        "max_resident_rows": 3
+      },
+      "pass_": true
+    },
+    "conv2": {
+      "shape": {
+        "H": 32,
+        "W": 32,
+        "Cin": 16,
+        "pad": 1,
+        "N": 16,
+        "M": 1024,
+        "K": 144,
+        "Q": 3,
+        "MT": 128,
+        "NT": 2
+      },
+      "images": 100,
+      "span_bytes": 393216,
+      "input_bytes": 16384,
+      "fw_eq_reference": 100,
+      "fw_eq_generator": 100,
+      "guard_untouched": 100,
+      "stage_streams": 100,
+      "span_sha256_all_images": "52df23674169cbaeae55113f2ec7aa5241b542a9f18dcb28dd0ed718f4474800",
+      "generator": {
+        "fetch_commands": 32,
+        "fetch_bytes": 16384,
+        "write_beats": 2048,
+        "write_cycles": 2048,
+        "lb_word_writes": 2048,
+        "gen_stages": 768,
+        "gen_words": 36864,
+        "gen_passes": 36864,
+        "straddle_tiles": 0,
+        "max_resident_rows": 3
+      },
+      "pass_": true
+    },
+    "conv3": {
+      "shape": {
+        "H": 16,
+        "W": 16,
+        "Cin": 16,
+        "pad": 1,
+        "N": 32,
+        "M": 256,
+        "K": 144,
+        "Q": 3,
+        "MT": 32,
+        "NT": 4
+      },
+      "images": 100,
+      "span_bytes": 196608,
+      "input_bytes": 4096,
+      "fw_eq_reference": 100,
+      "fw_eq_generator": 100,
+      "guard_untouched": 100,
+      "stage_streams": 100,
+      "span_sha256_all_images": "d8a3e221c439bd35ca378e111b86924682181de42da27f81a9608f311186b652",
+      "generator": {
+        "fetch_commands": 16,
+        "fetch_bytes": 4096,
+        "write_beats": 512,
+        "write_cycles": 512,
+        "lb_word_writes": 512,
+        "gen_stages": 384,
+        "gen_words": 18432,
+        "gen_passes": 18432,
+        "straddle_tiles": 0,
+        "max_resident_rows": 3
+      },
+      "pass_": true
+    },
+    "conv4": {
+      "shape": {
+        "H": 16,
+        "W": 16,
+        "Cin": 32,
+        "pad": 1,
+        "N": 32,
+        "M": 256,
+        "K": 288,
+        "Q": 5,
+        "MT": 32,
+        "NT": 4
+      },
+      "images": 100,
+      "span_bytes": 327680,
+      "input_bytes": 8192,
+      "fw_eq_reference": 100,
+      "fw_eq_generator": 100,
+      "guard_untouched": 100,
+      "stage_streams": 100,
+      "span_sha256_all_images": "2b2cb6acf40902ba1f90fda11156681d30dfac0e439170ce8f9cfb9d6a408ee9",
+      "generator": {
+        "fetch_commands": 16,
+        "fetch_bytes": 8192,
+        "write_beats": 1024,
+        "write_cycles": 1024,
+        "lb_word_writes": 1024,
+        "gen_stages": 640,
+        "gen_words": 36864,
+        "gen_passes": 36864,
+        "straddle_tiles": 0,
+        "max_resident_rows": 3
+      },
+      "pass_": true
+    }
+  },
+  "mnist": {
+    "shape": {
+      "H": 28,
+      "W": 28,
+      "Cin": 1,
+      "pad": 0,
+      "N": 8,
+      "M": 676,
+      "K": 9,
+      "Q": 1,
+      "MT": 85,
+      "NT": 1
+    },
+    "images": 100,
+    "consumed_bytes_per_image": 6120,
+    "span_bytes": 43520,
+    "std_eq_generator": 100,
+    "std_eq_reference": 100,
+    "turbo_consumed_eq_generator": 100,
+    "turbo_unconsumed_untouched": 100,
+    "stage_streams": 100,
+    "generator": {
+      "fetch_commands": 28,
+      "fetch_bytes": 896,
+      "write_beats": 112,
+      "write_cycles": 112,
+      "lb_word_writes": 784,
+      "gen_stages": 85,
+      "gen_words": 765,
+      "gen_passes": 936,
+      "straddle_tiles": 19,
+      "max_resident_rows": 4
+    },
+    "note": "turbo path writes words 0..8 of each tile only; words 9..63 keep stale data and are never read by the array (valid_k = 9)",
+    "pass_": true
+  },
+  "generic": {
+    "seed": 20261130,
+    "shapes": 60,
+    "firmware_compared": 31,
+    "straddling_shapes": 51,
+    "m_tail_shapes": 44,
+    "valid_padding_shapes": 10,
+    "non_square_shapes": 19,
+    "failures": 0,
+    "rejected": [
+      {
+        "H": 32,
+        "W": 32,
+        "Cin": 33,
+        "pad": 1,
+        "reasons": [
+          "row_capacity"
+        ]
+      },
+      {
+        "H": 6,
+        "W": 6,
+        "Cin": 3,
+        "pad": 1,
+        "reasons": [
+          "min_output"
+        ]
+      },
+      {
+        "H": 9,
+        "W": 9,
+        "Cin": 3,
+        "pad": 0,
+        "reasons": [
+          "min_output"
+        ]
+      },
+      {
+        "H": 16,
+        "W": 16,
+        "Cin": 3,
+        "pad": 2,
+        "reasons": [
+          "pad"
+        ]
+      },
+      {
+        "H": 40,
+        "W": 40,
+        "Cin": 3,
+        "pad": 1,
+        "reasons": [
+          "abi_limit"
+        ]
+      },
+      {
+        "H": 16,
+        "W": 136,
+        "Cin": 1,
+        "pad": 1,
+        "reasons": [
+          "row_capacity",
+          "abi_limit"
+        ]
+      },
+      {
+        "H": 8,
+        "W": 8,
+        "Cin": 136,
+        "pad": 1,
+        "reasons": [
+          "row_capacity"
+        ]
+      },
+      {
+        "H": 32,
+        "W": 32,
+        "Cin": 40,
+        "pad": 1,
+        "reasons": [
+          "row_capacity"
+        ]
+      },
+      {
+        "H": 32,
+        "W": 32,
+        "Cin": 0,
+        "pad": 1,
+        "reasons": [
+          "zero"
+        ]
+      }
+    ],
+    "reject_ok": true,
+    "pass_": true,
+    "irregular_channel_shapes": 42
+  },
+  "seconds": 67.0
+}

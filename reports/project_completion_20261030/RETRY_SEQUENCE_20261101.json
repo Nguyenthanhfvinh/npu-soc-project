@@ -4,7 +4,7 @@
   "executions": [
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "-B",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\reports\\project_completion_20261030\\run_local_r1_20261101.py",
         "fpga"

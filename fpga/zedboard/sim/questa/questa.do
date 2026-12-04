@@ -41,6 +41,20 @@ foreach line [split [assertion report -recursive /zedboard_subsys_tb/*] "\n"] {
 }
 echo "SVA_TOTAL=$sva_total"
 echo "SVA_FAILS=$sva_fails"
+# Cover directives (antecedent reachability): total, never hit, and the never-hit names.
+set cov_total 0
+set cov_zero {}
+set cov_name ""
+foreach line [split [fcover report -r /zedboard_subsys_tb/*] "\n"] {
+    set l [string trim $line]
+    if {[string match "/zedboard_subsys_tb/*" $l]} {set cov_name [lindex $l 0]}
+    if {[regexp {(\d+)\s+(Covered|ZERO)$} $l -> n st]} {
+        incr cov_total
+        if {$st eq "ZERO"} {lappend cov_zero $cov_name}
+    }
+}
+echo "COVER_TOTAL=$cov_total"
+echo "COVER_ZERO=[llength $cov_zero] $cov_zero"
 if {[batch_mode]} {
     # Let final blocks (XCHECK summary) execute before exiting.
     quit -sim

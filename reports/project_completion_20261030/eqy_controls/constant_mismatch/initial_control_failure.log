@@ -32,43 +32,43 @@ Traceback (most recent call last):
   File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/tests/test_eqy_controls.py", line 40, in check_model
     self.assertEqual(result.returncode,2,result.stdout+result.stderr)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 1 != 2 : EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gold: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/gold.log /tmp/tmpdl5wdrzs/proof/gold.ys"
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gold: finished (returncode=0)
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gate: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/gate.log /tmp/tmpdl5wdrzs/proof/gate.ys"
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] read_gate: finished (returncode=0)
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] combine: starting process "yosys -ql /tmp/tmpdl5wdrzs/proof/combine.log /tmp/tmpdl5wdrzs/proof/combine.ys"
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] combine: finished (returncode=0)
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] Warning: Cannot find first entity in /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/.
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] partition: starting process "cd /tmp/tmpdl5wdrzs/proof; yosys -ql partition.log partition.ys"
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] partition: finished (returncode=0)
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: starting process "make -j1 -C /tmp/tmpdl5wdrzs/proof -f strategies.mk"
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: make: Entering directory '/tmp/tmpdl5wdrzs/proof'
-EQY 17:33:39 [/tmp/tmpdl5wdrzs/proof] run: Running strategy 'pdr' on 'tiny.o'..
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: Traceback (most recent call last):
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/sby", line 552, in <module>
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: taskloop.run()
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 592, in run
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: proc.poll()
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 171, in poll
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: self.poll(True)
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^^^^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 252, in poll
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: self.handle_exit(returncode)
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 141, in handle_exit
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: callback(retcode)
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~~~~~^^^^^^^^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_sim.py", line 56, in exit_callback
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: with open(f"{task.workdir}/engine_{engine_idx}/{trace_name}.json") as summary:
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: FileNotFoundError: [Errno 2] No such file or directory: 'tiny.o/engine_0/trace.json'
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: Execution of strategy 'pdr' on partition 'tiny.o' encountered an error.
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: More details can be found in '/tmp/tmpdl5wdrzs/proof/strategies/tiny.o/pdr/tiny.o/logfile.txt'.
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: make: *** [strategies.mk:5: strategies/tiny.o/pdr/status] Error 1
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: make: Leaving directory '/tmp/tmpdl5wdrzs/proof'
-EQY 17:33:42 [/tmp/tmpdl5wdrzs/proof] run: finished (returncode=2)
+AssertionError: 1 != 2 : EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] read_gold: starting process "yosys -ql <build>/tmpdl5wdrzs/proof/gold.log <build>/tmpdl5wdrzs/proof/gold.ys"
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] read_gold: finished (returncode=0)
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] read_gate: starting process "yosys -ql <build>/tmpdl5wdrzs/proof/gate.log <build>/tmpdl5wdrzs/proof/gate.ys"
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] read_gate: finished (returncode=0)
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] combine: starting process "yosys -ql <build>/tmpdl5wdrzs/proof/combine.log <build>/tmpdl5wdrzs/proof/combine.ys"
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] combine: finished (returncode=0)
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] Warning: Cannot find first entity in /^(.*)\[[0-9]+\]$/ /^\1\[[0-9]+\]$/.
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] partition: starting process "cd <build>/tmpdl5wdrzs/proof; yosys -ql partition.log partition.ys"
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] partition: finished (returncode=0)
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] run: starting process "make -j1 -C <build>/tmpdl5wdrzs/proof -f strategies.mk"
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] run: make: Entering directory '<build>/tmpdl5wdrzs/proof'
+EQY 17:33:39 [<build>/tmpdl5wdrzs/proof] run: Running strategy 'pdr' on 'tiny.o'..
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: Traceback (most recent call last):
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/sby", line 552, in <module>
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: taskloop.run()
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 592, in run
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: proc.poll()
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 171, in poll
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: self.poll(True)
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~~~~~~^^^^^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 252, in poll
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: self.handle_exit(returncode)
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_core.py", line 141, in handle_exit
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: callback(retcode)
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~~~~~^^^^^^^^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: File "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/asic/toolchain/eqy/install/bin/../share/yosys/python3/sby_sim.py", line 56, in exit_callback
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: with open(f"{task.workdir}/engine_{engine_idx}/{trace_name}.json") as summary:
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: FileNotFoundError: [Errno 2] No such file or directory: 'tiny.o/engine_0/trace.json'
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: Execution of strategy 'pdr' on partition 'tiny.o' encountered an error.
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: More details can be found in '<build>/tmpdl5wdrzs/proof/strategies/tiny.o/pdr/tiny.o/logfile.txt'.
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: make: *** [strategies.mk:5: strategies/tiny.o/pdr/status] Error 1
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: make: Leaving directory '<build>/tmpdl5wdrzs/proof'
+EQY 17:33:42 [<build>/tmpdl5wdrzs/proof] run: finished (returncode=2)
 ERROR: A problem occurred during equivalence check.
 
 

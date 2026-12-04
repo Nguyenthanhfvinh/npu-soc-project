@@ -3,12 +3,12 @@
   "scope": "P2-05 documentation and installed Python/C regression only",
   "physical_signoff": false,
   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-  "executable": "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "executable": "<python>\\python.exe",
   "started_utc": "2026-10-18T08:40:01.180402+00:00",
   "suites": [
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P105"
@@ -23,7 +23,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P201"
@@ -38,7 +38,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P202"
@@ -53,7 +53,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P203"
@@ -68,7 +68,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P204"
@@ -83,7 +83,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
         "P204_X"
@@ -98,7 +98,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "-O",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
@@ -114,7 +114,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "-O",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\05_soc_integration_verification\\verify_handoff.py",
         "--worker",
@@ -132,7 +132,7 @@
   "generators": [
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\01_register_abi_interfaces\\generate_abi.py",
         "--check"
       ],
@@ -144,7 +144,7 @@
     },
     {
       "command": [
-        "C:\\Users\\vinh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "<python>\\python.exe",
         "D:\\Study\\doan2\\npu\\NPU_SoC_P0_Starter_Kit\\p2\\03_axi_dma\\generate_reports.py",
         "--check"
       ],

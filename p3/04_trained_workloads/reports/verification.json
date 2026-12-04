@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "started_utc": "2026-11-22T08:55:23.537489+00:00",
+  "started_utc": "2026-12-02T04:16:05.230115+00:00",
   "inputs": {
     "p1/02_pe_array_dataflow/systolic_reference.py": "ddd392cc65dd81f64ee186f4e78385fe1baa33cac50ea7a54194605426d8664b",
     "p1/03_scratchpad_dma/scratchpad_dma_reference.py": "b9bf2b1c288255bdc9aa93d2469dca6323e86435ed4bf4fc47eaa64b38d9a308",
@@ -38,8 +38,8 @@
     "p2/04_controller_fsm_reset/controller_fsm_live_integration.py": "b119aa49ac17a183dfd83942fa5ad0ed3be4fc9321a895fb8c83f281d30dc697",
     "p2/04_controller_fsm_reset/controller_fsm_reference.py": "8e9cb03197c1cce9928df454ca8b9cae14e79f9a67960700974a5a0618cf352d",
     "p2/04_controller_fsm_reset/test_against_p103.py": "6ffa4bb40176d72da7acfb65d753741f4fe586e7988c71cf26442e366ff2d9e2",
-    "p2/04_controller_fsm_reset/test_controller_fsm_live.py": "79c44f2b6e97fce7aa066029b2dbe77888d66c7afd5a0148d53ec342bdf1cde9",
-    "p2/04_controller_fsm_reset/tests/test_controller_fsm.py": "d60116e706b27d8a99246bf90ecf1024f43b2a393a8908bab7a550b42c923491",
+    "p2/04_controller_fsm_reset/test_controller_fsm_live.py": "8933a088d6fd4753b866f6b3ed5a681861b4628bd0979bf62f6419b8b31968b8",
+    "p2/04_controller_fsm_reset/tests/test_controller_fsm.py": "743fd2e4a1bdb4960e85ba99c5406f2adc4edb562f966fd39cb8dd9934cf1542",
     "p2/04_controller_fsm_reset/tests/test_live_integration.py": "253b4abf3eae2bf4072603dc29ecbd2e24d7a4f927c382466dfa14437921afa2",
     "p2/05_soc_integration_verification/traceability.json": "113418fd61b87da266d263f05778fa31c696f933eab6ca4aba06d5e416dedc97",
     "p2/05_soc_integration_verification/verify_handoff.py": "dd592b6cb4f0b17cf10b1bc3aaa945f25c6b89f303f241f294dedcbff5300fa0",
@@ -291,8 +291,8 @@
     "p3/02_quantized_mlp_cnn/verify_firmware_arrays.py": "f5b2b9b6db1392135a743eed1f98151b6d3f59046d888aa83d776d3607d86f78",
     "p3/03_systemc_tlm_vp/CMakeLists.txt": "53d2ea4eb16c31d62655e6ae819a9cfc2a13fed72c26f33b5724e479c57e1923",
     "p3/03_systemc_tlm_vp/include/platform.hpp": "efcbc5c7bc7e0914ac92f643e8efc4752454bcc5ea2671cc381590eb11923fb7",
-    "p3/03_systemc_tlm_vp/network_driver.py": "971f4d9c122c19fe653ef117b4202945154c4be43a0e495ad23008dca6ae27c2",
-    "p3/03_systemc_tlm_vp/run_verification.py": "de0a047c54410e74ab4c586ecef83ecac08d53015dab65b097b437ad8b8dc717",
+    "p3/03_systemc_tlm_vp/network_driver.py": "d4a82a92cb8206980499f93e3bab93c10c2567cbd73ddc98559a0617debd1d90",
+    "p3/03_systemc_tlm_vp/run_verification.py": "792998b7bfea42c882b0732825d90c1e136fc560d6fcc4907a4ac90da7bbd52c",
     "p3/03_systemc_tlm_vp/src/platform.cpp": "786b5620c8a06d78d95c040689d86e5960347e19cfaded33e7cc4fdb8355c30a",
     "p3/03_systemc_tlm_vp/src/script_host.cpp": "64fefc8ca470f5a9afa9368619acbca0772d4a59a681c87f85d82558d8d3968a",
     "p3/03_systemc_tlm_vp/tests/test_platform.py": "971db704e77ab5bb1fbed08ff0726f911f2036722aa4e33f12226ead39f2d419",
@@ -306,75 +306,75 @@
     "p3/04_trained_workloads/artifacts/validation_i8.bin": "955756f32b7760e773f6503085cadf4d848b31b710b63028e1c633c42bde155a",
     "p3/04_trained_workloads/train.py": "db6ffbd776f1813d6ca3838575961c4057372d94a08b7f2ef7b924e59fc73b23",
     "p3/04_trained_workloads/trained_data.py": "9b4e1a7304cc8addd1007d5d6cf49b17984d9b66cc22575c71d27fa0b81684c5",
-    "p3/04_trained_workloads/trained_golden.py": "89ca970eae2fe621ed644d617c1a46c72b9d721c9f35e46500235d06e9723b58",
-    "p3/04_trained_workloads/verify_trained.py": "f808a4e6aeb8469027baae90cacb4efa6f8d912f2796b5a7042529ffca310dfe"
+    "p3/04_trained_workloads/trained_golden.py": "b6616d0f2a61c4e97dd6dfcf9bad516e8c98763463f93424ef16e4318c7686eb",
+    "p3/04_trained_workloads/verify_trained.py": "cbc9d054083388f80968d4b5d0e0cd72267831951ec23efe492b64bb270e9b84"
   },
   "commands": [
     {
       "command": [
         "cmake",
         "-S",
-        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/03_systemc_tlm_vp",
+        "<repo>/p3/03_systemc_tlm_vp",
         "-B",
-        "/tmp/npu_trained_vp_gzi00fik/build",
+        "<build>",
         "-DCMAKE_BUILD_TYPE=Release"
       ],
       "returncode": 0,
-      "started_utc": "2026-11-22T08:55:23.537969+00:00",
-      "finished_utc": "2026-11-22T08:55:26.964454+00:00",
+      "started_utc": "2026-12-02T04:16:05.232475+00:00",
+      "finished_utc": "2026-12-02T04:16:12.036244+00:00",
       "log": "p3/04_trained_workloads/reports/configure.txt",
-      "log_sha256": "32545a93be25c7031aa7fc9d06a5f41c65d98d11b1a136d004325be9290e340d"
+      "log_sha256": "6bfba5efb152d3f1534aba9afb0007479dbc607ce59986f0f345aae56e979ba9"
     },
     {
       "command": [
         "cmake",
         "--build",
-        "/tmp/npu_trained_vp_gzi00fik/build",
+        "<build>",
         "--parallel",
         "2"
       ],
       "returncode": 0,
-      "started_utc": "2026-11-22T08:55:26.972081+00:00",
-      "finished_utc": "2026-11-22T08:55:32.055389+00:00",
+      "started_utc": "2026-12-02T04:16:12.049595+00:00",
+      "finished_utc": "2026-12-02T04:16:23.494221+00:00",
       "log": "p3/04_trained_workloads/reports/build.txt",
-      "log_sha256": "0a1a16a433bcece86dc813e6e1ec599bdbf2cc317c0f7277e2fd4586e5603da2"
+      "log_sha256": "42c22f703a973d55721112edc879e7b9ed923ddbabb23833f1eb0d3cc832f540"
     },
     {
       "command": [
-        "/usr/bin/python3",
-        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py",
+        "<python>",
+        "<repo>/p3/04_trained_workloads/verify_trained.py",
         "--worker",
         "--out",
-        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/reports/normal.json"
+        "<repo>/p3/04_trained_workloads/reports/normal.json"
       ],
       "returncode": 0,
-      "started_utc": "2026-11-22T08:55:32.068677+00:00",
-      "finished_utc": "2026-11-22T08:58:02.235043+00:00",
+      "started_utc": "2026-12-02T04:16:23.514845+00:00",
+      "finished_utc": "2026-12-02T04:25:43.220340+00:00",
       "log": "p3/04_trained_workloads/reports/normal.txt",
-      "log_sha256": "82310edccd9e3f92b386358b999e425774980eb101b3e8e344a5ba2e9eeb38a5",
+      "log_sha256": "8c76725d7c5bdb9f6fa385ce80e56d8caafec1660953778e12fc7dff47ccd0a0",
       "optimization": 0,
       "result": "p3/04_trained_workloads/reports/normal.json",
       "result_sha256": "52b1e53036792f4e7ce7167359598fb73c386020a4e379352404b59492bc2c2b"
     },
     {
       "command": [
-        "/usr/bin/python3",
+        "<python>",
         "-O",
-        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/verify_trained.py",
+        "<repo>/p3/04_trained_workloads/verify_trained.py",
         "--worker",
         "--out",
-        "/mnt/d/Study/doan2/npu/NPU_SoC_P0_Starter_Kit/p3/04_trained_workloads/reports/optimized.json"
+        "<repo>/p3/04_trained_workloads/reports/optimized.json"
       ],
       "returncode": 0,
-      "started_utc": "2026-11-22T08:58:02.251313+00:00",
-      "finished_utc": "2026-11-22T09:00:29.138295+00:00",
+      "started_utc": "2026-12-02T04:25:43.439556+00:00",
+      "finished_utc": "2026-12-02T04:33:18.453118+00:00",
       "log": "p3/04_trained_workloads/reports/optimized.txt",
-      "log_sha256": "a9a0d8375f8509296e7a7948a88245763cf7cd20b41cfd4a2537dba3cfb1f5b9",
+      "log_sha256": "c76fa277c54f3d6bf743878aa1f3e2b017cda9648bb42308233e5c451e659801",
       "optimization": 1,
       "result": "p3/04_trained_workloads/reports/optimized.json",
       "result_sha256": "0d4199a653cf8a704230930a723b9da3b046a4ca9e27f226eccfbba35c10768c"
     }
   ],
   "vp_binary_sha256": "228ce1e9bf9f3ad9808617b6a69ab1b62ca008306acd459a61d3f2905f856449",
-  "finished_utc": "2026-11-22T09:00:31.282998+00:00"
+  "finished_utc": "2026-12-02T04:33:23.363331+00:00"
 }
