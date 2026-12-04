@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPU Systolic Array Trace Demo (3×3 &amp; 8×8)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-preset="3x3">
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-row">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <h1>Systolic Output-Stationary MAC</h1>
+      <div id="preset-group" class="preset-switch" role="radiogroup" aria-label="Matrix preset size">
+        <button id="preset-3x3" type="button" role="radio" data-preset="3x3" aria-checked="true" class="preset-btn active">
+          3&times;3 <span class="preset-sub">M=N=K=3</span>
+        </button>
+        <button id="preset-8x8" type="button" role="radio" data-preset="8x8" aria-checked="false" tabindex="-1" class="preset-btn">
+          8&times;8 <span class="preset-sub">64 PEs</span>
+        </button>
+      </div>
+      <button id="compare-mode" class="mode-button" type="button" aria-pressed="false" aria-controls="comparison">Compare with scalar GEMM</button>
+    </div>
+    <div class="brand-subrow">
+      <span id="meta-pills" class="meta-pills"></span>
+      <span class="subtitle">A &rarr; right, B &darr; down, stationary C[r,c]</span>
+    </div>
+  </div>
+
+  <div id="transport" class="transport" role="toolbar" aria-label="Trace playback controls" hidden>
+    <div class="transport-btns">
+      <button id="p-reset" type="button" title="Reset to first arrival edge (Home)">&#x21BA; Reset</button>
+      <button id="p-back" type="button" title="Previous rising edge (Left arrow)">&#x25C0; Back</button>
+      <button id="p-play" type="button" class="primary" title="Play / Pause (Space)">&#x25B6; Play</button>
+      <button id="p-next" type="button" title="Next rising edge (Right arrow)">Next &#x25B6;</button>
+      <button id="p-end" type="button" title="Jump to final MAC commit edge (End)">End &#x23ED;</button>
+    </div>
+    <div id="p-step" class="step-readout" aria-live="polite"></div>
+  </div>
+</header>
+
+<div id="error" class="error-panel" role="alert" hidden>
+  <h2 id="error-title">Trace unavailable</h2>
+  <p id="error-summary"></p>
+  <ul id="error-list"></ul>
+  <p class="hint">Expected sibling classic scripts <code>trace3.js</code> (<code>window.NPU_TRACE_3</code>, M=N=K=3) and
+    <code>trace8.js</code> (<code>window.NPU_TRACE_8</code>, M=N=K=8). Missing samples or clocks are never fabricated.</p>
+</div>
+
+<main id="principle" class="demo-shell" hidden>
+  <section id="comparison" class="panel compare-panel" hidden aria-label="Scalar and systolic matrix multiplication comparison">
+    <div class="panel-head">
+      <h2>Computing the same C = A × B</h2>
+      <button id="array-finish" type="button" class="mode-button">Jump to array finish</button>
+    </div>
+    <p class="compare-note">Each step advances one iteration of the scalar inner loop and one captured RTL edge until the array finishes. This shows compute scheduling. CPU execution time and DMA are outside this comparison.</p>
+    <div class="compare-cards">
+      <article><h3>Scalar · one accumulator</h3>
+        <p>Finish a row–column dot product, then move to the next output.</p>
+        <code>for i → for j → for k: acc += A[i,k] × B[k,j]</code>
+        <div id="scalar-count" class="work-count"></div>
+        <div id="scalar-c" class="compare-matrix"></div>
+        <p id="scalar-op" class="compare-op"></p>
+      </article>
+      <article><h3>Systolic · one accumulator per PE</h3>
+        <p>Each PE holds its own sum as A and B travel through the array.</p>
+        <div id="array-count" class="work-count"></div>
+        <div id="array-c" class="compare-matrix"></div>
+        <p id="array-op" class="compare-op"></p>
+      </article>
+    </div>
+    <label class="compare-scrub">Comparison step <input type="range" id="compare-step" min="1" value="1"></label>
+    <p id="compare-result"></p>
+  </section>
+  <div class="workspace" id="detail-workspace">
+    <section class="panel stage-panel" aria-label="Systolic PE array">
+      <div class="panel-head">
+        <div class="panel-title-group">
+          <h2 id="stage-title">3&times;3 PE Array</h2>
+          <span id="stage-edge-badge" class="edge-pill"></span>
+        </div>
+        <div class="stage-legend" aria-label="Signal legend">
+          <span><i class="dot dot-a"></i>A &rarr;</span>
+          <span><i class="dot dot-b"></i>B &darr;</span>
+          <span><i class="dot dot-prod"></i>latched p&prime;</span>
+          <span><i class="dot dot-mac"></i>+ prev p</span>
+        </div>
+      </div>
+      <div id="stage-scroll" class="stage-scroll">
+        <div id="p-stage" class="p-stage"></div>
+      </div>
+    </section>
+
+    <section class="panel inspect-panel" aria-label="Selected PE accumulator inspector">
+      <div id="p-eq" class="eq-box"></div>
+      <div id="pe-commits" class="commits-box" hidden></div>
+      <div id="inline-mats-host"></div>
+    </section>
+  </div>
+
+  <section class="panel wave-panel" aria-label="Synchronized RTL rising-edge waveform">
+    <div class="panel-head wave-head">
+      <div class="panel-title-group">
+        <h2>RTL Edge Waveform</h2>
+        <span id="wave-pe-badge" class="sel-pill"></span>
+        <span id="wave-window-badge" class="muted-pill"></span>
+      </div>
+      <div class="wave-note">
+        <span><code class="tag-at">@edge</code> sampled at posedge</span>
+        <span><code class="tag-post">post</code> registered after posedge</span>
+        <span class="sep">&middot;</span>
+        <span>Click any edge column to inspect; edge-only capture (no synthetic clk)</span>
+      </div>
+    </div>
+    <div class="wave-frame">
+      <div id="wave-labels" class="wave-labels" aria-hidden="true"></div>
+      <div id="wave-scroll" class="wave-scroll">
+        <div id="wave-plot" class="wave-plot">
+          <canvas id="wave-canvas"></canvas>
+          <div id="wave-hits" class="wave-hits" role="group" aria-label="Select trace rising edge"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wide-mats-panel" class="panel wide-mats-panel" aria-label="Full logical GEMM matrices" hidden>
+    <div id="wide-mats-host"></div>
+  </section>
+
+  <div id="mats-block" class="mats-section" hidden>
+    <div class="mats-head">
+      <span class="mats-label">Logical GEMM &mdash; click any <strong>C</strong> cell or <strong>PE</strong> to inspect</span>
+      <span id="p-final" class="final-badge"></span>
+    </div>
+    <div class="p-mats">
+      <figure class="mat-fig"><figcaption>A <span class="dim" id="dim-a"></span></figcaption><div class="mat-scroll" id="p-a"></div></figure>
+      <span class="mat-op">&times;</span>
+      <figure class="mat-fig"><figcaption>B <span class="dim" id="dim-b"></span></figcaption><div class="mat-scroll" id="p-b"></div></figure>
+      <span class="mat-op">=</span>
+      <figure class="mat-fig"><figcaption>C live <span class="dim" id="dim-c"></span></figcaption><div class="mat-scroll" id="p-c"></div></figure>
+    </div>
+    <div id="p-writeback" class="writeback-note"></div>
+  </div>
+</main>
+
+<script src="trace3.js"></script>
+<script src="trace8.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
