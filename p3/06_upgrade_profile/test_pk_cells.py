@@ -102,17 +102,27 @@ class PairTests(unittest.TestCase):
         for (policy, wg, pk), want in EXT.items():
             self.assertEqual(pk_pair.expected_ext(ALLOC, pooled, policy, wg, bool(pk)), want)
 
-    def test_shipping_pair_stays_pending(self):
+    def test_shipping_pair_passes_decided_gates(self):
         r = self.pair()
-        self.assertEqual((r["gated"], r["verdict"]), (True, "PENDING_LEAD"))
+        self.assertEqual((r["gated"], r["verdict"]), (True, "PASS"))
         self.assertEqual(r["hp0_write_saving"]["expected_bytes_per_image"], 18432)
+        self.assertEqual(r["hp0_write_saving"]["status"], "RTL_TRACE_ACCEPTED")
         t = r["targets"]
         self.assertEqual({k: v["gate"] for k, v in t.items()}, {
             "mean_e2e_reduction_ge_2pct": "DECIDED", "p95_candidate_le_control": "DECIDED",
-            "pooled_arm_reduction_ge_75pct_as_charged": "PENDING_LEAD",
-            "pooled_arm_reduction_ge_75pct_with_consumer_prep": "PENDING_LEAD"})
+            "pooled_arm_reduction_ge_75pct_as_charged": "INFORMATION",
+            "pooled_arm_reduction_ge_75pct_with_consumer_prep": "DECIDED"})
         self.assertAlmostEqual(t["pooled_arm_reduction_ge_75pct_as_charged"]["reduction"], 1-100/4000)
         self.assertAlmostEqual(t["pooled_arm_reduction_ge_75pct_with_consumer_prep"]["reduction"], 1-300/4000)
+
+    def test_o5_gates_on_consumer_prep(self):
+        for row in self.rp:                       # as_charged still 97.5% lower, prep moves 1,000 ticks
+            row["conv3.prep"] = 2000
+        r = self.pair()
+        t = r["targets"]
+        self.assertTrue(t["pooled_arm_reduction_ge_75pct_as_charged"]["met"])
+        self.assertFalse(t["pooled_arm_reduction_ge_75pct_with_consumer_prep"]["met"])
+        self.assertEqual(r["verdict"], "FAIL")
 
     def test_informational_pairs_are_not_gated(self):
         for policy, wg in (("off", "on"), ("on", "off"), ("off", "off")):

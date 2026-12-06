@@ -2,11 +2,13 @@
 
 Both runs come from run.py with the same build, bitstream, VGU mode, --dma-options and --wg; only
 --pk differs. Gate C C-D10 gates one pair: D2 on, WG on. Every other pair is reported only.
-The pooled-layer ARM time criterion stays PENDING_LEAD until C2 note O5 (which stage timer carries
-the pooled-tensor copies) is resolved, so both accountings are reported and neither decides the
-exit status. HP0 bytes are not observable through the PL counters and need RTL trace evidence.
-A pairing failure raises. A gated board pair that misses a decided timing gate exits nonzero.
-Exit 0 on a gated board pair means PENDING_LEAD, never acceptance.
+Lead decision of 6 December 2026 on C2 note O5: the pooled-layer ARM time criterion is gated on the
+with_consumer_prep accounting, which also charges the candidate for the change in the next
+convolution's prep timer (pool1 staging). The as_charged figure is reported for information only.
+HP0 bytes are not observable through the PL counters; the lead accepted the RTL trace of the
+bitstream's design commit as their evidence, so the expected saving is reported with that source.
+A pairing failure raises. A gated board pair that misses any decided gate exits nonzero (FAIL);
+a gated board pair that meets every decided gate is PASS.
 """
 import argparse
 import sys
@@ -113,9 +115,9 @@ def pair(c_dir, p_dir, out, policy, wg):
     targets = {
         "mean_e2e_reduction_ge_2pct": target(e2e_c, e2e_p, 0.98, "DECIDED"),
         "p95_candidate_le_control": target(p95_c, p95_p, 1.0, "DECIDED"),
-        "pooled_arm_reduction_ge_75pct_as_charged": target(pooled_c, pooled_p, 0.25, "PENDING_LEAD"),
+        "pooled_arm_reduction_ge_75pct_as_charged": target(pooled_c, pooled_p, 0.25, "INFORMATION"),
         "pooled_arm_reduction_ge_75pct_with_consumer_prep":
-            target(pooled_c, pooled_p + prep_delta, 0.25, "PENDING_LEAD")}
+            target(pooled_c, pooled_p + prep_delta, 0.25, "DECIDED")}
     jobs = {j["layer"]: j for j in contract["gemm"]}
     saved = sum(jobs[l]["c_bytes_vgu"] - jobs[l]["M"]*jobs[l]["N"]//4 for l in pooled)
     if c["backend"] != "board" or not gated:
@@ -123,14 +125,15 @@ def pair(c_dir, p_dir, out, policy, wg):
     elif not all(t["met"] for t in targets.values() if t["gate"] == "DECIDED"):
         verdict = "FAIL"
     else:
-        verdict = "PENDING_LEAD"
+        verdict = "PASS"
     stages = [k for k in cs if k not in ("test_index", "label", "prediction")]
     report = dict(
         backend=c["backend"], policy=policy, wg=wg, gated=gated, verdict=verdict,
         note=("host emulation: timings are not ZedBoard figures" if c["backend"] == "host" else "ZedBoard"),
         control_run=c_dir.name, candidate_run=p_dir.name, pairing_checks=same, targets=targets,
-        pending=["pooled-layer ARM time accounting (C2 note O5)", "HP0 traffic evidence from the RTL trace"],
-        hp0_write_saving=dict(expected_bytes_per_image=saved, status="PENDING_LEAD",
+        decisions=dict(o5="with_consumer_prep gated, as_charged information (lead, 2026-12-06)",
+                       hp0="RTL trace accepted as byte evidence (lead, 2026-12-06)"),
+        hp0_write_saving=dict(expected_bytes_per_image=saved, status="RTL_TRACE_ACCEPTED",
                               source="RTL trace of the bitstream's design commit (not a board counter)"),
         correct=dict(control=c["passes"]["board"]["correct"], candidate=p["passes"]["board"]["correct"]),
         job_ext_ctrl=dict(control=c["passes"]["board"]["job_ext_ctrl"],

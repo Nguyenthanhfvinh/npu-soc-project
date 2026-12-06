@@ -40,12 +40,12 @@ The nine cross-block interactions of PLAN Section 3 (WG/PK/VGU/ping-pong/TME/CSR
 * Deferred to immediately before board bring-up: the final full-SoC route, the PK/bypass endpoint queries (Gate 4 of C, C2 open item 1), and the BIT, XSA and `ps7_init` SHA-256 values.
 * Open host issue: four Vivado attempts failed in block design on intermittent "couldn't read file" errors for installed files; path length and free memory are ruled out, and Defender on-access scanning is suspected but not proven (VIVADO_FINAL).
 * A2 load count: 26 (shipping C cell only), 29 (+ D2-off C cell) or 32 (+ optional WG-off C cell), from the 23-load base (PLAN Section 5). Not yet chosen.
-* O5 (C2_RESULTS): where the 2,048 B `pool2` copy is charged in the `baseline.c` stage timers. To be confirmed by the lead before the PK-P-01 ARM-time criterion is gated.
+* O5 (C2_RESULTS): where the 2,048 B `pool2` copy is charged in the `baseline.c` stage timers. Decided by the lead on 6 December 2026: gated on `with_consumer_prep` (see A2.md).
 
 ## Remaining path to the board
 
 1. Done 2026-12-04: final route PASS (identical to C2), endpoint queries with 0 failing paths, BIT/XSA/`ps7_init` digests recorded in VIVADO_FINAL.md. Block-design builds must be started by the lead from an ordinary terminal.
 2. (merged into step 1)
-3. Choose the A2 load count (26/29/32) and settle O5.
-4. Update `A2.md`, `diagnostic.tcl` and add `pk_pair.py` as listed in PLAN Section 5, with the new digests.
+3. Done 6 December 2026: 26 loads chosen and O5 settled (see A2.md).
+4. Done 6 December 2026: `A2.md`, `pk_pair.py` and `bringup.py` updated with the decisions and the final digests; `pk_pair.py` already existed and `diagnostic.tcl` already covered the PK requests.
 5. Gate 5 sign-off, then per-load lead authorization for each JTAG load.

@@ -10,8 +10,10 @@ BASE = Path(__file__).resolve().parents[1]/"05_cifar10_vgu/raw_baseline"
 sys.path.insert(0,str(BASE))
 import run as bench
 
-BIT = "f19f638b689f2c22efd1426926a15386bac8b221f892b3cd7ad7b6d1fb594c0a"
-XSA = "4ea857881b16989d0748f18bdfc4c725a26b9491be8dbd9cc0719e22ed4572d5"
+# Final integrated route of 4da1d20 (4 December 2026), p3/10_integration/VIVADO_FINAL.md "Digests".
+BIT = "1bb7021f32f810cb0b8cd488f2976e8ff9357e1ba305670f717e54efc0700685"
+XSA = "10dd37858b68a72f2338081e95e63be5635f63fc3825fc18de4f8b62f960cd4b"
+PS7_INIT = "201e974807d65371f57914804803fbeff5f7cf964d129d42e576945e205bdce5"
 
 
 def stage(hw,out,bit_sha,xsa_sha):
@@ -30,6 +32,8 @@ def stage(hw,out,bit_sha,xsa_sha):
     with zipfile.ZipFile(handoff["xsa"]["file"]) as z:
         init = z.read("ps7_init.tcl")
     handoff["ps7_init_sha256"] = hashlib.sha256(init).hexdigest()
+    if bit_sha == BIT and handoff["ps7_init_sha256"] != PS7_INIT:
+        raise ValueError(f"ps7_init expected {PS7_INIT}, got {handoff['ps7_init_sha256']}")
     out.mkdir(parents=True,exist_ok=False)
     (out/"ps7_init.tcl").write_bytes(init)
     (out/"implementation.json").write_text(json.dumps(handoff,indent=2)+"\n",encoding="utf-8")
