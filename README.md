@@ -173,7 +173,7 @@ subdirectory. [Build script](fpga/zedboard/scripts/build_zedboard_soc.tcl) · [F
 | MNIST FPGA baseline | Physical board measurements and 185/185 self-test checks recorded in November | Keep this baseline separate from CIFAR-10 results |
 | CIFAR-10 integration | VGU, window generator and pool/pack integrated; qualification and lead decisions recorded | Nine cross-block scenarios remain NOT_RUN |
 | Final FPGA implementation | 4 December route: setup +0.170 ns, hold +0.024 ns, DRC 0; endpoint queries and artifact hashes recorded | Stage the exact artifacts for A2 |
-| CIFAR-10 board campaign | Plan prepared for 26 loads; scope, O5 and evidence decisions recorded 6 December; staging check PASS; physical latency NOT_RUN | Gate 5 sign-off, then per-load authorization on a board |
+| CIFAR-10 board campaign | Plan prepared for 26 loads; scope, O5 and evidence decisions recorded 6 December; staging check PASS; physical latency NOT_RUN | Gate 5 signed off 6 December; per-load authorization on a board |
 | Offline trace viewer | Recorded 3×3 and 8×8 baseline traces with scalar scheduling comparison | Use the pinned baseline for trace verification; the viewer is not a CPU latency benchmark |
 
 ## Limits and next board measurement

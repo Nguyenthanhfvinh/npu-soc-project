@@ -48,4 +48,5 @@ The nine cross-block interactions of PLAN Section 3 (WG/PK/VGU/ping-pong/TME/CSR
 2. (merged into step 1)
 3. Done 6 December 2026: 26 loads chosen and O5 settled (see A2.md).
 4. Done 6 December 2026: `A2.md`, `pk_pair.py` and `bringup.py` updated with the decisions and the final digests; `pk_pair.py` already existed and `diagnostic.tcl` already covered the PK requests.
-5. Gate 5 sign-off, then per-load lead authorization for each JTAG load.
+5. Done 6 December 2026: Gate 5 signed off by the lead (Vinh Thanh Nguyen) on 6 December 2026 for the prepared 26-load A2 plan. The sign-off approves the plan only; it authorizes no JTAG load, and each load still needs its own authorization.
+6. Per-load lead authorization for each JTAG load, when a board is connected.
