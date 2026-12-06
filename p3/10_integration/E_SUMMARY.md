@@ -39,7 +39,7 @@ The nine cross-block interactions of PLAN Section 3 (WG/PK/VGU/ping-pong/TME/CSR
 * Accepted implementation evidence: the C2 route of `4da1d20` (22,999 LUT, 16,640 FF, 4 RAMB36, 14 DSP, WNS +0.170 ns, WHS +0.024 ns, 0 failing endpoints, DRC 0), within all PLAN Section 4.3 limits.
 * Deferred to immediately before board bring-up: the final full-SoC route, the PK/bypass endpoint queries (Gate 4 of C, C2 open item 1), and the BIT, XSA and `ps7_init` SHA-256 values.
 * Open host issue: four Vivado attempts failed in block design on intermittent "couldn't read file" errors for installed files; path length and free memory are ruled out, and Defender on-access scanning is suspected but not proven (VIVADO_FINAL).
-* A2 load count: 26 (shipping C cell only), 29 (+ D2-off C cell) or 32 (+ optional WG-off C cell), from the 23-load base (PLAN Section 5). Not yet chosen.
+* A2 load count: 26 (shipping C cell only), 29 (+ D2-off C cell) or 32 (+ optional WG-off C cell), from the 23-load base (PLAN Section 5). Decided by the lead on 6 December 2026: 26 loads.
 * O5 (C2_RESULTS): where the 2,048 B `pool2` copy is charged in the `baseline.c` stage timers. Decided by the lead on 6 December 2026: gated on `with_consumer_prep` (see A2.md).
 
 ## Remaining path to the board
