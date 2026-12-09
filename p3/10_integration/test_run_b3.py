@@ -9,17 +9,22 @@ import stat
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+
+import run_b3
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WRAPPER = "p3/10_integration/run_b3.py"
 RTL = "fpga/zedboard/rtl"
+INTEGRATED_TAG = "evidence/integrated-rtl-pin"
 
 
 def git(cwd, *args):
-    subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", *args],
-                   cwd=cwd, check=True, capture_output=True)
+    return subprocess.check_output(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", *args],
+                                   cwd=cwd, encoding="utf-8", stderr=subprocess.PIPE).strip()
 
 
 def force(func, path, _):
@@ -32,11 +37,13 @@ class WrapperTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp())
         cls.repo = cls.tmp/"repo"
-        git(ROOT, "clone", "-q", "-s", "-n", str(ROOT), str(cls.repo))
+        git(ROOT, "clone", "-q", "-s", "-n", "--no-tags", str(ROOT), str(cls.repo))
         git(cls.repo, "sparse-checkout", "set", "fpga/zedboard", "p3/08_window_gen", "p3/05_cifar10_vgu",
             "p3/10_integration", "p4/assertions")
         git(cls.repo, "checkout", "-q", "--detach", "HEAD")
-        cls.head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=cls.repo, text=True).strip()
+        cls.head = git(cls.repo, "rev-parse", "HEAD")
+        for tag, pin in run_b3.EVIDENCE_TAGS.items():
+            git(cls.repo, "tag", "-a", tag, pin, "-m", "Test evidence pin")
 
     @classmethod
     def tearDownClass(cls):
@@ -73,6 +80,26 @@ class WrapperTests(unittest.TestCase):
     def commit(self):
         git(self.repo, "commit", "-qam", "change")
 
+    def replace_tag(self, tag, commit):
+        git(self.repo, "tag", "-d", tag)
+        git(self.repo, "tag", "-a", tag, commit, "-m", "Test evidence pin")
+
+    def test_missing_tag(self):
+        git(self.repo, "tag", "-d", INTEGRATED_TAG)
+        self.addCleanup(git, self.repo, "tag", "-a", INTEGRATED_TAG, run_b3.PIN, "-m", "Test evidence pin")
+        self.fails(f"refs/tags/{INTEGRATED_TAG} is missing or cannot resolve to a commit")
+
+    def test_tag_points_at_wrong_commit(self):
+        self.replace_tag(INTEGRATED_TAG, run_b3.B3_PIN)
+        self.addCleanup(self.replace_tag, INTEGRATED_TAG, run_b3.PIN)
+        self.fails(f"refs/tags/{INTEGRATED_TAG} resolves to {run_b3.B3_PIN}, expected {run_b3.PIN}")
+
+    def test_tag_object_sha_is_not_a_commit_pin(self):
+        tag_object = git(self.repo, "rev-parse", "--verify", f"refs/tags/{INTEGRATED_TAG}")
+        self.assertEqual(git(self.repo, "cat-file", "-t", tag_object), "tag")
+        self.edit(WRAPPER, run_b3.PIN, tag_object, 1)
+        self.fails(f"refs/tags/{INTEGRATED_TAG} resolves to {run_b3.PIN}, expected {tag_object}")
+
     def test_dry_run_passes_and_lists_every_difference(self):
         r = self.run_wrapper()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -108,6 +135,18 @@ class WrapperTests(unittest.TestCase):
     def test_untracked_rtl(self):
         (self.repo/RTL/"extra.sv").write_text("module extra; endmodule\n", encoding="utf-8")
         self.fails("untracked files")
+
+    def test_changed_filelist(self):
+        pinned_files = [f"{RTL}/npu_pool_pack.sv", f"{RTL}/npu_top.sv"]
+        subsystem = SimpleNamespace(
+            PIN=run_b3.B3_PIN,
+            pinned_sources=lambda: [run_b3.ROOT/pinned_files[0]],
+        )
+        with (patch.dict(sys.modules, {"run_subsystem": subsystem}),
+              patch.object(sys, "path", sys.path.copy()),
+              patch.object(run_b3, "git", return_value="\n".join(pinned_files))):
+            with self.assertRaisesRegex(run_b3.CheckError, "pinned file list is not that of 4da1d20"):
+                run_b3.load_b3()
 
     def test_hidden_edit(self):
         git(self.repo, "update-index", "--assume-unchanged", f"{RTL}/npu_top.sv")
@@ -151,11 +190,11 @@ class WrapperTests(unittest.TestCase):
         self.fails("unexpected difference set")
 
     def test_wrong_pin(self):
-        self.edit(WRAPPER, "4da1d20c12e3284a5757608cc72ddfe12b1c003c", "94e31ee88eba671ce90f81879515f04d375ecdb0", 1)
-        self.fails("differs from 94e31ee")
-        shutil.copyfile(HERE/"run_b3.py", self.wrapper)
-        self.edit(WRAPPER, "4da1d20c12e3284a5757608cc72ddfe12b1c003c", "1"*40, 1)
-        self.fails("CHECK FAILED")
+        for wrong_pin in (run_b3.B3_PIN, "1"*40):
+            with self.subTest(wrong_pin=wrong_pin):
+                shutil.copyfile(HERE/"run_b3.py", self.wrapper)
+                self.edit(WRAPPER, run_b3.PIN, wrong_pin, 1)
+                self.fails(f"refs/tags/{INTEGRATED_TAG} resolves to {run_b3.PIN}, expected {wrong_pin}")
 
     def test_stage_needs_out_and_ignored_directory(self):
         for args in (("--stage", "matrix"), ("--out", "obj/x"), ("--sim", "questa")):

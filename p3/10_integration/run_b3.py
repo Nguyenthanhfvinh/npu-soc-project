@@ -30,6 +30,11 @@ DV = ROOT/"p3/08_window_gen/dv"
 B3_PIN = "94e31ee88eba671ce90f81879515f04d375ecdb0"     # RTL that B3 qualified
 PIN = "4da1d20c12e3284a5757608cc72ddfe12b1c003c"        # integrated RTL (WG + PK)
 DV_PIN = "53e91deadffd44bef7869e45433a40fc8613c575"     # B3 files at its Gate 4 approval
+EVIDENCE_TAGS = {
+    "evidence/b3-rtl-pin": B3_PIN,
+    "evidence/integrated-rtl-pin": PIN,
+    "evidence/b3-dv-pin": DV_PIN,
+}
 RTL = "fpga/zedboard/rtl"
 ASSERTIONS = "p4/assertions/npu_assertions.sv"
 BOOK = "fpga/zedboard/spec/zedboard_postproc_csr.xlsx"
@@ -75,10 +80,15 @@ def require(ok, message):
 
 
 def check_pins():
-    for rev in (PIN, B3_PIN, DV_PIN):
-        git("cat-file", "-e", rev+"^{commit}")
-        r = subprocess.run(["git", "merge-base", "--is-ancestor", rev, "HEAD"], cwd=ROOT, capture_output=True)
-        require(r.returncode == 0, f"{rev} is not an ancestor of HEAD")
+    for tag, rev in EVIDENCE_TAGS.items():
+        ref = f"refs/tags/{tag}"
+        try:
+            commit = git("rev-parse", "--verify", f"{ref}^{{commit}}").strip()
+        except CheckError as exc:
+            raise CheckError(
+                f"{ref} is missing or cannot resolve to a commit. See p3/10_integration/EVIDENCE_REFS.md."
+            ) from exc
+        require(commit == rev, f"{ref} resolves to {commit}, expected {rev}")
     print(f"HEAD {git('rev-parse', 'HEAD').strip()}, RTL pin {PIN}, B3 RTL pin {B3_PIN}, B3 DV pin {DV_PIN}")
 
 
