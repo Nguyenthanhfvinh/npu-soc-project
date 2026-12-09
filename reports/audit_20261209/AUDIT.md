@@ -1,8 +1,10 @@
 # NPU SoC Independent Audit Report (Corrected — 2026-12-09)
 
-**Base revision:** `ec2641be9250f74aa82078078d340fbd0f3b8323` (`origin/main`)  
+**Base revision:** `ec2641be9250f74aa82078078d340fbd0f3b8323` (`origin/main` when the audit started)  
 **Integrated post-fix revision (WP6b):** `02a24a9fcf1a7f0d2afe057627c1fa74bf2d5c43`  
-**Document status:** Complete with WP0 classification, WP6a pre-fix baseline, and WP6b post-fix verification results; WP7 manifest reseal done (`1999466`, see [RESEAL.md](RESEAL.md)); the final fresh-clone check waits for the evidence tags on the remote.  
+**Document status:** WP0 classification, WP6 verification and the [WP7 manifest reseal](RESEAL.md) are complete. The fresh-clone check passed after fetching the three published evidence tags. [PR #11](https://github.com/Nguyenthanhfvinh/npu-soc-project/pull/11) merged into `main` at `ae014ca`.  
+**Reading note:** Section 4 describes each defect as found at the base revision; line numbers refer to `ec2641b`. Each subsection ends with its remediation status.  
+**Evidence logs:** paths written `<scratch>/...` are relative to the audit scratch area `%TEMP%/npu_audit_20261209` (`C:/Users/vinh/AppData/Local/Temp/npu_audit_20261209`), which is not durable. A copy of all logs and helper scripts, with the hashes listed here, is kept outside the repository at `D:/npu_archive/audit_20261209/`.
 **Scope & immutability:** Read-only evidence audit against the repository checkout. Historical ledgers (`reports/project_completion_20261030/**`, `PROJECT_STATUS_REPORT.md`, `PROJECT_STATUS_AUDIT.json`, closed verification JSONs, and past logs) were not modified. No board access, JTAG, or XSDB load was performed.
 
 ---
@@ -51,7 +53,7 @@ An earlier audit count of 13 verification JSONs omitted one record; there are **
 - **Decision:** `fpga/zedboard/reports/verification.json` (produced 2026-11-22 under WSL2) is recorded as **`STALE`**. Its recorded hashes are **not** modified because it is a closed historical verification ledger (AG-09). A new ZedBoard verification run is a separate future effort.
 - **WP0 input classification** (`reports/audit_20261209/WP0_CLASSIFICATION.md`, commit `4107a0865fc8802324ddccab6b38f58945c5420f`, 31 recorded inputs):
   - **16 `MATCH_AS_IS`**: byte-identical to the recorded hashes.
-  - **3 `EOL_ONLY`**: content-identical after LF→CRLF conversion (`fpga/zedboard/reports/ooc_100mhz/implementation.json`, `fpga/zedboard/reports/soc_100mhz/implementation.json`, and 1 other CRLF-hashed input).
+  - **3 `EOL_ONLY`**: content-identical after LF→CRLF conversion (`fpga/zedboard/reports/ooc_100mhz/implementation.json`, `fpga/zedboard/reports/soc_100mhz/implementation.json` and `fpga/zedboard/rtl/npu_axi_isolation.sv`).
   - **10 `SOURCE_CHANGED`**: genuine source evolution after 2026-11-22 (including `fpga/zedboard/sw/zedboard_mnist_app.c`, which no longer matches the 2026-11-22 baseline and whose originally verified content is not recoverable in git history or the working tree).
   - **2 `ARTIFACT_MISSING`**: untracked build outputs not retained under `fpga/zedboard/sw/build/` (`fpga/zedboard/sw/build/zedboard_npu_mnist.elf` and `fpga/zedboard/sw/build/zedboard_symbols.tcl`).
 
@@ -80,12 +82,14 @@ Source records for the 10,000-image ZedBoard hardware run (20 November 2026, 100
 - **Location:** `p1/05_performance_has_review/performance_reference.py` (lines 128–131, specifically line 129).
 - **Defect:** `csv.DictWriter(f, fieldnames=list(entries[0]))` omits `lineterminator="\n"`, so Python's `csv` module writes `\r\n` (CRLF) line endings. The repository `.gitattributes` (line 1: `* text=auto eol=lf`) enforces LF line endings, and the sibling JSON writer on line 132 writes explicit LF (`"\n"`).
 - **Test inventory:** The P1-05 test suite under `p1/05_performance_has_review/tests/` contains **15 tests total**: **11** in `p1/05_performance_has_review/tests/test_performance.py` and **4** in `p1/05_performance_has_review/tests/test_cross_stage.py`.
+- **Status:** fixed in WP3b (`5818644`): `lineterminator="\n"`; WP6b `#4` 15/0/0/0 and `#7` byte-identical CSV.
 
 ### 4.2 Windows `st_ctime` / `st_ctime_ns` Hash-Cache Correctness Defect
 - **Location:** `asic/summarize.py` (`command_hash_cache`, lines 50–76; `signature()` at lines 59–61).
 - **Defect:** `command_hash_cache` caches SHA-256 digests under the key `(path, st_dev, st_ino, st_size, st_mtime_ns, st_ctime_ns)` under the assumption (stated in the docstring, lines 54–55) that `st_ctime_ns` is POSIX metadata change time. On Windows with Python 3.12, `st_ctime` / `st_ctime_ns` is **file creation time**, which does not change when file content is overwritten in place. If a file is modified to the same byte size and its `mtime` is restored, `command_hash_cache` can silently reuse a stale digest. This is a **correctness defect of the hash checker**, not merely a test incompatibility.
 - **Pre-fix failure count correction:** Before the fix, **only 1 test fails** in `asic/tests/test_evidence_hash_cache.py` — `test_detects_edit_even_with_restored_mtime` (4 pass, 1 fail, 0 error, 0 skipped out of 5 tests) — **not 2** as earlier claimed. This 1-failure result was stably reproduced across 3 consecutive runs in WP6a (`reports/audit_20261209/WP0_CLASSIFICATION.md`, commit `4107a0865fc8802324ddccab6b38f58945c5420f`, logs `cmd5.log`, `cmd5b.log`, `cmd5c.log`) and independently confirmed during WP2 remediation.
 - **Non-defect contrast:** `reports/project_completion_20261030/check_auxiliary.py` (`identity()` at lines 27–29; verification loop at lines 59–62) also reads `st_ctime_ns`, but it **rehashes every bound file unconditionally** via `sha(path)` (line 61) and only uses `identity()` snapshots to detect concurrent file changes during verification. It does **not** suffer from the stale-cache defect.
+- **Status:** fixed in WP2 (`fed2b02`): Windows always rehashes, other platforms keep the cache; WP6b `#5` 5/0/0/0. The non-Windows cache path was not run natively.
 
 ### 4.3 IP `npu_zynq:1.1` Manifest and Checker Drift
 - **Location:** `ip_package/npu_zynq_v1.1/package_ip.py` (`check()` at lines 63–73) and `ip_package/npu_zynq_v1.1/SHA256SUMS.txt`.
@@ -93,6 +97,7 @@ Source records for the 10,000-image ZedBoard hardware run (20 November 2026, 100
   - **Manifest (`SHA256SUMS.txt`, 33 lines total):** **23 `MATCH_AS_IS` + 10 `EOL_ONLY`** (0 `SOURCE_CHANGED`, 0 `ARTIFACT_MISSING`). The 10 mismatching lines (`rtl/npu_axi_isolation.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/zedboard_npu_subsys.sv`, `sim/zedboard_subsys_tb.sv`, `sw/zedboard_npu_driver.c`, `sw/zedboard_npu_driver.h`, `validation/timing_summary.txt`, `validation/validation.json`, `xgui/npu_zynq_v1_1.tcl`) were sealed on CRLF copies and normalized to LF in commit `cdfc388` without resealing; all 10 match byte-for-byte after LF→CRLF conversion.
   - **Source-vs-package comparison (`COPIES` vs `fpga/zedboard/`, 9 reports):** `rtl/npu_collector.sv`, `rtl/npu_csr.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/npu_platform_wrapper.sv`, `rtl/zedboard_npu_subsys.sv`, `sw/zedboard_npu_driver.h`, `sw/zedboard_npu_driver.c`, `sim/zedboard_subsys_tb.sv`. All 9 are genuine **`SOURCE_CHANGED`** of the development source (which evolved for INT8 post-process v1 and CIFAR-10 after v1.1 was packaged) and are **informational only**.
 - **Policy & remediation direction:** `npu_zynq:1.1` remains the **frozen baseline**; do not copy development sources into `npu_zynq_v1.1` or overwrite it. Fix manifest/checker drift against the frozen v1.1 baseline; cutting a new IP version is a separate future effort.
+- **Status:** fixed in WP4 (`f8e0178`, checker split into raw-byte integrity and informational drift) and WP7 (`1999466`, 11 manifest lines resealed, see [RESEAL.md](RESEAL.md)); `package_ip.py --check` INTEGRITY PASS 33/33.
 
 ### 4.4 Git History / Pinned-Commit Ancestry and `run_b3.py`
 - **Location:** `p3/10_integration/run_b3.py` (lines 30–32, `check_pins()` at lines 77–82).
@@ -100,6 +105,7 @@ Source records for the 10,000-image ZedBoard hardware run (20 November 2026, 100
   - `HEAD` (`ec2641be9250f74aa82078078d340fbd0f3b8323`, `ec2641b`) equals `origin/main`.
   - The three commits pinned in `run_b3.py` — `PIN` (`4da1d20c12e3284a5757608cc72ddfe12b1c003c`), `B3_PIN` (`94e31ee88eba671ce90f81879515f04d375ecdb0`), and `DV_PIN` (`53e91deadffd44bef7869e45433a40fc8613c575`) — exist as local commit objects in this repository, but **none is an ancestor of `HEAD`** and **none is contained in any remote branch**.
   - Because `check_pins()` requires `git merge-base --is-ancestor <rev> HEAD`, running `python -B p3/10_integration/run_b3.py` fails immediately with **exit code 2** (`CHECK FAILED: 4da1d20c12e3284a5757608cc72ddfe12b1c003c is not an ancestor of HEAD`).
+- **Status:** fixed in WP1 (`8aa0d60`): the pins are verified through the annotated tags `evidence/b3-rtl-pin`, `evidence/integrated-rtl-pin` and `evidence/b3-dv-pin`, published on `origin`; see `p3/10_integration/EVIDENCE_REFS.md`. Clones that do not fetch these tags (single-branch, `--no-tags`, shallow) must fetch them explicitly.
 
 ---
 
@@ -166,7 +172,7 @@ Executed at integrated revision `02a24a9fcf1a7f0d2afe057627c1fa74bf2d5c43` on Wi
 
 ### 7.3 Read-Only Diagnostic Checks Executed During WP5 Draft
 
-The following read-only checks were executed directly at `ec2641b` on Windows (Python 3.12, `python -B`, logs stored under `<scratch>/D/` outside git, where `<scratch>` is `%TEMP%/../npu_audit_20261209`):
+The following read-only checks were executed directly at `ec2641b` on Windows (Python 3.12, `python -B`, logs stored under `<scratch>/D/` outside git, where `<scratch>` is `%TEMP%/npu_audit_20261209`):
 
 | Check | Command | Exit | Outcome Summary | Log Path | Log SHA-256 |
 |---|---|---:|---|---|---|
@@ -182,10 +188,10 @@ The following read-only checks were executed directly at `ec2641b` on Windows (P
 | Work Package | Scope | Status | Notes / Evidence |
 |---|---|---|---|
 | **WP0** | Audit remediation baseline, hash/source drift classification (`WP0_CLASSIFICATION.md`) | `Done` (`4107a08`) | `fpga/zedboard/reports/verification.json` recorded `STALE` (16 `MATCH_AS_IS`, 3 `EOL_ONLY`, 10 `SOURCE_CHANGED`, 2 `ARTIFACT_MISSING`); IP v1.1 manifest 23 `MATCH_AS_IS` + 10 `EOL_ONLY` and 9 `SOURCE_CHANGED` source-vs-package diffs |
-| **WP1** | `run_b3.py` pinned-commit ancestry handling and local anchor tags | `Done` (`8aa0d60`) | 3 local annotated tags created (not pushed; pushing tags requires separate approval); WP6b `#1` `DRY RUN PASS`, `#2` 20/0/0/0 |
+| **WP1** | `run_b3.py` validation of pinned commits and evidence tags | `Done` (`8aa0d60`) | Three annotated tags published to `origin`: `evidence/b3-rtl-pin`, `evidence/integrated-rtl-pin` and `evidence/b3-dv-pin`. The reported fresh-clone check fetched all three tags from GitHub, B3 dry-run exited `0`, and 20/20 B3 unit tests passed. B3 simulation was `NOT_RUN` during this check. |
 | **WP2** | Windows `st_ctime` / `command_hash_cache` fix (`asic/summarize.py`) | `Done` (`fed2b02`) | WP6b `#5` 5 pass / 0 fail / 0 error / 0 skipped on Windows; native non-Windows cache branch `NOT_RUN` |
 | **WP3a / WP3b** | CSV writer inventory (WP3a) and P1-05 `csv.DictWriter` LF fix (`performance_reference.py`, WP3b) | `Done` (`5818644`) | WP6b `#4` 15/0/0/0, `#7` byte-identical CSV (`164d4ca3...`); WP3a inventory found 2 active writers (`p3/05_cifar10_vgu/raw_baseline/run.py:172`, `p3/06_upgrade_profile/test_pk_cells.py:80`) that still emit CRLF with no LF output contract (left unchanged) |
 | **WP4** | IP `npu_zynq:1.1` checker update (`--check` vs `--check-drift`, keeping v1.1 frozen baseline) | `Done` (`f8e0178`) | WP6b `#3` reports 11 manifest mismatches (10 `EOL_ONLY` + `package_ip.py`) + 9/22 source drift; `#3b` `--check-drift` exits 2 (9/22 informational) |
 | **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `Done` | This document |
 | **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `Done` | WP6a recorded at `4107a08` (Section 7.1); WP6b recorded at integrated revision `02a24a9` (Section 7.2, 0 unexpected) |
-| **WP7** | IP v1.1 manifest reseal (11 lines) + `RESEAL.md` and final closure | `Done` (`1999466`) | 11 lines resealed (10 `EOL_ONLY` + `package_ip.py`); `package_ip.py --check` INTEGRITY PASS 33/33, exit 0; source drift 9/22 informational. Pushing the 3 local annotated tags requires separate approval |
+| **WP7** | IP v1.1 manifest reseal and final checks | `Done` (`1999466`) | 11 manifest entries resealed (10 `EOL_ONLY` and `package_ip.py`). `package_ip.py --check` exited `0` with 33/33 hashes matching. Source drift was 9/22 and informational. The three evidence tags were published and PR #11 merged into `main` at `ae014ca`. |
