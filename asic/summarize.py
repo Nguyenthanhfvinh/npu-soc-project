@@ -48,13 +48,12 @@ def fast_source_inputs(stage):
 
 
 def command_hash_cache(hash_file):
-    """Reuse a digest only while the file's identity and metadata stay fixed.
+    """Reuse a digest when file identity and change metadata stay fixed.
 
-    The cache belongs to one read-only collection, never to a saved PASS gate.
-    In particular, nanosecond change time detects content edits even if the
-    original modification timestamp is restored.
+    Windows exposes creation time through st_ctime, so hash every read there.
+    Each platform checks for metadata changes during the read.
     """
-    cache = {}
+    cache = None if os.name == 'nt' else {}
 
     def signature(stat):
         return (stat.st_dev, stat.st_ino, stat.st_size,
@@ -62,15 +61,15 @@ def command_hash_cache(hash_file):
 
     def cached(path):
         path = Path(path).resolve()
-        before = path.stat()
-        key = (path, *signature(before))
-        digest = cache.get(key)
+        before = signature(path.stat())
+        key = (path, *before)
+        digest = cache.get(key) if cache is not None else None
         if digest is None:
             digest = hash_file(path)
-        after = path.stat()
-        if signature(before) != signature(after):
+        if before != signature(path.stat()):
             raise ValueError('File changed during evidence hashing: ' + str(path))
-        cache[key] = digest
+        if cache is not None:
+            cache[key] = digest
         return digest
 
     return cached
