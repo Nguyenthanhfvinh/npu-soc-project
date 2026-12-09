@@ -1,7 +1,7 @@
 # NPU SoC Independent Audit Report (Corrected Draft — 2026-12-09)
 
 **Base revision:** `ec2641be9250f74aa82078078d340fbd0f3b8323` (`origin/main`)  
-**Document status:** Draft (WP5). Pre-fix and post-fix live test figures and final remediation statuses are marked `TBD(WP6b)` and will be populated after WP6b completes.  
+**Document status:** Draft (WP5). WP6a pre-fix baseline evidence and WP0 classifications are recorded below; post-fix live test figures and final remediation statuses are marked `TBD(WP6b)` and will be populated after WP6b completes.  
 **Scope & immutability:** Read-only evidence audit against the repository checkout. Historical ledgers (`reports/project_completion_20261030/**`, `PROJECT_STATUS_REPORT.md`, `PROJECT_STATUS_AUDIT.json`, closed verification JSONs, and past logs) were not modified. No board access, JTAG, or XSDB load was performed.
 
 ---
@@ -14,7 +14,7 @@ The following scope-accurate wording supersedes informal "complete" claims:
 |---|---|---|
 | **GEMM / MNIST (ZedBoard)** | **Prototype demonstrated within the recorded hardware campaign scope** (20 November 2026, 100 MHz PL, 10,000-image MNIST MLP/CNN and 185-case board self-test). Avoid describing the platform as "complete": open items include DDR write-commit fence evidence (`ADR-003`), CDC/RDC/reset sign-off, and long-term robustness testing. | `PROJECT_STATUS_REPORT.md` (lines 25–58), `fpga/zedboard/reports/board_run/demo_20261120_144217_board/summary.json`, `fpga/zedboard/reports/board_run/selftest_20261120_162450/summary.json` |
 | **CIFAR-10 (VGU + WG + PK)** | **Simulation/host qualification, timing-closed route, and approved 26-load A2 plan; board measurements and nine cross-block integration scenarios are `NOT_RUN`.** Final 100 MHz route passed (`WNS +0.170 ns`, `WHS +0.024 ns`, `DRC 0`, 22,999 Slice LUTs, 16,640 FFs, 4 RAMB36E1, 14 DSP48E1). Gate 5 (signed off 6 December 2026) **approves the plan only and authorizes no JTAG load**; each load requires separate authorization. | `p3/10_integration/VIVADO_FINAL.md` (lines 89–133), `p3/10_integration/E_SUMMARY.md` (lines 21–52), `p3/06_upgrade_profile/A2.md` (lines 3, 255–267) |
-| **Vivado IP `npu_zynq:1.1`** | **Keep baseline scope; fix provenance/checker drift against that baseline.** Not containing CIFAR-10 is an intentional baseline scope (pre-CIFAR-10 RTL v2). Do not overwrite `npu_zynq_v1.1` with CIFAR-10 RTL; a new IP version should only be created if CIFAR-10 is handed off as a separate effort. | `ip_package/npu_zynq_v1.1/package_ip.py` (lines 1–74), `ip_package/npu_zynq_v1.1/validation/validation.json`, `ip_package/npu_zynq_v1.1/SHA256SUMS.txt` |
+| **Vivado IP `npu_zynq:1.1`** | **Frozen baseline; keep baseline scope and fix provenance/checker drift against that baseline.** Manifest has 23 `MATCH_AS_IS` + 10 `EOL_ONLY` lines; the 9 source-vs-package differences are genuine `SOURCE_CHANGED` of the development tree (informational only). Do not overwrite `npu_zynq_v1.1`; a new IP version is a separate effort. | `ip_package/npu_zynq_v1.1/package_ip.py` (lines 1–74), `ip_package/npu_zynq_v1.1/validation/validation.json`, `ip_package/npu_zynq_v1.1/SHA256SUMS.txt`, `reports/audit_20261209/WP0_CLASSIFICATION.md` (`4107a08`) |
 | **ASIC (Nangate45)** | **Academic RTL-to-GDS flow evidence; no tapeout sign-off; ASIC is out of project scope.** Typical corner meets post-route timing (`setup +5.412 ns`, `hold +0.0015 ns`, FreePDK45 DRC 0), while slow setup (`-5.910 ns`) and fast hold (`-0.0384 ns`) remain open and foundry PDK, SRAM macros, LVS, DFT/ATPG, IR/EM, and workload power are absent. | `asic/reports/STATUS.md` (lines 5–66), `PROJECT_STATUS_REPORT.md` (line 54) |
 
 ---
@@ -45,6 +45,15 @@ An earlier audit count of 13 verification JSONs omitted one record; there are **
 - **2** external path-hash references could not be checked on Windows because they point to Linux host libraries recorded during the WSL run:
   - `/usr/lib/x86_64-linux-gnu/libsystemc-3.0.2.so` (`systemc_library` / `systemc_library_sha256`) in `p3/03_systemc_tlm_vp/reports/verification.json` (`builds[0]` release and `builds[1]` debug_ubsan).
 
+### 2.1 ZedBoard `fpga/zedboard/reports/verification.json` — Recorded as `STALE` (User Decision)
+
+- **Decision:** `fpga/zedboard/reports/verification.json` (produced 2026-11-22 under WSL2) is recorded as **`STALE`**. Its recorded hashes are **not** modified because it is a closed historical verification ledger (AG-09). A new ZedBoard verification run is a separate future effort.
+- **WP0 input classification** (`reports/audit_20261209/WP0_CLASSIFICATION.md`, commit `4107a0865fc8802324ddccab6b38f58945c5420f`, 31 recorded inputs):
+  - **16 `MATCH_AS_IS`**: byte-identical to the recorded hashes.
+  - **3 `EOL_ONLY`**: content-identical after LF→CRLF conversion (`fpga/zedboard/reports/ooc_100mhz/implementation.json`, `fpga/zedboard/reports/soc_100mhz/implementation.json`, and 1 other CRLF-hashed input).
+  - **10 `SOURCE_CHANGED`**: genuine source evolution after 2026-11-22 (including `fpga/zedboard/sw/zedboard_mnist_app.c`, which no longer matches the 2026-11-22 baseline and whose originally verified content is not recoverable in git history or the working tree).
+  - **2 `ARTIFACT_MISSING`**: untracked build outputs not retained under `fpga/zedboard/sw/build/` (`fpga/zedboard/sw/build/zedboard_npu_mnist.elf` and `fpga/zedboard/sw/build/zedboard_symbols.tcl`).
+
 ---
 
 ## 3. MNIST Board Latency Recomputation and Export Precision
@@ -74,14 +83,15 @@ Source records for the 10,000-image ZedBoard hardware run (20 November 2026, 100
 ### 4.2 Windows `st_ctime` / `st_ctime_ns` Hash-Cache Correctness Defect
 - **Location:** `asic/summarize.py` (`command_hash_cache`, lines 50–76; `signature()` at lines 59–61).
 - **Defect:** `command_hash_cache` caches SHA-256 digests under the key `(path, st_dev, st_ino, st_size, st_mtime_ns, st_ctime_ns)` under the assumption (stated in the docstring, lines 54–55) that `st_ctime_ns` is POSIX metadata change time. On Windows with Python 3.12, `st_ctime` / `st_ctime_ns` is **file creation time**, which does not change when file content is overwritten in place. If a file is modified to the same byte size and its `mtime` is restored, `command_hash_cache` can silently reuse a stale digest. This is a **correctness defect of the hash checker**, not merely a test incompatibility.
+- **Pre-fix failure count correction:** Before the fix, **only 1 test fails** in `asic/tests/test_evidence_hash_cache.py` — `test_detects_edit_even_with_restored_mtime` (4 pass, 1 fail, 0 error, 0 skipped out of 5 tests) — **not 2** as earlier claimed. This 1-failure result was stably reproduced across 3 consecutive runs in WP6a (`reports/audit_20261209/WP0_CLASSIFICATION.md`, commit `4107a0865fc8802324ddccab6b38f58945c5420f`, logs `cmd5.log`, `cmd5b.log`, `cmd5c.log`) and independently confirmed during WP2 remediation.
 - **Non-defect contrast:** `reports/project_completion_20261030/check_auxiliary.py` (`identity()` at lines 27–29; verification loop at lines 59–62) also reads `st_ctime_ns`, but it **rehashes every bound file unconditionally** via `sha(path)` (line 61) and only uses `identity()` snapshots to detect concurrent file changes during verification. It does **not** suffer from the stale-cache defect.
 
 ### 4.3 IP `npu_zynq:1.1` Manifest and Checker Drift
 - **Location:** `ip_package/npu_zynq_v1.1/package_ip.py` (`check()` at lines 63–73) and `ip_package/npu_zynq_v1.1/SHA256SUMS.txt`.
-- **Observation:** Running `python -B ip_package/npu_zynq_v1.1/package_ip.py --check` exits with code **1** and reports **19 failures across 13 unique files**:
-  - **9 source-copy diffs** (`COPIES` comparison against `fpga/zedboard/`, line 64): `rtl/npu_collector.sv`, `rtl/npu_csr.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/npu_platform_wrapper.sv`, `rtl/zedboard_npu_subsys.sv`, `sw/zedboard_npu_driver.h`, `sw/zedboard_npu_driver.c`, `sim/zedboard_subsys_tb.sv`. These differ because `fpga/zedboard/` evolved for CIFAR-10 (VGU/WG/PK), whereas `npu_zynq:1.1` intentionally preserves the pre-CIFAR-10 RTL v2 baseline.
-  - **10 manifest mismatches** (`SHA256SUMS.txt` comparison, line 69): `rtl/npu_axi_isolation.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/zedboard_npu_subsys.sv`, `sim/zedboard_subsys_tb.sv`, `sw/zedboard_npu_driver.c`, `sw/zedboard_npu_driver.h`, `validation/timing_summary.txt`, `validation/validation.json`, `xgui/npu_zynq_v1_1.tcl`. **All 10 manifest mismatches are EOL-only (CRLF in the recorded hashes vs LF in the current checkout; 0 content diffs).**
-- **Remediation direction:** Preserve the `npu_zynq:1.1` baseline content; do not overwrite it with CIFAR-10 RTL. Fix provenance/checker drift against the v1.1 baseline.
+- **Observation & WP0 classification** (`reports/audit_20261209/WP0_CLASSIFICATION.md`, commit `4107a0865fc8802324ddccab6b38f58945c5420f`): Running `python -B ip_package/npu_zynq_v1.1/package_ip.py --check` exits with code **1** and reports **19 failures across 13 unique files**:
+  - **Manifest (`SHA256SUMS.txt`, 33 lines total):** **23 `MATCH_AS_IS` + 10 `EOL_ONLY`** (0 `SOURCE_CHANGED`, 0 `ARTIFACT_MISSING`). The 10 mismatching lines (`rtl/npu_axi_isolation.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/zedboard_npu_subsys.sv`, `sim/zedboard_subsys_tb.sv`, `sw/zedboard_npu_driver.c`, `sw/zedboard_npu_driver.h`, `validation/timing_summary.txt`, `validation/validation.json`, `xgui/npu_zynq_v1_1.tcl`) were sealed on CRLF copies and normalized to LF in commit `cdfc388` without resealing; all 10 match byte-for-byte after LF→CRLF conversion.
+  - **Source-vs-package comparison (`COPIES` vs `fpga/zedboard/`, 9 reports):** `rtl/npu_collector.sv`, `rtl/npu_csr.sv`, `rtl/npu_controller.sv`, `rtl/npu_top.sv`, `rtl/npu_platform_wrapper.sv`, `rtl/zedboard_npu_subsys.sv`, `sw/zedboard_npu_driver.h`, `sw/zedboard_npu_driver.c`, `sim/zedboard_subsys_tb.sv`. All 9 are genuine **`SOURCE_CHANGED`** of the development source (which evolved for INT8 post-process v1 and CIFAR-10 after v1.1 was packaged) and are **informational only**.
+- **Policy & remediation direction:** `npu_zynq:1.1` remains the **frozen baseline**; do not copy development sources into `npu_zynq_v1.1` or overwrite it. Fix manifest/checker drift against the frozen v1.1 baseline; cutting a new IP version is a separate future effort.
 
 ### 4.4 Git History / Pinned-Commit Ancestry and `run_b3.py`
 - **Location:** `p3/10_integration/run_b3.py` (lines 30–32, `check_pins()` at lines 77–82).
@@ -122,9 +132,17 @@ All live test results must report explicit **Pass / Fail / Error / Skipped** cou
 
 ### 7.1 Pre-Fix Baseline Checks (WP6a)
 
-| Check / Suite | Command | Timestamp (UTC) | Exit | Pass / Fail / Error / Skipped | Log Path | Log SHA-256 |
+Recorded in `reports/audit_20261209/WP0_CLASSIFICATION.md` (commit `4107a0865fc8802324ddccab6b38f58945c5420f`) at `HEAD` = `ec2641be9250f74aa82078078d340fbd0f3b8323` on Windows 11, Python 3.12.10 (`python -B`, `TEMP`/`TMP` = `<scratch>/A/tmp`, logs in `<scratch>/A/logs/`, clean `git status --porcelain -uall` after every command):
+
+| # | Command | Timestamp (UTC) | Exit | Pass / Fail / Error / Skipped (or Outcome) | Log Path | Log SHA-256 |
 |---|---|---|---:|---|---|---|
-| WP6a baseline suite | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` |
+| 1 | `python -B p3/10_integration/run_b3.py` | `2026-12-09T15:16:53Z` | `2` | Not a unittest suite (`CHECK FAILED: 4da1d20c12e3284a5757608cc72ddfe12b1c003c is not an ancestor of HEAD`) | `<scratch>/A/logs/cmd1.log` | `8b8f3ce2e88ed35af987bfc6e22955b3e881276ceafe136167fbae3441cf651a` |
+| 2 | `python -B -m unittest discover -s p3/10_integration -p "test_run_b3.py" -v` | `2026-12-09T15:16:53Z` | `1` | `0 pass / 16 fail / 0 error / 0 skipped` (16 run; all fail on pinned commit ancestry) | `<scratch>/A/logs/cmd2.log` | `1a2a6e3757fb4cfad4f6c618458d3817ab40d1507e64e918cff17aa1424c09ed` |
+| 3 | `python -B ip_package/npu_zynq_v1.1/package_ip.py --check` | `2026-12-09T15:17:01Z` | `1` | Not a unittest suite (19 reports over 13 unique files, 0 unlisted) | `<scratch>/A/logs/cmd3.log` | `24e929d3db09fb1a39753cc798b7eaee57ca1c00e2a81f85febef7156a3baf57` |
+| 4 | `python -B -m unittest discover -s p1/05_performance_has_review/tests -v` | `2026-12-09T15:17:02Z` | `1` | `14 pass / 1 fail / 0 error / 0 skipped` (15 run; failing: `test_tracked_reports_match_current_model` subtest `P1_05_BUDGET.csv`, CRLF vs LF) | `<scratch>/A/logs/cmd4.log` | `cf81ba8ef3dc4b9e6df346e7c0d0fb339d6d3fc8de06c745ce5265bb23674d65` |
+| 5 | `python -B -m unittest discover -s asic/tests -p "test_evidence_hash_cache.py" -v` | `2026-12-09T15:17:02Z` | `1` | `4 pass / 1 fail / 0 error / 0 skipped` (5 run; failing: `test_detects_edit_even_with_restored_mtime`; stable over 3 runs: re-runs `cmd5b.log` `83c5189000c2fe369d92557c57ebd9e370ead4f04a94935f9b99d1785e50c92f` and `cmd5c.log` `f1beda9369ef98b03321a3d85cf955f397d9a6782a7bb1d1d55af0c3f6299b59`) | `<scratch>/A/logs/cmd5.log` | `17e1c78ed9d954a8a8cb6352d61236ed1ed33e867d929bc0a7f686cad9b6623e` |
+| 6 | `python -B -I <scratch>/A/scripts/wp6a_cmd6_verify_inputs.py .` | `2026-12-09T15:17:23Z` | `1` | Not a unittest suite (`fpga/zedboard/reports/verification.json`: 16 / 31 inputs match, 13 mismatch, 2 missing) | `<scratch>/A/logs/cmd6.log` | `71c595083793910eec62acd7e97c01054aa5928f96242f5cbf5b777c3519840f` |
+| 7 | `python -B -I <scratch>/A/scripts/wp6a_cmd7_p105_csv.py . <scratch>/A/tmp/p105_out` | `2026-12-09T15:27:50Z` | `1` | Not a unittest suite (generated CSV 1,822 B / 8 CRLF vs tracked 1,814 B / 0 CRLF; byte-identical after CRLF→LF, SHA-256 `164d4ca3...`) | `<scratch>/A/logs/cmd7.log` | `6d80f31190e5018255832e9e8634e4cce3acab8e3003adc3b0ddb572347a4710` |
 
 ### 7.2 Post-Fix Verification Checks (WP6b)
 
@@ -149,11 +167,11 @@ The following read-only checks were executed directly at `ec2641b` on Windows (P
 
 | Work Package | Scope | Status | Notes / Evidence |
 |---|---|---|---|
-| **WP0** | Audit remediation baseline, rules, and worktree setup | `TBD(WP6b)` | `TBD(WP6b)` |
+| **WP0** | Audit remediation baseline, hash/source drift classification (`WP0_CLASSIFICATION.md`) | `TBD(WP6b)` | Classification committed at `4107a08` (`fpga/zedboard/reports/verification.json` STALE; IP v1.1 23 `MATCH_AS_IS` + 10 `EOL_ONLY` + 9 `SOURCE_CHANGED`) |
 | **WP1** | P1-05 `csv.DictWriter` LF line-ending fix (`performance_reference.py`) | `TBD(WP6b)` | `TBD(WP6b)` |
 | **WP2** | Windows `st_ctime` / `command_hash_cache` fix (`asic/summarize.py`) | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP3** | IP `npu_zynq:1.1` provenance / checker drift fix (keeping v1.1 baseline scope) | `TBD(WP6b)` | `TBD(WP6b)` |
+| **WP3** | IP `npu_zynq:1.1` provenance / checker drift fix (keeping v1.1 frozen baseline) | `TBD(WP6b)` | `TBD(WP6b)` |
 | **WP4** | `run_b3.py` / pinned-commit ancestry handling | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `TBD(WP6b)` | Draft committed; awaiting WP6b figures |
-| **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `TBD(WP6b)` | `TBD(WP6b)` |
+| **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `TBD(WP6b)` | Draft updated with WP0/WP6a evidence; awaiting WP6b figures |
+| **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `TBD(WP6b)` | WP6a recorded at `4107a08` (Section 7.1); WP6b `TBD(WP6b)` |
 | **WP7** | Integration, final audit document update, and closure review | `TBD(WP6b)` | `TBD(WP6b)` |
