@@ -1,7 +1,8 @@
-# NPU SoC Independent Audit Report (Corrected Draft — 2026-12-09)
+# NPU SoC Independent Audit Report (Corrected — 2026-12-09)
 
 **Base revision:** `ec2641be9250f74aa82078078d340fbd0f3b8323` (`origin/main`)  
-**Document status:** Draft (WP5). WP6a pre-fix baseline evidence and WP0 classifications are recorded below; post-fix live test figures and final remediation statuses are marked `TBD(WP6b)` and will be populated after WP6b completes.  
+**Integrated post-fix revision (WP6b):** `02a24a9fcf1a7f0d2afe057627c1fa74bf2d5c43`  
+**Document status:** Complete with WP0 classification, WP6a pre-fix baseline, and WP6b post-fix verification results; WP7 manifest reseal remains pending.  
 **Scope & immutability:** Read-only evidence audit against the repository checkout. Historical ledgers (`reports/project_completion_20261030/**`, `PROJECT_STATUS_REPORT.md`, `PROJECT_STATUS_AUDIT.json`, closed verification JSONs, and past logs) were not modified. No board access, JTAG, or XSDB load was performed.
 
 ---
@@ -146,9 +147,22 @@ Recorded in `reports/audit_20261209/WP0_CLASSIFICATION.md` (commit `4107a0865fc8
 
 ### 7.2 Post-Fix Verification Checks (WP6b)
 
-| Check / Suite | Command | Timestamp (UTC) | Exit | Pass / Fail / Error / Skipped | Log Path | Log SHA-256 |
-|---|---|---|---:|---|---|---|
-| WP6b post-fix suite | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` | `TBD(WP6b)` |
+Executed at integrated revision `02a24a9fcf1a7f0d2afe057627c1fa74bf2d5c43` on Windows 11, Python 3.12.10 (`python -B`, UTC `2026-12-09 15:37`, logs under `<scratch>/A/wp6b/logs/`). Helper scripts `#6` (`0b64ef4af104be5a87ecf35daefc3208a37ac6674a305fcb87395762bdc49b9d`) and `#7` (`1111ad083d9396a4f26eaf1dc523f8337e995431b4fedd92b9a18fd1b8049879`) are identical to WP6a. **Unexpected outcomes: 0.**
+
+| # | Command | Timestamp (UTC) | Exit | Pass / Fail / Error / Skipped (or Outcome) | Verdict | Log Path | Log SHA-256 |
+|---|---|---|---:|---|---|---|---|
+| 1 | `python -B p3/10_integration/run_b3.py` | `2026-12-09T15:37:13Z` | `0` | Not a unittest suite (`DRY RUN PASS: inputs checked, nothing simulated`; preflight only, **not** a regression PASS) | `FIXED` | `<scratch>/A/wp6b/logs/cmd1.log` | `5ad547591122a33446b7267cbd774dc0682583006f2a3568b8d15d8c97699531` |
+| 2 | `python -B -m unittest discover -s p3/10_integration -p "test_run_b3.py" -v` | `2026-12-09T15:37:29Z` | `0` | `20 pass / 0 fail / 0 error / 0 skipped` (20 run) | `FIXED` | `<scratch>/A/wp6b/logs/cmd2.log` | `cc26320bbc024e0584cd6c6967329cbc43e79eed6649c1ad71415517465b9048` |
+| 3 | `python -B ip_package/npu_zynq_v1.1/package_ip.py --check` | `2026-12-09T15:37:30Z` | `1` | Not a unittest suite (`INTEGRITY` mismatched=11: 10 `EOL_ONLY` + `package_ip.py`, missing=0, unlisted=0; `SOURCE DRIFT` 9/22) | `APPROVED_REMAINING_MISMATCH` (resolved by WP7 reseal) | `<scratch>/A/wp6b/logs/cmd3.log` | `be3f4036adeaa18273ad2b798dd07a5444298f861236a3466492645cc5a2cd52` |
+| 3b | `python -B ip_package/npu_zynq_v1.1/package_ip.py --check-drift` | `2026-12-09T15:37:30Z` | `2` | Not a unittest suite (`SOURCE DRIFT` 9/22 informational against development tree) | `APPROVED_REMAINING_MISMATCH` (informational; v1.1 stays frozen baseline) | `<scratch>/A/wp6b/logs/cmd3b.log` | `9469dba7a2fdf2c146db947d0c0bdc74b9e83084b28fbaa42c7acb0670b40384` |
+| 4 | `python -B -m unittest discover -s p1/05_performance_has_review/tests -v` | `2026-12-09T15:37:31Z` | `0` | `15 pass / 0 fail / 0 error / 0 skipped` (15 run) | `FIXED` | `<scratch>/A/wp6b/logs/cmd4.log` | `0cd9c8b078fa58071b01ff424621c956093a90a84fb260b1ea4731431d7870bd` |
+| 5 | `python -B -m unittest discover -s asic/tests -p "test_evidence_hash_cache.py" -v` | `2026-12-09T15:37:31Z` | `0` | `5 pass / 0 fail / 0 error / 0 skipped` (5 run) | `FIXED` | `<scratch>/A/wp6b/logs/cmd5.log` | `753132e6fc576ebe0f7e4ecdae52902efe0e0b3bb7501ea837b504ada2fcb9a3` |
+| 6 | `python -B -I <scratch>/A/scripts/wp6a_cmd6_verify_inputs.py .` | `2026-12-09T15:37:32Z` | `1` | Not a unittest suite (`fpga/zedboard/reports/verification.json`: 16 / 31 inputs match; log byte-identical to WP6a) | `APPROVED_REMAINING_MISMATCH` (record `STALE` by user decision) | `<scratch>/A/wp6b/logs/cmd6.log` | `71c595083793910eec62acd7e97c01054aa5928f96242f5cbf5b777c3519840f` |
+| 7 | `python -B -I <scratch>/A/scripts/wp6a_cmd7_p105_csv.py . <scratch>/A/wp6b/tmp/p105_out` | `2026-12-09T15:37:32Z` | `0` | Not a unittest suite (regenerated `P1_05_BUDGET.csv` byte-identical to tracked file without EOL conversion, SHA-256 `164d4ca3f16c315ef97feda9a374c068a65133509db703cb29782eb96e43f517`) | `FIXED` | `<scratch>/A/wp6b/logs/cmd7.log` | `f62fd64d57644fb526cc8343e11d2d4b2f7281a13a69ffbd13a55ced2355ede2` |
+
+**WP6b notes:**
+- Command `#1` (`run_b3.py`): preflight check only, **not** a simulation/regression PASS. Informational observation: 8/9 oracle manifest digests match; `fpga/zedboard/spec/zedboard_postproc_csr.xlsx` differs only by the added sheet `PK_C1_PROPOSAL` (earlier sheets remain byte-identical), and the script concludes `DRY RUN PASS`.
+- Commands `#3` and `#3b`: the 11 manifest mismatches (10 `EOL_ONLY` + `package_ip.py`) are cleared by the WP7 reseal; the 9/22 source-drift reports reflect genuine evolution of `fpga/zedboard/` while `npu_zynq:1.1` remains the frozen baseline.
 
 ### 7.3 Read-Only Diagnostic Checks Executed During WP5 Draft
 
@@ -167,11 +181,11 @@ The following read-only checks were executed directly at `ec2641b` on Windows (P
 
 | Work Package | Scope | Status | Notes / Evidence |
 |---|---|---|---|
-| **WP0** | Audit remediation baseline, hash/source drift classification (`WP0_CLASSIFICATION.md`) | `TBD(WP6b)` | Classification committed at `4107a08` (`fpga/zedboard/reports/verification.json` STALE; IP v1.1 23 `MATCH_AS_IS` + 10 `EOL_ONLY` + 9 `SOURCE_CHANGED`) |
-| **WP1** | P1-05 `csv.DictWriter` LF line-ending fix (`performance_reference.py`) | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP2** | Windows `st_ctime` / `command_hash_cache` fix (`asic/summarize.py`) | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP3** | IP `npu_zynq:1.1` provenance / checker drift fix (keeping v1.1 frozen baseline) | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP4** | `run_b3.py` / pinned-commit ancestry handling | `TBD(WP6b)` | `TBD(WP6b)` |
-| **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `TBD(WP6b)` | Draft updated with WP0/WP6a evidence; awaiting WP6b figures |
-| **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `TBD(WP6b)` | WP6a recorded at `4107a08` (Section 7.1); WP6b `TBD(WP6b)` |
-| **WP7** | Integration, final audit document update, and closure review | `TBD(WP6b)` | `TBD(WP6b)` |
+| **WP0** | Audit remediation baseline, hash/source drift classification (`WP0_CLASSIFICATION.md`) | `Done` (`4107a08`) | `fpga/zedboard/reports/verification.json` recorded `STALE` (16 `MATCH_AS_IS`, 3 `EOL_ONLY`, 10 `SOURCE_CHANGED`, 2 `ARTIFACT_MISSING`); IP v1.1 manifest 23 `MATCH_AS_IS` + 10 `EOL_ONLY` and 9 `SOURCE_CHANGED` source-vs-package diffs |
+| **WP1** | `run_b3.py` pinned-commit ancestry handling and local anchor tags | `Done` (`8aa0d60`) | 3 local annotated tags created (not pushed; pushing tags requires separate approval); WP6b `#1` `DRY RUN PASS`, `#2` 20/0/0/0 |
+| **WP2** | Windows `st_ctime` / `command_hash_cache` fix (`asic/summarize.py`) | `Done` (`fed2b02`) | WP6b `#5` 5 pass / 0 fail / 0 error / 0 skipped on Windows; native non-Windows cache branch `NOT_RUN` |
+| **WP3a / WP3b** | CSV writer inventory (WP3a) and P1-05 `csv.DictWriter` LF fix (`performance_reference.py`, WP3b) | `Done` (`5818644`) | WP6b `#4` 15/0/0/0, `#7` byte-identical CSV (`164d4ca3...`); WP3a inventory found 2 active writers (`p3/05_cifar10_vgu/raw_baseline/run.py:172`, `p3/06_upgrade_profile/test_pk_cells.py:80`) that still emit CRLF with no LF output contract (left unchanged) |
+| **WP4** | IP `npu_zynq:1.1` checker update (`--check` vs `--check-drift`, keeping v1.1 frozen baseline) | `Done` (`f8e0178`) | WP6b `#3` reports 11 manifest mismatches (10 `EOL_ONLY` + `package_ip.py`) + 9/22 source drift; `#3b` `--check-drift` exits 2 (9/22 informational) |
+| **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `Done` | This document |
+| **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `Done` | WP6a recorded at `4107a08` (Section 7.1); WP6b recorded at integrated revision `02a24a9` (Section 7.2, 0 unexpected) |
+| **WP7** | IP v1.1 manifest reseal (11 lines) + `RESEAL.md` and final closure | `Pending` | Reseal 10 `EOL_ONLY` lines + `package_ip.py` and add `RESEAL.md`; pushing the 3 local annotated tags requires separate approval |
