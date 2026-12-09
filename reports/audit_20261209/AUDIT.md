@@ -2,7 +2,7 @@
 
 **Base revision:** `ec2641be9250f74aa82078078d340fbd0f3b8323` (`origin/main`)  
 **Integrated post-fix revision (WP6b):** `02a24a9fcf1a7f0d2afe057627c1fa74bf2d5c43`  
-**Document status:** Complete with WP0 classification, WP6a pre-fix baseline, and WP6b post-fix verification results; WP7 manifest reseal remains pending.  
+**Document status:** Complete with WP0 classification, WP6a pre-fix baseline, and WP6b post-fix verification results; WP7 manifest reseal done (`1999466`, see [RESEAL.md](RESEAL.md)); the final fresh-clone check waits for the evidence tags on the remote.  
 **Scope & immutability:** Read-only evidence audit against the repository checkout. Historical ledgers (`reports/project_completion_20261030/**`, `PROJECT_STATUS_REPORT.md`, `PROJECT_STATUS_AUDIT.json`, closed verification JSONs, and past logs) were not modified. No board access, JTAG, or XSDB load was performed.
 
 ---
@@ -188,4 +188,4 @@ The following read-only checks were executed directly at `ec2641b` on Windows (P
 | **WP4** | IP `npu_zynq:1.1` checker update (`--check` vs `--check-drift`, keeping v1.1 frozen baseline) | `Done` (`f8e0178`) | WP6b `#3` reports 11 manifest mismatches (10 `EOL_ONLY` + `package_ip.py`) + 9/22 source drift; `#3b` `--check-drift` exits 2 (9/22 informational) |
 | **WP5** | Corrected evidence-linked audit report (`reports/audit_20261209/AUDIT.md`) | `Done` | This document |
 | **WP6a / WP6b** | Pre-fix baseline and post-fix live verification runs with logged hashes | `Done` | WP6a recorded at `4107a08` (Section 7.1); WP6b recorded at integrated revision `02a24a9` (Section 7.2, 0 unexpected) |
-| **WP7** | IP v1.1 manifest reseal (11 lines) + `RESEAL.md` and final closure | `Pending` | Reseal 10 `EOL_ONLY` lines + `package_ip.py` and add `RESEAL.md`; pushing the 3 local annotated tags requires separate approval |
+| **WP7** | IP v1.1 manifest reseal (11 lines) + `RESEAL.md` and final closure | `Done` (`1999466`) | 11 lines resealed (10 `EOL_ONLY` + `package_ip.py`); `package_ip.py --check` INTEGRITY PASS 33/33, exit 0; source drift 9/22 informational. Pushing the 3 local annotated tags requires separate approval |
