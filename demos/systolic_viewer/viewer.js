@@ -859,8 +859,8 @@
         name: "in_valid (av&bv)",
         timing: "@edge",
         timingCls: "at",
-        color: "#38bdf8",
-        fill: "rgba(56, 189, 248, 0.16)",
+        color: "#0284c7",
+        fill: "rgba(2, 132, 199, 0.16)",
         get: function (i) { return pairBit(pe(i, p)); },
         note: function (i, compact) {
           var s = pe(i, p);
@@ -875,8 +875,8 @@
         name: "prod_valid",
         timing: "post",
         timingCls: "post",
-        color: "#fbbf24",
-        fill: "rgba(251, 191, 36, 0.15)",
+        color: "#d97706",
+        fill: "rgba(217, 119, 6, 0.15)",
         get: function (i) { return pe(i, p)[PV]; },
         note: function () { return ""; }
       },
@@ -885,9 +885,9 @@
         name: "prod_q [15:0]",
         timing: "post",
         timingCls: "post",
-        stroke: "#f59e0b",
-        fill: "rgba(251, 191, 36, 0.14)",
-        ink: "#fde68a",
+        stroke: "#d97706",
+        fill: "rgba(217, 119, 6, 0.14)",
+        ink: "#92400e",
         get: function (i) { return pe(i, p)[PROD]; },
         valid: function (i) { return pe(i, p)[PV]; }
       },
@@ -896,8 +896,8 @@
         name: "commit (+prev p)",
         timing: "@edge",
         timingCls: "at",
-        color: "#34d399",
-        fill: "rgba(52, 211, 153, 0.17)",
+        color: "#059669",
+        fill: "rgba(5, 150, 105, 0.17)",
         get: function (i) { return pe(i, p)[COMMIT]; },
         note: function (i, compact) {
           if (pe(i, p)[COMMIT] !== 1 || i <= 0) return "";
@@ -911,12 +911,12 @@
         name: "acc_o [31:0]",
         timing: "post",
         timingCls: "post",
-        stroke: "#38bdf8",
-        fill: "rgba(56, 189, 248, 0.13)",
-        ink: "#f1f5f9",
-        doneStroke: "#34d399",
-        doneFill: "rgba(52, 211, 153, 0.15)",
-        doneInk: "#a7f3d0",
+        stroke: "#0284c7",
+        fill: "rgba(2, 132, 199, 0.13)",
+        ink: "#0f172a",
+        doneStroke: "#059669",
+        doneFill: "rgba(5, 150, 105, 0.15)",
+        doneInk: "#047857",
         get: function (i) { return pe(i, p)[ACC]; },
         valid: function () { return 1; },
         isDone: function (i) {
@@ -968,9 +968,9 @@
     g.beginPath();
     g.rect(x, y, w, h);
     g.clip();
-    g.fillStyle = "rgba(248, 113, 113, 0.16)";
+    g.fillStyle = "rgba(220, 38, 38, 0.16)";
     g.fillRect(x, y, w, h);
-    g.strokeStyle = "rgba(248, 113, 113, 0.7)";
+    g.strokeStyle = "rgba(220, 38, 38, 0.7)";
     g.lineWidth = 1;
     g.beginPath();
     for (var d = -h; d < w; d += 6) {
@@ -1018,10 +1018,10 @@
     g.clearRect(0, 0, w, h);
     g.textBaseline = "middle";
 
-    g.fillStyle = "#10192b";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, RULER_H);
 
-    g.strokeStyle = "#192438";
+    g.strokeStyle = "#e5eaf1";
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(0, RULER_H + 0.5);
@@ -1035,7 +1035,7 @@
 
     var selCol = state.idx - D.lo;
     var selX = selCol * colW;
-    g.fillStyle = "rgba(56, 189, 248, 0.09)";
+    g.fillStyle = "rgba(2, 132, 199, 0.09)";
     g.fillRect(selX, 0, colW, h);
 
     var compactCols = colW < 76;
@@ -1046,7 +1046,7 @@
       var isSel = idx === state.idx;
       var peCommits = pe(idx, p)[COMMIT] === 1;
 
-      g.strokeStyle = isSel ? "rgba(56, 189, 248, 0.75)" : "#1f2d46";
+      g.strokeStyle = isSel ? "rgba(2, 132, 199, 0.75)" : "#d3dbe6";
       g.lineWidth = isSel ? 1.5 : 1;
       g.beginPath();
       g.moveTo(x + 0.5, 0);
@@ -1054,26 +1054,26 @@
       g.stroke();
 
       if (isSel) {
-        g.fillStyle = "rgba(56, 189, 248, 0.22)";
+        g.fillStyle = "rgba(2, 132, 199, 0.22)";
         g.fillRect(x + 2, 3, colW - 4, RULER_H - 6);
       }
 
       var label = (compactCols ? "↑" : "↑ ") + cyc(idx);
-      g.fillStyle = isSel ? "#7dd3fc" : "#9fb0c7";
+      g.fillStyle = isSel ? "#0369a1" : "#475569";
       g.fillText(label, x + (compactCols ? 4 : 7), RULER_H / 2 + 0.5);
 
       if (peCommits) {
         if (colW >= 92) {
           var tagTxt = "MAC";
           var tw = g.measureText(tagTxt).width + 8;
-          g.fillStyle = "rgba(52, 211, 153, 0.2)";
+          g.fillStyle = "rgba(5, 150, 105, 0.2)";
           g.fillRect(x + colW - tw - 5, 5, tw, RULER_H - 10);
-          g.fillStyle = "#6ee7b7";
+          g.fillStyle = "#047857";
           g.font = "600 9px ui-monospace, 'Cascadia Mono', Consolas, monospace";
           g.fillText(tagTxt, x + colW - tw - 1, RULER_H / 2 + 0.5);
           g.font = "600 11px ui-monospace, 'Cascadia Mono', Consolas, monospace";
         } else {
-          g.fillStyle = "#34d399";
+          g.fillStyle = "#059669";
           g.beginPath();
           g.arc(x + colW - 6, RULER_H / 2, 2.6, 0, Math.PI * 2);
           g.fill();
@@ -1093,7 +1093,7 @@
       var xTo = selX + 2;
       var yTo = RULER_H + 3 * LANE_H + 6;
       g.save();
-      g.strokeStyle = "rgba(251, 191, 36, 0.85)";
+      g.strokeStyle = "rgba(217, 119, 6, 0.85)";
       g.lineWidth = 1.4;
       g.setLineDash([3, 2]);
       g.beginPath();
@@ -1101,7 +1101,7 @@
       g.lineTo(xTo, yTo);
       g.stroke();
       g.setLineDash([]);
-      g.fillStyle = "#fbbf24";
+      g.fillStyle = "#d97706";
       g.beginPath();
       g.moveTo(xTo, yTo);
       g.lineTo(xTo - 6, yTo - 2);
@@ -1111,7 +1111,7 @@
       g.restore();
     }
 
-    g.strokeStyle = "#38bdf8";
+    g.strokeStyle = "#0284c7";
     g.lineWidth = 2;
     g.strokeRect(selX + 1, 1, Math.max(2, colW - 2), h - 2);
   }
@@ -1135,7 +1135,7 @@
       }
 
       var y = v === 1 ? hi : lo;
-      g.strokeStyle = v === 1 ? lane.color : "#475975";
+      g.strokeStyle = v === 1 ? lane.color : "#94a3b8";
       g.lineWidth = v === 1 ? 2 : 1.4;
       g.beginPath();
       if (prev !== undefined && prev !== null && prev !== v) {
@@ -1196,8 +1196,8 @@
           g.fillStyle = done && lane.doneFill ? lane.doneFill : lane.fill;
           g.strokeStyle = done && lane.doneStroke ? lane.doneStroke : lane.stroke;
         } else {
-          g.fillStyle = "rgba(30, 41, 59, 0.45)";
-          g.strokeStyle = "#33445e";
+          g.fillStyle = "rgba(226, 232, 240, 0.45)";
+          g.strokeStyle = "#cbd5e1";
         }
         g.lineWidth = 1.3;
         g.fill();
