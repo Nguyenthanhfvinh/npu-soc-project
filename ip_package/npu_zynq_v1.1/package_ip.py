@@ -1,8 +1,9 @@
-"""Build the Vivado IP-Catalog package npu-soc:ip:npu_zynq:1.1 from fpga/zedboard (single source of truth).
+"""Build and verify the Vivado IP-Catalog package npu-soc:ip:npu_zynq:1.1.
 
-  python ip_package/npu_zynq_v1.1/package_ip.py              copy sources + package (component.xml, xgui) + SHA256SUMS
-  python ip_package/npu_zynq_v1.1/package_ip.py --validate   ... + rebuild ZedBoard PS+PL SoC from the IP to a bitstream
-  python ip_package/npu_zynq_v1.1/package_ip.py --check      verify sources still equal fpga/zedboard and SHA256SUMS
+  python ip_package/npu_zynq_v1.1/package_ip.py                copy sources + package (component.xml, xgui) + SHA256SUMS
+  python ip_package/npu_zynq_v1.1/package_ip.py --validate     ... + rebuild ZedBoard PS+PL SoC from the IP to a bitstream
+  python ip_package/npu_zynq_v1.1/package_ip.py --check        verify raw-byte SHA256SUMS integrity (exit 0/1) and report source drift (info)
+  python ip_package/npu_zynq_v1.1/package_ip.py --check-drift  report drift vs development source only (exit 0 if equal, 2 if drifted)
 """
 import argparse
 import hashlib
@@ -60,26 +61,77 @@ def write_manifest() -> None:
     print(f"[npu_zynq] SHA256SUMS.txt: {len(lines)} files")
 
 
-def check() -> None:
-    bad = [rel for rel, src in COPIES.items() if sha(HERE / rel) != sha(src)]
+def check_integrity() -> tuple[list[str], list[str], list[str], int]:
+    """Verify raw-byte SHA256 of every file in the package against SHA256SUMS.txt."""
+    manifest = HERE / "SHA256SUMS.txt"
+    if not manifest.is_file():
+        return [], ["SHA256SUMS.txt"], [], 0
     listed = {}
-    for line in (HERE / "SHA256SUMS.txt").read_text().splitlines():
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
         h, n = line.split("  ", 1)
         listed[n] = h
-    bad += [n for n, h in listed.items() if not (HERE / n).is_file() or sha(HERE / n) != h]
-    extra = [p.relative_to(HERE).as_posix() for p in manifest_files() if p.relative_to(HERE).as_posix() not in listed]
-    if bad or extra:
-        sys.exit(f"CHECK FAIL: stale/changed={bad} unlisted={extra}")
-    print(f"CHECK PASS: {len(COPIES)} sources equal fpga/zedboard + p4 assertions; {len(listed)} manifest hashes OK")
+    missing = [n for n in listed if not (HERE / n).is_file()]
+    mismatched = [n for n, h in listed.items() if (HERE / n).is_file() and sha(HERE / n) != h]
+    unlisted = [p.relative_to(HERE).as_posix() for p in manifest_files() if p.relative_to(HERE).as_posix() not in listed]
+    return mismatched, missing, unlisted, len(listed)
+
+
+def check_source_drift() -> tuple[list[str], list[str]]:
+    """Compare frozen package files against current development sources (informational)."""
+    drifted = []
+    src_missing = []
+    for rel, src in COPIES.items():
+        if not src.is_file():
+            src_missing.append(rel)
+        elif not (HERE / rel).is_file() or sha(HERE / rel) != sha(src):
+            drifted.append(rel)
+    return drifted, src_missing
+
+
+def report_drift(drifted: list[str], src_missing: list[str]) -> None:
+    if src_missing:
+        print(
+            f"[SOURCE DRIFT] INFO: {len(src_missing)}/{len(COPIES)} development source(s) unavailable "
+            f"(standalone package check); {len(drifted)} drifted: {drifted}"
+        )
+    elif drifted:
+        print(
+            f"[SOURCE DRIFT] INFO: {len(drifted)}/{len(COPIES)} package files differ from development source "
+            f"(valid for frozen v1.1 baseline): {drifted}"
+        )
+    else:
+        print(f"[SOURCE DRIFT] INFO: {len(COPIES)}/{len(COPIES)} package files match development source")
+
+
+def check() -> int:
+    mismatched, missing, unlisted, total = check_integrity()
+    drifted, src_missing = check_source_drift()
+    report_drift(drifted, src_missing)
+    if mismatched or missing or unlisted:
+        print(
+            f"[INTEGRITY] FAIL: mismatched={len(mismatched)} {mismatched} "
+            f"missing={len(missing)} {missing} unlisted={len(unlisted)} {unlisted}",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"[INTEGRITY] PASS: {total}/{total} manifest raw-byte SHA256 hashes OK, 0 missing, 0 unlisted")
+    return 0
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-drift", action="store_true")
     a = ap.parse_args()
     if a.check:
-        return check()
+        sys.exit(check())
+    if a.check_drift:
+        drifted, src_missing = check_source_drift()
+        report_drift(drifted, src_missing)
+        sys.exit(2 if (drifted or src_missing) else 0)
     for rel, src in COPIES.items():
         dst = HERE / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -95,7 +147,7 @@ def main() -> None:
             sys.exit(f"VALIDATE FAIL: validation.json status={status}")
         print(f"[npu_zynq] validation.json status={status}")
     write_manifest()
-    check()
+    sys.exit(check())
 
 
 if __name__ == "__main__":

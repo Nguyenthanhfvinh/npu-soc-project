@@ -126,7 +126,7 @@ def write_report(destination: Path, f_mhz=100.0):
     # Validate every row and clock before creating or changing report files.
     destination.mkdir(parents=True, exist_ok=True)
     with (destination/"P1_05_BUDGET.csv").open("w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=list(entries[0]))
+        w=csv.DictWriter(f,fieldnames=list(entries[0]),lineterminator="\n")
         w.writeheader()
         w.writerows(entries)
     (destination/"P1_05_BUDGET.json").write_bytes((json.dumps(entries,indent=2)+"\n").encode("utf-8"))
